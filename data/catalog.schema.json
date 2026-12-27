@@ -1,0 +1,479 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/QuinntyneBrown/sorso/data/catalog.schema.json",
+  "title": "sorso bottled water price catalog 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metadata",
+    "anchor",
+    "stores",
+    "offers",
+    "notes"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "edition",
+        "schemaVersion",
+        "verifiedDate",
+        "verifiedAt",
+        "currency",
+        "constants"
+      ],
+      "properties": {
+        "edition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schemaVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$"
+        },
+        "verifiedDate": {
+          "$ref": "#/$defs/date"
+        },
+        "verifiedAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "currency": {
+          "const": "CAD"
+        },
+        "constants": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bottleMl",
+            "caseMl"
+          ],
+          "properties": {
+            "bottleMl": {
+              "const": 500
+            },
+            "caseMl": {
+              "const": 12000
+            }
+          }
+        }
+      }
+    },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "postalCode",
+        "lat",
+        "lon"
+      ],
+      "properties": {
+        "postalCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        }
+      }
+    },
+    "stores": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/store"
+      }
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/offer"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "storeName",
+          "storeId",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "storeName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "storeId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "instant": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "store": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "chain",
+        "status",
+        "city",
+        "inMississauga",
+        "address",
+        "phone",
+        "hours",
+        "holidayNote",
+        "flyerCycle",
+        "tips",
+        "coordinates",
+        "drivingKm",
+        "driveMin",
+        "transitMin",
+        "transitRoute",
+        "auditNote",
+        "sourceUrls",
+        "verifiedDate"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "open",
+            "regional_outside_mississauga"
+          ]
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inMississauga": {
+          "type": "boolean"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hours": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "holidayNote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flyerCycle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tips": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coordinates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lat",
+            "lon"
+          ],
+          "properties": {
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          }
+        },
+        "drivingKm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "driveMin": {
+          "$ref": "#/$defs/range"
+        },
+        "transitMin": {
+          "$ref": "#/$defs/range"
+        },
+        "transitRoute": {
+          "type": "string",
+          "minLength": 1
+        },
+        "walkNote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "auditNote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceUrls": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/url"
+          }
+        },
+        "verifiedDate": {
+          "$ref": "#/$defs/date"
+        }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "storeId",
+        "productName",
+        "brand",
+        "label",
+        "water",
+        "pack",
+        "price",
+        "basis",
+        "advertisedUnit",
+        "volumeMl",
+        "window",
+        "verification",
+        "verifiedAt",
+        "sourceUrl"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "storeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brand": {
+          "enum": [
+            "selection",
+            "irresistible",
+            "pcBlueMenu",
+            "eska",
+            "aquafina",
+            "perrier",
+            "unnamed"
+          ]
+        },
+        "label": {
+          "enum": [
+            "store",
+            "national",
+            "unspecified"
+          ]
+        },
+        "water": {
+          "enum": [
+            "spring",
+            "purified",
+            "sparkling"
+          ]
+        },
+        "pack": {
+          "enum": [
+            "small_bottles",
+            "large_bottles",
+            "cans",
+            "unstated"
+          ]
+        },
+        "price": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "basis": {
+          "enum": [
+            "pack",
+            "unsized"
+          ]
+        },
+        "advertisedUnit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "volumeMl": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "window": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "from",
+                "to"
+              ],
+              "properties": {
+                "from": {
+                  "$ref": "#/$defs/date"
+                },
+                "to": {
+                  "$ref": "#/$defs/date"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification": {
+          "enum": [
+            "flyer_listing",
+            "chain_shelf_price"
+          ]
+        },
+        "verifiedAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "sourceUrl": {
+          "$ref": "#/$defs/url"
+        },
+        "caveat": {
+          "type": "string",
+          "minLength": 1
+        },
+        "memberCondition": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "pack"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "volumeMl": {
+                "type": "object"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "volumeMl": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verification": {
+                "const": "flyer_listing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "window": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

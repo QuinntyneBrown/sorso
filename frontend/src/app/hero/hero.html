@@ -1,0 +1,122 @@
+<section class="hero container" data-testid="hero" aria-labelledby="view-title">
+  @if (deal(); as deal) {
+    <div class="hero__grid" data-testid="hero-grid">
+      <div class="slab slab--bottle">
+        <div class="slab__ice" aria-hidden="true">
+          <img class="slab__ice-bed slab__ice-bed--light" alt="" src="art/slab-ice-bed-1-light.svg" />
+          <img class="slab__ice-bed slab__ice-bed--dark" alt="" src="art/slab-ice-bed-1-dark.svg" />
+          <img class="slab__bottle slab__bottle--light" alt="" src="art/slab-bottle-1-light.svg" />
+          <img class="slab__bottle slab__bottle--dark" alt="" src="art/slab-bottle-1-dark.svg" />
+        </div>
+        <h1 class="slab__title" id="view-title" tabindex="-1">Best Buy of the Week</h1>
+        <p class="slab__price">
+          <span class="slab__figure" data-testid="hero-price" [attr.data-per]="deal.unit">{{ deal.price.slice(0, -3) }}<wbr />{{ deal.price.slice(-3) }}</span>
+          <span class="slab__unit">{{ deal.per }}</span>
+        </p>
+        @if (deal.perLitre) {
+          <p class="slab__true"><span data-testid="hero-per-litre">{{ deal.perLitre }}</span> per L</p>
+        }
+        @if (deal.saving; as saving) {
+          <p class="slab__saving" data-testid="hero-saving"><strong>{{ saving.percent }}% below</strong> the usual {{ saving.median }}, the middle of {{ saving.count }} still water prices we found</p>
+        }
+        <p class="slab__store" data-testid="hero-store">{{ deal.store }}</p>
+        <p class="slab__ties">
+          <span data-testid="hero-drive">{{ deal.drive }}</span>@if (deal.alsoAt) {<span>. </span><span data-testid="hero-also-at">Also at this price: {{ deal.alsoAt }}</span>}
+        </p>
+        <p class="slab__what" data-testid="hero-product">{{ deal.product }}</p>
+        <ul class="slab__badges" data-testid="hero-badges">
+          @for (badge of deal.badges; track badge) {
+            <li class="badge">{{ badge }}</li>
+          }
+        </ul>
+        <app-countdown [end]="deal.end" [expiresAt]="deal.expiresAt" [lastDay]="deal.lastDay" [checkedAt]="deal.checkedAt" [verified]="deal.verified" />
+        @if (deal.shelf; as shelf) {
+          <p class="slab__what" data-testid="hero-shelf">Worth a call: {{ shelf.store }} lists {{ shelf.what }} at {{ shelf.price }} in Toronto stores. It is not on a flyer here, so confirm it first.</p>
+        }
+        @if (deal.condition) {
+          <p class="slab__what">{{ deal.condition }}</p>
+        }
+        <div class="slab__go">
+          <a class="slab__dir" [href]="deal.directions.google" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Get directions to ' + deal.name + ' in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="17"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Get directions</a>
+          <p>
+            <svg aria-hidden="true" class="icon" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg> Checked {{ deal.verified }}<br />
+            @if (deal.sourceUrl; as url) {
+              <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Check the source for ' + deal.product + ' at ' + deal.name">Source</a>
+            } @else {
+              No source link
+            }
+          </p>
+        </div>
+      </div>
+      <div class="ticketfacts">
+        <dl class="facts" data-testid="hero-facts">
+          <div>
+            <dt>One 500 mL bottle</dt>
+            <dd>{{ deal.bottle }}</dd>
+          </div>
+          <div>
+            <dt>From L5A 4E6</dt>
+            <dd>{{ deal.drive }}</dd>
+          </div>
+          <div>
+            <dt>Advertised</dt>
+            <dd>{{ deal.advertised }}</dd>
+          </div>
+        </dl>
+        <div class="ticketfacts__actions">
+          <a class="btn btn--primary" [href]="deal.directions.google" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + deal.name + ' in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="17"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Google Maps</a>
+          <a class="btn" [href]="deal.directions.apple" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + deal.name + ' in Apple Maps'">Apple Maps</a>
+        </div>
+        <div class="ticketfacts__actions">
+          <button class="btn btn--sm btn--quiet" type="button" (click)="openDossier(deal.storeId, $event)">Store dossier<span class="visually-hidden">: {{ deal.name }}</span></button>
+          <app-save-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.name" />
+          <app-compare-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.name" />
+          <a class="btn btn--sm btn--quiet" [routerLink]="['/deal', deal.id]"><svg aria-hidden="true" class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" /></svg>Deal card<span class="visually-hidden">: {{ deal.product }} at {{ deal.name }}</span></a>
+        </div>
+        <p class="ticketfacts__source" data-testid="hero-verified">
+          <svg aria-hidden="true" class="icon icon--inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+          @if (deal.sourceUrl; as url) {
+            <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Checked on ' + deal.verifiedOn + ': source for ' + deal.product + ' at ' + deal.name">Checked on {{ deal.verifiedOn }} · Source</a>
+          } @else {
+            Checked on {{ deal.verifiedOn }} · No source link
+          }
+          · <app-proof-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.name" />
+        </p>
+      </div>
+    </div>
+  } @else if (lapsed(); as lapsed) {
+    <div class="lapsed">
+      <div class="lapsed__head">
+        <h1 id="view-title" tabindex="-1">No current still water deal</h1>
+        <p>No flyer price we hold for still water applies today. Last checked {{ lapsed.verified }}.</p>
+      </div>
+      @if (lapsed.last; as last) {
+        <div class="lapsed__last" data-testid="hero-lapsed">
+          <p class="lapsed__tag">{{ last.day }}'s lowest. Not today's price.</p>
+          <p class="lapsed__price"><s class="lapsed__figure">{{ last.price }}</s><span>{{ last.per }}</span></p>
+          <p class="lapsed__what">
+            <strong>{{ last.store }}</strong>{{ last.lapse }} · {{ last.what }} · Checked on {{ last.verifiedOn }} ·
+            @if (last.sourceUrl; as url) {
+              <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Source for the lapsed price at ' + last.name">Source</a>
+            } @else {
+              No source link
+            }
+            · <app-proof-button [offerId]="last.id" [subject]="last.product + ' at ' + last.name" />
+          </p>
+          @if (last.condition) {
+            <p class="lapsed__what">{{ last.condition }}</p>
+          }
+        </div>
+      }
+      <div class="lapsed__acts">
+        @if (lapsed.last; as last) {
+          <a class="btn btn--primary" [href]="last.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Ask in store: ' + last.name + ', directions in Google Maps'"><svg aria-hidden="true" class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Ask in store: {{ last.name }}</a>
+        }
+        <div class="lapsed__more">
+          <button class="btn" type="button" (click)="checkSticker.emit()">Check a sticker price</button>
+          <button class="btn" type="button" (click)="revealLapsed.emit()">Show expired and stale offers</button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

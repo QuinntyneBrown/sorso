@@ -1,0 +1,173 @@
+<div class="container">
+  <section class="chat" [class.chat--active]="started()" aria-labelledby="ask">
+    <div class="chat__head">
+      @if (!started()) { <ng-container *ngTemplateOutlet="drop" /> }
+      <h1 id="ask" class="chat__title" tabindex="-1">Ask <em>sorso</em><span class="chat__period">.</span></h1>
+      @if (started()) {
+        <button type="button" class="chat__link chat__link--reset" (click)="reset()">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          New chat
+        </button>
+      } @else {
+        <p class="chat__intro">Water prices near L5A 4E6.</p>
+      }
+    </div>
+
+    <div class="chat__log" role="log" aria-label="Conversation">
+      @for (turn of conversation(); track $index) {
+        <div class="chat__turn">
+          <p class="chat__question">{{ turn.question }}</p>
+          <div class="chat__reply">
+            <ng-container *ngTemplateOutlet="drop" />
+            <div class="chat__answer" role="group" aria-label="sorso answer">
+              <p>{{ turn.lead }}
+                @if (turn.asked && turn.cards.length === 1) {
+                  {{ turn.amount }} come to about <strong>{{ turn.cards[0].estimate }}</strong> at that price.
+                }
+              </p>
+              @if (turn.topic; as topic) {
+                <a class="chat__link" routerLink="/guide" [fragment]="topic.id">
+                  {{ topic.heading }} in the buyer’s guide <ng-container *ngTemplateOutlet="arrow" />
+                </a>
+              }
+              @for (card of turn.cards; track card.id) {
+                <div class="chat__offer">
+                  <div class="chat__headline">
+                    <a class="chat__store" [routerLink]="['/store', card.storeId]">{{ card.name }}</a>
+                    <strong class="chat__price">{{ card.amount }}<span class="chat__per">{{ slash() }}</span></strong>
+                  </div>
+                  <p>{{ card.product }}</p>
+                  <p class="chat__detail">{{ card.distance }} drive from L5A 4E6</p>
+                  @if (turn.cards.length > 1) {
+                    <p>{{ turn.amount }} · <strong>{{ card.estimate }}</strong></p>
+                  }
+                  @if (card.packagePrice) { <p>{{ card.packagePrice }}</p> }
+                  @if (card.condition) { <p>{{ card.condition }}</p> }
+                  @if (card.caveat) { <p>{{ card.caveat }}</p> }
+                  @if (card.packRange) { <p>{{ card.packRange }}</p> }
+                  @for (badge of card.warnings; track badge.text) {
+                    <p class="chat__detail">{{ badge.text }}</p>
+                  }
+                  <div class="chat__proof">
+                    <a [href]="card.sourceUrl" target="_blank" rel="noopener noreferrer">{{ card.verifiedOn }} ↗</a>
+                    <span>{{ card.badges[0].text }}</span>
+                  </div>
+                </div>
+              }
+              @if ($last && !pending()) {
+                @if (turn.next; as next) {
+                  <button type="button" class="chat__link" (click)="send(next)">
+                    {{ next }} <ng-container *ngTemplateOutlet="arrow" />
+                  </button>
+                } @else if (turn.stale) {
+                  <a class="chat__link" routerLink="/guide">
+                    Open the buyer’s guide <ng-container *ngTemplateOutlet="arrow" />
+                  </a>
+                } @else if (turn.missing) {
+                  <a class="chat__link" routerLink="/" fragment="prices">
+                    See all prices <ng-container *ngTemplateOutlet="arrow" />
+                  </a>
+                }
+              }
+            </div>
+          </div>
+        </div>
+      }
+      @if (pending()) {
+        <div class="chat__turn">
+          <p class="chat__question">{{ pending() }}</p>
+          <p>Checking local offers…</p>
+        </div>
+      }
+    </div>
+
+    <form class="chat__composer" (submit)="$event.preventDefault(); send()">
+      <div class="chat__field">
+        <label for="question" class="visually-hidden">Ask about water</label>
+        <textarea #question id="question" class="chat__input" [rows]="started() ? 1 : 2" [readOnly]="!!pending()" maxlength="500"
+          spellcheck="false" autocomplete="off" [placeholder]="started() ? 'Ask a follow-up…' : 'Ask about water…'"
+          [value]="draft()" (input)="draft.set(question.value); failure.set(null)" (keydown)="enter($event)"></textarea>
+        <button type="button" class="chat__send" [attr.aria-label]="pending() ? 'Stop' : 'Send question'"
+          [disabled]="!pending() && (!draft().trim() || !ready())" (click)="pending() ? stop() : send()">
+          @if (pending()) {
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="5" y="5" width="14" height="14" rx="2" />
+            </svg>
+          } @else {
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20V4m-7 7 7-7 7 7" />
+            </svg>
+          }
+        </button>
+      </div>
+      <p class="chat__status" role="status">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 10h16v11H4zM7 10V7a5 5 0 1 1 10 0v3m-5 4v3" />
+        </svg>
+        <span>Private on this device · @switch (mode()) {
+          @case ('checking') {Checking Gemini Nano…}
+          @case ('nano') {Gemini Nano}
+          @case ('basic') {Basic search · Gemini Nano unavailable}
+          @case ('download') {Basic search}
+        }</span>
+      </p>
+    </form>
+
+    @if (mode() === 'download') {
+      <div class="chat__setup">
+        @if (progress() !== null) {
+          <p aria-live="polite">Downloading Gemini Nano · {{ progress() }}%</p>
+          <progress class="chat__progress" aria-label="Gemini Nano download" [value]="progress()" max="100"></progress>
+        } @else if (downloadFailed()) {
+          <p role="alert">The download stopped. You can keep using basic search.</p>
+        } @else {
+          <p>One-time download of several GB.</p>
+        }
+        <button #install type="button" class="btn btn--sm" (click)="progress() === null ? download() : stopDownload()">
+          {{ progress() !== null ? 'Stop download' : downloadFailed() ? 'Retry download' : 'Download Gemini Nano' }}
+        </button>
+      </div>
+    }
+    @if (catalogState().kind === 'loading') {
+      <p class="chat__setup" role="status">Loading local offers…</p>
+    } @else if (catalogState().kind === 'error') {
+      <div class="chat__setup">
+        <p role="alert">The price catalog didn’t load.</p>
+        <button type="button" class="btn btn--sm" (click)="retryCatalog()">Retry catalog</button>
+      </div>
+    } @else if (failure()) {
+      <div class="chat__setup">
+        <p role="alert">{{ failure() === 'model' ? 'Gemini Nano couldn’t read that.' : 'I couldn’t check that.' }} Your question is still here.</p>
+        <div class="chat__actions">
+          <button type="button" class="btn btn--sm" (click)="send()">Try again</button>
+          @if (failure() === 'model') {
+            <button type="button" class="chat__link" (click)="useBasic()">Use basic search</button>
+          }
+        </div>
+      </div>
+    } @else if (!started()) {
+      <div class="chat__starters">
+        @for (example of examples; track example) {
+          <button type="button" class="chat__starter" [disabled]="!ready()" (click)="send(example)">
+            {{ example }}
+            <ng-container *ngTemplateOutlet="arrow" />
+          </button>
+        }
+      </div>
+    }
+  </section>
+</div>
+<ng-template #arrow>
+  <svg class="chat__arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 18 18 6M6 6h12v12" />
+  </svg>
+</ng-template>
+<ng-template #drop>
+  <svg class="chat__drop" aria-hidden="true" viewBox="0 0 148 76">
+    <path fill="var(--color-pool)" stroke="var(--color-ink)" stroke-width="2.4" stroke-linejoin="round" d="M74 6C84 22 95 32 95 46a21 21 0 0 1-42 0C53 32 64 22 74 6Z"/>
+    <path fill="none" stroke="var(--color-marble)" stroke-width="3" stroke-linecap="round" d="M62 46a12 12 0 0 0 9 11"/>
+    <path d="M22 70q9-4 18 0t18 0t18 0t18 0t18 0t18 0" stroke="var(--color-muted)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+</ng-template>

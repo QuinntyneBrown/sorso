@@ -1,87 +1,53 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-    <img alt="Bozza" src="docs/assets/logo-light.svg" width="290">
+    <img alt="sorso" src="docs/assets/logo-light.svg" width="260">
   </picture>
 </p>
 
-<p align="center">
-  <strong>A starting point for projects built with coding agents.</strong>
-</p>
+<p align="center"><strong>Who has bottled water on sale near <code>L5A 4E6</code> (Mississauga, ON), and the best buy of the week.</strong></p>
 
-<p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href=".agents/skills/"><img alt="Agent skills" src="https://img.shields.io/badge/agent-skills-187759"></a>
-  <a href="AGENTS.md"><img alt="Shared instructions" src="https://img.shields.io/badge/instructions-AGENTS.md-37496b"></a>
-</p>
+**sorso** is Italian for "sip". It is a static Angular site built from the `bozza` template on the code of its sibling, [filet](https://github.com/QuinntyneBrown/filet).
 
-<!-- Replace the logo pair, alt text, tagline and badges above with your project branding. -->
+## What it does
 
-## Overview
+- **Best Buy of the Week:** the lowest still water on a current flyer in Mississauga, with drive time, end date and directions. If a chain lists a lower shelf price, the page says so.
+- **Leaderboard:** every offer by price per litre, with filters for brand, pack, still or sparkling, distance and store.
+- **Fair units:** switch every price between `$/L`, one 500 mL bottle and 24 × 500 mL.
+- **Il Sorso:** a score out of 100: 60% price, 25% proximity, 15% how recently the price was checked. Still and sparkling are scored apart.
+- **Also:** store radar, side-by-side comparison, La Mia Lista (a shopping list kept on the device), deal cards, a Truth Calculator, a buyer's guide and Ask sorso, an on-device chat.
 
-Bozza gives a new project a shared instruction file and the coding skills from
-[Tutti](https://github.com/QuinntyneBrown/tutti). Replace this paragraph with
-your project name, who it helps and what they can accomplish with it.
+## Run it
 
-## Table of contents
-
-- [Features](#features)
-- [Getting started](#getting-started)
-- [Usage](#usage)
-- [Repository layout](#repository-layout)
-- [Documentation](#documentation)
-- [Contributing](#contributing)
-- [Security](#security)
-- [License](#license)
-
-## Features
-
-- **[Primary feature]** — Describe the main task a user can complete.
-- **[Second feature]** — Explain what makes that task easier.
-
-## Getting started
-
-### Prerequisites
-
-[List the tools, versions and accounts needed to run the project.]
-
-### Install and test
+Needs Node `^22.22.3 || ^24.15.0 || >=26`.
 
 ```sh
-git clone <repository-url>
-cd <project-directory>
-# Add the installation and test commands here.
+npm ci
+npm run build
+npm run serve      # http://127.0.0.1:4173
 ```
 
-## Usage
+`npx playwright install chromium`, then `npm test`, runs the catalog checks, unit tests, build, browser journeys, size budgets and secret scan. Set `CHROMIUM_PATH` to use a browser you already have.
 
-[Show one complete example, including the result a new user should expect.]
+## The prices
 
-## Repository layout
+Prices live in [data/catalog.source.json](data/catalog.source.json) and are checked against [the schema](data/catalog.schema.json). They are **updated by hand**; nothing refreshes them automatically. Most flyers run Thursday to Wednesday.
 
-| Path | Purpose |
-| --- | --- |
-| [AGENTS.md](AGENTS.md) | Add project instructions here. |
-| [CLAUDE.md](CLAUDE.md) and [GEMINI.md](GEMINI.md) | Import the shared instructions. |
-| [.agents/skills/](.agents/skills/) | Agent skills and supporting files |
-| [.claude/skills/](.claude/skills/) | Claude Code skills and supporting files |
-| [docs/assets/](docs/assets/) | Light and dark README logos |
+| `verification` | Meaning | Ranked? |
+| --- | --- | --- |
+| `flyer_listing` | Seen on a published flyer listing, with its dates | Yes, when a volume is given |
+| `chain_shelf_price` | Seen online for the chain, not for this store | No. Listed as "confirm in store" |
 
-## Documentation
+To refresh: edit the offers, set `verifiedAt` and `metadata.verifiedDate`, then run `npm run catalog:validate`. A flyer price expires at midnight Toronto time on its last day. A price with no end date goes stale after 7 days.
 
-[Link to the project guides, requirements and design decisions.]
+First check, 2026-12-27: prices came from third-party flyer and price listings, linked from each offer. No retailer's own site was read. Store addresses, hours and drive times were carried over from filet's check of 2026-12-24.
 
-## Contributing
+## Not done yet
 
-[Describe how to propose a change and which checks to run before submitting it.]
-
-## Security
-
-[Provide a private channel for reporting vulnerabilities.]
+- Hosting and a domain
+- Automatic price refresh
+- Giant Tiger, Shoppers Drug Mart and an Ontario Costco price
 
 ## License
 
-The included skills come from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529)
-under the [MIT License](LICENSE).
-
-[Specify the license for your project.]
+[MIT](LICENSE)

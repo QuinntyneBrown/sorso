@@ -1,0 +1,94 @@
+<div [attr.data-drawn]="complete() || null">
+  <div class="board__head">
+    <h2 id="board-title" tabindex="-1" #heading>Water price leaderboard</h2>
+    <p class="board__count" data-testid="board-count" aria-live="polite">
+      @if (!furnished()) {
+      } @else if (noMatches()) {
+        No offers match your filters
+      } @else {
+        {{ shown().total }} {{ shown().total === 1 ? 'offer' : 'offers' }}: {{ shown().ranked }} ranked, {{ shown().unranked }} unranked
+      }
+    </p>
+  </div>
+  <p class="visually-hidden" aria-live="polite">{{ sortSaid() }}</p>
+  <div class="ribbon">
+    <label class="ribbon__label">
+      Sort by
+      <select (change)="sortBy($event)">
+        <option value="price" [selected]="sort() === 'price'">Lowest $/L</option>
+        <option value="value" lang="it" [selected]="sort() === 'value'">Highest Il Sorso</option>
+        <option value="drive" [selected]="sort() === 'drive'">Closest drive</option>
+      </select>
+    </label>
+    <div class="ribbon__wide">
+      @if (furnished()) {
+        <app-filter-ribbon [(filters)]="filters" [counts]="counts()" [stores]="stores()" />
+      }
+    </div>
+  </div>
+  @if (furnished()) {
+  <app-active-filters [active]="active()" (removed)="filters.set($event)" (cleared)="reset()" (emptied)="focusHeading()" />
+  <div class="board__body region--tight">
+    @if (noMatches()) {
+      <app-no-matches [summary]="summary()" [ways]="ways()" [verified]="verified()" (taken)="reset($event)" (cleared)="reset()" (changed)="changeFilters($event)" />
+    }
+    @if (rows().ranked.length) {
+      <div [hidden]="!shown().ranked">
+        <p class="ledger__head" aria-hidden="true"><span>Store and pack</span><span data-testid="price-heading">Price {{ per() }}</span></p>
+        <ol class="ledger" aria-label="Offers">
+          @for (row of rankedDrawn(); track row.offer.id) {
+            <li app-offer-row [class.ledger__row--far]="long() && $index >= firstRows" [hidden]="!row.shown" [offer]="row.offer" [lead]="row.offer.id === leadId() ? leadText[sort()] : null" (explain)="explain(row.offer.id, $event)">
+              <div class="ledger__rank" data-testid="rank"><span class="visually-hidden">Rank </span>{{ row.rank }}</div>
+            </li>
+          }
+        </ol>
+      </div>
+    }
+    @if (rows().unranked.length) {
+      <h3 class="board__subheading board__spaced board__minor" [hidden]="!shown().unranked">Listed, not ranked</h3>
+      <ul class="ledger" aria-label="Listed, not ranked" [hidden]="!shown().unranked">
+        @for (row of unrankedDrawn(); track row.offer.id) {
+          <li app-offer-row [hidden]="!row.shown" [offer]="row.offer" (explain)="explain(row.offer.id, $event)">
+            <div class="ledger__rank ledger__rank--none" data-testid="rank"><span class="visually-hidden">Unranked</span></div>
+          </li>
+        }
+      </ul>
+    }
+    @if (rows().lapsed.length) {
+      <button class="btn btn--quiet" type="button" [attr.data-state]="showLapsed() ? 'pressed' : null" (click)="showLapsed.set(!showLapsed())">
+        {{ showLapsed() ? 'Hide' : 'Show' }} expired and stale offers ({{ rows().lapsed.length }})
+      </button>
+      @if (showLapsed()) {
+        <ul class="ledger board__lapsed" tabindex="-1" aria-label="Expired and stale offers">
+          @for (row of rows().lapsed; track row.id) {
+            <li app-offer-row [offer]="row" [lapsed]="true" (explain)="explain(row.id, $event)"><div class="ledger__rank ledger__rank--none" data-testid="rank"><span class="visually-hidden">Unranked</span></div></li>
+          }
+        </ul>
+      }
+    }
+    @if (rows().upcoming.length) {
+      <button class="btn btn--quiet" type="button" [attr.data-state]="showUpcoming() ? 'pressed' : null" (click)="showUpcoming.set(!showUpcoming())">
+        {{ showUpcoming() ? 'Hide' : 'Show' }} offers starting soon ({{ rows().upcoming.length }})
+      </button>
+      @if (showUpcoming()) {
+        <ul class="ledger" aria-label="Starting soon">
+          @for (row of rows().upcoming; track row.id) {
+            <li app-offer-row [offer]="row" (explain)="explain(row.id, $event)"><div class="ledger__rank ledger__rank--none" data-testid="rank"><span class="visually-hidden">Unranked</span></div></li>
+          }
+        </ul>
+      }
+    }
+    <p class="board__count" data-testid="catalog-summary">{{ coverage() }}</p>
+    @if (unpriced().length && complete()) {
+      <app-unpriced-stores [stores]="unpriced()" />
+    }
+  </div>
+  <app-filter-dock [(filters)]="filters" [(sort)]="sort" [counts]="counts()" [active]="active().length" (opened)="sheet.set($event)" />
+  }
+  @if (sheet()) {
+    <app-filter-sheet [(filters)]="filters" [counts]="counts()" [stores]="stores()" [active]="active()" [matching]="shown().total" (closed)="closeSheet()" />
+  }
+  @if (subject(); as subject) {
+    <app-score-dialog [subject]="subject" (closed)="closeExplanation()" />
+  }
+</div>

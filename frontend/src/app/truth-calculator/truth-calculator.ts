@@ -1,0 +1,107 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
+import { FormField, form } from '@angular/forms/signals';
+import { parseCalculatorField, type FieldKind } from '../domain/calculator-input';
+import { calculate, compareToHero, typedPerLitre, type CalcBasis } from '../domain/calculator';
+import type { Catalog } from '../domain/catalog.ts';
+import { pricePerLitre, unitPrices, type Rational } from '../domain/conversion';
+import { selectHero } from '../domain/hero';
+import { listOffers } from '../domain/leaderboard';
+import { storeName } from '../offer-row/offer-view';
+import { TimeStore } from '../time/time-store';
+import { calculatorPresets, type Preset } from './calculator-presets';
+
+const EMPTY = { price: '', basis: 'bottles' as string, count: '', ml: '' };
+type Name = 'price' | 'count' | 'ml';
+const KINDS: Record<Name, FieldKind> = { price: 'price', count: 'count', ml: 'volume' };
+
+/** Any shelf price, turned into true cost as it is typed. Nothing typed here is stored or sent. */
+@Component({
+  selector: 'app-truth-calculator',
+  imports: [FormField, NgTemplateOutlet],
+  templateUrl: './truth-calculator.html',
+  styleUrl: './truth-calculator.scss',
+})
+export class TruthCalculator {
+  readonly catalog = input.required<Catalog>();
+
+  private readonly price = viewChild.required<ElementRef<HTMLInputElement>>('price');
+
+  private readonly time = inject(TimeStore);
+  private readonly model = signal({ ...EMPTY });
+  protected readonly fields = form(this.model);
+
+  protected readonly presets = computed(() => calculatorPresets(this.catalog(), this.time.asOf()));
+
+  private readonly hero = computed(() => {
+    const { offers, stores } = this.catalog();
+    const deal = selectHero(listOffers(offers, stores, this.time.asOf()))?.hero;
+    if (!deal) return null;
+    return { perLitre: pricePerLitre(deal.offer)!, shown: unitPrices(deal.offer)!.perCase, store: storeName(deal.store).name, condition: deal.offer.memberCondition ?? null };
+  });
+
+  protected readonly basis = computed(() => this.model().basis as CalcBasis);
+
+  private readonly parsed = computed(() => {
+    const values = this.model();
+    const parse = (name: Name) => (name !== 'count' || this.basis() === 'bottles' ? parseCalculatorField(KINDS[name], values[name]) : null);
+    return { price: parse('price'), count: parse('count'), ml: parse('ml') };
+  });
+
+  /** A message appears once its field has been typed in or left, never on a form nobody has touched. */
+  protected readonly errors = computed(() => {
+    const parsed = this.parsed();
+    const message = (name: Name) => {
+      const state = this.fields[name]();
+      const field = parsed[name];
+      return field && 'error' in field && (state.touched() || state.dirty()) ? field.error : null;
+    };
+    return { price: message('price'), count: message('count'), ml: message('ml') };
+  });
+
+  protected readonly result = computed(() => {
+    const parsed = this.parsed();
+    if (Object.values(parsed).some((field) => field && 'error' in field)) return null;
+    const value = (name: Name) => (parsed[name] as { value: Rational } | null)?.value;
+    const input = { cents: value('price')!, basis: this.basis(), ml: value('ml')!, count: value('count') };
+    const hero = this.hero();
+    const { price, ml, count } = this.model();
+    const shown = `$${Number(price.trim().replace(/^\$/, '').trim()).toFixed(2)}`;
+    return {
+      ...calculate(input),
+      working: this.basis() === 'bottles' ? `${shown} ÷ (${count.trim()} × ${ml.trim()} mL) × 1000` : `${shown} ÷ ${ml.trim()} mL × 1000`,
+      versus: hero && { ...compareToHero(typedPerLitre(input), hero.perLitre), shown: hero.shown, store: hero.store, condition: hero.condition },
+    };
+  });
+
+  /** What stands in the result's place. */
+  protected readonly waiting = computed(() => {
+    if (Object.values(this.errors()).some(Boolean)) return 'Fix the marked field to see a result.';
+    const { price, count, ml } = this.model();
+    if (!price) return 'Enter a price.';
+    if (this.basis() === 'bottles' && !count) return 'Enter the number of bottles or cans.';
+    if (!ml) return this.basis() === 'bottles' ? 'Enter the size of each one.' : 'Enter the total volume.';
+    return 'Finish the form to see a result.';
+  });
+
+  /** The example the form still matches; its source is named only while the figures are its own. */
+  protected readonly example = computed(() => {
+    const { price, basis, ml } = this.model();
+    return this.presets().find((p) => p.price === price && basis === 'pack' && p.ml === ml) ?? null;
+  });
+
+  /** Brought here from the hero to check a price off a shelf label. */
+  focusPrice(): void {
+    this.price().nativeElement.focus();
+  }
+
+  protected use(preset: Preset): void {
+    this.fields().reset();
+    this.model.set({ price: preset.price, basis: 'pack', count: '', ml: preset.ml });
+  }
+
+  protected reset(): void {
+    this.fields().reset();
+    this.model.set({ ...EMPTY });
+  }
+}

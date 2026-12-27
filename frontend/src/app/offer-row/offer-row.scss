@@ -1,0 +1,26 @@
+/* The ledger styles come from the design system. */
+.ledger__store {
+  justify-self: start;
+  color: inherit;
+}
+
+/* A caveat or a long condition must wrap rather than widen the card. */
+.ledger__detail,
+.ledger__status {
+  overflow-wrap: anywhere;
+}
+
+.score {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Far down a long list a row is not laid out or painted until it is near, so the list still answers at once. */
+:host(.ledger__row--far) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--size-184);
+}
+
+/* The design system makes a row a grid, which would otherwise win over `hidden`. */
+:host([hidden]) {
+  display: none;
+}

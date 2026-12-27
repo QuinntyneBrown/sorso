@@ -1,0 +1,11 @@
+/* Tokens and components come from docs/design-system (see angular.json). Only layout the
+   framework itself needs belongs here. */
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+app-root > main {
+  flex: 1 0 auto;
+}

@@ -1,0 +1,28 @@
+<figure class="packs" aria-labelledby="packs-title">
+  <figcaption class="packs__head">
+    <h2 class="packs__title" id="packs-title">Know your pack</h2>
+    <p class="packs__lede" data-testid="availability">The lowest flyer price we hold for each kind of pack in Mississauga. Checked {{ verified() }}.</p>
+  </figcaption>
+  @for (theme of ['light', 'dark']; track theme) {
+    <img class="packs__art" [class]="'packs__art--' + theme" [src]="'art/packs-' + theme + '.svg'" width="1000" height="312" alt="Drawing of three packs of water: 1 a case of small bottles, 2 one-litre bottles, 3 cans" />
+  }
+  <ol class="packs__list">
+    @for (pack of packs(); track pack.name) {
+      <li class="packs__item" [class.packs__item--none]="!pack.amount">
+        <span class="packs__no" aria-hidden="true">{{ pack.no }}</span>
+        <p class="packs__name"><strong class="packs__pack">{{ pack.name }}</strong><span class="packs__what">{{ pack.what }}</span></p>
+        @if (pack.amount) {
+          <p class="packs__price"><span class="packs__amount">{{ pack.amount }}</span>&ngsp;<span class="packs__per">{{ pack.per }}</span></p>
+        } @else {
+          <p class="packs__price packs__price--none">No current price</p>
+        }
+        <p class="packs__src">
+          {{ pack.note }}
+          @if (pack.sourceUrl; as url) {
+            <a [href]="url" [attr.aria-label]="pack.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+          }
+        </p>
+      </li>
+    }
+  </ol>
+</figure>

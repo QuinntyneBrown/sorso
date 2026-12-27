@@ -1,0 +1,17 @@
+<header class="header">
+  <div class="header__in container">
+    <a class="header__logo" routerLink="/">
+      <img class="header__mark header__mark--light" src="brand/logo-light.svg" alt="sorso home" width="220" height="70" />
+      <img class="header__mark header__mark--dark" src="brand/logo-dark.svg" alt="sorso home" width="220" height="70" />
+    </a>
+    <nav class="header__nav" aria-label="Main">
+      @for (item of items; track item.path) {
+        <a class="header__link" [routerLink]="item.path" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" [attr.lang]="item.lang">{{ item.label }}@if (item.path === '/compare' && compared()) { ({{ compared() }})}@if (item.path === '/lista' && saved()) { ({{ saved() }})}</a>
+      }
+    </nav>
+    <div class="header__tools">
+      <app-unit-switcher />
+      <app-theme-toggle />
+    </div>
+  </div>
+</header>

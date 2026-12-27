@@ -1,0 +1,112 @@
+<table class="versus" [attr.data-n]="columns().length">
+  <caption class="visually-hidden">Offers side by side</caption>
+  <thead>
+    <tr>
+      @for (column of columns(); track column.id) {
+        <th class="versus__store" scope="col">{{ column.heading }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody data-attribute="product">
+    <tr>
+      @for (column of columns(); track column.id) {
+        <td class="versus__product" [attr.data-column]="column.id">
+          {{ column.product }}
+          @if (column.status; as status) {
+            <span class="badge" [class]="'badge--' + status.tone">
+              @if (status.icon) {
+                <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3Zm0 7v5m0 3v.5" /></svg>
+              }
+              {{ status.text }}
+            </span>
+          }
+          @for (note of column.notes; track note) {
+            <span class="comparison__note">{{ note }}</span>
+          }
+        </td>
+      }
+    </tr>
+  </tbody>
+  <tbody data-attribute="case">
+    <tr>
+      <th class="versus__label" [attr.colspan]="columns().length" scope="colgroup">24 × 500 mL (12 L) costs</th>
+    </tr>
+    <tr>
+      @for (column of columns(); track column.id) {
+        <td class="versus__serving" [class.versus__serving--low]="column.inCase?.fill" [attr.data-column]="column.id">
+          @if (column.inCase; as inCase) {
+            <span class="versus__big">{{ inCase.amount }}</span>
+            @if (inCase.verdict) {
+              <span class="versus__verdict">
+                @if (inCase.cheapest) {
+                  <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                }
+                {{ inCase.verdict }}
+              </span>
+            }
+            <span class="versus__sum"><span>{{ inCase.perLitre }}/L</span>&ngsp;<span>× 12 L</span></span>
+          } @else {
+            Not published
+          }
+        </td>
+      }
+    </tr>
+  </tbody>
+  <tbody data-attribute="unit">
+    <tr>
+      <th class="versus__label" [attr.colspan]="columns().length" scope="colgroup">{{ unitName() }}</th>
+    </tr>
+    <tr>
+      @for (column of columns(); track column.id) {
+        <td [attr.data-column]="column.id">
+          @if (column.unit; as unit) {
+            <span class="versus__unit">{{ unit.amount }}</span>
+            @if (unit.more) {
+              <span class="versus__gap">{{ unit.more }}</span>
+            }
+          } @else {
+            Not published
+          }
+        </td>
+      }
+    </tr>
+  </tbody>
+  @for (row of rows; track row.key) {
+    <tbody [attr.data-attribute]="row.key">
+      <tr>
+        <th class="versus__label" [attr.colspan]="columns().length" scope="colgroup">@if (row.key === 'score') {<span lang="it">Il Sorso</span> score, out of 100} @else {{{ row.label }}}</th>
+      </tr>
+      <tr>
+        @for (column of columns(); track column.id) {
+          <td [attr.data-column]="column.id">@if (row.key === 'score') {<button class="btn btn--sm btn--quiet" type="button" aria-haspopup="dialog" [attr.aria-label]="column.score + ', how this is scored: ' + column.product + ' at ' + column.heading" (click)="explain($event, column.id)">{{ column.score }}</button>} @else {{{ column[row.key] }}}@if (row.key === 'drive') {<span class="visually-hidden"> (estimate)</span>}</td>
+        }
+      </tr>
+    </tbody>
+  }
+  <tbody data-attribute="proof">
+    <tr>
+      <th class="versus__label" [attr.colspan]="columns().length" scope="colgroup">Price and source</th>
+    </tr>
+    <tr>
+      @for (column of columns(); track column.id) {
+        <td class="versus__proof" [attr.data-column]="column.id">
+          <span class="versus__note">
+            <svg aria-hidden="true" class="icon icon--inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+            {{ column.verifiedOn }} ·
+            @if (column.sourceUrl; as url) {
+              <a [href]="url" [attr.aria-label]="column.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+            } @else {
+              No source link
+            }
+            · <app-proof-button [offerId]="column.id" [subject]="column.product + ' at ' + column.heading" />
+          </span>
+          <app-save-button [offerId]="column.id" [subject]="column.product + ' at ' + column.heading" />
+          <a class="btn btn--sm btn--quiet" [routerLink]="['/deal', column.id]">Deal card<span class="visually-hidden">: {{ column.product }} at {{ column.heading }}</span></a>
+          <button class="btn btn--sm btn--quiet" type="button" [attr.data-remove]="column.id" [attr.aria-label]="'Remove ' + column.heading + ' from comparison'" (click)="removed.emit(column.id)">
+            <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>Remove
+          </button>
+        </td>
+      }
+    </tr>
+  </tbody>
+</table>

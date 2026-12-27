@@ -1,0 +1,17 @@
+import { defineConfig, devices } from '@playwright/test';
+
+const port = 4322;
+
+// Runs against the production build in ../dist, served as a static host would serve it.
+export default defineConfig({
+  testDir: './e2e',
+  fullyParallel: true,
+  workers: 4,
+  forbidOnly: !!process.env['CI'],
+  reporter: [['list']],
+  outputDir: '../test-results/app',
+  use: { ...devices['Desktop Chrome'], baseURL: `http://127.0.0.1:${port}`, viewport: { width: 1280, height: 800 }, timezoneId: 'America/Toronto', trace: 'retain-on-failure',
+    // Set CHROMIUM_PATH to use a browser that is already installed.
+    launchOptions: { executablePath: process.env['CHROMIUM_PATH'] } },
+  webServer: { command: `node ../tools/build/serve.ts --port ${port}`, port, reuseExistingServer: false, timeout: 30_000 },
+});

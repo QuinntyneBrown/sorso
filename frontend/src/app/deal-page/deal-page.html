@@ -1,0 +1,116 @@
+<section class="container region" aria-labelledby="view-title">
+  @switch (state().kind) {
+    @case ('loading') {
+      <div class="dealcard" aria-busy="true">
+        <h1 class="visually-hidden" id="view-title" tabindex="-1">Deal card</h1>
+        <app-loading-skeleton />
+      </div>
+    }
+    @case ('error') {
+      <h1 class="visually-hidden" id="view-title" tabindex="-1">Deal card</h1>
+      <app-load-error [reason]="errorReason()" (retry)="retry()" />
+    }
+    @case ('ready') {
+      @if (deal(); as deal) {
+        <article class="dealcard" aria-labelledby="view-title">
+          @if (deal.lapsed; as lapsed) {
+            <div class="notice notice--danger" role="alert">
+              <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 8v4M12 16h.01" /></svg>
+              <div class="notice__body"><strong>{{ lapsed.title }} </strong>{{ lapsed.text }}</div>
+            </div>
+          }
+          <div class="ticketwrap">
+            <div class="ticket ticket--deal">
+              <div class="dealcard__art">
+                <div class="slab__ice" aria-hidden="true">
+                  <img class="slab__ice-bed slab__ice-bed--light" alt="" src="art/slab-ice-bed-1-light.svg" />
+                  <img class="slab__ice-bed slab__ice-bed--dark" alt="" src="art/slab-ice-bed-1-dark.svg" />
+                  <img class="slab__bottle slab__bottle--light" alt="" src="art/slab-bottle-1-light.svg" />
+                  <img class="slab__bottle slab__bottle--dark" alt="" src="art/slab-bottle-1-dark.svg" />
+                </div>
+              </div>
+              <div class="ticket__head">
+                <p class="ticket__shop"><span lang="it">sorso, banco dell’acqua</span><span>L5A 4E6</span></p>
+                <h1 id="view-title" tabindex="-1">{{ deal.store }}</h1>
+                <p class="dealcard__address">{{ deal.address }}</p>
+              </div>
+              <div class="dealcard__body">
+                <p class="dealcard__price" [class.dealcard__price--lapsed]="deal.lapsed" data-testid="deal-price">
+                  <span class="dealcard__figure">{{ deal.amount }}</span>&ngsp;<span class="dealcard__per">{{ deal.sized ? deal.per : 'as sold' }}</span>
+                </p>
+                <p class="dealcard__product">{{ deal.product }}</p>
+                <p class="ticket__meta">
+                  <span class="badge" [class]="deal.status.tone === 'danger' ? 'badge--danger' : ''">
+                    @if (deal.status.icon) {
+                      <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Zm0 7v5m0 3v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    }
+                    {{ deal.status.text }}
+                  </span>
+                  <span class="badge">{{ deal.brand }}</span>
+                  <span class="badge">{{ deal.water }}</span>
+                  @for (caveat of deal.caveats; track caveat.text) {
+                    <span class="badge" [class]="'badge--' + caveat.tone">{{ caveat.text }}</span>
+                  }
+                </p>
+                <dl class="dealcard__sums">
+                  <div>
+                    <dt>The price</dt>
+                    <dd>{{ deal.sum ? '' : deal.advertised }}@if (deal.sum; as sum) {{{ sum.advertised }} <strong>= {{ sum.perLitre }}/L</strong>}</dd>
+                  </div>
+                  @if (deal.sum; as sum) {
+                    <div>
+                      <dt>24 × 500 mL</dt>
+                      <dd>{{ sum.perLitre }}/L × 12 L <strong>= {{ sum.inCase }}</strong></dd>
+                    </div>
+                  }
+                </dl>
+                @for (line of [deal.condition, deal.packRange, deal.caveat]; track $index) {
+                  @if (line) {
+                    <p class="dealcard__note">{{ line }}</p>
+                  }
+                }
+                <p class="dealcard__note">
+                  <svg aria-hidden="true" class="icon icon--inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+                  {{ deal.verifiedOn }} ·
+                  @if (deal.sourceUrl; as url) {
+                    <a [href]="url" [attr.aria-label]="deal.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+                  } @else {
+                    No source link
+                  }
+                  · <app-proof-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.store" />
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="dealcard__actions">
+            <button class="btn btn--primary" type="button" data-share (click)="share()">
+              <svg aria-hidden="true" class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" /></svg>Share
+            </button>
+            <a class="btn" routerLink="/" fragment="leaderboard">See current offers</a>
+          </div>
+          @if (deal.score !== null) {
+            <button class="score" type="button" aria-haspopup="dialog" (click)="explaining.set(true)">
+              <span class="score__num" [style.--v]="deal.score">{{ deal.score }}</span>&ngsp;
+              <span lang="it">Il Sorso</span><span class="visually-hidden"> score out of 100, how this is scored</span>
+            </button>
+          } @else {
+            <span class="badge">Not rated: {{ deal.notRated }}</span>
+          }
+        </article>
+        @if (manual()) {
+          <app-manual-copy [text]="manual()" (closed)="closeManual()" />
+        }
+        @if (explaining() && subject(); as subject) {
+          <app-score-dialog [subject]="subject" (closed)="closeScore()" />
+        }
+      } @else {
+        <div class="empty">
+          <svg aria-hidden="true" class="empty__drop" height="90" viewBox="0 0 90 90" width="90"><path d="M45 8C60 30 75 42 75 58A30 27 0 0 1 15 58C15 42 30 30 45 8Z" fill="none" stroke="currentColor" stroke-dasharray="7 6" stroke-linejoin="round" stroke-width="3" /></svg>
+          <h1 class="empty__title" id="view-title" tabindex="-1">Offer not found</h1>
+          <p>That offer is not in the current price list. It may have been replaced.</p>
+          <a class="btn btn--primary" routerLink="/" fragment="leaderboard">See current offers</a>
+        </div>
+      }
+    }
+  }
+</section>

@@ -1,0 +1,16 @@
+/* The view holds a screen's height from the moment it is created, so the footer is not painted
+   on screen and then pushed away as the skeletons and the list arrive (L2-043.2). */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* The list keeps its place until it arrives, so what follows does not jump. */
+.home__hold {
+  min-height: 100vh;
+}
+
+/* The radar keeps a screen's height until it is built, so it is not built before it is near. */
+.home__radar {
+  min-height: 100vh;
+}

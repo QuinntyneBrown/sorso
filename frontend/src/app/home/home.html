@@ -1,0 +1,98 @@
+<p class="visually-hidden" role="status">{{ announcement() }}</p>
+@if (unknownStore()) {
+  <app-store-not-found />
+} @else {
+<div #region [attr.aria-busy]="state().kind === 'loading' || null">
+  @switch (state().kind) {
+    @case ('loading') {
+      <section class="container hero" id="prices" tabindex="-1" aria-labelledby="view-title">
+        <app-loading-skeleton />
+      </section>
+    }
+    @case ('error') {
+      <section class="container region" id="prices" tabindex="-1" aria-labelledby="view-title">
+        <app-load-error [reason]="errorReason()" (retry)="retry()" />
+      </section>
+    }
+    @case ('ready') {
+      @if (summary(); as summary) {
+        @if (summary.rejected && !dismissed()) {
+          <div class="container">
+            <div class="notice notice--warn banner" role="status">
+              <div class="notice__body">
+                <strong data-testid="notice">{{ summary.rejected }} {{ summary.rejected === 1 ? 'offer' : 'offers' }} could not be shown</strong>
+                <span class="home__why">. An incomplete record is left out of every count.</span>
+              </div>
+              <button class="btn btn--sm" type="button" (click)="dismissed.set(true)">Dismiss</button>
+            </div>
+          </div>
+        }
+        @boundary {
+          <app-hero [catalog]="summary.catalog" (revealLapsed)="revealLapsed()" (checkSticker)="checkSticker()" />
+        } @error (let error; reset = $reset) {
+          <div class="container region"><app-section-error name="Best Buy of the Week" [top]="true" (retry)="reset()" /></div>
+        }
+        <div class="container"><app-marble /></div>
+        <!-- The best buy is painted first; the long list and the calculator follow it (L2-052). -->
+        <section class="container region home__below" id="prices" tabindex="-1" aria-labelledby="board-title">
+          @boundary {
+            @defer (on immediate) {
+              <app-leaderboard #board [catalog]="summary.catalog" [coverage]="coverage()" />
+            } @placeholder {
+              <div class="home__hold"></div>
+            }
+          } @error (let error; reset = $reset) {
+            <h2 id="board-title">Water price leaderboard</h2>
+            <app-section-error name="Water price leaderboard" (retry)="reset()" />
+          }
+        </section>
+      }
+    }
+  }
+</div>
+@if (summary(); as summary) {
+  @boundary {
+  @defer (on viewport; when radarWanted()) {
+    <app-radar #radarView [catalog]="summary.catalog" />
+  } @placeholder {
+    <section class="container region home__radar" id="radar" aria-labelledby="radar-h">
+      <h2 class="radar__title" id="radar-h">Store radar</h2>
+      <div class="skel radar__disc" aria-hidden="true"></div>
+    </section>
+  } @error {
+    <section class="container region" id="radar" aria-labelledby="radar-h">
+      <h2 class="radar__title" id="radar-h">Store radar</h2>
+      <div class="radar__failed">
+        <div class="notice notice--danger" role="alert">
+          <div class="notice__body"><strong>The radar could not be drawn. </strong>Prices above are unaffected.</div>
+          <a class="btn btn--sm" href="/#radar" (click)="reloadAtRadar($event)">Try again</a>
+        </div>
+      </div>
+    </section>
+  }
+  } @error (let error; reset = $reset) {
+    <section class="container region" id="radar" aria-labelledby="radar-h">
+      <h2 class="radar__title" id="radar-h">Store radar</h2>
+      <app-section-error name="Store radar" (retry)="reset()" />
+    </section>
+  }
+}
+@if (summary(); as summary) {
+  @boundary {
+    @defer (on idle; when calculatorWanted()) {
+      <app-truth-calculator #calculator [catalog]="summary.catalog" />
+    }
+  } @error (let error; reset = $reset) {
+    <section class="container region" aria-label="Truth Calculator">
+      <app-section-error name="Truth Calculator" (retry)="reset()" />
+    </section>
+  }
+}
+}
+@if (summary(); as summary) {
+  @if (storeId() && !unknownStore()) {
+    @defer (on immediate) {
+      <app-dossier [catalog]="summary.catalog" [id]="storeId()!" />
+    }
+  }
+}

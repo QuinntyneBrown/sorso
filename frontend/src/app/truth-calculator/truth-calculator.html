@@ -1,0 +1,112 @@
+<section class="container region" id="calculator" aria-labelledby="calc-title">
+  <h2 class="calc__title" id="calc-title">Truth Calculator</h2>
+  <p class="container__intro">Type any price you see on a shelf or a flyer. We turn it into the true price per litre.</p>
+  <div class="calc calc--answer-first">
+    <form class="panel" aria-label="Shelf price" novalidate (submit)="$event.preventDefault()">
+      <div class="calc__try calc__try--top">
+        <ng-container [ngTemplateOutlet]="examples" />
+      </div>
+      <div class="field field--price">
+        <label for="calc-price">Price ($)</label>
+        <input #price class="field__input" id="calc-price" inputmode="decimal" autocomplete="off" [formField]="fields.price"
+          [attr.aria-invalid]="!!errors().price" [attr.aria-describedby]="errors().price ? 'calc-price-error' : null" />
+        @if (errors().price) {
+          <span class="field__error" id="calc-price-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().price }}</span>
+        }
+      </div>
+      <div class="field field--basis">
+        <label for="calc-basis">The price is</label>
+        <select class="field__input" id="calc-basis" [formField]="fields.basis">
+          <option value="bottles">for a number of bottles or cans</option>
+          <option value="pack">for one total volume</option>
+        </select>
+      </div>
+      @if (basis() === 'bottles') {
+        <div class="field field--count">
+          <label for="calc-count">Bottles or cans in the pack</label>
+          <input class="field__input" id="calc-count" inputmode="numeric" autocomplete="off" [formField]="fields.count"
+            [attr.aria-invalid]="!!errors().count" [attr.aria-describedby]="errors().count ? 'calc-count-error' : null" />
+          @if (errors().count) {
+            <span class="field__error" id="calc-count-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().count }}</span>
+          }
+        </div>
+      }
+      <div class="field field--grams">
+        <label for="calc-ml">{{ basis() === 'bottles' ? 'Size of each one (mL)' : 'Total volume (mL)' }}</label>
+        <input class="field__input" id="calc-ml" inputmode="decimal" autocomplete="off" [formField]="fields.ml"
+          [attr.aria-invalid]="!!errors().ml" [attr.aria-describedby]="errors().ml ? 'calc-ml-error' : null" />
+        @if (errors().ml) {
+          <span class="field__error" id="calc-ml-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().ml }}</span>
+        }
+      </div>
+      <div class="calc__try calc__try--foot">
+        <ng-container [ngTemplateOutlet]="examples" />
+      </div>
+      <button class="btn" type="button" (click)="reset()">Reset calculator</button>
+    </form>
+
+    <div class="calc__answer" aria-live="polite">
+      @if (result(); as result) {
+        <div class="calc__result">
+          <p class="calc__label">True price</p>
+          <p class="calc__big" data-testid="true-price">{{ result.perLitre }}<wbr /><span class="calc__per">/L</span></p>
+          <div class="sum" role="group" aria-label="The maths">
+            <dl>
+              <div class="sum__line sum__line--key">
+                <dt>Per litre</dt>
+                <dd>{{ result.working }} <strong>= {{ result.perLitre }}</strong></dd>
+              </div>
+            </dl>
+            <dl class="sum__strip">
+              <div>
+                <dt>500 mL bottle</dt>
+                <dd><strong>{{ result.perBottle }}</strong><span>L ÷ 2</span></dd>
+              </div>
+              <div>
+                <dt>24 × 500 mL</dt>
+                <dd><strong>{{ result.perCase }}</strong><span>L × 12</span></dd>
+              </div>
+            </dl>
+          </div>
+          @if (result.versus; as versus) {
+            <p class="calc__verdict" data-testid="versus-hero">
+              @if (versus.direction === 'the same') {
+                <strong>The same as</strong>
+              } @else {
+                <strong>{{ versus.delta }} ({{ versus.percent }}%) {{ versus.direction }} than</strong>
+              }
+              the Best Buy of the Week for 24 × 500 mL, which is {{ versus.shown }} at {{ versus.store }}.@if (versus.condition) { Condition: {{ versus.condition }}.}
+            </p>
+          }
+          @if (example(); as example) {
+            <p class="calc__from" data-testid="example-source">
+              {{ example.source }}
+              @if (example.sourceUrl; as url) {
+                <a [href]="url" [attr.aria-label]="example.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+              } @else {
+                No source link
+              }
+            </p>
+          }
+        </div>
+      } @else {
+        <div class="empty calc__waiting" data-testid="waiting">
+          <svg aria-hidden="true" class="icon" fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="28"><path d="M12 3v18"></path><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M7 21h10"></path></svg>
+          <h3>Your true price appears here</h3>
+          <p>{{ waiting() }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<ng-template #examples>
+  <span class="calc__note">Try a real one:</span>
+  @for (preset of presets(); track preset.id) {
+    <button class="chip" type="button" [attr.aria-pressed]="example()?.id === preset.id" (click)="use(preset)">{{ preset.label }}</button>
+  }
+</ng-template>
+
+<ng-template #warning>
+  <svg aria-hidden="true" class="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+</ng-template>

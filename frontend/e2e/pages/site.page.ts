@@ -1,0 +1,52 @@
+import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+
+/** Every locator and action the journeys use. */
+export class Site {
+  readonly page: Page;
+
+  constructor(page: Page) {
+    this.page = page;
+  }
+
+  /** The market is judged on one known day, whatever day the tests run. */
+  async open(path = '/', now = '2026-12-27T12:00:00-05:00') {
+    await this.page.clock.install({ time: new Date(now) });
+    await this.page.goto(path);
+  }
+
+  title = (name: string) => this.page.getByRole('heading', { level: 1, name });
+  get hero() { return this.page.getByTestId('hero'); }
+  get shelfTip() { return this.page.getByTestId('hero-shelf'); }
+  get heroPrice() { return this.page.getByTestId('hero-price'); }
+  get count() { return this.page.getByTestId('board-count'); }
+  get staleNotice() { return this.page.getByText('These prices need checking.'); }
+  get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
+  unit = (name: string) => this.page.getByRole('radio', { name });
+  chip = (name: RegExp) => this.page.getByRole('button', { name });
+  get dialog() { return this.page.getByRole('dialog'); }
+  get verdict() { return this.page.getByTestId('verdict'); }
+  get truePrice() { return this.page.getByTestId('true-price'); }
+  get answer() { return this.page.getByRole('group', { name: 'sorso answer' }); }
+
+  async calculate(price: string, count: string, ml: string) {
+    await this.page.getByLabel('Price ($)').fill(price);
+    await this.page.getByLabel('Bottles or cans in the pack').fill(count);
+    await this.page.getByLabel('Size of each one (mL)').fill(ml);
+  }
+
+  async ask(question: string) {
+    const box = this.page.getByLabel('Ask about water');
+    await box.fill(question);
+    await box.press('Enter');
+  }
+
+  /** Lets the deferred parts arrive, then moves any entrance animation to its end. */
+  async settle() {
+    await this.page.waitForLoadState('networkidle');
+    await this.page.evaluate(() => document.getAnimations().forEach((a) => { try { a.finish(); } catch { a.cancel(); } }));
+  }
+
+  violations = async () => (await new AxeBuilder({ page: this.page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`);
+  overflow = () => this.page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+}
