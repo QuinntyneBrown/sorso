@@ -28,6 +28,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 
 ### Rules
 
+- Describe the add button with the price as sold, pack, check date, source and the shelf caveat from that listing. The chosen unit applies only to the comparison figure.
 - For fewer than three selections, lead with the still flyer winner and its lower or equal shelf observations, then other ranked flyers in price order. Exclude selected and non-current ids before limiting the list to five. A suggestion carries its own dated source and any qualification.
 - A local edit or a storage event dismisses Undo for the old selection. A delayed callback also checks that the current selection is the one created by the removal before replacing it.
 - Clearing the comparison offers the same single use of Undo as removing one column. Focus goes to the leaderboard link on clearing, then to the first restored column on Undo.

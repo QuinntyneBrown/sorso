@@ -100,3 +100,22 @@ test('five suggestions include lower and equal shelves and skip selected offers'
   await expect(site.comparisonProducts).toHaveCount(3);
   expect(await site.comparisonIds()).toEqual([food, lower, equal]);
 });
+
+// Traces to: L2-024.6 (part), L2-035.2 (part), L2-035.5 (part)
+test('shelf suggestions state the original pack price with their own caveat and source', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await site.open('/compare');
+  for (const [id, store, price] of [[lower, 'No Frills', '$2.98'], [equal, 'Real Canadian Superstore', '$3.29']]) {
+    const note = 'Shelf price, confirm in store. Listed ' + price + ' for 24 × 500 mL.';
+    await expect(site.suggestion(id)).toContainText(store);
+    await expect(site.suggestionItem(id)).toContainText(note, { timeout: 1600 });
+    await expect(site.suggestion(id)).toHaveAccessibleDescription(/This store may charge a different price. Checked Dec 24/);
+    await expect(site.suggestionSource(id)).toHaveAttribute('href', 'https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml');
+    await expect(site.suggestionSource(id)).toHaveAccessibleName(new RegExp(store));
+  }
+  await site.unit('500 mL').click();
+  await expect(site.suggestion(lower)).toContainText('$0.12/500 mL');
+  await expect(site.suggestionItem(lower)).toContainText('Listed $2.98 for 24 × 500 mL');
+  expect(await site.overflow()).toBeLessThanOrEqual(0);
+});

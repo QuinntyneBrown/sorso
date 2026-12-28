@@ -97,6 +97,8 @@ export class Site {
     await this.stickerPrice.waitFor({ state: 'visible' });
   }
   async revealRadar() {
+    // The deferred price rows above can move the placeholder before it intersects.
+    await this.page.locator('app-leaderboard [data-drawn="true"]').waitFor({ state: 'attached' });
     await this.page.locator('#radar').evaluate((region) => region.scrollIntoView({ block: 'start', behavior: 'instant' }));
     await this.radarRows.first().waitFor({ state: 'visible' });
   }
@@ -199,6 +201,8 @@ export class Site {
   get suggestions() { return this.page.locator('[data-suggestion]'); }
   suggestion = (id: string) => this.page.locator(`[data-suggestion="${id}"]`);
   suggestedIds = () => this.suggestions.evaluateAll((items) => items.map((item) => item.getAttribute('data-suggestion')));
+  suggestionItem = (id: string) => this.page.getByRole('listitem').filter({ has: this.suggestion(id) });
+  suggestionSource = (id: string) => this.suggestionItem(id).getByRole('link', { name: /^Source for/ });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
