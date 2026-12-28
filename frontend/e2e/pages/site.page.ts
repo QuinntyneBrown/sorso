@@ -571,6 +571,11 @@ export class Site {
     });
   }
 
+  get exampleButtons() { return this.calculatorRegion.getByRole('button', { name: /^Metro/ }); }
+  get exampleSource() { return this.calculatorRegion.getByTestId('example-source'); }
+  get exampleLink() { return this.exampleSource.getByRole('link'); }
+  get packVolume() { return this.calculatorRegion.getByLabel('Total volume (mL)'); }
+  get stickerVerdict() { return this.calculatorRegion.getByTestId('versus-hero'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

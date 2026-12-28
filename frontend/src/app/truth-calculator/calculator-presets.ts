@@ -1,7 +1,7 @@
 // Worked examples taken from the catalog, never typed in by hand.
 import type { Catalog, Offer } from '../domain/catalog.ts';
 import { isCurrent, offerStatus, torontoDate } from '../domain/offer-status.ts';
-import { longDate, storeName } from '../offer-row/offer-view';
+import { longDate, placedName } from '../offer-row/offer-view';
 
 export interface Preset {
   id: string;
@@ -15,7 +15,7 @@ export interface Preset {
 
 /** The dearest and the cheapest-looking current packs: the sticker is where water misleads. */
 export function calculatorPresets(catalog: Catalog, now: number): Preset[] {
-  const stores = new Map(catalog.stores.map((store) => [store.id, storeName(store).name]));
+  const stores = new Map(catalog.stores.map((store) => [store.id, placedName(store)]));
   const packs = catalog.offers
     .filter((o) => o.basis === 'pack' && o.verification === 'flyer_listing' && o.volumeMl!.min === o.volumeMl!.max && isCurrent(offerStatus(o, now)))
     .sort((a, b) => a.price - b.price || a.id.localeCompare(b.id));
