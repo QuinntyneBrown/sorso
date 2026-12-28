@@ -64,8 +64,8 @@ test('works out a typed price', async ({ page }) => {
 test('compares two offers for the same amount of water', async ({ page }) => {
   const site = new Site(page);
   await site.open('/compare');
-  await site.chip(/^\+ Food Basics/).click();
-  await site.chip(/^\+ Metro/).click();
+  await site.suggestion('foodbasics-selection-spring-24x500-329').click();
+  await site.suggestion('metro-eska-spring-24x500-599').click();
   await expect(site.verdict).toContainText('$2.70 under Metro');
 });
 

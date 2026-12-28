@@ -57,7 +57,7 @@ for (const [choice, amount, size] of [['500 mL', '$0.14', '500 mL'], ['24-pack',
     await expect(page).toHaveURL('/');
 
     await page.goto('/compare');
-    await site.chip(/^\+ Metro/).click();
+    await site.suggestion('metro-eska-spring-24x500-599').click();
     await expect(site.comparedUnit).toContainText('Per ' + size);
     await expect(site.comparedUnit).toContainText(amount);
     await page.goto('/lista');

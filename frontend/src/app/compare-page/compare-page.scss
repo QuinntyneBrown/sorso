@@ -2,3 +2,8 @@
 :host {
   display: block;
 }
+
+.suggestions { list-style: none; padding: 0; margin-top: var(--space-6); }
+.suggestions__item { border-top: 1px solid var(--color-border-default); padding-top: var(--space-3); }
+.suggestions__item > .fine-print { padding-block: var(--space-2) 14px; }
+.fine-print { font-size: var(--text-size-fine-print); line-height: 1.5; color: var(--color-fg-muted); }

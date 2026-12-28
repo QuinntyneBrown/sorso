@@ -61,7 +61,7 @@ test('a new comparison edit cancels Undo locally and in a second tab', async ({ 
   await site.compareFirstThree();
   await site.removeCompared(metro).press('Enter');
   await expect(site.undoComparison).toBeVisible();
-  await site.chip(/^\+ Metro,/).first().press('Enter');
+  await site.suggestion(metro).press('Enter');
   await expect(site.undoComparison).toHaveCount(0);
   await expect(site.comparisonProducts).toHaveCount(3);
   expect(await site.comparisonIds()).toEqual([food, fizz, metro]);
@@ -78,4 +78,25 @@ test('a new comparison edit cancels Undo locally and in a second tab', async ({ 
   await page.reload();
   await expect(site.comparisonProducts).toHaveCount(1);
   expect(await site.comparisonIds()).toEqual([food]);
+});
+
+const lower = 'nofrills-shelf-spring-24x500-298';
+const equal = 'rcss-shelf-spring-24x500-329';
+
+// Traces to: L2-024.6, L2-035.5 (part)
+test('five suggestions include lower and equal shelves and skip selected offers', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/compare');
+  await expect(site.suggestions).toHaveCount(5, { timeout: 1800 });
+  expect(await site.suggestedIds()).toEqual([food, lower, equal, metro, fizz]);
+  for (const id of [food, lower]) {
+    await site.suggestion(id).press('Enter');
+    await expect(site.suggestion(id)).toHaveCount(0);
+    await expect(site.suggestions).toHaveCount(5);
+  }
+  expect(await site.suggestedIds()).not.toContain(food);
+  await site.suggestion(equal).press('Enter');
+  await expect(site.suggestions).toHaveCount(0);
+  await expect(site.comparisonProducts).toHaveCount(3);
+  expect(await site.comparisonIds()).toEqual([food, lower, equal]);
 });

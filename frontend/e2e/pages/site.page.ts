@@ -196,6 +196,9 @@ export class Site {
   }
   get clearComparison() { return this.page.getByRole('button', { name: 'Clear comparison' }); }
   get emptyCompareLink() { return this.page.getByRole('link', { name: 'Go to the leaderboard' }); }
+  get suggestions() { return this.page.locator('[data-suggestion]'); }
+  suggestion = (id: string) => this.page.locator(`[data-suggestion="${id}"]`);
+  suggestedIds = () => this.suggestions.evaluateAll((items) => items.map((item) => item.getAttribute('data-suggestion')));
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

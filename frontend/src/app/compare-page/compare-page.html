@@ -35,11 +35,22 @@
       @if (suggestions().length) {
         <div class="compare__more">
           <h2 class="compare__subtitle">Add an offer</h2>
-          <div class="compare__suggestions">
-            @for (suggestion of suggestions(); track suggestion.id) {
-              <button class="chip" type="button" data-suggestion (click)="add(suggestion.id, $index)">{{ suggestion.text }}</button>
+          <ul class="suggestions" aria-label="Add an offer">
+            @for (suggestion of suggestions(); track suggestion.id; let i = $index) {
+              <li class="suggestions__item">
+                <button class="chip" type="button" [attr.data-suggestion]="suggestion.id" (click)="add(suggestion.id, i)">
+                  {{ suggestion.text }}
+                </button>
+                <p class="fine-print">
+                  @if (suggestion.shelf) { Shelf price, confirm in store. {{ suggestion.caveat }} }
+                  {{ suggestion.verified }}.
+                  @if (suggestion.sourceUrl; as url) {
+                    <a class="link" [href]="url" [attr.aria-label]="suggestion.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+                  } @else { No source link }
+                </p>
+              </li>
             }
-          </div>
+          </ul>
         </div>
       }
     }

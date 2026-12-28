@@ -28,6 +28,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 
 ### Rules
 
+- For fewer than three selections, lead with the still flyer winner and its lower or equal shelf observations, then other ranked flyers in price order. Exclude selected and non-current ids before limiting the list to five. A suggestion carries its own dated source and any qualification.
 - A local edit or a storage event dismisses Undo for the old selection. A delayed callback also checks that the current selection is the one created by the removal before replacing it.
 - Clearing the comparison offers the same single use of Undo as removing one column. Focus goes to the leaderboard link on clearing, then to the first restored column on Undo.
 - After removal the next available control takes focus. A single Undo toast holds the previous ordered ids in memory until dismissed or the selection changes. Restoring the ids focuses the restored column if the comparison is still open.
@@ -56,7 +57,6 @@ No selection shows "Nothing to compare yet". One selected offer asks for one mor
 ### Not built
 
 - **Separate verdicts (`L2-025`).** `Verdict` receives one of four outcomes: a call, two kinds of water, a lower shelf price, or an unknown pack size. Mixed kinds name no winner. A lower shelf price tells the shopper to call that store first.
-- **Suggestions (`L2-024`).** The page proposes at most 3 offers, and all are flyer prices. The design proposes up to 5 and includes a shelf price below the best buy.
 
 ## Requirements
 

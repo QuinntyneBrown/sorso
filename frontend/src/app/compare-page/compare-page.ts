@@ -5,12 +5,12 @@ import { CatalogRepository } from '../catalog/catalog-repository';
 import { COMPARE_LIMIT, CompareStore } from '../compare/compare-store';
 import { ComparisonTable, type Column } from '../comparison-table/comparison-table';
 import { buildComparison, call, casePrice } from '../domain/compare';
-import { caseCents, formatCad, inUnit, pricePerLitre, wholeCents } from '../domain/conversion';
+import { formatCad, inUnit, pricePerLitre, wholeCents } from '../domain/conversion';
 import { scoreAll } from '../domain/il-sorso';
 import { isCurrent } from '../domain/offer-status';
 import { BRAND_CHOICES } from '../domain/filters';
-import { stillWater } from '../domain/hero';
-import { listOffers, type Listed } from '../domain/leaderboard';
+import { selectHero } from '../domain/hero';
+import { board, isShelfPrice, listOffers, type Listed } from '../domain/leaderboard';
 import { LoadError } from '../load-error/load-error';
 import { LoadingSkeleton } from '../loading-skeleton/loading-skeleton';
 import { capital, kilometres, LABELS, offerView, PACK_NAMES, placedName, shortDate, WATER_NAMES } from '../offer-row/offer-view';
@@ -147,24 +147,23 @@ export class ComparePage {
     };
   });
 
-  /**
-   * The cheapest still waters not yet chosen: the nearest at each of the lowest prices, so that the choices differ.
-   */
   protected readonly suggestions = computed(() => {
     if (this.chosen().length >= COMPARE_LIMIT) return [];
+    const listed = this.listed();
+    const best = selectHero(listed);
+    const { ranked } = board(listed);
+    const ordered = best
+      ? [best.hero, ...best.shelfPrices, ...ranked.filter(({ offer }) => offer.id !== best.hero.offer.id)]
+      : ranked;
     const unit = this.units.unit();
-    const prices = new Set<bigint>();
-    return stillWater(this.listed())
-      .filter(({ offer }) => {
-        const cents = caseCents(pricePerLitre(offer)!);
-        return !prices.has(cents) && !!prices.add(cents);
-      })
-      .slice(0, COMPARE_LIMIT)
-      .filter((entry) => !this.store.has(entry.offer.id))
-      .map((entry) => {
-        const view = offerView(entry, unit);
-        return { id: entry.offer.id, text: [`+ ${view.store}, ${view.amount}${UNIT_NAMES[unit].slash}`, view.condition].filter(Boolean).join(' · ') };
-      });
+    return ordered.filter(({ offer }) => !this.store.has(offer.id)).slice(0, 5).map((entry) => {
+      const view = offerView(entry, unit);
+      return {
+        ...view,
+        shelf: isShelfPrice(entry.offer),
+        text: [`+ ${view.store}, ${view.amount}${UNIT_NAMES[unit].slash}`, view.condition].filter(Boolean).join(' · '),
+      };
+    });
   });
 
   protected closeExplanation(): void {
