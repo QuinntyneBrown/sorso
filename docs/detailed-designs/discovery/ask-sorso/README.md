@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- Quote the stored schedule and holiday note as checked, even for “open now”. Give the branch, store check date, first available listing link and details action. A missing schedule reads “Hours not published”. A store answer does not claim live opening status.
 - Resolve a store fact from the shopper’s wording and a catalog branch. A local model can classify a store question but cannot choose a branch, supply a fact or trigger a write. A follow-up can refer to the last named store. A new, unknown name must never fall back to that store.
 - `intent` is `price`, `closest`, `compare`, `store`, `guide` or `scope`. Only words of the shopper add a constraint, and a follow-up keeps the earlier ones.
 - "Spring" and "purified" set `water` as well as the still kind, so one never answers for the other.

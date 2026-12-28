@@ -1,10 +1,10 @@
-import type { Catalog } from '../domain/catalog';
+import type { Catalog, Store } from '../domain/catalog';
 import { BOTTLE_ML, CASE_ML, costOf, formatCad, pricePerLitre } from '../domain/conversion';
 import { BRAND_CHOICES } from '../domain/filters';
 import { board, listOffers, type Ranked } from '../domain/leaderboard';
 import { isCatalogStale } from '../domain/offer-status';
 import { TOPICS } from '../guide-page/guide.content';
-import { kilometres, offerView } from '../offer-row/offer-view';
+import { kilometres, longDate, offerView } from '../offer-row/offer-view';
 import type { Unit } from '../units/unit-store';
 import type { Query } from './query';
 import type { Unheld } from './unheld';
@@ -36,6 +36,14 @@ function offerCard(entry: Ranked, unit: Unit, ml: number) {
   };
 }
 
+function storeAnswer(store: Store, fact: Query['storeFact']): string {
+  if (fact === 'hours') {
+    const hours = store.hours ? `${store.name} lists ${store.hours}.` : `${store.name}. Hours not published.`;
+    return [hours, store.holidayNote, store.phone].filter(Boolean).join(' ');
+  }
+  return store.name;
+}
+
 export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Unit) {
   if (!turns.length) return [];
   const catalogStale = isCatalogStale(catalog.metadata.verifiedDate, catalog.offers, time);
@@ -46,7 +54,11 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
     const entries = result.ids.map(id => byId.get(id)).filter((entry): entry is Ranked => !!entry);
     // A name we lack has no price to be stale or expired.
     const lacked = query.unheld;
-    const shop = query.intent === 'store' ? catalog.stores.find(store => store.id === query.storeId) : undefined;
+    const branch = query.intent === 'store' ? catalog.stores.find(store => store.id === query.storeId) : undefined;
+    const shop = branch && {
+      id: branch.id, checked: longDate(branch.verifiedDate), source: branch.sourceUrls.find(Boolean),
+      text: storeAnswer(branch, query.storeFact),
+    };
     const shopping = query.intent !== 'store' && !lacked && query.intent !== 'guide' && query.intent !== 'scope';
     const stale = shopping && (catalogStale || result.stale);
     const expired = entries.length !== result.ids.length;
@@ -56,7 +68,7 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
       : { id: found.id, intro: found.intro, link: 'link' in found ? found.link : `${found.heading} in the buyer’s guide` };
     const missing = shopping && !stale && !expired && !cards.length;
     const compare = result.total > 1 && cards.length === 1 && query.intent === 'price';
-    const lead = shop ? shop.name
+    const lead = shop ? shop.text
       : lacked ? notHeld(lacked)
       : stale ? 'These prices need checking. I can’t recommend a current price.'
       : expired ? 'This offer has expired. Check again for a current price.'

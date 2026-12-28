@@ -1,0 +1,29 @@
+import { expect, test } from './guard';
+import { Site } from './pages/site.page';
+
+// Traces to: L2-061.8 (part), L2-035.1 (part)
+test('chat quotes stored hours and holiday advice without inferring open status', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  await site.ask('Is Metro open now?');
+  await expect(site.answer).toContainText('Mon-Fri 7:00 AM - 10:00 PM (seasonal up to 11 PM)', { timeout: 1800 });
+  await expect(site.answer).toContainText('Sat-Sun 8:00 AM - 9:00 PM');
+  await expect(site.answer).toContainText('Holiday hours can differ. Call before a special trip.');
+  await expect(site.answer).toContainText('Checked Dec 24, 2026');
+  await expect(site.answer).not.toContainText(/(is|currently) (open|closed)|\$/i);
+  await expect(site.chatStoreSource).toHaveAttribute('href', 'https://www.flyerdeals.ca/specials/water/metro');
+  await expect(site.chatStoreSource).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(site.chatStoreSource).toHaveAttribute('target', '_blank');
+  await expect(site.chatStoreDetails).toHaveAttribute('href', '/store/metro-iona');
+
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    json.stores.find((s: { id: string }) => s.id === 'metro-iona').hours = null;
+    await route.fulfill({ json });
+  });
+  await page.reload();
+  await site.ask('What are Metro’s hours?');
+  await expect(site.answer).toContainText('Hours not published');
+  await expect(site.answer).not.toContainText(/AM|PM|\bnull\b/);
+  await expect(site.chatStoreDetails).toHaveAttribute('href', '/store/metro-iona');
+});

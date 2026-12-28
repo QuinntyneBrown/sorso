@@ -28,6 +28,14 @@
                 }
               </p>
               @if (turn.shop; as shop) {
+                <p class="chat__proof">
+                  Checked {{ shop.checked }}.
+                  @if (shop.source; as url) {
+                    <a [href]="url" target="_blank" rel="noopener noreferrer">Store listing</a>
+                  } @else {
+                    No source link
+                  }
+                </p>
                 <a class="chat__link" [routerLink]="['/store', shop.id]">
                   Store details <ng-container *ngTemplateOutlet="arrow" />
                 </a>
