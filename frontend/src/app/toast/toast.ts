@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import type { Toast as Message } from '../toasts/toast-store';
 
 /** How long a confirmation stays. */
-const LASTS_MS = 8000;
+const LASTS_MS = 5000;
 
 /** One message. */
 @Component({

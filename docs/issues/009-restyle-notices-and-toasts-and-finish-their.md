@@ -21,7 +21,7 @@ Notices and toasts look and read as designed, leave when they should and appear 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [315 — Link an added offer to the right page](315-link-an-added-offer-to-the-right-page.md)
-- [ ] [316 — Clear routine confirmations after five seconds](316-clear-routine-confirmations-after-five-seconds.md)
+- [x] [316 — Clear routine confirmations after five seconds](316-clear-routine-confirmations-after-five-seconds.md)
 - [ ] [317 — Preserve a focused toast and Undo](317-preserve-a-focused-toast-and-undo.md)
 - [ ] [318 — Keep refusal messages until resolved](318-keep-refusal-messages-until-resolved.md)
 - [ ] [319 — Keep the toast clear of focused controls](319-keep-the-toast-clear-of-focused-controls.md)
@@ -34,7 +34,6 @@ Notices and toasts look and read as designed, leave when they should and appear 
 ## Notes
 
 - Take class names and layout from the [design system](../design-system/README.md) and the mocks; keep behaviour as it is (behaviour gaps have their own issues). Remove the old rules this view no longer uses.
-- `LASTS_MS` is 8000; L2-064.2 says 5 seconds.
 - The unsaved notice never clears after a successful write (L2-064.6).
 - The invalid-record notice shows on the home page only (`home/home.html`); direct visits to other pages say nothing (L2-045.1).
 - Mock wording: "Added to your comparison.", "See list", "Prices shown are the last ones loaded."

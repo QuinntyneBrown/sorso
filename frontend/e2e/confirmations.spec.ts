@@ -21,3 +21,21 @@ for (const [destination, message, action, title] of [
     await expect(site.toast).toHaveCount(0);
   });
 }
+
+
+// Traces to: L2-064.2 (part)
+test('a routine confirmation stays for five seconds from the save', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.saveBest).toBeVisible();
+  await page.clock.pauseAt(new Date('2026-12-27T12:01:00-05:00'));
+  await site.saveBest.press('Enter');
+  // Let Angular render the confirmation before measuring its lifetime.
+  await page.clock.runFor(1);
+  await expect(site.addedToTicket).toBeVisible({ timeout: 1500 });
+  await page.clock.runFor(4999);
+  await expect(site.addedToTicket).toBeVisible();
+  await page.clock.runFor(1);
+  await expect(site.toast).toHaveCount(0, { timeout: 1500 });
+  await expect(site.saveBest).toBeFocused();
+});

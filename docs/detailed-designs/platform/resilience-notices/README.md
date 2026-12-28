@@ -35,6 +35,7 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 
 ### Rules
 
+- A successful confirmation stays until five seconds after it appears. The shopper keeps focus on the initiating control. Focused messages and Undo are separate cases.
 - Announce additions as a status. Use “See list” for /lista and “Compare” for /compare, with an explicit dismiss button. Following the link dismisses that confirmation.
 - Before adding to the ticket, refresh its validated contents from the device. Read the current value on a storage event too, so an older queued event cannot undo a newer save. Leave visit-only choices intact when storage is unavailable.
 - A stored value is written as `{ v: 1, value }`. A wrong version, type or value resets that key alone.
@@ -96,7 +97,6 @@ Make access to localStorage throw before the theme script runs. The four device 
 ### Not built
 
 - **Notice that ends (`L2-064`).** `unavailable` never returns to false. The design clears it after a write succeeds.
-- **Toast time (`L2-064`).** `LASTS_MS` is 8000. The requirement is 5 seconds.
 
 ## Requirements
 
