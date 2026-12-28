@@ -1,6 +1,6 @@
 # 045 — Remove the old stylesheets
 
-**Status:** Open · **Type:** Epic · **Journey:** J20 · **Effort:** 0.375 days
+**Status:** Open · **Type:** Epic · **Journey:** J20 · **Effort:** 0.475 days
 
 ## Goal
 
@@ -24,6 +24,9 @@ Colour, spacing and type come from the design system tokens only.
 - [ ] [381 — Retire old tokens and unused fonts](381-retire-old-tokens-and-unused-fonts.md)
 - [ ] [382 — Check spacing and BEM against the reference styles](382-check-spacing-and-bem-against-the-reference-styles.md)
 - [ ] [383 — Reconcile the design adoption notes](383-reconcile-the-design-adoption-notes.md)
+
+- [ ] [508 — Drop the unused control examples](508-drop-the-unused-control-examples.md)
+- [ ] [509 — Trim old token declarations](509-trim-old-token-declarations.md)
 
 ## Notes
 

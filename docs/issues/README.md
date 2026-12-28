@@ -83,7 +83,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 042 | Epic · [Verify the rest of Ask sorso](042-verify-the-rest-of-ask-sorso.md) | J17 | 0.65 |  |
 | 043 | Epic · [Restyle loading, failure and not-found states](043-restyle-loading-failure-and-not-found-states.md) | J19 | 0.575 |  |
 | 044 | Epic · [Name not-found views correctly and keep focus after the dossier](044-name-not-found-views-correctly-and-keep.md) | J20 | 0.15 |  |
-| 045 | Epic · [Remove the old stylesheets](045-remove-the-old-stylesheets.md) | J20 | 0.375 |  |
+| 045 | Epic · [Remove the old stylesheets](045-remove-the-old-stylesheets.md) | J20 | 0.475 |  |
 | 046 | Epic · [Support forced colours, short windows and text spacing](046-support-forced-colours-short-windows-and-text.md) | J20 | 0.5 |  |
 | 047 | Epic · [Prove the layout from 320px to 1440px](047-prove-the-layout-from-320px-to-1440px.md) | J20 | 0.5 |  |
 | 048 | Epic · [Prove every journey by keyboard with announcements](048-prove-every-journey-by-keyboard-with-announcements.md) | J20 | 0.425 |  |
@@ -546,3 +546,5 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 505 | [Keep missing store facts out of contact links](505-keep-missing-store-facts-out-of-contact-links.md) | J09 | 0.075 |  |
 | 506 | [Trace displayed store and offer facts to their records](506-trace-displayed-store-and-offer-facts-to-their-records.md) | J21 | 0.075 |  |
 | 507 | [Run shopping journeys from a plain static origin](507-run-shopping-journeys-from-a-plain-static-origin.md) | J22 | 0.05 |  |
+| 508 | [Drop the unused control examples](508-drop-the-unused-control-examples.md) | J20 | 0.05 |  |
+| 509 | [Trim old token declarations](509-trim-old-token-declarations.md) | J20 | 0.05 |  |
