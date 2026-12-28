@@ -94,7 +94,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 053 | Epic · [Acceptance tests for storage, loading, offline and unit](053-acceptance-tests-for-storage-loading-offline-and.md) | J19 | 0.675 |  |
 | 054 | Epic · [Acceptance tests for direct paths, security and privacy](054-acceptance-tests-for-direct-paths-security-and.md) | J22 | 0.575 |  |
 | 055 | Epic · [Test the browser assistant tools](055-test-the-browser-assistant-tools.md) | J18 | 0.5 |  |
-| 056 | [Cover the state matrix in both themes](056-cover-the-state-matrix-in-both-themes.md) | J20 | 3 |  |
+| 056 | Epic · [Cover the state matrix in both themes](056-cover-the-state-matrix-in-both-themes.md) | J20 | 2.375 |  |
 | 057 | [Measure load and interaction performance](057-measure-load-and-interaction-performance.md) | J22 | 3 | Yes |
 | 058 | [Fail the build on an untested acceptance criterion](058-fail-the-build-on-an-untested-acceptance.md) | J22 | 1.5 |  |
 | 059 | [Choose a host and publish the site](059-choose-a-host-and-publish-the-site.md) | J22 | 2 | Yes |
@@ -424,3 +424,50 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 383 | [Reconcile the design adoption notes](383-reconcile-the-design-adoption-notes.md) | J20 | 0.05 |  |
 | 384 | [Measure water per dollar for the comparison](384-measure-water-per-dollar-for-the-comparison.md) | J11 | 0.05 |  |
 | 385 | [Scale browser workers to the test machine](385-scale-browser-workers-to-the-test-machine.md) | J22 | 0.05 |  |
+| 386 | [Guard the browser test conventions](386-guard-the-browser-test-conventions.md) | J20 | 0.075 |  |
+| 387 | [Check token contrast during the build](387-check-token-contrast-during-the-build.md) | J20 | 0.05 |  |
+| 388 | [Scan the current best buy in both themes](388-scan-the-current-best-buy-in-both-themes.md) | J20 | 0.05 |  |
+| 389 | [Scan the final flyer day in both themes](389-scan-the-final-flyer-day-in-both-themes.md) | J20 | 0.05 |  |
+| 390 | [Scan the market without a current flyer in both themes](390-scan-the-market-without-a-current-flyer-in.md) | J20 | 0.05 |  |
+| 391 | [Scan One dollar buys in both themes](391-scan-one-dollar-buys-in-both-themes.md) | J20 | 0.05 |  |
+| 392 | [Scan the three leaderboard units in both themes](392-scan-the-three-leaderboard-units-in-both-themes.md) | J20 | 0.05 |  |
+| 393 | [Scan a filtered leaderboard in both themes](393-scan-a-filtered-leaderboard-in-both-themes.md) | J20 | 0.05 |  |
+| 394 | [Scan a no-match leaderboard in both themes](394-scan-a-no-match-leaderboard-in-both-themes.md) | J20 | 0.05 |  |
+| 395 | [Scan the score sort in both themes](395-scan-the-score-sort-in-both-themes.md) | J20 | 0.05 |  |
+| 396 | [Scan the full filters in both themes](396-scan-the-full-filters-in-both-themes.md) | J20 | 0.05 |  |
+| 397 | [Scan a score explanation in both themes](397-scan-a-score-explanation-in-both-themes.md) | J20 | 0.05 |  |
+| 398 | [Scan the price radar in both themes](398-scan-the-price-radar-in-both-themes.md) | J20 | 0.05 |  |
+| 399 | [Scan a priced store dossier in both themes](399-scan-a-priced-store-dossier-in-both-themes.md) | J20 | 0.05 |  |
+| 400 | [Scan a store without a price in both themes](400-scan-a-store-without-a-price-in-both.md) | J20 | 0.05 |  |
+| 401 | [Scan an unknown store in both themes](401-scan-an-unknown-store-in-both-themes.md) | J20 | 0.05 |  |
+| 402 | [Scan a valid calculator result in both themes](402-scan-a-valid-calculator-result-in-both-themes.md) | J20 | 0.05 |  |
+| 403 | [Scan a rejected calculator input in both themes](403-scan-a-rejected-calculator-input-in-both-themes.md) | J20 | 0.05 |  |
+| 404 | [Scan an empty comparison in both themes](404-scan-an-empty-comparison-in-both-themes.md) | J20 | 0.05 |  |
+| 405 | [Scan one selected offer in both themes](405-scan-one-selected-offer-in-both-themes.md) | J20 | 0.05 |  |
+| 406 | [Scan two comparable offers in both themes](406-scan-two-comparable-offers-in-both-themes.md) | J20 | 0.05 |  |
+| 407 | [Scan three comparison columns in both themes](407-scan-three-comparison-columns-in-both-themes.md) | J20 | 0.05 |  |
+| 408 | [Scan mixed drinks side by side in both themes](408-scan-mixed-drinks-side-by-side-in-both.md) | J20 | 0.05 |  |
+| 409 | [Scan a filled ticket in both themes](409-scan-a-filled-ticket-in-both-themes.md) | J20 | 0.05 |  |
+| 410 | [Scan a ticket with old offers in both themes](410-scan-a-ticket-with-old-offers-in-both.md) | J20 | 0.05 |  |
+| 411 | [Scan a blank ticket in both themes](411-scan-a-blank-ticket-in-both-themes.md) | J20 | 0.05 |  |
+| 412 | [Scan a current deal card in both themes](412-scan-a-current-deal-card-in-both-themes.md) | J20 | 0.05 |  |
+| 413 | [Scan manual copying in both themes](413-scan-manual-copying-in-both-themes.md) | J20 | 0.05 |  |
+| 414 | [Scan a missing deal in both themes](414-scan-a-missing-deal-in-both-themes.md) | J20 | 0.05 |  |
+| 415 | [Scan the buyer’s guide in both themes](415-scan-the-buyer-s-guide-in-both-themes.md) | J20 | 0.05 |  |
+| 416 | [Scan the proof dialog in both themes](416-scan-the-proof-dialog-in-both-themes.md) | J20 | 0.05 |  |
+| 417 | [Scan the expired and stale labels in both themes](417-scan-the-expired-and-stale-labels-in-both.md) | J20 | 0.05 |  |
+| 418 | [Scan an unconfirmed shelf label in both themes](418-scan-an-unconfirmed-shelf-label-in-both-themes.md) | J20 | 0.05 |  |
+| 419 | [Scan a pending catalog in both themes](419-scan-a-pending-catalog-in-both-themes.md) | J20 | 0.05 |  |
+| 420 | [Scan a failed catalog in both themes](420-scan-a-failed-catalog-in-both-themes.md) | J20 | 0.05 |  |
+| 421 | [Scan offline browsing in both themes](421-scan-offline-browsing-in-both-themes.md) | J20 | 0.05 |  |
+| 422 | [Scan a stale catalog in both themes](422-scan-a-stale-catalog-in-both-themes.md) | J20 | 0.05 |  |
+| 423 | [Scan unsaved changes in both themes](423-scan-unsaved-changes-in-both-themes.md) | J20 | 0.05 |  |
+| 424 | [Scan an unknown page in both themes](424-scan-an-unknown-page-in-both-themes.md) | J20 | 0.05 |  |
+| 425 | [Scan a dismissal and Undo toast in both themes](425-scan-a-dismissal-and-undo-toast-in-both.md) | J20 | 0.05 |  |
+| 426 | [Scan the initial chat in both themes](426-scan-the-initial-chat-in-both-themes.md) | J20 | 0.05 |  |
+| 427 | [Scan a pending answer in both themes](427-scan-a-pending-answer-in-both-themes.md) | J20 | 0.05 |  |
+| 428 | [Scan a price answer in both themes](428-scan-a-price-answer-in-both-themes.md) | J20 | 0.05 |  |
+| 429 | [Scan a compared answer in both themes](429-scan-a-compared-answer-in-both-themes.md) | J20 | 0.05 |  |
+| 430 | [Scan a no-result answer in both themes](430-scan-a-no-result-answer-in-both-themes.md) | J20 | 0.05 |  |
+| 431 | [Scan a failed answer in both themes](431-scan-a-failed-answer-in-both-themes.md) | J20 | 0.05 |  |
+| 432 | [Scan a model download in both themes](432-scan-a-model-download-in-both-themes.md) | J20 | 0.05 |  |
