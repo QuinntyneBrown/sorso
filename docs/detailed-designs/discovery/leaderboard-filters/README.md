@@ -37,6 +37,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- In expanded details use the same store’s published minimum and maximum drive minutes with its road distance. Label the range as an estimate. A missing range fails the store check in `parseCatalog` and removes its offers before ranking.
 - Put the advertised amount and its exact pack description on the pack line with the brand and kind, even on a collapsed phone row. Keep the selected unit price independent. A larger screen may add the case equivalent when it differs from the advertised pack.
 - By score, the leaderboard groups ordered offers by water kind and calls `place` separately for each. Each visible group starts at rank one and has a named list and heading. Empty groups stay hidden. By price and distance there is one list.
 - For an empty result, `filterRecoveries` tests each individual removal on the current offers. Only when none works does it try unordered pairs. It keeps the remaining filters, count and lowest offer for every successful change. The lowest price may be a shelf price and still carries its warning.
@@ -70,7 +71,6 @@ Rows are drawn two at a time after the best buy is painted. `complete` turns tru
 
 - **Filter sentence (`L2-018`).** The design introduces a component `FilterSentence` that reads and writes the same `filters` and `sort` models as `FilterRibbon`. From 768px it replaces the ribbon in the page. Its `All filters` control opens `FilterSheet` as a centred dialog.
 - **Short lists (`L2-006`).** With no filter on, the ranked list shows 5 offers and the unranked list shows 2. A control named with the full count reveals the rest. Every shelf price at or below the best buy stays visible.
-- **Drive estimate (`L2-006`).** The expanded row shows the driving distance without the drive minutes. `offerView` gains the estimate from `Store.driveMin`.
 
 ## Requirements
 
