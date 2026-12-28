@@ -75,6 +75,8 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Test strategy
 
+A unique test question must appear only in the conversation. Inspect requests, console output, URL changes, history and browser storage. Navigate away and return to an empty conversation.
+
 The model boundary test registers the real application tools in a page-local registry. Invalid extra plan fields must run nothing. Fallback may read prices. Plain question text must not turn into markup or change La Mia Lista.
 
 Reject a request without turning the failed submission into a conversation entry. Retry with the exact question, then require one answer and a focused, empty composer.

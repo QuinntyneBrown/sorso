@@ -489,3 +489,34 @@ test('chat treats literal markup as text and never lets a model select a write t
   expect(await tools.calls()).toEqual(['search_water_offers']);
   expect(await tools.saved()).toBe(saved);
 });
+
+// Traces to: L2-061.13 (part)
+test('a chat question stays out of requests, storage, navigation and console logs', async ({ page, context }) => {
+  const site = new Site(page);
+  await new Model(page).install('absent');
+  const marker = 'sorsoPrivateProbe79';
+  const seen: string[] = [];
+  page.on('request', request => seen.push(request.url(), request.postData() ?? '', JSON.stringify(request.headers())));
+  page.on('console', message => seen.push(message.text()));
+  page.on('framenavigated', frame => seen.push(frame.url()));
+  const verify = async () => {
+    const state = await context.storageState({ indexedDB: true });
+    const browser = await page.evaluate(() => ({
+      location: location.href, history: history.state, session: { ...sessionStorage }, local: { ...localStorage },
+    }));
+    expect(JSON.stringify({ seen, state, browser })).not.toContain(marker);
+  };
+  await site.open('/chat');
+  await site.ask('Cheapest Eska? ' + marker);
+  await expect(site.answer).toContainText('Eska Spring Water');
+  await expect(site.chatQuestions).toContainText(marker);
+  await verify();
+  await page.goto('/guide');
+  await expect(site.guideLinks).toHaveCount(7);
+  await verify();
+  await page.goto('/chat');
+  await expect(site.chatExamples).toHaveCount(3);
+  await expect(site.chatQuestions).toHaveCount(0);
+  await expect(site.questionBox).toHaveValue('');
+  await verify();
+});
