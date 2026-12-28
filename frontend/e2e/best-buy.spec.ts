@@ -112,7 +112,7 @@ test('the winning store names the other tied flyer', async ({ page }) => {
   await expect(site.hero).toContainText('Also at this price: Metro', { timeout: 2000 });
 });
 
-// Traces to: L2-002.7, L2-035.4 (part)
+// Traces to: L2-002.7, L2-035.4
 test('only a conditional winner has member terms beside its price', async ({ page }) => {
   const site = new Site(page);
   const terms = 'Test only · Use the membership card at checkout';
@@ -135,6 +135,24 @@ test('only a conditional winner has member terms beside its price', async ({ pag
     expect(box.y - price.y - price.height).toBeLessThan(64);
     expect(box.x + box.width).toBeLessThanOrEqual(width);
   }
+  const winner = 'foodbasics-selection-spring-24x500-329';
+  const other = 'metro-eska-spring-24x500-599';
+  await expect(site.offerRow(winner)).toContainText(terms);
+  await expect(site.offerRow(other)).not.toContainText(terms);
+  await site.saveBest.press('Enter');
+  await site.compareBest.press('Enter');
+  await page.goto('/deal/' + winner);
+  await expect(site.dealCard).toContainText(terms);
+  await page.goto('/deal/' + other);
+  await site.compareDeal.press('Enter');
+  await page.goto('/compare');
+  await expect(site.comparisonProducts).toHaveCount(2);
+  expect(await site.comparisonIds()).toEqual([winner, other]);
+  await expect(site.comparisonProducts.first()).toContainText(terms);
+  await expect(site.comparisonProducts.last()).not.toContainText(terms);
+  await page.goto('/lista');
+  await expect(site.ticketLines).toHaveCount(1);
+  await expect(site.ticketLines).toContainText(terms);
 });
 
 // Traces to: L2-001.6
