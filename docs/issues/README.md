@@ -49,7 +49,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 008 | Epic · [Move the app shell to the design system](008-move-the-app-shell-to-the-design.md) | J20 | 0.7 |  |
 | 009 | Epic · [Restyle notices and toasts and finish their behaviour](009-restyle-notices-and-toasts-and-finish-their.md) | J19 | 0.55 |  |
 | 010 | Epic · [Keep unit, theme and comparison in step across tabs](010-keep-unit-theme-and-comparison-in-step.md) | J19 | 0.3 |  |
-| 011 | Epic · [Restyle the best buy](011-restyle-the-best-buy.md) | J01 | 0.55 |  |
+| 011 | Epic · [Restyle the best buy](011-restyle-the-best-buy.md) | J01 | 0.7 |  |
 | 012 | Epic · [Complete the best buy: shelf price actions, score and saving](012-complete-the-best-buy-shelf-price-actions.md) | J01 | 0.5 |  |
 | 013 | Epic · [Add "One dollar buys"](013-add-one-dollar-buys.md) | J02 | 0.525 |  |
 | 014 | Epic · [Restyle the leaderboard and the unpriced stores](014-restyle-the-leaderboard-and-the-unpriced-stores.md) | J03 | 0.575 |  |
@@ -549,3 +549,6 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 508 | [Drop the unused control examples](508-drop-the-unused-control-examples.md) | J20 | 0.05 |  |
 | 509 | [Trim old token declarations](509-trim-old-token-declarations.md) | J20 | 0.05 |  |
 | 510 | [Limit the bottle drops to five seconds](510-limit-the-bottle-drops-to-five-seconds.md) | J20 | 0.05 |  |
+| 511 | [Ship the tilted bottle once](511-ship-the-tilted-bottle-once.md) | J01 | 0.05 |  |
+| 512 | [Fit the price to the waterline](512-fit-the-price-to-the-waterline.md) | J01 | 0.05 |  |
+| 513 | [Let the water settle after one rise](513-let-the-water-settle-after-one-rise.md) | J01 | 0.05 |  |
