@@ -560,3 +560,6 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 519 | [Keep the radar flyer tied to its own source](519-keep-the-radar-flyer-tied-to-its-own-source.md) | J08 | 0.05 |  |
 | 520 | [Read the comparison check date in Toronto](520-read-the-comparison-check-date-in-toronto.md) | J11 | 0.05 |  |
 | 521 | [Check dated sources from rows through saved offers](521-check-dated-sources-from-rows-through-saved-offers.md) | J15 | 0.075 |  |
+| 522 | [Keep an early radar action focused](522-keep-an-early-radar-action-focused.md) | J08 | 0.05 |  |
+| 523 | [Name shelf alternatives in the calculator](523-name-shelf-alternatives-in-the-calculator.md) | J06 | 0.075 |  |
+| 524 | [Keep a short toast stack reachable inside a drawer](524-keep-a-short-toast-stack-reachable-inside-a-drawer.md) | J19 | 0.05 |  |
