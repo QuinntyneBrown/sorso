@@ -1,10 +1,12 @@
 // Serves dist/ the way a plain static host does: no rewrite rule, 404.html for unknown paths.
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { mkdtempSync, rmSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { writeCatalogPages } from './catalog-pages.ts';
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../dist');
 const flag = process.argv.indexOf('--port');
@@ -15,11 +17,13 @@ const swap = process.argv.indexOf('--catalog');
 const held = swap > 0 ? path.resolve(process.argv[swap + 1]) : null;
 const catalog = held && path.join(held, readdirSync(held).find((name) => /^catalog\.[0-9a-f]+\.json$/.test(name))!);
 
-// The build wrote a page for each store and offer of its own price list, which may since have changed.
-const heldRoutes = new Set<string>();
-if (catalog) {
-  const { stores, offers }: Record<'stores' | 'offers', { id: string }[]> = JSON.parse(readFileSync(catalog, 'utf8'));
-  for (const route of [...stores.map((store) => `store/${store.id}`), ...offers.map((offer) => `deal/${offer.id}`)]) heldRoutes.add(`/${route}`);
+// Serve actual index files, even for fixture ids that are absent from today's catalog.
+const pages = catalog && mkdtempSync(path.join(tmpdir(), 'sorso-pages-'));
+if (catalog && pages) {
+  process.on('exit', () => rmSync(pages, { recursive: true, force: true }));
+  process.on('SIGTERM', () => process.exit(0));
+  process.on('SIGINT', () => process.exit(0));
+  writeCatalogPages(path.join(dist, 'index.html'), catalog, pages);
 }
 
 const types: Record<string, string> = {
@@ -48,18 +52,17 @@ const server = createServer((request, response) => {
     return;
   }
   const url = new URL(request.url ?? '/', 'http://localhost');
-  const target = path.join(dist, path.normalize(decodeURIComponent(url.pathname)));
-  if (!target.startsWith(dist)) {
+  const root = pages && /^\/(store|deal)\//.test(url.pathname) ? pages : dist;
+  const target = path.join(root, path.normalize(decodeURIComponent(url.pathname)));
+  if (!target.startsWith(root)) {
     response.writeHead(400).end();
     return;
   }
-  const isHeld = heldRoutes.has(url.pathname.replace(/\/$/, ''));
-  if (!url.pathname.endsWith('/') && !isFile(target) && (isHeld || isFile(path.join(target, 'index.html')))) {
+  if (!url.pathname.endsWith('/') && !isFile(target) && isFile(path.join(target, 'index.html'))) {
     response.writeHead(301, { location: `${url.pathname}/${url.search}` }).end();
     return;
   }
   let file = url.pathname.endsWith('/') ? path.join(target, 'index.html') : target;
-  if (isHeld) file = path.join(dist, 'index.html');
   if (catalog && /^\/data\/catalog\.[0-9a-f]+\.json$/.test(url.pathname)) file = catalog;
   let status = 200;
   if (!isFile(file)) {

@@ -12,7 +12,7 @@ export class Site {
   /** The market is judged on one known day, whatever day the tests run. */
   async open(path = '/', now = '2026-12-27T12:00:00-05:00') {
     await this.page.clock.install({ time: new Date(now) });
-    await this.page.goto(path);
+    return this.page.goto(path);
   }
 
   title = (name: string) => this.page.getByRole('heading', { level: 1, name });
@@ -342,6 +342,7 @@ export class Site {
   get retryQuestion() { return this.page.getByRole('button', { name: 'Try again' }); }
   get useBasic() { return this.page.getByRole('button', { name: 'Use basic search' }); }
   get questionMarkup() { return this.chatQuestions.locator('b'); }
+  dealSource = (item: string) => this.dealCard.getByRole('link', { name: 'Source for ' + item, exact: true });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

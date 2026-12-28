@@ -25,7 +25,7 @@ Every direct path renders from a plain server, and hostile text, routes and link
 
 - [x] [170 — Verify the static build has no server bundle](170-verify-the-static-build-has-no-server-bundle.md)
 - [x] [171 — Check the built catalog, images and fonts](171-check-the-built-catalog-images-and-fonts.md)
-- [ ] [172 — Check every direct path on a plain host](172-check-every-direct-path-on-a-plain-host.md)
+- [x] [172 — Check every direct path on a plain host](172-check-every-direct-path-on-a-plain-host.md)
 - [ ] [173 — Check the fallback page on an unknown path](173-check-the-fallback-page-on-an-unknown-path.md)
 - [ ] [174 — Keep the anonymous build free of CNAME](174-keep-the-anonymous-build-free-of-cname.md)
 - [ ] [175 — Check secrets scanning covers the built files](175-check-secrets-scanning-covers-the-built-files.md)

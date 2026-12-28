@@ -45,3 +45,15 @@ test('the catalog and every local image and font resolve in the static tree', ()
     assert.ok(info?.isFile() && info.size > 0, 'Missing or empty asset ' + ref);
   }
 });
+
+// Traces to: L2-037.1
+test('every direct static address in the published catalog has its own page', () => {
+  const catalog = files.find(file => /^data\/catalog\.[0-9a-f]+\.json$/.test(file))!;
+  const { stores, offers }: Record<'stores' | 'offers', { id: string }[]> =
+    JSON.parse(readFileSync(path.join(dist, catalog), 'utf8'));
+  const routes = ['guide', 'lista', 'compare', 'chat',
+    ...stores.map(store => 'store/' + store.id), ...offers.map(offer => 'deal/' + offer.id)];
+  for (const route of routes) {
+    assert.equal(readFileSync(path.join(dist, route, 'index.html'), 'utf8'), index, route);
+  }
+});

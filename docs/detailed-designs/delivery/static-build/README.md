@@ -30,6 +30,7 @@ No accounts, forms, cookies or analytics exist, so there is nothing to sign in t
 
 ### Rules
 
+- Compare every published direct page with the built shell, using the live catalog. The fixture server uses the same page writer in a temporary directory. Each browser test opens a fresh URL and checks the HTTP status and the matching heading, store address or offer and source.
 - Resolve the shell references, manifest icons, CSS URLs, bundled image and font paths and the two computed pack illustrations under `dist/`. A missing or empty asset fails the static check with its path. Require a hashed catalog preload and local fonts.
 - After the build, `npm run test:static` checks the local browser entry and rejects server directories, Node entry files and server manifests anywhere under `dist/`. Check `npm ci` and `npm run build` in a fresh clone as well.
 - A fresh visit loads the current page first. The offline cache waits for the first keyboard, pointer or wheel action, then uses an idle callback after load. The browser checks the compressed script transfers before that first action.

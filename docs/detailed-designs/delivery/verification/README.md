@@ -33,7 +33,7 @@ Tests run against the production build, a controlled clock and the fixture catal
 
 - Run one Playwright worker for every two available CPUs, with at least one worker and at most eight. Every worker uses an isolated browser context and the same read-only fixture. The push check still runs the entire suite.
 - `Site.open` installs the test clock before the page loads, at `2026-12-27T12:00:00-05:00` unless a test gives another time.
-- The fixture catalog is built into `test-results/fixture-catalog/` before the server starts. `serve.ts` answers every `data/catalog.<hash>.json` with it, and answers the `store/<id>` and `deal/<id>` addresses of its records, which the build writes only for the live catalog.
+- The fixture catalog is built into `test-results/fixture-catalog/` before the server starts. `serve.ts` answers every `data/catalog.<hash>.json` with it, and serves actual `store/<id>` and `deal/<id>` pages written in a temporary directory with the production page writer. The static checks separately cover the live addresses in `dist/`.
 - A change to the catalog schema also changes the fixture, or the browser tests do not start.
 - The guard reports console errors and warnings, uncaught errors, requests that are not `GET` or leave the site's origin, cookies, permission requests and policy violations. A test declares an expected report with `guard.allow`. The `/nowhere` scan declares its 404.
 - A trace names criteria, as in `// Traces to: L2-008.4`. `(part)` marks a criterion the test proves only in part, so it still needs a test.
