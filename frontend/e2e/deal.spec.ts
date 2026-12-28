@@ -283,3 +283,24 @@ test('the lower shelf observation follows one best buy through five views', asyn
     await expect(site.shelfSource(0)).toHaveAttribute('href', 'https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml');
   }
 });
+
+// Traces to: L2-005.4 (part), L2-026.1 (part), L2-027.6 (part), L2-029.1 (part)
+test('regional cards retain the label in proof, copied text and the saved ticket', async ({ page }) => {
+  const site = new Site(page);
+  const name = 'Metro (Outside Mississauga)';
+  await site.markRegional('metro-iona');
+  await site.captureClipboard();
+  await site.open('/deal/' + metro);
+  await expect(site.heading).toHaveText(name, { timeout: 1500 });
+  await site.dealProof.press('Enter');
+  await expect(site.dialog).toContainText('Eska Spring Water, ' + name);
+  await page.keyboard.press('Escape');
+  await expect(site.dealProof).toBeFocused();
+  await site.copyDeal.press('Enter');
+  await expect(site.copiedNotice).toBeVisible();
+  expect((await site.copiedDeals())[0]).toContain(name);
+  await site.saveDeal.press('Enter');
+  await expect(site.saveDeal).toHaveAccessibleName(/^Saved to/);
+  await site.listaLink.click();
+  await expect(site.ticketStore).toHaveText(name);
+});

@@ -32,6 +32,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- Take the branch label from the common offer view for the card, copy text, source dialog and ticket. A regional label must survive saving or opening the offer directly.
 - Check the same deal first with clipboard access, then with access refused. Both paths preserve the complete message and clean link. Escape returns focus to Copy deal text. Only the explicit share action invokes the share sheet.
 - On every visit the card re-evaluates validity from the current Toronto date. The original link carries only the offer id, even when copied from a page with a query and fragment.
 - An expired flyer states its closing date and a stale shelf observation names its last check. A missing id must not offer Share or a guessed alternative.
