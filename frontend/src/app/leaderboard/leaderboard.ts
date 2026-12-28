@@ -6,7 +6,8 @@ import { kindOf, scoreAll } from '../domain/il-sorso';
 import { sortRanked, tiedUnder, type Sort } from '../domain/sort';
 import { FilterDock } from '../filter-dock/filter-dock';
 import { FilterSheet } from '../filter-sheet/filter-sheet';
-import { board, listOffers, place, unpricedStores, type Listed, type Placed } from '../domain/leaderboard';
+import { stillWater } from '../domain/hero';
+import { board, listOffers, offerCents, place, unpricedStores, type Listed, type Placed } from '../domain/leaderboard';
 import { waterLevels } from '../domain/one-dollar';
 import { isCurrent } from '../domain/offer-status';
 import { FilterRibbon, type StoreChoice } from '../filter-ribbon/filter-ribbon';
@@ -162,9 +163,27 @@ export class Leaderboard {
   protected readonly shortRanked = computed(() => !this.rankedOpen() && this.sort() !== 'value'
     && !this.active().length && this.rankedCount() > this.rankedLimit && this.drawn() > this.rankedLimit);
 
-  protected expandRanked(): void {
-    const first = this.host.nativeElement.querySelector<HTMLButtonElement>('ol > li[hidden] button');
-    this.rankedOpen.set(true);
+  private readonly unrankedOpen = signal(false);
+  protected readonly folded = computed(() => {
+    const ids = new Set<string>();
+    if (this.unrankedOpen() || this.active().length) return ids;
+    const best = stillWater(this.current())[0];
+    const ceiling = best ? offerCents(best.offer) : null;
+    for (const { offer } of this.everything().unranked.slice(2)) {
+      const cents = offerCents(offer);
+      if (ceiling === null || cents === null || cents > ceiling) ids.add(offer.id);
+    }
+    return ids;
+  });
+  protected readonly shortUnranked = computed(() =>
+    this.unrankedDrawn().some((row) => this.folded().has(row.offer.id)));
+
+  protected expandRows(list: 'ranked' | 'unranked'): void {
+    const ranked = list === 'ranked';
+    const first = this.host.nativeElement.querySelector<HTMLButtonElement>(
+      ranked ? 'ol > li[hidden] button' : 'ul.ledger > li[hidden] button',
+    );
+    (ranked ? this.rankedOpen : this.unrankedOpen).set(true);
     afterNextRender(() => first?.focus(), { injector: this.injector });
   }
 

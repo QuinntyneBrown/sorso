@@ -38,6 +38,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- Start the unfiltered unranked list with two offers and keep any further shelf observation at or below the best flyer in whole case cents. Show the full count only if the button can reveal more. Move focus to the first new store. Revealing one list leaves the other intact.
 - With no filters, initially show five ranked offers in price or road-distance order. A button names the full count. Activating it reveals the rest and focuses the first new store control. Filtered results and score groups remain complete. Keep all ranks and counts based on the full matching set.
 - When price filters hide every original rank one, the first remaining ranked price sets the 85% reference. Cap all rows on the same scale at 97% of the available width. Derive each share from exact counts, never a rounded percentage. Other sort orders and a reset restore the common catalog scale.
 - `Leaderboard` computes the current levels once per catalog or date. `OfferRow` renders a labelled water channel below the facts and repeats the 500 mL equivalent as text in expanded details. Unknown sizes and inactive prices have no channel. Reduced motion shows the final width immediately.
@@ -78,7 +79,6 @@ Rows are drawn two at a time after the best buy is painted. `complete` turns tru
 ### Not built
 
 - **Filter sentence (`L2-018`).** The design introduces a component `FilterSentence` that reads and writes the same `filters` and `sort` models as `FilterRibbon`. From 768px it replaces the ribbon in the page. Its `All filters` control opens `FilterSheet` as a centred dialog.
-- **Short unranked list (`L2-006`).** The unranked list starts with 2 offers. A control named with the full count reveals the rest. Every shelf price at or below the best buy stays visible.
 
 ## Requirements
 

@@ -110,7 +110,7 @@ A Content Security Policy allows same-origin scripts, connections and fonts only
 
 | Gap | L2 | Design |
 |---|---|---|
-| Filter sentence and short lists | `L2-006`, `L2-018` | [Water price leaderboard, filters and sorting](discovery/leaderboard-filters/README.md) |
+| Filter sentence | `L2-018` | [Water price leaderboard, filters and sorting](discovery/leaderboard-filters/README.md) |
 | Pairs of filters in the no-match state | `L2-044` | [Water price leaderboard, filters and sorting](discovery/leaderboard-filters/README.md) |
 | Chat answers about stores, budgets, exclusions, end dates, typed deals and the shelf price | `L2-061` | [Ask sorso](discovery/ask-sorso/README.md) |
 | Calculator as a sentence | `L2-010` | [Unit prices and Truth Calculator](pricing/units-calculator/README.md) |

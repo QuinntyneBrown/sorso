@@ -49,7 +49,7 @@
       </div>
     }
     @if (shortRanked()) {
-      <button type="button" class="button button--line offer-rows__all" (click)="expandRanked()">
+      <button type="button" class="button button--line offer-rows__all" (click)="expandRows('ranked')">
         Show all {{ shown().ranked }} ranked offers
       </button>
     }
@@ -57,11 +57,16 @@
       <h3 class="board__subheading board__spaced board__minor" [hidden]="!shown().unranked">Listed, not ranked</h3>
       <ul class="ledger" aria-label="Listed, not ranked" [hidden]="!shown().unranked">
         @for (row of unrankedDrawn(); track row.offer.id) {
-          <li app-offer-row [hidden]="!row.shown" [offer]="row.offer" [level]="levels().get(row.offer.id)" (explain)="explain(row.offer.id, $event)">
+          <li app-offer-row [hidden]="!row.shown || folded().has(row.offer.id)" [offer]="row.offer" [level]="levels().get(row.offer.id)" (explain)="explain(row.offer.id, $event)">
             <div class="ledger__rank ledger__rank--none" data-testid="rank"><span class="visually-hidden">Unranked</span></div>
           </li>
         }
       </ul>
+      @if (shortUnranked()) {
+        <button type="button" class="button button--line offer-rows__all" (click)="expandRows('unranked')">
+          Show all {{ shown().unranked }} unranked offers
+        </button>
+      }
     }
     @if (rows().lapsed.length) {
       <button class="btn btn--quiet" type="button" [attr.data-state]="showLapsed() ? 'pressed' : null" (click)="showLapsed.set(!showLapsed())">

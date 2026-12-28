@@ -13,7 +13,7 @@ export const isShelfPrice = (offer: Offer) => offer.verification === 'chain_shel
 const known = new WeakMap<Offer, bigint | null>();
 
 /** Worked out once per offer: sorting and ranking ask for it over and over. */
-const offerCents = (offer: Offer) => {
+export const offerCents = (offer: Offer) => {
   let cents = known.get(offer);
   if (cents === undefined) {
     const perLitre = pricePerLitre(offer);

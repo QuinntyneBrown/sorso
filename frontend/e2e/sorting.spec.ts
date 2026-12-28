@@ -23,6 +23,7 @@ test('drive order starts at Food Basics and keeps unranked prices after filtered
   const site = new Site(page);
   await site.open();
   await site.showAllRanked.click();
+  await site.showAllUnranked.click();
   await expect(site.visibleOffers).toHaveCount(16);
   const before = await site.visibleIds();
   await site.sortBy.selectOption('drive');
