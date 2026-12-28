@@ -366,3 +366,23 @@ test('the waterline actions keep directions, the board and the winning offer in 
     expect(await site.overflow()).toBeLessThanOrEqual(0);
   }
 });
+
+// Traces to: L2-002.5, L2-002.6, L2-003.1 (part)
+test('the lower shelf hint leads to the complete evidence and winner facts', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.heroWords).toContainText('No Frills may be lower, at $2.98.', { timeout: 1400 });
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await site.seeWhy.press('Enter');
+    await expect(site.heroEvidence).toBeFocused();
+    await expect(site.heroEvidence).toContainText('Shelf price, confirm in store.');
+    await expect(site.heroEvidence).toContainText('5.5% below the usual');
+    await expect(site.heroEvidence).toContainText('$3.29 for 24 × 500 mL');
+    const notes = (await site.shelfTip.boundingBox())!;
+    const facts = (await site.heroFacts.boundingBox())!;
+    if (width === 360) expect(facts.y).toBeGreaterThanOrEqual(notes.y + notes.height);
+    else expect(facts.x).toBeGreaterThanOrEqual(notes.x + notes.width);
+    expect(await site.overflow()).toBeLessThanOrEqual(0);
+  }
+});

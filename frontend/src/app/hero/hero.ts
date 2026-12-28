@@ -9,7 +9,7 @@ import { BRAND_CHOICES } from '../domain/filters';
 import { scoreAll } from '../domain/il-sorso';
 import { ScoreDialog } from '../score-dialog/score-dialog';
 import { lastBest, selectHero } from '../domain/hero';
-import { listOffers, type Listed } from '../domain/leaderboard';
+import { listOffers, offerCents, type Listed } from '../domain/leaderboard';
 import { LABELS, longDate, shortDate, storeName, WATER_NAMES } from '../offer-row/offer-view';
 import { torontoDate } from '../domain/offer-status';
 import { CompareButton } from '../compare-button/compare-button';
@@ -74,6 +74,12 @@ export class Hero {
     const name = storeName(store).name;
     const verified = torontoDate(Date.parse(offer.verifiedAt));
     const unit = this.units.unit();
+    const first = shelfPrices[0];
+    const lower = first && offerCents(first.offer)! < offerCents(offer)! ? {
+      store: first.store.chain,
+      price: dollars(first.offer.price),
+      pack: first.offer.advertisedUnit === offer.advertisedUnit ? '' : ' for ' + first.offer.advertisedUnit,
+    } : null;
     const usual = saving && convert(saving.median);
     const quantity = offer.pack === 'small_bottles' && /^([1-9]\d*) × 500 mL$/.exec(offer.advertisedUnit);
     const count500 = quantity ? Number(quantity[1]) : 0;
@@ -95,6 +101,7 @@ export class Hero {
         percent: saving.percent, count,
         median: `${usual.perCase} for 24 × 500 mL (${usual[IN_UNIT[equivalent]]}${UNIT_NAMES[equivalent].slash})`,
       },
+      lower,
       shelves: shelfPrices.map(({ offer, store }) => ({
         id: offer.id, storeId: store.id, store: storeName(store).name,
         phone: store.phone, digits: typeof store.phone === 'string' ? store.phone.replace(/\D/g, '') : '',

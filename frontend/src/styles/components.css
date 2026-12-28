@@ -51,14 +51,9 @@ html { scroll-padding: var(--size-80) 0; }
 .hero__grid { gap: var(--space-4); display: grid; }
 .slab { background: var(--color-pool); color: var(--color-on-pool); padding: var(--space-6) var(--space-4) var(--space-6) var(--space-6); isolation: isolate; border-bottom: var(--border-10) solid var(--color-skin); border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-tail-hero); position: relative; overflow: hidden; }
 .slab__title { font-size: clamp(var(--font-size-22), 3vw, var(--font-size-36)); font-style: italic; font-weight: 500 !important; }
-.slab__true { font-size: var(--font-size-20); font-weight: 800; }
-.app .slab__saving { margin-top: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--color-on-pool); color: var(--color-marble); border-radius: var(--radius-sm); max-width: 34ch; font-size: var(--font-size-14); line-height: 1.35; }
-.slab__saving strong { font-size: var(--font-size-24); font-weight: 800; line-height: 1.15; display: block; }
-[data-theme="dark"][data-theme] .app .slab__saving { background: var(--color-on-pool); }
 @media (width <= 767px) {
   .slab { padding-block: var(--space-4) var(--space-6); }
 }
-.app .slab__badges { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
 .slab .badge { background: var(--color-marble); color: var(--color-ink-fixed); border-color: transparent; }
 .ticketfacts { background: var(--color-surface); border-radius: var(--radius-md); border: var(--border-1) solid var(--color-line); padding: var(--space-6); gap: var(--space-4); flex-direction: column; display: flex; }
 .facts { gap: var(--space-4) var(--space-3); grid-template-columns: 1fr 1fr; margin: 0; display: grid; }

@@ -47,4 +47,48 @@ app-root > main {
 .app .button--line { background: transparent; color: var(--color-fg-default); box-shadow: inset 0 0 0 1.5px var(--color-border-strong); }
 .hero__cta .button--line { color: var(--color-foam); box-shadow: inset 0 0 0 1.5px var(--color-foam-soft); }
 .hero__cta .button:focus-visible { outline-color: var(--color-foam); }
-.app .depth__links .btn { min-height: 48px; }
+/* Supporting evidence stays on the same water as the winning price. */
+.app .depth {
+  scroll-margin-top: var(--space-4);
+  background: var(--color-water);
+  color: var(--color-foam);
+  padding-block: var(--space-10);
+  outline-offset: -3px;
+}
+.app .depth:focus-visible, .app .depth :focus-visible, .app .hero__note a:focus-visible {
+  outline-color: var(--color-foam);
+}
+.depth__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(var(--space-12), 9vw, 160px);
+  align-items: start;
+}
+.depth__facts:only-child { grid-column: 1 / -1; }
+.depth__call { font: 500 clamp(24px, 2.7vw, 40px)/1.25 var(--font-family-display); letter-spacing: -0.01em; }
+.depth__source { font-size: var(--text-size-fine-print); padding-block: var(--space-4); }
+.app .depth__source :is(a, .btn--link) { color: inherit; display: inline-flex; align-items: center; min-height: var(--space-6); }
+.depth .facts { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.depth .facts__row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: baseline; }
+.depth .facts .facts__name { color: var(--color-foam-muted); font-size: var(--font-size-md); }
+.depth .facts .facts__value { text-align: right; font-weight: 600; }
+.app .depth .action { color: var(--color-foam); }
+.app .depth__links { gap: var(--space-3) 14px; align-items: center; }
+.app .depth__links .btn {
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  color: var(--color-foam);
+  background: transparent;
+  border-color: var(--color-foam);
+}
+.app .depth__links :is(.save--saved, .btn[aria-pressed='true']) {
+  color: var(--color-water-deep-fixed);
+  background: var(--color-foam);
+}
+@media (max-width: 900px) {
+  .depth__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-9); }
+}
+@media (max-width: 480px) {
+  .depth .facts__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .depth .facts .facts__value { text-align: left; }
+}
