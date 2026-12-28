@@ -350,3 +350,24 @@ test('chat keeps sparkling and pack filters through comparison, closest and a ne
   await expect(site.chatOffers).toContainText('12 × 355 mL cans');
   await expect(site.compareInChat).toHaveCount(0);
 });
+
+// Traces to: L2-061.10
+test('chat withdraws a recommendation as its flyer expires and explains missing and stale results', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat', '2026-12-30T23:59:30-05:00');
+  await site.ask('Cheapest Eska?');
+  await expect(site.chatOffers).toContainText('Eska Spring Water');
+  await expect(site.chatOffers).toContainText('Ends tonight');
+  await page.clock.fastForward(31_000);
+  await expect(site.answer).toContainText('This offer has expired.', { timeout: 1700 });
+  await expect(site.chatPrices).toHaveCount(0);
+  await site.checkInChat.press('Enter');
+  await expect(site.answer.nth(1)).toContainText('couldn’t find a current flyer price for Eska');
+  await expect(site.chatPrices).toHaveCount(0);
+  await page.clock.fastForward(5 * 86_400_000);
+  await expect(site.answer.nth(1)).toContainText('These prices need checking.');
+  await site.ask('Any sparkling water?');
+  await expect(site.answer.nth(2)).toContainText('I can’t recommend a current price');
+  await expect(site.chatPrices).toHaveCount(0);
+  await expect(site.chatPriceSource).toHaveCount(0);
+});
