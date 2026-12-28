@@ -95,8 +95,8 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 054 | Epic · [Acceptance tests for direct paths, security and privacy](054-acceptance-tests-for-direct-paths-security-and.md) | J22 | 0.575 |  |
 | 055 | Epic · [Test the browser assistant tools](055-test-the-browser-assistant-tools.md) | J18 | 0.5 |  |
 | 056 | Epic · [Cover the state matrix in both themes](056-cover-the-state-matrix-in-both-themes.md) | J20 | 2.375 |  |
-| 057 | [Measure load and interaction performance](057-measure-load-and-interaction-performance.md) | J22 | 3 | Yes |
-| 058 | [Fail the build on an untested acceptance criterion](058-fail-the-build-on-an-untested-acceptance.md) | J22 | 1.5 |  |
+| 057 | Epic · [Measure load and interaction performance](057-measure-load-and-interaction-performance.md) | J22 | 0.825 | Yes |
+| 058 | Epic · [Fail the build on an untested acceptance criterion](058-fail-the-build-on-an-untested-acceptance.md) | J22 | 0.5 |  |
 | 059 | [Choose a host and publish the site](059-choose-a-host-and-publish-the-site.md) | J22 | 2 | Yes |
 | 060 | [Give the site a domain](060-give-the-site-a-domain.md) | J22 | 1 | Yes |
 | 061 | [Add Giant Tiger and Shoppers Drug Mart stores](061-add-giant-tiger-and-shoppers-drug-mart.md) | J21 | 1 | Yes |
@@ -471,3 +471,25 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 430 | [Scan a no-result answer in both themes](430-scan-a-no-result-answer-in-both-themes.md) | J20 | 0.05 |  |
 | 431 | [Scan a failed answer in both themes](431-scan-a-failed-answer-in-both-themes.md) | J20 | 0.05 |  |
 | 432 | [Scan a model download in both themes](432-scan-a-model-download-in-both-themes.md) | J20 | 0.05 |  |
+| 433 | [Record the performance measurement tool](433-record-the-performance-measurement-tool.md) | J22 | 0.05 | Yes |
+| 434 | [Collect five fresh production navigations](434-collect-five-fresh-production-navigations.md) | J22 | 0.075 |  |
+| 435 | [Time the first visible best buy](435-time-the-first-visible-best-buy.md) | J22 | 0.05 |  |
+| 436 | [Check the largest contentful paint](436-check-the-largest-contentful-paint.md) | J22 | 0.05 |  |
+| 437 | [Check cumulative layout shift](437-check-cumulative-layout-shift.md) | J22 | 0.05 |  |
+| 438 | [Check total blocking time](438-check-total-blocking-time.md) | J22 | 0.05 |  |
+| 439 | [Keep text visible while fonts load](439-keep-text-visible-while-fonts-load.md) | J22 | 0.05 |  |
+| 440 | [Build an isolated 200-offer performance fixture](440-build-an-isolated-200-offer-performance-fixture.md) | J22 | 0.075 |  |
+| 441 | [Measure a unit switch on 200 offers](441-measure-a-unit-switch-on-200-offers.md) | J22 | 0.05 |  |
+| 442 | [Measure a filter change on 200 offers](442-measure-a-filter-change-on-200-offers.md) | J22 | 0.075 |  |
+| 443 | [Measure a sort on 200 offers](443-measure-a-sort-on-200-offers.md) | J22 | 0.05 |  |
+| 444 | [Measure opening a drawer on 200 offers](444-measure-opening-a-drawer-on-200-offers.md) | J22 | 0.05 |  |
+| 445 | [Check a minute of countdown updates](445-check-a-minute-of-countdown-updates.md) | J22 | 0.075 |  |
+| 446 | [Record a ten-minute memory profile](446-record-a-ten-minute-memory-profile.md) | J22 | 0.075 |  |
+| 447 | [Check one folder and external files per component](447-check-one-folder-and-external-files-per-component.md) | J22 | 0.05 |  |
+| 448 | [Check standalone components and signal state](448-check-standalone-components-and-signal-state.md) | J22 | 0.05 |  |
+| 449 | [Enumerate the acceptance criteria](449-enumerate-the-acceptance-criteria.md) | J22 | 0.075 |  |
+| 450 | [Read criterion traces from executable tests](450-read-criterion-traces-from-executable-tests.md) | J22 | 0.075 |  |
+| 451 | [Validate manual verification records](451-validate-manual-verification-records.md) | J22 | 0.05 |  |
+| 452 | [Report uncovered acceptance criteria](452-report-uncovered-acceptance-criteria.md) | J22 | 0.075 |  |
+| 453 | [Fail npm test on an untested criterion](453-fail-npm-test-on-an-untested-criterion.md) | J22 | 0.05 |  |
+| 454 | [Run the entire suite in a clean clone](454-run-the-entire-suite-in-a-clean-clone.md) | J22 | 0.075 |  |
