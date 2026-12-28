@@ -23,3 +23,26 @@ test('sharing the best buy qualifies each shelf observation and preserves the so
   await site.shareDeal.press('Enter');
   expect((await site.sharedDeals())[0].text).not.toContain('No Frills');
 });
+
+// Traces to: L2-027.6, L2-035.5 (part)
+test('the card displays the lower and matching shelves with proof, never as firm store prices', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await site.captureShares();
+  await site.open(`/deal/${food}`);
+  await expect(site.shelfAlternatives).toHaveCount(2, { timeout: 1650 });
+  await expect(site.shelfAlternatives.first()).toContainText("Vito's No Frills may be lower. Listed $2.98");
+  await expect(site.shelfAlternatives.last()).toContainText('Real Canadian Superstore may match it. Listed $3.29');
+  for (const index of [0, 1]) {
+    await expect(site.shelfAlternatives.nth(index)).toContainText('This store may charge a different price.');
+    await expect(site.shelfAlternatives.nth(index)).toContainText('Checked on Dec 24, 2026');
+    await expect(site.shelfSource(index)).toHaveAttribute('href', 'https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml');
+  }
+  expect(await site.overflow()).toBeLessThanOrEqual(0);
+  await page.goto(`/deal/${shelf}`);
+  await expect(site.dealCard).toContainText('Shelf price, confirm in store');
+  await expect(site.dealCard).toContainText('This store may charge a different price.');
+  await expect(site.shelfAlternatives).toHaveCount(0);
+  await site.shareDeal.press('Enter');
+  expect((await site.sharedDeals())[0].text).toContain('confirm in store');
+});

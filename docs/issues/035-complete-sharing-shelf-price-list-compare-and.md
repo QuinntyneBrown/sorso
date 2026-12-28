@@ -20,7 +20,7 @@ A shared best buy names any lower shelf price, and the card can save, compare an
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [128 — Add the shelf alternative to shared text](128-add-the-shelf-alternative-to-shared-text.md)
-- [ ] [129 — Name the shelf alternative on the card](129-name-the-shelf-alternative-on-the-card.md)
+- [x] [129 — Name the shelf alternative on the card](129-name-the-shelf-alternative-on-the-card.md)
 - [ ] [130 — Save the offer from its deal card](130-save-the-offer-from-its-deal-card.md)
 - [ ] [131 — Compare the offer from its deal card](131-compare-the-offer-from-its-deal-card.md)
 - [ ] [132 — Offer a direct copy action on a card](132-offer-a-direct-copy-action-on-a-card.md)

@@ -32,6 +32,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- Use the same `shelfAlternatives` result for the card and its shared text. Never label a matching price as lower. A shelf card itself carries its caveat and confirmation advice.
 - The share text carries the primary source and all lower and equal shelf observations for a current best buy. Include each store, its advertised pack and amount, any condition, the check date and source. Require confirmation in store and never include the shopper’s saved list or query string.
 - The blank ticket explains how to save an offer and links directly to the leaderboard. One save has one polite announcement. Repeated activation keeps the original saved entry.
 - Missing ids count toward the 30-offer limit. Refusing a new id leaves the saved order, timestamps and unsaved button state intact.

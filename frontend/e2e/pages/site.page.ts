@@ -284,6 +284,7 @@ export class Site {
     }, outcome);
   }
   sharedDeals = () => this.page.evaluate(() => (window as Window & { shares?: ShareData[] }).shares ?? []);
+  get dealCard() { return this.page.getByRole('article'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
