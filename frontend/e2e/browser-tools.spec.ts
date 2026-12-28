@@ -137,3 +137,40 @@ test('assistant rejects malformed inputs and unavailable offers without a prompt
   expect(prompts).toEqual([]);
   expect(await tools.choices()).toEqual(before);
 });
+
+// Traces to: L2-060.5
+test('assistant tools follow loading, failure and retry in one document', async ({ page, guard }) => {
+  const site = new Site(page);
+  const tools = new BrowserTools(page);
+  await tools.install();
+  const path = '**/data/catalog.*.json';
+  guard.allow(/^console error: Failed to load resource: .*status of 503 .*\/data\/catalog\.[\w-]+\.json\)$/);
+  guard.allow(/^console warning: sorso: the price catalog did not load \(HTTP 503\) /);
+  const gate = Promise.withResolvers<void>();
+  await page.route(path, async route => {
+    await gate.promise;
+    await route.fulfill({ status: 503 });
+  });
+  const loading = site.open('/guide');
+  const checkState = async (status: string) => {
+    expect(await tools.search({})).toEqual({ status });
+    expect(await tools.compare([food, metro])).toEqual({ status });
+    expect(await tools.save(food)).toEqual({ status });
+    expect(await tools.saved()).toBeNull();
+  };
+  try {
+    await expect(site.heading).toHaveText('In the water aisle');
+    await checkState('loading');
+  } finally {
+    gate.resolve();
+    await loading;
+  }
+  await expect(site.guideRetry).toBeVisible();
+  await checkState('error');
+  await page.unroute(path);
+  await site.guideRetry.press('Enter');
+  await expect(site.guidePacks).toHaveCount(3);
+  expect((await tools.search({})).offers?.[0]?.offerId).toBe(food);
+  expect((await tools.compare([food, metro])).cheapestIds).toEqual([food]);
+  expect(await tools.saved()).toBeNull();
+});

@@ -160,6 +160,7 @@ test('the two sixth places keep their own actions when expanded on a phone', asy
   await page.keyboard.press('Escape');
   await expect(site.rowExplain(first)).toBeFocused();
   await site.rankedStore(5).press('Enter');
+  await expect(site.dialog).toHaveAccessibleName(/No Frills/);
   await expect(site.dialog).toContainText('No Frills');
   await page.keyboard.press('Escape');
   await expect(site.rankedStore(5)).toBeFocused();

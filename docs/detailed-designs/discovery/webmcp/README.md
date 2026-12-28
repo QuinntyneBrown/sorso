@@ -54,6 +54,8 @@ Arguments are untrusted. Each field is checked for type and closed value before 
 
 ### Test strategy
 
+Hold the catalog request so that all three tools can run during loading and again after an HTTP failure. Reuse the same registry when Retry succeeds.
+
 Malformed arguments and unavailable identifiers must have different failure statuses. Neither path may ask for approval, change the shopping list or modify any choice.
 
 Compare pairs and triples in different request orders. Verify all lowest ids and check storage before and after these read-only operations.
