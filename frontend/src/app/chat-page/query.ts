@@ -5,7 +5,7 @@ import { TOPICS } from '../guide-page/guide.content';
 import { unheldNames, type Unheld } from './unheld';
 
 export interface Query {
-  intent: 'price' | 'closest' | 'compare' | 'guide' | 'store' | 'scope';
+  intent: 'price' | 'closest' | 'compare' | 'guide' | 'end' | 'store' | 'scope';
   brand?: Brand;
   pack?: Pack;
   label?: LabelChoice;
@@ -189,6 +189,11 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   else if (guide && !buying && supported) query.intent = 'guide';
   else if (buying && (supported || followUp)) query.intent = 'price';
 
+  const deadline = /\b(ends?|ending|valid until|good until|still on|expires?|expiry|last day)\b/.test(words);
+  if (deadline && (buying || supported || previous) && !/\b(bottle|water) expires?\b/.test(words)) {
+    query.intent = 'end';
+    delete query.bottles;
+  }
   if (words === 'try any brand' || words === 'check again') query.intent = 'price';
   if ((missing.product || missing.store) && (query.intent === 'scope' || query.intent === 'guide')) query.intent = 'price';
   if (query.intent === 'scope') return query;

@@ -27,6 +27,15 @@
                   {{ turn.amount }} come to about <strong>{{ turn.cards[0].estimate }}</strong> at that price.
                 }
               </p>
+              @if (turn.endProof; as proof) {
+                <p class="chat__proof">
+                  @if (proof.sourceUrl; as url) {
+                    <a [href]="url" target="_blank" rel="noopener noreferrer">{{ proof.verifiedOn }} ↗</a>
+                  } @else {
+                    {{ proof.verifiedOn }}. No source link
+                  }
+                </p>
+              }
               @if (turn.shop; as shop) {
                 <p class="chat__proof">
                   Checked {{ shop.checked }}.

@@ -65,3 +65,22 @@ test('chat gives road distance and a drive estimate for the previous branch', as
   await expect(site.chatStoreDetails).toHaveAttribute('href', '/store/nofrills-vitos');
   expect(await site.overflow()).toBeLessThanOrEqual(0);
 });
+
+// Traces to: L2-061.8 (part), L2-029.1 (part)
+test('chat dates only a matched flyer and explains a shelf without a window', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  await site.ask('When does the Eska flyer end?');
+  await expect(site.answer).toContainText('Eska Spring Water at Metro ends Dec 30, 2026', { timeout: 1800 });
+  await expect(site.chatPriceSource).toHaveAttribute('href', /73529641/);
+  await expect(site.chatPriceSource).toContainText('Checked on Dec 27, 2026');
+  await site.ask('When does the Aquafina price expire?');
+  await expect(site.answer.nth(1)).toContainText('no published end date');
+  await expect(site.answer.nth(1)).toContainText('This store may charge a different price.');
+  await expect(site.answer.nth(1)).not.toContainText('Dec 30');
+  await expect(site.chatPriceSource).toHaveAttribute('href', /grocerypulse.ca/);
+  await expect(site.chatPriceSource).toContainText('Checked on Dec 24, 2026');
+  await site.ask('When does the Selection flyer at Metro end?');
+  await expect(site.answer.nth(2)).toContainText('ends Jan 6, 2027');
+  await expect(site.answer.nth(2)).not.toContainText('Aquafina');
+});

@@ -30,11 +30,12 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- For an end-date question use the selected current flyer and its source. If only an unranked match exists, use its own window or explicitly say that the shelf observation has no end date. Keep check dates separate from end dates and retain the caveat.
 - For a distance question, give kilometres by road from L5A 4E6. Label the recorded low and high driving minutes an estimate. Keep the referenced branch and its check date even when the shopper asks without repeating its name.
 - Use the literal branch address or phone from the requested store. A phone follow-up uses that same branch. A new named chain replaces it. Show the existing check date, listing and details action for either fact.
 - Quote the stored schedule and holiday note as checked, even for “open now”. Give the branch, store check date, first available listing link and details action. A missing schedule reads “Hours not published”. A store answer does not claim live opening status.
 - Resolve a store fact from the shopper’s wording and a catalog branch. A local model can classify a store question but cannot choose a branch, supply a fact or trigger a write. A follow-up can refer to the last named store. A new, unknown name must never fall back to that store.
-- `intent` is `price`, `closest`, `compare`, `store`, `guide` or `scope`. Only words of the shopper add a constraint, and a follow-up keeps the earlier ones.
+- `intent` is `price`, `closest`, `compare`, `end`, `store`, `guide` or `scope`. Only words of the shopper add a constraint, and a follow-up keeps the earlier ones.
 - "Spring" and "purified" set `water` as well as the still kind, so one never answers for the other.
 - A brand, store or kind of water the catalog does not hold is kept in `unheld`. The reply says there is no price for it, `WaterReader` reads nothing, and earlier brand or store choices are dropped. It lasts over follow-ups until the shopper names something held or asks about water afresh.
 - `unheldNames` blanks every name the catalog holds, then matches a short list of kinds, brands and grocers, then reads the words after "at" or "from" and beside "water", "price", "deals" and "of". A list of ordinary words and adjective endings keeps them from being read as names. A name in another position is missed.
@@ -71,7 +72,7 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 - **Budgets and whole packs (`L2-061`).** The design adds `budgetCents` to `Query`. The total covers whole packs at the advertised price. Today an amount is scaled by the litre.
 - **Exclusions (`L2-061`).** The design adds `exclude`, a set of brands, packs and kinds. Today a question that rules out cans is read as a request for cans.
-- **End dates and typed deals (`L2-061`).** A question about when a price ends returns the window. A typed price and pack go to `calculate`, and the reply compares them with the best buy.
+- **Typed deals (`L2-061`).** A typed price and pack go to `calculate`, and the reply compares them with the best buy.
 - **Lower shelf price (`L2-061`, `L2-035`).** An answer that presents the best buy also names `cheaperShelf` from `selectHero`.
 
 ## Requirements

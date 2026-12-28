@@ -1,7 +1,8 @@
 import type { Catalog, Store } from '../domain/catalog';
 import { BOTTLE_ML, CASE_ML, costOf, formatCad, pricePerLitre } from '../domain/conversion';
 import { BRAND_CHOICES } from '../domain/filters';
-import { board, listOffers, type Ranked } from '../domain/leaderboard';
+import { kindOf } from '../domain/il-sorso';
+import { board, listOffers, type Listed, type Ranked } from '../domain/leaderboard';
 import { isCatalogStale } from '../domain/offer-status';
 import { TOPICS } from '../guide-page/guide.content';
 import { kilometres, longDate, offerView } from '../offer-row/offer-view';
@@ -50,10 +51,20 @@ function storeAnswer(store: Store, fact: Query['storeFact']): string {
   return store.name;
 }
 
+function matches(query: Query, { offer, store }: Listed): boolean {
+  return (!query.storeId || query.storeId === store.id)
+    && (!query.brand || query.brand === offer.brand)
+    && (!query.kind || query.kind === kindOf(offer))
+    && (!query.water || query.water === offer.water)
+    && (!query.pack || query.pack === offer.pack)
+    && (!query.label || query.label === offer.label)
+    && (query.maxKm === undefined || store.drivingKm <= query.maxKm);
+}
+
 export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Unit) {
   if (!turns.length) return [];
   const catalogStale = isCatalogStale(catalog.metadata.verifiedDate, catalog.offers, time);
-  const { ranked } = board(listOffers(catalog.offers, catalog.stores, time));
+  const { ranked, unranked } = board(listOffers(catalog.offers, catalog.stores, time));
   const byId = new Map(ranked.map(entry => [entry.offer.id, entry]));
   return turns.map(({ question, query, result }) => {
     const ml = query.bottles ? query.bottles * BOTTLE_ML : CASE_ML;
@@ -72,16 +83,22 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
     const found = query.topic === AT_HOME_ANSWER.id ? AT_HOME_ANSWER : TOPICS.find(item => item.id === query.topic);
     const topic = query.intent !== 'guide' || !found ? undefined
       : { id: found.id, intro: found.intro, link: 'link' in found ? found.link : `${found.heading} in the buyer’s guide` };
-    const missing = shopping && !stale && !expired && !cards.length;
+    const ending = query.intent === 'end' && shopping && !expired && !stale
+      ? entries[0] ?? unranked.find(entry => matches(query, entry)) : undefined;
+    const proof = ending && offerView(ending, unit);
+    const deadline = ending && proof && (ending.offer.window
+      ? `${proof.product} at ${proof.store} ends ${longDate(ending.offer.window.to)}.`
+      : `${proof.product} at ${proof.store} is a chain shelf price with no published end date. ${proof.caveat ?? ''}`);
+    const missing = !ending && shopping && !stale && !expired && !cards.length;
     const compare = result.total > 1 && cards.length === 1 && query.intent === 'price';
     const lead = shop ? shop.text
       : lacked ? notHeld(lacked)
       : stale ? 'These prices need checking. I can’t recommend a current price.'
       : expired ? 'This offer has expired. Check again for a current price.'
-      : topic?.intro ?? introduction(query, result, cards);
+      : deadline ?? topic?.intro ?? introduction(query, result, cards);
     const next = stale ? null : expired ? 'Check again' : compare ? 'Compare the top two'
       : missing && query.brand ? 'Try any brand' : null;
-    return { question, lead, shop, cards, asked: !!query.bottles, amount: `${query.bottles ?? 24} × 500 mL`, topic, next, missing: missing || !!lacked, stale };
+    return { question, lead, shop, endProof: cards.length ? undefined : proof, cards, asked: !!query.bottles, amount: `${query.bottles ?? 24} × 500 mL`, topic, next, missing: missing || !!lacked, stale };
   });
 }
 

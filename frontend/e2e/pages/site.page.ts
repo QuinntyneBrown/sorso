@@ -325,6 +325,7 @@ export class Site {
   get guideRetry() { return this.page.locator('app-guide-page').getByRole('button', { name: 'Retry' }); }
   get chatStoreSource() { return this.answer.last().getByRole('link', { name: 'Store listing' }); }
   get chatStoreDetails() { return this.answer.last().getByRole('link', { name: 'Store details' }); }
+  get chatPriceSource() { return this.answer.last().getByRole('link', { name: /Checked on/ }).first(); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
