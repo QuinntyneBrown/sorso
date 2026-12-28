@@ -1,6 +1,6 @@
 # 031 — Give each kind of comparison its own verdict and show advertised prices
 
-**Status:** Open · **Type:** Epic · **Journey:** J11 · **Effort:** 0.475 days
+**Status:** Completed · **Type:** Epic · **Journey:** J11 · **Effort:** 0.475 days
 
 ## Goal
 
@@ -24,7 +24,7 @@ The page names a winner only when the offers are alike and confirmed, and every 
 - [x] [117 — Recommend a call for a cheaper shelf price](117-recommend-a-call-for-a-cheaper-shelf-price.md)
 - [x] [118 — Explain a missing size on Compare](118-explain-a-missing-size-on-compare.md)
 - [x] [119 — Exclude lapsed and future columns from the verdict](119-exclude-lapsed-and-future-columns-from-the-verdict.md)
-- [ ] [120 — Check case differences and joint low prices](120-check-case-differences-and-joint-low-prices.md)
+- [x] [120 — Check case differences and joint low prices](120-check-case-differences-and-joint-low-prices.md)
 
 ## Notes
 

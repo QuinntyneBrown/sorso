@@ -269,3 +269,27 @@ for (const [state, date, first, other, label] of [
     await expect(site.verdict).not.toContainText(/Take the|Call .* first/);
   });
 }
+
+// Traces to: L2-025.2, L2-025.3 (part)
+test('the cheaper still case and difference refer to the same 12 litres', async ({ page }) => {
+  const site = new Site(page);
+  await site.openComparison([metro, food]);
+  await expect(site.verdict).toContainText('Take the Food Basics & Pharmacy Selection.');
+  await expect(site.verdict).toContainText('$3.29 for 24 × 500 mL, $2.70 under Metro.');
+  await expect(site.comparedFact('case', food)).toContainText('Lowest');
+  await expect(site.comparedFact('case', metro)).toContainText('+$2.70');
+  await site.unit('500 mL').press('Space');
+  await expect(site.verdict).toContainText('$2.70 under Metro.');
+});
+
+// Traces to: L2-025.3
+test('both cases in a tie have the same price and a written low marker', async ({ page }) => {
+  const site = new Site(page);
+  const ids = ['nofrills-pc-sparkling-12x355-575', 'rcss-pc-sparkling-12x355-575'];
+  await site.openComparison(ids);
+  await expect(site.verdict).toContainText('the same as');
+  for (const id of ids) {
+    await expect(site.comparedFact('case', id)).toContainText('$16.20');
+    await expect(site.comparedFact('case', id)).toContainText('Lowest', { timeout: 1500 });
+  }
+});

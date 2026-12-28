@@ -42,7 +42,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 - Clearing the comparison offers the same single use of Undo as removing one column. Focus goes to the leaderboard link on clearing, then to the first restored column on Undo.
 - After removal the next available control takes focus. A single Undo toast holds the previous ordered ids in memory until dismissed or the selection changes. Restoring the ids focuses the restored column if the comparison is still open.
 - `COMPARE_LIMIT` is 3. `add` returns `added`, `present` or `full`, and a refusal keeps the stored order and announces “You can compare three offers. Remove one first.” until dismissed or a place opens.
-- `buildComparison` marks every offer at the lowest whole-cent cost. A mark on a lapsed or unconfirmed price has that word beside it.
+- `buildComparison` marks every offer at the lowest whole-cent cost with “Lowest”, including all ties. The difference uses 12 L regardless of the selected display unit. A mark on a lapsed or unconfirmed price has that word beside it.
 - `call` considers only current flyer prices with a volume. Equal costs go to the nearer store.
 - `Not like for like` appears when the two offers differ in water or pack.
 - Each value has its own row, so the values of three offers align by attribute at 360px.
