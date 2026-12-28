@@ -124,6 +124,9 @@ export class Site {
   get rowDetails() { return this.visibleOffers.getByTestId('detail'); }
   moreForRank = (index: number) => this.rankedRows.nth(index).getByRole('button', { name: /^More/ });
   get rejectedNotice() { return this.page.getByText(/offers? could not be shown/); }
+  get leadingPrice() { return this.rankedRows.first().getByTestId('price'); }
+  leadingUnit = (name: string) => this.leadingPrice.getByText(name, { exact: true });
+  get dossierWinner() { return this.dialog.getByRole('listitem').filter({ hasText: 'Selection Spring Water' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

@@ -59,7 +59,7 @@
 <div class="ledger__price" data-testid="price">
   <div class="ledger__amount" data-testid="amount">{{ offer().amount }}</div>
   @if (offer().sized) {
-    <span class="visually-hidden">{{ offer().per }}</span>
+    <span class="offer-row__per offer-row__unit">{{ offer().per }}</span>
   } @else {
     <div class="ledger__sold">as sold</div>
   }

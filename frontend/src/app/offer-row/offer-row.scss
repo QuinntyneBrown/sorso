@@ -7,6 +7,13 @@
   .offer-row__pack { font-size: var(--font-size-md); }
 }
 
+.offer-row__unit {
+  font-size: var(--font-size-sm);
+  color: var(--color-fg-muted);
+}
+
+:host(.ledger__row--lead) .offer-row__unit { color: inherit; }
+
 .ledger__store {
   justify-self: start;
   color: inherit;

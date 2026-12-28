@@ -73,6 +73,8 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
   const label = LABELS[offer.label];
   const drive = `Drive (estimate) ${store.driveMin.min}–${store.driveMin.max} min, ${kilometres(store.drivingKm)}`;
   const pack = `${money(offer.price)} for ${offer.advertisedUnit}`;
+  const amount = units?.[IN_UNIT[unit]] ?? money(offer.price);
+  const per = UNIT_NAMES[unit].per;
   const perCase = units && `${units.perCase} for 24 × 500 mL`;
   const advertised = `${isShelfPrice(offer) ? 'Listed' : 'Advertised'} ${pack}`;
   // A flyer offer can stay current past seven days; its age is then said outright (L2-033).
@@ -98,10 +100,10 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
     sourceUrl: offer.sourceUrl,
     sourceLabel: `Source for ${offer.productName} at ${name}`,
     advertised,
-    serving: perCase === pack ? null : perCase,
-    detailFacts: [advertised, units && `${units.perLitre} per L`, drive].filter(Boolean).join(' · '),
-    amount: units?.[IN_UNIT[unit]] ?? money(offer.price),
-    per: UNIT_NAMES[unit].per,
+    serving: unit === 'case' || perCase === pack ? null : perCase,
+    detailFacts: [advertised, units && `${amount} ${per}`, drive].filter(Boolean).join(' · '),
+    amount,
+    per,
     sized: !!units,
     condition: offer.memberCondition ?? null,
     packRange: volume && volume.min !== volume.max ? `Pack holds ${litres(volume.min)} to ${litres(volume.max)}; priced by the smaller` : null,

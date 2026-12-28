@@ -37,3 +37,24 @@ test('expanded rows give each store’s own drive estimate and omit a store miss
   await expect(site.count).toHaveText('13 offers: 6 ranked, 7 unranked');
   expect(await site.rankedIds()).not.toContain('metro-eska-spring-24x500-599');
 });
+
+// Traces to: L2-006.2 (part), L2-008.2 (part)
+test('the row and store details use the unit beside the visible price', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await site.moreForRank(0).click();
+  for (const [choice, price, unit] of [
+    ['500 mL', '$0.14', 'per 500 mL'], ['24-pack', '$3.29', 'per 24 × 500 mL'], ['$/L', '$0.27', 'per L'],
+  ]) {
+    await site.unit(choice).click();
+    const fact = price + ' ' + unit;
+    await expect(site.rankedPrices.first()).toHaveText(price);
+    await expect(site.rowDetails).toContainText(fact, { timeout: 1500 });
+    expect(await site.leadingUnit(unit).evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(10);
+    expect(await site.leadingPrice.ariaSnapshot()).toContain(unit);
+    await site.heroDossier.click();
+    await expect(site.dossierWinner).toContainText(fact);
+    if (choice !== '$/L') await expect(site.dossierWinner).not.toContainText('$0.27 per L');
+    await site.closeDialog.click();
+  }
+});
