@@ -22,7 +22,7 @@ A removed or cleared comparison can be undone, and up to 5 offers are suggested,
 - [x] [107 — Refuse a fourth comparison in plain language](107-refuse-a-fourth-comparison-in-plain-language.md)
 - [x] [108 — Undo removal of one comparison column](108-undo-removal-of-one-comparison-column.md)
 - [x] [109 — Undo clearing the comparison](109-undo-clearing-the-comparison.md)
-- [ ] [110 — Invalidate comparison undo after another change](110-invalidate-comparison-undo-after-another-change.md)
+- [x] [110 — Invalidate comparison undo after another change](110-invalidate-comparison-undo-after-another-change.md)
 - [ ] [111 — Suggest unselected deals including a qualifying shelf price](111-suggest-unselected-deals-including-a-qualifying-shelf-price.md)
 - [ ] [112 — Explain a shelf suggestion on Compare](112-explain-a-shelf-suggestion-on-compare.md)
 - [ ] [113 — Drop retired comparisons with notice](113-drop-retired-comparisons-with-notice.md)

@@ -28,6 +28,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 
 ### Rules
 
+- A local edit or a storage event dismisses Undo for the old selection. A delayed callback also checks that the current selection is the one created by the removal before replacing it.
 - Clearing the comparison offers the same single use of Undo as removing one column. Focus goes to the leaderboard link on clearing, then to the first restored column on Undo.
 - After removal the next available control takes focus. A single Undo toast holds the previous ordered ids in memory until dismissed or the selection changes. Restoring the ids focuses the restored column if the comparison is still open.
 - `COMPARE_LIMIT` is 3. `add` returns `added`, `present` or `full`, and a refusal keeps the stored order and announces “You can compare three offers. Remove one first.” until dismissed or a place opens.

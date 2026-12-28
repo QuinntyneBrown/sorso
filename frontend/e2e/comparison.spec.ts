@@ -54,3 +54,28 @@ test('clearing all columns and undoing restores the ordered comparison', async (
   expect(await site.savedComparison()).toEqual([food, metro, fizz]);
   await expect(site.undoComparison).toHaveCount(0);
 });
+
+// Traces to: L2-024.4 (part), L2-039.2 (part)
+test('a new comparison edit cancels Undo locally and in a second tab', async ({ page, context }) => {
+  const site = new Site(page);
+  await site.compareFirstThree();
+  await site.removeCompared(metro).press('Enter');
+  await expect(site.undoComparison).toBeVisible();
+  await site.chip(/^\+ Metro,/).first().press('Enter');
+  await expect(site.undoComparison).toHaveCount(0);
+  await expect(site.comparisonProducts).toHaveCount(3);
+  expect(await site.comparisonIds()).toEqual([food, fizz, metro]);
+
+  const other = new Site(await context.newPage());
+  await other.open();
+  await expect(other.compareBest).toHaveAttribute('aria-pressed', 'true');
+  await site.clearComparison.press('Enter');
+  await expect(site.undoComparison).toBeVisible();
+  await expect(other.compareBest).toHaveAttribute('aria-pressed', 'false');
+  await other.compareBest.press('Enter');
+  await expect(site.comparisonProducts).toHaveCount(1);
+  await expect(site.undoComparison).toHaveCount(0, { timeout: 1800 });
+  await page.reload();
+  await expect(site.comparisonProducts).toHaveCount(1);
+  expect(await site.comparisonIds()).toEqual([food]);
+});
