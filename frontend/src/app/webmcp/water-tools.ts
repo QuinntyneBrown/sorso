@@ -1,5 +1,6 @@
 import { declareExperimentalWebMcpTool, inject } from '@angular/core';
 import { CatalogRepository } from '../catalog/catalog-repository';
+import { WATERS } from '../domain/catalog';
 import { buildComparison } from '../domain/compare';
 import { unitPrices } from '../domain/conversion';
 import { BRAND_CHOICES, KIND_CHOICES, LABEL_CHOICES, PACK_CHOICES } from '../domain/filters';
@@ -47,12 +48,13 @@ function currentOffers() {
 
 /** The same ordered page verifies IDs returned across the browser boundary. */
 export function searchPage(input: unknown) {
-  if (!fields(input, ['pack', 'brand', 'label', 'kind', 'storeId', 'order', 'maxKm', 'limit', 'offset'])) return invalid;
-  const { pack, brand, label, kind, storeId, order, maxKm, limit = 5, offset = 0 } = input;
+  if (!fields(input, ['pack', 'brand', 'label', 'kind', 'water', 'storeId', 'order', 'maxKm', 'limit', 'offset'])) return invalid;
+  const { pack, brand, label, kind, water, storeId, order, maxKm, limit = 5, offset = 0 } = input;
   if (pack !== undefined && (typeof pack !== 'string' || !Object.hasOwn(PACK_CHOICES, pack))) return invalid;
   if (brand !== undefined && (typeof brand !== 'string' || !Object.hasOwn(BRAND_CHOICES, brand))) return invalid;
   if (label !== undefined && (typeof label !== 'string' || !Object.hasOwn(LABEL_CHOICES, label))) return invalid;
   if (kind !== undefined && (typeof kind !== 'string' || !Object.hasOwn(KIND_CHOICES, kind))) return invalid;
+  if (water !== undefined && !WATERS.some(known => known === water)) return invalid;
   if (storeId !== undefined && !isId(storeId)) return invalid;
   if (order !== undefined && order !== 'price' && order !== 'drive') return invalid;
   if (maxKm !== undefined && (typeof maxKm !== 'number' || !Number.isFinite(maxKm) || maxKm < 0)) return invalid;
@@ -65,6 +67,7 @@ export function searchPage(input: unknown) {
     (pack === undefined || offer.pack === pack) &&
     (label === undefined || offer.label === label) &&
     (kind === undefined || kindOf(offer) === kind) &&
+    (water === undefined || offer.water === water) &&
     (storeId === undefined || store.id === storeId) &&
     (maxKm === undefined || store.drivingKm <= maxKm));
   // A stable sort keeps the cheaper offer first at a given driving distance.
@@ -134,6 +137,7 @@ export function registerWaterTools() {
       brand: { type: 'string', enum: Object.keys(BRAND_CHOICES) },
       label: { type: 'string', enum: Object.keys(LABEL_CHOICES), description: 'Store brand or national brand.' },
       kind: { type: 'string', enum: Object.keys(KIND_CHOICES) },
+      water: { type: 'string', enum: [...WATERS], description: 'Spring, purified or sparkling water.' },
       pack: { type: 'string', enum: Object.keys(PACK_CHOICES) },
       storeId: { type: 'string', minLength: 1, description: 'Limit results to a store from a previous search.' },
       order: { type: 'string', enum: ['price', 'drive'], default: 'price' },

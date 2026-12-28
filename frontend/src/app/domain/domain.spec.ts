@@ -129,6 +129,44 @@ describe('Ask sorso', () => {
     ['What is spring water?', { intent: 'guide', topic: 'spring' }],
     ['who won the hockey game', { intent: 'scope' }],
   ])('%s', (question, wanted) => expect(shoppingQuery(question, named)).toEqual(wanted));
+  // Traces to: L2-061.9 (part)
+  it.each([
+    ['cheapest purified water', { intent: 'price', kind: 'still', water: 'purified' }],
+    ['cheapest spring water', { intent: 'price', kind: 'still', water: 'spring' }],
+    ['cheapest still water', { intent: 'price', kind: 'still' }],
+    ['sparkling spring water deals', { intent: 'price', kind: 'sparkling' }],
+    ['Any Fiji on sale?', { intent: 'price', unheld: { product: 'Fiji' } }],
+    ['how much is evian', { intent: 'price', unheld: { product: 'Evian' } }],
+    ['Acme water price', { intent: 'price', unheld: { product: 'Acme' } }],
+    ['price of distilled water', { intent: 'price', unheld: { product: 'distilled water' } }],
+    ['cheapest mineral water', { intent: 'price', unheld: { product: 'mineral water' } }],
+    ['cheapest water at Sobeys', { intent: 'price', unheld: { store: 'Sobeys' } }],
+    ["what's the price of water at Zed Mart?", { intent: 'price', unheld: { store: 'Zed Mart' } }],
+    ['Is tap water safe in Mississauga?', { intent: 'guide', topic: 'home' }],
+    ['How do I fix my water heater?', { intent: 'scope' }],
+    ['Why is my water bill so high?', { intent: 'scope' }],
+    ['Is water wet?', { intent: 'scope' }],
+  ])('%s', (question, wanted) => expect(shoppingQuery(question, named)).toEqual(wanted));
+  // Traces to: L2-061.9 (part). Ordinary words are never read as a name the catalog lacks.
+  it.each([
+    'water', 'any water?', 'cheapest bottled water near me today', "What's the best deal on water this week?",
+    'Where can I get the cheapest case of water right now, please?', 'cheapest water at the moment', 'Is there any water on sale at No Frills?',
+    'cheapest water at Vito\u2019s No Frills', 'How much for two cases of store brand water?', 'cheapest drinking water from here',
+    'cheapest water, not cans, under $5', 'Is $4 for 24 bottles a good deal?', 'Any large bottles of fizzy water within five km?',
+    'cheapest water for my party', 'I need some water in Mississauga', 'compare national brand water prices',
+  ])('%s names nothing unknown', (question) => {
+    const query = shoppingQuery(question, named);
+    expect(query.unheld).toBeUndefined();
+    expect(query.intent).not.toBe('scope');
+  });
+  // Traces to: L2-061.6 (part), L2-061.9 (part)
+  it('does not substitute on a follow-up, until another product or store is named', () => {
+    const fiji = shoppingQuery('Any Fiji on sale?', named, { intent: 'price', brand: 'eska' });
+    expect(fiji).toEqual({ intent: 'price', unheld: { product: 'Fiji' } });
+    expect(shoppingQuery('anything closer?', named, fiji)).toEqual({ intent: 'closest', unheld: { product: 'Fiji' } });
+    expect(shoppingQuery('how about Eska instead?', named, fiji)).toEqual({ intent: 'price', brand: 'eska' });
+    expect(shoppingQuery('try any brand', named, fiji)).toEqual({ intent: 'price' });
+  });
   // Traces to: L2-061.6 (part)
   it('keeps the brand on a follow-up', () => {
     expect(shoppingQuery('anything closer?', named, { intent: 'price', brand: 'eska' })).toEqual({ intent: 'closest', brand: 'eska' });

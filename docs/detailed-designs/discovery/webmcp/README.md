@@ -27,7 +27,7 @@ The tools are an addition. A browser without the interface, or one that refuses 
 
 | Tool | Arguments | Success | Other results |
 |---|---|---|---|
-| `search_water_offers` | `brand`, `label`, `kind`, `pack`, `storeId`, `order`, `maxKm`, `offset`, `limit` | `ok` with `total`, `catalogStale` and `offers` | `invalid`, `loading`, `error` |
+| `search_water_offers` | `brand`, `label`, `kind`, `water`, `pack`, `storeId`, `order`, `maxKm`, `offset`, `limit` | `ok` with `total`, `catalogStale` and `offers` | `invalid`, `loading`, `error` |
 | `compare_water_offers` | `offerIds`, two or three distinct ids | `ok` with `offers` and `cheapestIds` | `invalid`, `unavailable`, `loading`, `error` |
 | `save_water_offer` | `offerId` | `added`, `present` or `full` | `cancelled`, `invalid`, `unavailable`, `loading`, `error` |
 

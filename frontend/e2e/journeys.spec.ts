@@ -84,6 +84,30 @@ test('answers a question about cases', async ({ page }) => {
   await expect(site.answer).toContainText('72 × 500 mL come to about $17.97');
 });
 
+// Traces to: L2-061.9
+test('says what it does not have instead of naming something else', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  const asks: [question: string, reply: string][] = [
+    ['Any Fiji on sale?', 'I have no price for Fiji near L5A 4E6.'],
+    ['cheapest water at Sobeys', 'I have no price at Sobeys near L5A 4E6.'],
+    ['cheapest distilled water', 'I have no price for distilled water near L5A 4E6.'],
+    ['cheapest purified water', 'I couldn’t find a current flyer price for purified water near L5A 4E6.'],
+    ['How do I fix my water heater?', 'I can help with local water prices'],
+    ['Is tap water safe in Mississauga?', 'Tap water in Mississauga is tested, and the Region of Peel publishes the results.'],
+  ];
+  for (const [i, [question, reply]] of asks.entries()) {
+    await site.ask(question);
+    await expect(site.answer).toHaveCount(i + 1);
+    await expect(site.answer.nth(i)).toContainText(reply);
+    // No offer is named in any of these replies.
+    await expect(site.answer.nth(i).getByRole('link', { name: /Checked|Verified/ })).toHaveCount(0);
+    await expect(site.answer.nth(i)).not.toContainText('$');
+  }
+  await site.answer.last().getByRole('link', { name: 'Read it in the Guide' }).click();
+  await expect(site.page.getByRole('heading', { name: 'Once it is home' })).toBeFocused();
+});
+
 // Traces to: L2-019.4, L2-035.1 (part), L2-035.2 (part)
 test('lists the lowest current price of each store, and says when it is a shelf price', async ({ page }) => {
   const site = new Site(page);

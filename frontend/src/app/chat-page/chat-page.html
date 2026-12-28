@@ -29,7 +29,7 @@
               </p>
               @if (turn.topic; as topic) {
                 <a class="chat__link" routerLink="/guide" [fragment]="topic.id">
-                  {{ topic.heading }} in the buyer’s guide <ng-container *ngTemplateOutlet="arrow" />
+                  {{ topic.link }} <ng-container *ngTemplateOutlet="arrow" />
                 </a>
               }
               @for (card of turn.cards; track card.id) {

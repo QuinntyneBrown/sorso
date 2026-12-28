@@ -113,7 +113,7 @@ A Content Security Policy allows same-origin scripts, connections and fonts only
 | Score control on the winner | `L2-002` | [Best Buy of the Week](discovery/best-buy/README.md) |
 | Filter sentence, short lists, drive estimate in a row | `L2-006`, `L2-018` | [Water price leaderboard, filters and sorting](discovery/leaderboard-filters/README.md) |
 | Pairs of filters in the no-match state | `L2-044` | [Water price leaderboard, filters and sorting](discovery/leaderboard-filters/README.md) |
-| Chat answers about stores, budgets, exclusions, end dates, typed deals, unknown names and the shelf price | `L2-061` | [Ask sorso](discovery/ask-sorso/README.md) |
+| Chat answers about stores, budgets, exclusions, end dates, typed deals and the shelf price | `L2-061` | [Ask sorso](discovery/ask-sorso/README.md) |
 | Calculator as a sentence | `L2-010` | [Unit prices and Truth Calculator](pricing/units-calculator/README.md) |
 | Short store list below 768px | `L2-019` | [Store radar and store dossier](stores/radar-dossier/README.md) |
 | Undo, separate verdicts, five suggestions and refusal text | `L2-024`, `L2-025` | [Side-by-side comparison](decisions/comparison/README.md) |

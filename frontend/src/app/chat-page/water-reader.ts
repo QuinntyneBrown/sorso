@@ -31,8 +31,9 @@ export class WaterReader {
   }
 
   async read(query: Query, signal: AbortSignal): Promise<Result> {
-    const { intent, bottles, topic, ...filters } = query;
-    if (intent === 'guide' || intent === 'scope') return { ids: [], stale: false, total: 0 };
+    const { intent, bottles, topic, unheld, ...filters } = query;
+    // Nothing is read for a name the catalog lacks, so no other offer can stand in for it.
+    if (intent === 'guide' || intent === 'scope' || unheld) return { ids: [], stale: false, total: 0 };
     const input = { ...filters, limit: 2, order: intent === 'closest' ? 'drive' : 'price' };
     const found = await this.call('search_water_offers', input, signal);
     signal.throwIfAborted();

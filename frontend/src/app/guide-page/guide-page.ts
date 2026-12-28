@@ -91,7 +91,8 @@ export class GuidePage {
   constructor() {
     const fragment = inject(ActivatedRoute).snapshot.fragment;
     // A link to one topic is honoured once the prices above it have taken their room.
-    let pending = TOPICS.some((topic) => topic.id === fragment) ? fragment : null;
+    // "home" is the advice for once the water is in the house, which Ask sorso links to.
+    let pending = [...TOPICS.map((topic) => topic.id), 'home'].includes(fragment ?? '') ? fragment : null;
     effect(() => {
       if (!this.data() || !pending) return;
       const id = pending;

@@ -32,8 +32,9 @@ opt mode is nano
 end
 p -> q : shoppingQuery(text, stores, previous, plan)
 q --> p : Query
+note right of q : A name the catalog lacks goes in query.unheld (L2-061.9)
 p -> w : read(query, signal)
-w -> w : Call read tool, compare ids with searchPage
+w -> w : Call read tool, compare ids with searchPage,\nunless the catalog lacks what was named
 alt valid
   w --> p : Result
   p -> a : answers(turns, catalog, time, unit)

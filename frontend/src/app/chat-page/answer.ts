@@ -7,7 +7,15 @@ import { TOPICS } from '../guide-page/guide.content';
 import { kilometres, offerView } from '../offer-row/offer-view';
 import type { Unit } from '../units/unit-store';
 import type { Query } from './query';
+import type { Unheld } from './unheld';
 import type { Result } from './water-reader';
+
+/** The reply about tap water, which the guide covers beside its named source. */
+const AT_HOME_ANSWER = {
+  id: 'home',
+  link: 'Read it in the Guide',
+  intro: 'Tap water in Mississauga is tested, and the Region of Peel publishes the results. The Guide links to its reports.',
+};
 
 export interface Turn {
   question: string;
@@ -36,24 +44,33 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
   return turns.map(({ question, query, result }) => {
     const ml = query.bottles ? query.bottles * BOTTLE_ML : CASE_ML;
     const entries = result.ids.map(id => byId.get(id)).filter((entry): entry is Ranked => !!entry);
-    const shopping = query.intent !== 'guide' && query.intent !== 'scope';
+    // A name we lack has no price to be stale or expired.
+    const lacked = query.unheld;
+    const shopping = !lacked && query.intent !== 'guide' && query.intent !== 'scope';
     const stale = shopping && (catalogStale || result.stale);
     const expired = entries.length !== result.ids.length;
     const cards = stale || expired ? [] : entries.map(e => offerCard(e, unit, ml));
-    const topic = query.intent === 'guide' ? TOPICS.find(item => item.id === query.topic) : undefined;
+    const found = query.topic === AT_HOME_ANSWER.id ? AT_HOME_ANSWER : TOPICS.find(item => item.id === query.topic);
+    const topic = query.intent !== 'guide' || !found ? undefined
+      : { id: found.id, intro: found.intro, link: 'link' in found ? found.link : `${found.heading} in the buyer’s guide` };
     const missing = shopping && !stale && !expired && !cards.length;
     const compare = result.total > 1 && cards.length === 1 && query.intent === 'price';
-    const lead = stale ? 'These prices need checking. I can’t recommend a current price.'
+    const lead = lacked ? notHeld(lacked)
+      : stale ? 'These prices need checking. I can’t recommend a current price.'
       : expired ? 'This offer has expired. Check again for a current price.'
       : topic?.intro ?? introduction(query, result, cards);
     const next = stale ? null : expired ? 'Check again' : compare ? 'Compare the top two'
       : missing && query.brand ? 'Try any brand' : null;
-    return { question, lead, cards, asked: !!query.bottles, amount: `${query.bottles ?? 24} × 500 mL`, topic, next, missing, stale };
+    return { question, lead, cards, asked: !!query.bottles, amount: `${query.bottles ?? 24} × 500 mL`, topic, next, missing: missing || !!lacked, stale };
   });
 }
 
+function notHeld({ product, store }: Unheld): string {
+  return `I have no price ${[product && `for ${product}`, store && `at ${store}`].filter(Boolean).join(' ')} near L5A 4E6.`;
+}
+
 function introduction(query: Query, result: Result, cards: ReturnType<typeof offerCard>[]): string {
-  const water = [query.brand && query.brand !== 'unnamed' ? BRAND_CHOICES[query.brand] : '', query.kind ?? '', query.brand ? '' : 'water'].filter(Boolean).join(' ');
+  const water = [query.brand && query.brand !== 'unnamed' ? BRAND_CHOICES[query.brand] : '', query.water ?? query.kind ?? '', query.brand ? '' : 'water'].filter(Boolean).join(' ');
   if (query.intent === 'guide' || query.intent === 'scope') {
     return 'I can help with local water prices, how much a few cases cost, and the buyer’s guide.';
   }

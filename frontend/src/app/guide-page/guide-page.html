@@ -37,7 +37,7 @@
         </article>
       }
       <article class="guide__topic" aria-labelledby="home-h">
-        <h2 id="home-h">Once it is home</h2>
+        <h2 id="home-h" tabindex="-1">Once it is home</h2>
         @for (fact of atHome; track fact.text) {
           <p>{{ fact.text }} <a [href]="fact.source.url" target="_blank" rel="noopener noreferrer">{{ fact.source.name }}</a></p>
         }

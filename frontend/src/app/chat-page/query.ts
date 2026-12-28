@@ -2,6 +2,7 @@ import type { Brand, Pack, Store } from '../domain/catalog';
 import { BRAND_CHOICES, KIND_CHOICES, LABEL_CHOICES, PACK_CHOICES, type LabelChoice } from '../domain/filters';
 import type { Kind } from '../domain/il-sorso';
 import { TOPICS } from '../guide-page/guide.content';
+import { unheldNames, type Unheld } from './unheld';
 
 export interface Query {
   intent: 'price' | 'closest' | 'compare' | 'guide' | 'scope';
@@ -14,6 +15,8 @@ export interface Query {
   bottles?: number;
   topic?: string;
   storeId?: string;
+  water?: 'spring' | 'purified';
+  unheld?: Unheld;
 }
 
 type Preference = 'brand' | 'pack' | 'kind' | 'label';
@@ -79,14 +82,28 @@ function bottlesIn(words: string): number | undefined {
   return total > 0 && total <= MOST_BOTTLES ? total : undefined;
 }
 
+const clean = (s: string) => s.toLowerCase().replace(/['’]/g, '');
+
+function aliases(store: Store): string[] {
+  const names = [clean(store.name.split(' (')[0]), clean(store.chain)];
+  if (store.chain === 'Real Canadian Superstore') names.push('superstore');
+  return names;
+}
+
 function namedStore(text: string, stores: Store[]): string | undefined {
-  const clean = (s: string) => s.toLowerCase().replace(/['’]/g, '');
   const words = ' ' + clean(text).replace(/[^a-z0-9&]+/g, ' ') + ' ';
-  return stores.find(store => {
-    const names = [clean(store.name.split(' (')[0]), clean(store.chain)];
-    if (store.chain === 'Real Canadian Superstore') names.push('superstore');
-    return names.some(alias => words.includes(' ' + alias + ' '));
-  })?.id;
+  return stores.find(store => aliases(store).some(alias => words.includes(' ' + alias + ' ')))?.id;
+}
+
+/** Every name the catalog holds, with or without an apostrophe, and the places its stores are named for. */
+function heldNames(stores: Store[]): RegExp[] {
+  const places = (store: Store) => clean(store.name).match(/\(([^)]*)\)/)?.[1].split(/\s*[\/&—]\s*/) ?? [];
+  // Longest first, so "vitos no frills" goes before "no frills".
+  const spelled = [...new Set(stores.flatMap(store => [...aliases(store), ...places(store)]))]
+    .sort((a, b) => b.length - a.length)
+    .map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/s\b/g, "'?s"));
+  const storeTerm = new RegExp(`\\b(?:${spelled.join('|')})(?:'s)?\\b`);
+  return [storeTerm, ...Object.values(brandTerms), ...Object.values(packTerms), ...Object.values(labelTerms)];
 }
 
 // Only terms the shopper used narrow the results; the model never adds one.
@@ -100,6 +117,11 @@ const packTerms: Record<Pack, RegExp> = {
 const kindTerms: Record<Kind, RegExp> = {
   sparkling: /\b(sparkling|fizzy|carbonated|bubbly|soda water)\b/, still: /\b(still|spring|flat|plain|purified)\b/,
 };
+/** A household matter that only mentions water. */
+const household = /\bwater (bill|heater|softener|tank|pump|pipe|meter|main|pressure|damage|park|slide|gun|polo|filter|leak)\b|\bwater (my|the) (plants?|lawn|garden|flowers)\b/;
+const tapWater = /\b(tap water|water from the tap)\b/;
+/** Words that make a bare mention of water a question about buying it. */
+const asking = /^(the )?water\W*$|\b(bottled water|any|have|has|sale|find|get|need|want|where|under|within|near|deals?|looking|stock|grab|pick up|some|available|recommend)\b/;
 const labelTerms: Record<LabelChoice, RegExp> = { store: /\b(store|house|generic) brands?\b/, national: /\b(national|name|big) brands?\b/ };
 
 const mentioned = <T extends string>(words: string, terms: Record<T, RegExp>): T | undefined =>
@@ -119,12 +141,26 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   const store = namedStore(words, stores);
   const bottles = bottlesIn(words);
   const radius = words.match(/\b(\d+(?:\.\d+)?|[a-z]+)\s*(?:km|kilomet(?:er|re)s?)\b/)?.[1];
-  const supported = brand || pack || kind || label || store || bottles || /\b(water|bottles?|cases?)\b/.test(words);
-  const buying = /\b(price|prices|cost|buy|shop|deal|cheap|cheapest|best|bargain|offers?|sale|how much)\b/.test(words);
+  const product = brand || pack || kind || label || store || bottles;
+  const buying = /\b(price|prices|cost|buy|shop|deal|cheap|cheapest|best|bargain|offers?|sale|how much|affordable|inexpensive|economical|budget|discount(s|ed)?|coupons?|flyer)\b/.test(words);
   const guide = /\b(what is|what['’]s|difference|mean|taste|tastes)\b/.test(words);
+  const supported = product || (/\b(water|bottles?|cases?)\b/.test(words) && (buying || asking.test(words)));
   const followUp = previous && (radius || /\b(closer|closest|nearest|compare|cheaper|again|instead|more|those|them)\b/.test(words));
   const query: Query = { ...previous, intent: plan?.intent ?? (supported || followUp ? 'price' : 'scope') };
   delete query.topic;
+  delete query.unheld;
+  if (tapWater.test(words) && !(brand || pack || store || bottles)) return { ...query, intent: 'guide', topic: 'home' };
+  if (household.test(words) && !(brand || pack || kind || store)) return { ...query, intent: 'scope' };
+
+  const found = unheldNames(words, heldNames(stores));
+  const topic = TOPIC_TERMS.find(([, term]) => term.test(words))?.[0];
+  // A name is only missing from a shopping question, not from any sentence that happens to hold one.
+  const shopping = found.listed || supported || buying || followUp;
+  const missing: Unheld = shopping && !(guide && !buying && topic) ? { product: found.product, store: found.store } : {};
+  // A follow-up stays on what we lack until the shopper names something we hold, or asks about water afresh.
+  const fresh = /\bwater\b/.test(words) || words === 'check again';
+  if (!fresh && !brand && !kind && !/\bany (brand|kind)\b/.test(words)) missing.product ??= previous?.unheld?.product;
+  if (!fresh && !store && !/\b(any|all) stores?\b/.test(words)) missing.store ??= previous?.unheld?.store;
 
   if (/\b(compare|versus|vs|top two)\b/.test(words) && (supported || previous)) query.intent = 'compare';
   else if (/\b(closest|nearest|closer|shortest drive)\b/.test(words) && (supported || previous)) query.intent = 'closest';
@@ -132,17 +168,27 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   else if (buying && (supported || followUp)) query.intent = 'price';
 
   if (words === 'try any brand' || words === 'check again') query.intent = 'price';
+  if ((missing.product || missing.store) && (query.intent === 'scope' || query.intent === 'guide')) query.intent = 'price';
   if (query.intent === 'scope') return query;
   if (query.intent === 'guide') {
-    query.topic = TOPIC_TERMS.find(([, term]) => term.test(words))?.[0] ?? plan?.topic;
+    query.topic = topic ?? plan?.topic;
     return query;
   }
   if (brand) query.brand = brand;
   if (/\bany brand\b/.test(words)) delete query.brand;
   if (pack) query.pack = pack;
   if (/\bany (pack|size)\b/.test(words)) delete query.pack;
-  if (kind) query.kind = kind;
-  if (/\b(any kind|still or sparkling|sparkling or still)\b/.test(words)) delete query.kind;
+  if (kind) {
+    query.kind = kind;
+    // Spring and purified are each their own water: one never stands in for the other.
+    const source = kind === 'still' ? words.match(/\b(spring|purified)\b/)?.[1] : undefined;
+    delete query.water;
+    if (source) query.water = source as Query['water'];
+  }
+  if (/\b(any kind|still or sparkling|sparkling or still)\b/.test(words)) {
+    delete query.kind;
+    delete query.water;
+  }
   if (label) query.label = label;
   if (bottles) query.bottles = bottles;
   if (radius) {
@@ -152,5 +198,14 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   if (/\b(any distance|no distance limit|remove the radius)\b/.test(words)) delete query.maxKm;
   if (store) query.storeId = store;
   if (/\b(any|all) stores?\b/.test(words)) delete query.storeId;
+  // An earlier choice is not offered in place of what we lack.
+  if (missing.product) {
+    delete query.brand;
+    delete query.label;
+  }
+  if (missing.store) delete query.storeId;
+  if (missing.product || missing.store) {
+    query.unheld = { ...(missing.product && { product: missing.product }), ...(missing.store && { store: missing.store }) };
+  }
   return query;
 }

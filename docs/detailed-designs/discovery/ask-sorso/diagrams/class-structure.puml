@@ -38,6 +38,12 @@ class Query {
   +bottles?: number
   +topic?: string
   +storeId?: string
+  +water?: 'spring' | 'purified'
+  +unheld?: Unheld
+}
+class Unheld {
+  +product?: string
+  +store?: string
 }
 class "Query additions" as qa <<Not built>> {
   +budgetCents?: number
@@ -59,6 +65,7 @@ class WaterReader {
 }
 ChatPage o-- Turn
 Turn --> Query
+Query --> Unheld
 Turn --> Result
 Query <.. qa : extends
 ChatPage --> LocalModel

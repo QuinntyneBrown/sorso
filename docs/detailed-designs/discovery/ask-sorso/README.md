@@ -4,7 +4,7 @@
 
 Ask sorso is a chat page at `/chat`. A shopper asks about water prices in plain words, and the answer comes only from the catalog. No question leaves the device.
 
-**query** — closed record of what was asked: an intent and optional brand, pack, kind, label, distance, amount and store
+**query** — closed record of what was asked: an intent and optional brand, pack, kind, water, label, distance, amount, store and unlisted name
 
 **basic search** — pattern matching that turns a question into a query without a model
 
@@ -23,6 +23,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 | `ChatPage` | `chat-page/chat-page.ts` | Conversation, draft, pending question, failures and download |
 | `shoppingQuery` | `chat-page/query.ts` | Builds a `Query` from the words, the previous query and an optional plan |
 | `parsePlan` | `chat-page/query.ts` | Rejects any model output outside the closed shape |
+| `unheldNames` | `chat-page/unheld.ts` | Finds a brand, store or kind of water the catalog does not hold |
 | `LocalModel` | `chat-page/local-model.ts` | Availability, download and one session for each question |
 | `WaterReader` | `chat-page/water-reader.ts` | Calls the two read tools and verifies the result |
 | `answers` | `chat-page/answer.ts` | Turns each `Turn` into text and offer cards |
@@ -30,6 +31,10 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 ### Rules
 
 - `intent` is `price`, `closest`, `compare`, `guide` or `scope`. Only words of the shopper add a constraint, and a follow-up keeps the earlier ones.
+- "Spring" and "purified" set `water` as well as the still kind, so one never answers for the other.
+- A brand, store or kind of water the catalog does not hold is kept in `unheld`. The reply says there is no price for it, `WaterReader` reads nothing, and earlier brand or store choices are dropped. It lasts over follow-ups until the shopper names something held or asks about water afresh.
+- `unheldNames` blanks every name the catalog holds, then matches a short list of kinds, brands and grocers, then reads the words after "at" or "from" and beside "water", "price", "deals" and "of". A list of ordinary words and adjective endings keeps them from being read as names. A name in another position is missed.
+- A question that only mentions water, such as one about a water bill, gets the `scope` reply. One about tap water gets the guide's advice for water at home.
 - `WaterReader` asks for at most two offers. It compares the returned ids with `searchPage` and fails on any mismatch.
 - A tool obtained from the browser is used only when it is read-only and has the origin and window of the page. Otherwise the page calls `waterReads` directly.
 - An amount is a count of 500 mL bottles, up to 2400. A case is 24 bottles. `costOf` scales the exact price once.
@@ -56,7 +61,7 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Test strategy
 
-`domain.spec.ts` covers `shoppingQuery`. `journeys.spec.ts` covers the price of three cases.
+`domain.spec.ts` covers `shoppingQuery`, including unlisted names, ordinary wording and follow-ups. `journeys.spec.ts` covers the price of three cases and the replies for what the catalog does not hold.
 
 ### Not built
 
@@ -64,7 +69,6 @@ The question reaches the model as data with fixed `instructions` and a response 
 - **Budgets and whole packs (`L2-061`).** The design adds `budgetCents` to `Query`. The total covers whole packs at the advertised price. Today an amount is scaled by the litre.
 - **Exclusions (`L2-061`).** The design adds `exclude`, a set of brands, packs and kinds. Today a question that rules out cans is read as a request for cans.
 - **End dates and typed deals (`L2-061`).** A question about when a price ends returns the window. A typed price and pack go to `calculate`, and the reply compares them with the best buy.
-- **Unknown names (`L2-061`).** A brand or store that the catalog does not hold is ignored today, and the reply names another offer. The design returns a reply that the catalog does not hold it.
 - **Lower shelf price (`L2-061`, `L2-035`).** An answer that presents the best buy also names `cheaperShelf` from `selectHero`.
 
 ## Requirements
