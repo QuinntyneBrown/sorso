@@ -30,6 +30,7 @@ The guide makes no promise about stock. A line about prices always has the date 
 
 ### Rules
 
+- The [Health Canada guidance](https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/information-product/frequently-asked-questions-about-bottled-water.html) covers water kinds, labels, storage and emergency stock. [Peel Region](https://www.peelregion.ca/water/drinking-water/water-quality/water-quality-reports) covers local test results. Neither establishes a cheapest tap-water price.
 - On phones, place each pack source on its own line with a 44px target and space to focus it clear of the tab bar.
 - For each pack and availability line, compare exact price fractions and break a tie by shorter drive then offer id. Use the listed pack description, the Toronto date of that specific check, membership terms, flyer end and original URL. No current example means no suggested size or source.
 - For each topic, date the count using the earliest and latest Toronto check dates of the current matching offers. Name only the selected flyer product and store, with its source and any member condition. When there are no matches, omit the dates and product.

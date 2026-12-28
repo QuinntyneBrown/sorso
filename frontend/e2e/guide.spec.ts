@@ -120,3 +120,25 @@ test('the guide pack chart chooses the cheapest current flyer with dated proof f
   await expect(site.guidePacks.nth(1)).toContainText('Metro');
   await expect(site.packSource(1)).toHaveAttribute('href', /72602028/);
 });
+
+// Traces to: L2-028.3, L2-029.4 (part)
+test('named guide sources sit in the paragraph with each water or storage claim', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/guide');
+  const canada = 'https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/information-product/frequently-asked-questions-about-bottled-water.html';
+  const peel = 'https://www.peelregion.ca/water/drinking-water/water-quality/water-quality-reports';
+  for (const [id, words, href] of [
+    ['spring', 'generally contains more dissolved salts', canada],
+    ['purified', 'must describe any treatment', canada],
+    ['home', 'Refrigerate any water left', canada],
+    ['home', 'after one year', canada],
+    ['home', 'South Peel drinking water report', peel],
+  ] as const) {
+    const link = site.guideCitation(id, words);
+    await expect(link).toHaveAttribute('href', href, { timeout: 1800 });
+    await expect(link).toHaveAccessibleName(href === peel ? /Region of Peel/ : /Health Canada/);
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+  await expect(site.guideBody('home')).not.toContainText('cheapest');
+});

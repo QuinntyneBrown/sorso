@@ -321,6 +321,7 @@ export class Site {
   topicSource = (id: string) => this.guideAvailability(id).getByRole('link');
   get guidePacks() { return this.page.getByRole('figure', { name: 'Know your pack' }).getByRole('listitem'); }
   packSource = (i: number) => this.guidePacks.nth(i).getByRole('link');
+  guideCitation = (id: string, words: string) => this.guideBody(id).locator('p').filter({ hasText: words }).getByRole('link');
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

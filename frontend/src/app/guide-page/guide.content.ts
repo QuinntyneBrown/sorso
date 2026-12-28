@@ -28,7 +28,7 @@ export const TOPICS: Topic[] = [
     heading: 'Spring water',
     intro: 'Compare the litre price of two cases, then check where each spring is located.',
     check: 'Does the label say spring water, and where is it from?',
-    facts: [{ text: 'Spring and mineral water come from an underground source that is not part of a community supply. Mineral water has more dissolved mineral salts.', source: BOTTLED }],
+    facts: [{ text: 'Spring and mineral water come from underground sources outside community water supplies. Mineral water generally contains more dissolved salts than spring water.', source: BOTTLED }],
     offers: ({ water }) => water === 'spring',
   },
   {
@@ -36,7 +36,7 @@ export const TOPICS: Topic[] = [
     heading: 'Purified water',
     intro: 'Compare the unit price with spring water and check how each bottle was treated.',
     check: 'Which treatment does the label name?',
-    facts: [{ text: 'Bottled water that is not spring or mineral water can come from any source, and its label must state how it was treated.', source: BOTTLED }],
+    facts: [{ text: 'Other bottled water may come from any source. Its label must describe any treatment it received.', source: BOTTLED }],
     offers: ({ water }) => water === 'purified',
   },
   {
@@ -62,7 +62,7 @@ export const TOPICS: Topic[] = [
 ];
 
 export const AT_HOME: Statement[] = [
-  { text: 'Keep bottled water somewhere clean, cool and dry, out of direct sunlight. Refrigerate an opened bottle.', source: BOTTLED },
-  { text: 'Water stored for emergencies is best replaced after one year.', source: BOTTLED },
-  { text: 'Tap water in Mississauga is tested too, and the Region of Peel publishes the results. Filling a bottle at home is the cheapest water of all.', source: PEEL },
+  { text: 'Store unopened bottles in a cool, dry, clean place away from sunlight. Refrigerate any water left after opening.', source: BOTTLED },
+  { text: 'Health Canada suggests replacing emergency supplies of bottled water after one year.', source: BOTTLED },
+  { text: 'Peel Region publishes annual test results for Mississauga in its South Peel drinking water report.', source: PEEL },
 ];
