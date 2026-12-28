@@ -1,4 +1,6 @@
-/* The dialog and field come from the design system. */
 :host {
   display: contents;
 }
+
+.textarea { width: 100%; min-height: var(--size-96); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); border: var(--border-1_5) solid var(--field-border); background: var(--field-bg); resize: vertical; }
+.textarea[aria-invalid="true"] { border-color: var(--field-invalid); border-width: var(--size-2_5); }
