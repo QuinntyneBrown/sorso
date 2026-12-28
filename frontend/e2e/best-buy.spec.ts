@@ -180,3 +180,29 @@ test('the complete winning flyer keeps its facts in each headline unit', async (
       .toBeGreaterThan(await site.heroFacts.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)));
   }
 });
+
+// Traces to: L2-002.4, L2-002.6
+test('all winner actions point to the winning flyer and directions open a separate tab', async ({ page, context, guard }) => {
+  const site = new Site(page);
+  await site.open();
+  for (const control of [site.saveBest, site.compareBest, site.heroDossier, site.heroCard, site.heroProof, site.heroScore]) {
+    await expect(control).toBeVisible();
+    await expect(control).toBeEnabled();
+    await expect(control).toHaveAccessibleName(/Food Basics & Pharmacy/);
+  }
+  await expect(site.heroCard).toHaveAttribute('href', '/deal/foodbasics-selection-spring-24x500-329');
+  const url = 'https://www.google.com/maps/dir/?api=1&origin=L5A+4E6,+Mississauga,+ON' +
+    '&destination=2550%20Hurontario%20St%2C%20Mississauga%2C%20ON%20L5B%201N5';
+  await expect(site.heroDirections).toHaveAttribute('href', url, { timeout: 1500 });
+  await expect(site.heroDirections).toHaveAttribute('target', '_blank');
+  await expect(site.heroDirections).toHaveAttribute('rel', /noopener/);
+  // Inspect a real new tab without contacting Maps.
+  await context.route('https://www.google.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<title>Map</title>' }));
+  guard.allow(new RegExp('^request: GET ' + url.replace(/[.?+]/g, '\\$&') + '$'));
+  const opened = page.waitForEvent('popup');
+  await site.heroDirections.press('Enter');
+  const map = await opened;
+  await expect(map).toHaveURL(url);
+  expect(await map.evaluate(() => window.opener === null)).toBe(true);
+  await map.close();
+});
