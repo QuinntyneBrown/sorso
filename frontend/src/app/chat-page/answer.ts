@@ -8,7 +8,7 @@ import { board, isShelfPrice, listOffers, type Listed, type Ranked } from '../do
 import { isCatalogStale } from '../domain/offer-status';
 import { TOPICS } from '../guide-page/guide.content';
 import { UNIT_NAMES } from '../units/unit-names';
-import { kilometres, longDate, offerView, storeName } from '../offer-row/offer-view';
+import { kilometres, longDate, offerView, placedName } from '../offer-row/offer-view';
 import type { Unit } from '../units/unit-store';
 import { forQuantity, withinBudget } from './budget';
 import { leftOut, permits, type Query } from './query';
@@ -43,17 +43,18 @@ function offerCard(entry: Ranked, unit: Unit, ml: number) {
 }
 
 function storeAnswer(store: Store, fact: Query['storeFact']): string {
-  if (fact === 'address') return `${store.name} is at ${store.address}.`;
-  if (fact === 'phone') return store.phone ? `Call ${store.name} at ${store.phone}.` : `${store.name}. Phone number not published.`;
+  const name = placedName(store, store.name);
+  if (fact === 'address') return `${name} is at ${store.address}.`;
+  if (fact === 'phone') return store.phone ? `Call ${name} at ${store.phone}.` : `${name}. Phone number not published.`;
   if (fact === 'hours') {
-    const hours = store.hours ? `${store.name} lists ${store.hours}.` : `${store.name}. Hours not published.`;
+    const hours = store.hours ? `${name} lists ${store.hours}.` : `${name}. Hours not published.`;
     return [hours, store.holidayNote, store.phone].filter(Boolean).join(' ');
   }
   if (fact === 'distance') {
     const { min, max } = store.driveMin;
-    return `${store.name} is ${kilometres(store.drivingKm)} by road from L5A 4E6. Estimated drive time is ${min}–${max} min.`;
+    return `${name} is ${kilometres(store.drivingKm)} by road from L5A 4E6. Estimated drive time is ${min}–${max} min.`;
   }
-  return store.name;
+  return name;
 }
 
 function quantityAnswer(entry: Ranked, query: Query): string {
@@ -121,7 +122,7 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
     const proof = reference && offerView(reference, unit);
     const reason = ranking && (proof
       ? `I only rank flyer prices. ${proof.store} has a chain shelf price of ${proof.sized ? proof.amount + ' ' + UNIT_NAMES[unit].per : proof.advertised}. Please confirm in store. ${proof.caveat ?? ''}`
-      : `I have no current chain shelf price for ${storeName(ranking).name}. I only rank flyer prices.`);
+      : `I have no current chain shelf price for ${placedName(ranking)}. I only rank flyer prices.`);
     const deadline = ending && proof && (ending.offer.window
       ? `${proof.product} at ${proof.store} ends ${longDate(ending.offer.window.to)}.`
       : `${proof.product} at ${proof.store} is a chain shelf price with no published end date. ${proof.caveat ?? ''}`);

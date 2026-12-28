@@ -529,3 +529,21 @@ test('a chat question stays out of requests, storage, navigation and console log
   await expect(site.questionBox).toHaveValue('');
   await verify();
 });
+
+// Traces to: L2-005.4 (part), L2-061.8 (part)
+test('regional chat replies keep the qualifier for branch facts and price follow-ups', async ({ page }) => {
+  const site = new Site(page);
+  await site.markRegional('metro-iona');
+  await site.open('/chat');
+  const questions = [
+    'Where is Metro?', 'What is their phone number?', 'What are Metro’s hours?',
+    'How far is it?', "Why isn't Metro ranked first?", 'Cheapest Eska?',
+  ];
+  for (const [index, question] of questions.entries()) {
+    await site.ask(question);
+    const answer = site.answer.nth(index);
+    await expect(answer).toContainText('Metro', { timeout: 1800 });
+    await expect(answer).toContainText('Outside Mississauga', { timeout: 1300 });
+  }
+  await expect(site.answer.last()).toContainText('Eska Spring Water');
+});

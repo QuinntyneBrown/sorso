@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- Keep the outside-Mississauga qualifier in store answers and ranking explanations, even on follow-up questions. The qualifier changes only the displayed name. Search still matches the original branch.
 - When the branch phone is unavailable, name the store and say “Phone number not published.” Do not produce a sentence with an empty number.
 - Observe requests, navigation, browser storage and console output from before an untrusted question until after retry and local fallback. The only permitted operation in this case is the read-only price lookup.
 - For a card without an HTTPS source, show its check date followed by “No source link” in the existing proof line. Omit the arrow and the anchor.
