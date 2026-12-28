@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, computed, inject, signal, viewChild } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CatalogRepository } from '../catalog/catalog-repository';
@@ -61,6 +62,19 @@ export class DealPage {
   private readonly document = inject(DOCUMENT);
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly params = toSignal(inject(ActivatedRoute).paramMap, { requireSync: true });
+
+  private readonly missingOffer = viewChild<ElementRef<HTMLHeadingElement>>('missingOffer');
+
+  constructor() {
+    const title = inject(Title);
+    afterRenderEffect(() => {
+      const heading = this.missingOffer();
+      if (heading) {
+        title.setTitle('Offer not found · sorso');
+        heading.nativeElement.focus();
+      }
+    });
+  }
 
   protected readonly state = this.repository.state;
   protected readonly errorReason = computed(() => {

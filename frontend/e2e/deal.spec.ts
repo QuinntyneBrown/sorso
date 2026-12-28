@@ -213,19 +213,29 @@ test('old deal cards show when the flyer ended or the shelf was checked', async 
   await expect(site.dealWarning).toContainText('It was last checked on Dec 24, 2026.');
 });
 
-// Traces to: L2-027.7, L2-056.2 (part)
+// Traces to: L2-027.7, L2-056.2 (part), L2-047.6 (part)
 test('an unknown deal card links to the current leaderboard and cannot be shared', async ({ page, guard }) => {
   const site = new Site(page);
   guard.allow(/^console error: Failed to load resource: .*status of 404 .*\/deal\/unknown\)$/);
   const response = page.waitForResponse(res => res.request().isNavigationRequest() && res.url().endsWith('/deal/unknown'));
   await site.open('/deal/unknown');
   expect((await response).status()).toBe(404);
+  const initialDocument = await page.evaluateHandle(() => document);
   await expect(site.title('Offer not found')).toBeVisible();
+  await expect(page).toHaveTitle('Offer not found · sorso', { timeout: 1600 });
+  await expect(site.title('Offer not found')).toBeFocused();
   await expect(site.shareDeal).toHaveCount(0);
   await expect(site.currentOffers).toHaveAttribute('href', '/#leaderboard');
   await site.currentOffers.press('Enter');
   await expect(page).toHaveURL(/\/#leaderboard$/);
   await expect(site.rankedRows.first()).toBeVisible();
+  await expect(site.resultsHeading).toBeFocused();
+  await expect(page).toHaveTitle('Best Buy of the Week · sorso');
+  await page.goBack();
+  await expect(page).toHaveURL('/deal/unknown');
+  await expect(page).toHaveTitle('Offer not found · sorso');
+  await expect(site.title('Offer not found')).toBeFocused();
+  expect(await initialDocument.evaluate(previous => previous === document)).toBe(true);
 });
 
 // Traces to: L2-027.1 (part), L2-027.5 (part)
