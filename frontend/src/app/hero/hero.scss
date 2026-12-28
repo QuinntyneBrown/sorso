@@ -55,11 +55,21 @@
   .hero__store { font-size: var(--font-size-xl); }
 }
 
-.hero__store-part { display: inline-block; }
+.hero__store-part, .hero__drive { display: inline-block; }
 .hero__what { padding-top: var(--space-3); font-size: var(--font-size-lg); max-width: 40em; }
 .hero__shop, .hero__line { display: block; text-wrap: balance; }
 .hero__shop { font-weight: 600; }
 .hero__line { color: var(--color-foam-muted); }
 @media (max-width: 767px) {
   .hero__what { padding-top: var(--space-2); font-size: var(--font-size-md); line-height: 1.45; }
+}
+
+.hero__row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-10); }
+.hero__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); flex: none; }
+@media (max-width: 1060px) {
+  .hero__row { display: grid; gap: var(--space-5); }
+}
+@media (max-width: 767px) {
+  .hero__cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero__cta a.button { padding: 0 var(--space-2); font-size: var(--font-size-md); gap: var(--space-2); }
 }

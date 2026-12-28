@@ -35,6 +35,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Rules
 
+- Put the primary directions link and a shortcut to the price list beside the price on wide screens. Keep each in reach on phones. Group save, compare, store, Apple Maps and the shareable deal below. A list shortcut focuses the leaderboard even if used twice.
 - Place the countdown immediately after the drive in the waterline text. Use a machine-readable end date and full words for the time remaining. On the last day say tonight with the date. Do not read the minute changes through a live region.
 - Keep the store and its branch, product, labelled drive estimate, tied stores and any membership condition beside the waterline. Say how many 500 mL bottles the pack contains only when its advertised unit and exact volume agree. Otherwise use the original listing.
 - Render the exact selected price once for assistive technology. Clip a decorative copy below the same crest, using the foam contrast pair. Size the scene with the viewport and let the unit, condition and store follow it in normal flow so longer wording has room.

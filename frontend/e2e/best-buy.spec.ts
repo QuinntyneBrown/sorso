@@ -344,3 +344,25 @@ test('the winning pack stays with the shop, drive and product under the price', 
     expect(await site.overflow()).toBeLessThanOrEqual(0);
   }
 });
+
+// Traces to: L2-002.4, L2-002.6, L2-047.1 (part)
+test('the waterline actions keep directions, the board and the winning offer in reach', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await site.open();
+  await expect(site.heroToBoard).toBeVisible({ timeout: 1300 });
+  await expect(site.heroDirections).toHaveText('Get directions');
+  await expect(site.heroActions).toContainText('Add to La Mia Lista');
+  await expect(site.heroActions).toContainText('Compare');
+  await expect(site.heroActions).toContainText('Store dossier');
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 740 });
+    for (const control of [site.heroToBoard, site.heroDirections, site.heroDossier, site.saveBest, site.compareBest]) {
+      const box = (await control.boundingBox())!;
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    }
+    await site.heroToBoard.press('Enter');
+    await expect(site.resultsHeading).toBeFocused();
+    expect(await site.overflow()).toBeLessThanOrEqual(0);
+  }
+});

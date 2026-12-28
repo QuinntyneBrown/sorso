@@ -18,8 +18,7 @@ a { color: inherit; }
 .app a { color: var(--color-acqua-text); text-underline-offset: var(--size-3); text-decoration: underline; }
 :where(.app) :where(button, input, select, textarea) { font: inherit; color: inherit; }
 .app :focus-visible, .app [data-state="focus"] { outline: var(--border-3) solid var(--color-focus); outline-offset: var(--size-3); }
-.app :is(.slab__price, .lapsed__figure, .nomatch__price, .score-card__total, .score-card__value, .closed__figure) { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; font-variation-settings: "opsz" 6; }
-.app .slab__price { font-variation-settings: "opsz" 28; }
+.app :is(.lapsed__figure, .nomatch__price, .score-card__total, .score-card__value, .closed__figure) { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; font-variation-settings: "opsz" 6; }
 :is(.ledger__verified, .ledger__serving, .ledger__branch, .ledger__sold, .unpriced__reason, .board__count, .dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source, .ledger__detail-facts) { color: var(--color-muted); }
 :is(.ledger__branch, .ledger__sold, .unpriced__reason, .dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source, .score-card__formula) { font-size: var(--font-size-13_5); }
 .visually-hidden { clip-path: inset(50%); white-space: nowrap; width: var(--size-1); height: var(--size-1); position: absolute; overflow: hidden; }
@@ -52,8 +51,6 @@ html { scroll-padding: var(--size-80) 0; }
 .hero__grid { gap: var(--space-4); display: grid; }
 .slab { background: var(--color-pool); color: var(--color-on-pool); padding: var(--space-6) var(--space-4) var(--space-6) var(--space-6); isolation: isolate; border-bottom: var(--border-10) solid var(--color-skin); border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-tail-hero); position: relative; overflow: hidden; }
 .slab__title { font-size: clamp(var(--font-size-22), 3vw, var(--font-size-36)); font-style: italic; font-weight: 500 !important; }
-.slab__price { white-space: nowrap; column-gap: var(--space-1); letter-spacing: -0.045em; margin-block: var(--space-3) 0; flex-flow: column; align-items: flex-start; font-size: clamp(var(--font-size-68), 22vw, var(--font-size-156)); font-weight: 800; line-height: 0.92; display: flex; }
-.slab__unit { font-family: var(--font-ui); letter-spacing: 0; font-size: clamp(var(--font-size-20), 2.2vw, var(--font-size-28)); font-weight: 800; line-height: 1.2; }
 .slab__true { font-size: var(--font-size-20); font-weight: 800; }
 .app .slab__saving { margin-top: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--color-on-pool); color: var(--color-marble); border-radius: var(--radius-sm); max-width: 34ch; font-size: var(--font-size-14); line-height: 1.35; }
 .slab__saving strong { font-size: var(--font-size-24); font-weight: 800; line-height: 1.15; display: block; }
@@ -77,7 +74,6 @@ html { scroll-padding: var(--size-80) 0; }
   .slab__ice { width: 31%; height: auto; margin: 0; position: absolute; top: 0; bottom: 0; right: 0; }
   .slab__bottle { width: var(--size-462); height: var(--size-212); inset: 50% auto auto 50%; transform: translate(-50%, -50%) rotate(-74deg); }
   .slab--bottle > :not(.slab__ice) { max-width: 66%; }
-  .slab--bottle .slab__price { max-width: none; font-size: var(--font-size-122); }
 }
 .marble { width: 100%; height: var(--size-18); color: var(--color-acqua); opacity: 0.75; display: block; }
 .ribbon { gap: var(--space-3); padding-block: var(--space-4); border-block: var(--size-1) solid var(--color-line); margin-top: var(--space-4); flex-wrap: wrap; align-items: flex-end; display: flex; }
@@ -229,7 +225,7 @@ html { scroll-padding: var(--size-80) 0; }
 .closed__field input::placeholder { color: var(--color-paper-line); font-size: var(--font-size-28); font-weight: 500; }
 [data-theme="dark"][data-theme] .app .closed__sum { background: var(--color-paper-dim); }
 .app .closed__out { align-items: center; gap: var(--space-3); min-height: var(--size-64); padding-top: var(--space-2); border-top: var(--border-2) dashed var(--color-paper-line); font-size: var(--font-size-14); font-weight: 700; line-height: 1.35; display: flex; }
-.app .closed__out :is(.slab__price, .lapsed__figure, .nomatch__price, .score-card__total, .score-card__value, .closed__figure) { font-variation-settings: "opsz" 6; font-size: var(--font-size-52); font-weight: 800; line-height: 1; }
+.app .closed__out :is(.lapsed__figure, .nomatch__price, .score-card__total, .score-card__value, .closed__figure) { font-variation-settings: "opsz" 6; font-size: var(--font-size-52); font-weight: 800; line-height: 1; }
 .app .closed__figure { flex: none; }
 .closed__hint { color: var(--color-paper-muted); font-weight: 500; }
 .app .closed__sum :focus-visible { outline-color: var(--color-paper-focus); }
@@ -243,7 +239,7 @@ html { scroll-padding: var(--size-80) 0; }
 .lapsed__last { margin: var(--space-3) var(--space-4) 0; padding-bottom: var(--space-3); border-bottom: var(--border-2) dashed var(--color-line-strong); }
 .app .lapsed__tag { background: var(--color-danger-bg); color: var(--color-danger); border-radius: var(--radius-sm); padding: var(--size-1) var(--space-2); border: var(--border-1_5) solid; font-size: var(--font-size-13); font-weight: 800; display: inline-block; }
 .app .lapsed__price { align-items: baseline; gap: var(--space-2); margin-top: var(--space-2); color: var(--color-muted); font-size: var(--font-size-14); font-weight: 700; display: flex; }
-.app .lapsed__price :is(.slab__price, .lapsed__figure, .nomatch__price, .score-card__total, .score-card__value, .closed__figure) { font-variation-settings: "opsz" 6; text-decoration-line: line-through; text-decoration-style: initial; text-decoration-thickness: var(--size-3); text-decoration-color: var(--color-danger); font-size: var(--font-size-52); font-weight: 800; line-height: 1; }
+.app .lapsed__price :is(.lapsed__figure, .nomatch__price, .score-card__total, .score-card__value, .closed__figure) { font-variation-settings: "opsz" 6; text-decoration-line: line-through; text-decoration-style: initial; text-decoration-thickness: var(--size-3); text-decoration-color: var(--color-danger); font-size: var(--font-size-52); font-weight: 800; line-height: 1; }
 .app .lapsed__what { color: var(--color-muted); font-size: var(--font-size-14); line-height: 1.45; }
 .lapsed__what strong { color: var(--color-ink); font-size: var(--font-size-17); display: block; }
 .app .lapsed__what a { min-height: var(--space-6); display: inline-block; }
@@ -295,16 +291,6 @@ html { scroll-padding: var(--size-80) 0; }
   .slab { padding: var(--space-8) var(--space-12) var(--space-12); }
   .ticketfacts { align-self: start; }
 }
-.slab__go { display: none; }
-@media (width <= 767px) {
-  .slab__go { align-items: center; gap: var(--space-3); margin-top: var(--space-3); display: flex; }
-  .app a.slab__dir { align-items: center; gap: var(--space-2); min-height: var(--space-12); padding: 0 var(--space-4); background: var(--color-on-pool); color: var(--color-marble); border-radius: var(--radius-full); flex: 0 0 auto; font-size: var(--font-size-15); font-weight: 800; text-decoration: none; display: inline-flex; }
-  .app .slab__go p { margin: 0; font-size: var(--font-size-13); font-weight: 700; line-height: 1.5; }
-  .app .slab__go p svg { vertical-align: calc(-1 * var(--size-2)); margin-right: var(--size-3); display: inline; }
-  .app .slab__go p a { min-height: var(--space-6); color: var(--color-on-pool); display: inline-block; }
-  .app .slab__go :focus-visible { outline-color: var(--color-on-pool); }
-}
-
 /* Named elements for what the canvas expressed as helper classes or inline styles. */
 .app { display: block; margin: 0; }
 .app h1 { font-family: var(--font-display); font-weight: 700; line-height: 1.08; text-wrap: balance; }
@@ -803,8 +789,6 @@ html { scroll-padding: var(--size-80) 0; }
 .field__input[data-state="hover"], .field__input:hover { border-color: var(--color-ink); }
 .field__input[aria-invalid="true"]:hover { border-color: var(--color-danger); }
 
-/* Accessibility sweep (#048). A price breaks before its cents or unit only when enlarged or re-spaced text leaves no room. */
-.slab__figure { white-space: normal; }
 .calc__big { overflow-wrap: anywhere; }
 .app .dossier__phone, .app .dossier__source { display: inline-flex; align-items: center; min-height: var(--space-6); }
 /* Nothing loops past five seconds, which would need a pause control (L2-049.2). */

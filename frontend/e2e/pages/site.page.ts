@@ -118,7 +118,7 @@ export class Site {
   get heroSource() { return this.hero.getByTestId('hero-verified').getByRole('link'); }
   get heroUnit() { return this.hero.getByTestId('hero-unit'); }
   get heroFacts() { return this.hero.getByTestId('hero-facts'); }
-  get heroDirections() { return this.hero.getByRole('link', { name: /^Directions to .* in Google Maps$/ }); }
+  get heroDirections() { return this.hero.getByRole('link', { name: /^Get directions to .* in Google Maps$/ }); }
   get heroDossier() { return this.hero.getByRole('button', { name: /^Store dossier/ }); }
   get heroCard() { return this.hero.getByRole('link', { name: /^Deal card/ }); }
   get heroProof() { return this.hero.getByTestId('hero-verified').getByRole('button', { name: /^Proof/ }); }
@@ -497,6 +497,8 @@ export class Site {
   get sceneBottles() { return this.priceScene.locator('image'); }
   get heroWords() { return this.hero.locator('.hero__words'); }
   get heroPack() { return this.heroWords.locator('.hero__store'); }
+  get heroToBoard() { return this.hero.getByRole('link', { name: 'Compare prices', exact: true }); }
+  get heroActions() { return this.hero.locator('.depth__links'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

@@ -28,7 +28,7 @@
           </div>
         }
         @boundary {
-          <app-hero [catalog]="summary.catalog" (revealLapsed)="revealLapsed()" (checkSticker)="checkSticker()" />
+          <app-hero [catalog]="summary.catalog" (comparePrices)="boardWanted.set(true)" (revealLapsed)="revealLapsed()" (checkSticker)="checkSticker()" />
         } @error (let error; reset = $reset) {
           <div class="container region"><app-section-error name="Best Buy of the Week" [top]="true" (retry)="reset()" /></div>
         }

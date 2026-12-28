@@ -43,6 +43,7 @@ export class Hero {
   readonly catalog = input.required<Catalog>();
   /** The panel with no deal asks the page for the lapsed offers, or for the calculator. */
   readonly revealLapsed = output<void>();
+  readonly comparePrices = output<void>();
   readonly checkSticker = output<void>();
 
   protected readonly openDossier = injectOpenDossier();

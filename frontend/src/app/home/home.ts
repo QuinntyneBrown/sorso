@@ -41,7 +41,7 @@ export class Home {
   protected readonly radarWanted = signal(false);
 
   /** An address ending in #leaderboard asks for the list rather than the catch. */
-  private readonly boardWanted = signal(false);
+  protected readonly boardWanted = signal(false);
 
   private readonly route = inject(ActivatedRoute);
 
