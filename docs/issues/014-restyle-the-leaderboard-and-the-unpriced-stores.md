@@ -21,7 +21,7 @@ Ranked, unranked, lapsed and upcoming offers and stores with no price take the n
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [262 — Restyle the board summary and counts](262-restyle-the-board-summary-and-counts.md)
+- [x] [262 — Restyle the board summary and counts](262-restyle-the-board-summary-and-counts.md)
 - [ ] [263 — Apply the ranked row grid](263-apply-the-ranked-row-grid.md)
 - [ ] [264 — Stack a ranked row on phones](264-stack-a-ranked-row-on-phones.md)
 - [ ] [265 — Restyle expanded row facts and actions](265-restyle-expanded-row-facts-and-actions.md)

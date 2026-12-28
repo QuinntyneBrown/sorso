@@ -108,10 +108,6 @@ html { scroll-padding: var(--size-80) 0; }
 .ledger__art .slab__ice { width: auto; height: var(--size-56); margin: 0; position: relative; top: auto; bottom: auto; right: auto; }
 .ledger__art .slab__bottle { width: 46%; height: calc(100% - var(--space-1)); inset: var(--size-2) 0 var(--size-2) auto; transform: none; }
 .ledger__lead { left: var(--space-3); color: var(--color-marble); text-shadow: 0 var(--size-1) var(--size-6) var(--color-counter-deep), 0 0 var(--size-2) var(--color-counter-deep); font-family: var(--font-display); font-size: var(--font-size-20); font-style: italic; font-weight: 700; line-height: 1.2; position: absolute; top: 50%; transform: translateY(-50%); }
-@media (width <= 767px) {
-  .region:has(.ledger__row--lead) { padding-top: var(--space-4); }
-  .app .region:has(.ledger__row--lead) :is(h1, h2:not(.board__minor)) { font-size: var(--font-size-24); }
-}
 .ledger__row--lead :is(.ledger__verified, .ledger__serving, .ledger__branch, .ledger__sold, .unpriced__reason, .board__count, .dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source, .ledger__detail-facts), .ledger__row--lead .ledger__rank, .ledger__row--lead .ledger__more, .app .ledger__row--lead .ledger__status a { color: var(--color-on-pool) !important; }
 .ledger__row--lead .badge { background: var(--color-marble); color: var(--color-ink-fixed); border-color: transparent; }
 .ledger__row--lead .badge--warn { background: var(--color-warn-bg); color: var(--color-warn); }

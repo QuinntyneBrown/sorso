@@ -1,18 +1,10 @@
 <div [attr.data-drawn]="complete() || null">
-  <div class="board__head">
-    <h2 id="board-title" tabindex="-1" #heading>Water price leaderboard</h2>
-    <p class="board__count" data-testid="board-count" aria-live="polite">
-      @if (!furnished() || noCurrent()) {
-      } @else if (noMatches()) {
-        No offers match your filters
-      } @else {
-        {{ shown().total }} {{ shown().total === 1 ? 'offer' : 'offers' }}: {{ shown().ranked }} ranked, {{ shown().unranked }} unranked
-      }
-    </p>
+  <div class="board__top">
+    <h2 class="heading-display" id="board-title" tabindex="-1" #heading><span class="kern-w">W</span>ater price leaderboard</h2>
+    @if (!noCurrent()) {
+      <p class="lede">Under each price, the water shows what one dollar buys. The further it reaches, the better.</p>
+    }
   </div>
-  @if (!noCurrent()) {
-    <p class="lede">Under each price, the water shows what one dollar buys. The further it reaches, the better.</p>
-  }
   <p class="visually-hidden" aria-live="polite">
     @switch (sortSaid()) {
       @case ('price') { Sorted by lowest price per litre }
@@ -20,20 +12,25 @@
       @case ('drive') { Sorted by closest drive }
     }
   </p>
-  <div class="ribbon">
-    <label class="ribbon__label">
-      Sort by
-      <select (change)="sortBy($event)">
-        <option value="price" [selected]="sort() === 'price'">Lowest $/L</option>
-        <option value="value" lang="it" [selected]="sort() === 'value'">Highest Il Sorso</option>
-        <option value="drive" [selected]="sort() === 'drive'">Closest drive</option>
-      </select>
-    </label>
-    <div class="ribbon__wide">
-      @if (furnished()) {
-        <app-filter-ribbon [(filters)]="filters" [counts]="counts()" [stores]="stores()" />
-      }
+  <div class="board__tools">
+    <div class="ribbon">
+      <label class="ribbon__label">
+        Sort by
+        <select (change)="sortBy($event)">
+          <option value="price" [selected]="sort() === 'price'">Lowest $/L</option>
+          <option value="value" lang="it" [selected]="sort() === 'value'">Highest Il Sorso</option>
+          <option value="drive" [selected]="sort() === 'drive'">Closest drive</option>
+        </select>
+      </label>
+      <div class="ribbon__wide">
+        @if (furnished()) {
+          <app-filter-ribbon [(filters)]="filters" [counts]="counts()" [stores]="stores()" />
+        }
+      </div>
     </div>
+    <p class="fine-print" role="status">
+      <span data-testid="board-count">{{ resultCount() }}</span>@if (resultCount() && !noMatches()) {. Prices {{ per() }}.}
+    </p>
   </div>
   @if (furnished()) {
   <app-active-filters [active]="active()" (removed)="filters.set($event)" (cleared)="reset()" (emptied)="focusHeading()" />
@@ -116,7 +113,7 @@
         </ul>
       }
     }
-    <p class="board__count" data-testid="catalog-summary">{{ coverage() }}</p>
+    <p class="fine-print" data-testid="catalog-summary">{{ coverage() }}</p>
     @if (unpriced().length && complete()) {
       <app-unpriced-stores [stores]="unpriced()" />
     }

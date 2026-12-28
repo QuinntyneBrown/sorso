@@ -174,3 +174,19 @@ test('the two sixth places keep their own actions when expanded on a phone', asy
   await site.rowDeal(first).press('Enter');
   await expect(page).toHaveURL('/deal/' + first);
 });
+
+// Traces to: L2-005.1, L2-007.1, L2-050.2 (part)
+test('board summary counts the full catalog and announces the selected unit', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await site.open();
+  await expect(site.coverage).toContainText('8 stores checked: 8 in Mississauga.');
+  await expect(site.resultsHeading).toHaveClass(/heading-display/, { timeout: 1200 });
+  await expect(site.resultsStatus).toHaveText('16 offers: 9 ranked, 7 unranked. Prices per L.');
+  await site.unit('500 mL').click();
+  await expect(site.resultsStatus).toHaveText('16 offers: 9 ranked, 7 unranked. Prices per 500 mL.');
+  await page.setViewportSize({ width: 360, height: 640 });
+  await expect(site.resultsHeading).toHaveCSS('font-size', '44px');
+  await expect(site.resultsStatus).toBeVisible();
+  expect(await site.overflow()).toBe(0);
+});

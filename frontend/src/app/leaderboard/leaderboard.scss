@@ -17,11 +17,19 @@
   content: '–';
 }
 
-/* On a phone the design system shrinks the heading over the list's lead row; the no-match panel is drawn the same. */
-@media (width <= 767px) {
-  :host:has(app-no-matches) #board-title {
-    font-size: var(--font-size-24);
-  }
+.board__top { display: grid; gap: clamp(var(--space-7), 3.4vw, 52px); }
+.kern-w { letter-spacing: -0.085em; }
+.board__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-10);
+  margin-top: clamp(var(--space-12), 5vw, var(--space-20));
+  padding-bottom: clamp(var(--space-9), 4vw, var(--space-16));
+}
+@media (width < 768px) {
+  .board__tools { margin-top: var(--space-8); }
 }
 
 .offer-rows__kind { margin: 0 0 var(--space-4); }

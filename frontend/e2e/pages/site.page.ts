@@ -522,6 +522,8 @@ export class Site {
     const box = (await this.surfaceLine.boundingBox())!;
     await this.page.mouse.click(box.x + box.width * 0.55, box.y + box.height / 2);
   }
+  get coverage() { return this.page.getByTestId('catalog-summary'); }
+  get resultsStatus() { return this.page.getByRole('status').filter({ has: this.count }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

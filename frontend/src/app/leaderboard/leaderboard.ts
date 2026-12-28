@@ -251,6 +251,12 @@ export class Leaderboard {
   protected readonly allLapsed = computed(() => !!this.listed().length && this.everything().lapsed.length === this.listed().length);
   protected readonly noCurrent = computed(() => this.current().length === 0);
   protected readonly noMatches = computed(() => !this.noCurrent() && this.active().length > 0 && !this.shown().total);
+  protected readonly resultCount = computed(() => {
+    if (!this.furnished() || this.noCurrent()) return '';
+    if (this.noMatches()) return 'No offers match your filters';
+    const { total, ranked, unranked } = this.shown();
+    return `${total} ${total === 1 ? 'offer' : 'offers'}: ${ranked} ranked, ${unranked} unranked`;
+  });
 
   /** Offer one change first. When necessary, a single action can remove a pair. */
   protected readonly ways = computed((): Way[] => {
