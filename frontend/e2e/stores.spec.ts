@@ -509,3 +509,26 @@ test('the radar flyer keeps its own terms and listing beside a cheaper chain obs
   await page.setViewportSize({ width: 360, height: 760 });
   expect(await site.overflow()).toBe(0);
 });
+
+// Traces to: L2-019.1, L2-019.2, L2-019.6
+test('the radar shows scaled rings, a drop, a double winner and a dashed diamond', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#radar');
+  await expect(site.radarCrests).toHaveCount(2, { timeout: 1600 });
+  await expect(site.radarDrop).toBeVisible();
+  const radii = await site.radarCrests.evaluateAll(circles => circles.map(c => Number(c.getAttribute('r'))));
+  expect(radii[1]).toBe(280);
+  expect(radii[0] / radii[1]).toBeCloseTo(Math.sqrt(2 / 5), 4);
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(site.pinCircles(1)).toHaveCount(2);
+    await expect(site.pinCircles(1).first()).toHaveCSS('fill', 'rgb(255, 224, 74)');
+    await expect(site.pinCircles(0)).toHaveCSS('fill', 'rgb(239, 250, 255)');
+    await expect(site.pinDiamond(7)).toBeVisible();
+    for (const pin of await site.pins.all()) {
+      const rect = (await pin.boundingBox())!;
+      expect(Math.min(rect.width, rect.height)).toBeGreaterThanOrEqual(24);
+    }
+    expect(await site.overflow()).toBe(0);
+  }
+});

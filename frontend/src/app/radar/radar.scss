@@ -29,3 +29,47 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.map {
+  display: block;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 620px;
+  background: var(--color-water-deep);
+  border-radius: var(--radius-lg);
+}
+
+.map__km, .map__here {
+  fill: var(--color-foam);
+  stroke: var(--color-water-deep-fixed);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font: 600 20px var(--font-family-text);
+}
+
+.map__here { font-size: 24px; }
+.pin { cursor: pointer; }
+.pin:focus-visible { outline: 3px solid var(--color-foam); }
+.pin__number {
+  font: 700 21px var(--font-family-text);
+  text-anchor: middle;
+  fill: var(--color-ink-fixed);
+}
+.pin__number--light { fill: var(--color-foam); }
+
+.radar__key {
+  padding: var(--space-4);
+  color: var(--color-foam);
+  background: var(--color-water-deep);
+  border-radius: var(--radius-md);
+}
+
+@media (width < 768px) {
+  .map {
+    width: calc(100% + 2 * var(--layout-page-gutter));
+    max-width: none;
+    margin-inline: calc(-1 * var(--layout-page-gutter));
+    border-radius: 0;
+  }
+}

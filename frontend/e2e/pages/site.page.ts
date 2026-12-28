@@ -375,7 +375,7 @@ export class Site {
   pinDiamond = (i: number) => this.pins.nth(i).locator('path[stroke-dasharray]');
   radarStore = (i: number) => this.radarRows.nth(i).getByRole('button');
   get radarIntro() { return this.page.locator('#radar .container__intro'); }
-  get mapLabels() { return this.radarMap.locator('text:not(.radar__digit)'); }
+  get mapLabels() { return this.radarMap.locator('text:not(.pin__number)'); }
   pinPositions = () => this.pins.evaluateAll(pins => pins.map(pin => {
     const { e, f } = (pin as SVGGElement).transform.baseVal.getItem(0).matrix;
     return { x: e, y: f };
@@ -650,6 +650,8 @@ export class Site {
   get radarFlyerSource() { return this.radarBest.getByRole('link', { name: /^Source for / }); }
   rowListing = (id: string) => this.offerRow(id).getByRole('link', { name: /^Source for / }).first();
   ticketSource = (index: number) => this.ticketLines.nth(index).getByRole('link', { name: /^Source for / });
+  get radarCrests() { return this.radarMap.locator('.map__crest'); }
+  get radarDrop() { return this.radarMap.locator('.map__drop'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

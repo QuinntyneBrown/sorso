@@ -248,9 +248,6 @@ html { scroll-padding: var(--size-80) 0; }
 .app .dossier__offers .deal:first-child .score { background: var(--color-marble); color: var(--color-ink-fixed); --color-line: var(--color-line-fixed); border-color: transparent; }
 [data-theme="dark"][data-theme] .app .dossier__offers .deal:first-child { --color-surface: var(--color-marble); --color-action: var(--color-paper-night); --color-on-action: var(--color-marble-fixed); }
 .radar { gap: var(--space-6); display: grid; }
-.radar__map { aspect-ratio: 1 / 1; width: 100%; max-width: var(--size-620); margin: 0 auto; }
-.radar__map text { fill: var(--color-muted); font-size: var(--font-size-11); font-family: var(--font-ui); }
-.radar__pin { cursor: pointer; }
 .banco { margin-top: var(--space-4); background: var(--color-pool); color: var(--color-on-pool); border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-tail-card); border-bottom: var(--border-8) solid var(--color-skin); padding: var(--space-3) var(--space-3) var(--space-2) var(--space-4); }
 .banco__head { align-items: center; gap: var(--space-3); display: flex; }
 .app .banco__amount { letter-spacing: -0.02em; font-variation-settings: "opsz" 6; flex: 0 0 auto; font-size: var(--font-size-46); font-weight: 800; line-height: 1; }
@@ -272,17 +269,11 @@ html { scroll-padding: var(--size-80) 0; }
   .banco__head { align-items: flex-start; gap: var(--space-1); flex-direction: column; }
   .banco__stores { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
   .banco__row { border-top: 0; border-left: var(--border-1_5) solid var(--color-on-pool); padding-left: var(--space-3); }
-  .radar__map { max-width: var(--size-560); }
 }
 .radar__key { justify-content: center; gap: var(--space-2) var(--space-4); margin: var(--space-2) 0 0; flex-wrap: wrap; padding: 0; list-style: none; display: flex; }
 .radar__key li { align-items: center; gap: var(--space-2); display: inline-flex; }
 .radar__key svg { flex: 0 0 auto; width: var(--size-18); height: var(--size-18); }
 .radar__note { text-align: center; }
-@media (width <= 767px) {
-  .radar__map { width: calc(100% + var(--space-8)); max-width: none; margin-inline: calc(-1 * var(--space-4)); }
-  .radar__map > text { font-size: var(--font-size-18); }
-}
-.radar__pin:focus-visible { outline: var(--border-3) solid var(--color-focus); }
 .radar__list { border-block: var(--border-1) solid var(--color-line); margin: 0; padding: 0; list-style: none; }
 .radar__row { align-items: center; gap: var(--space-2); border-bottom: var(--border-1) solid var(--color-line); padding-block: var(--space-2); grid-template-columns: minmax(0, 1fr) var(--size-76); display: grid; }
 .radar__item { align-content: center; gap: var(--space-0-5) var(--space-2); min-height: var(--size-56); padding: var(--space-1) 0; text-align: left; cursor: pointer; background: 0 0; border: 0; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name price" "meta meta" "flags flags"; display: grid; }
@@ -502,12 +493,6 @@ html { scroll-padding: var(--size-80) 0; }
 :is(.ticket__price, .dealcard__price .dealcard__figure) { font-variation-settings: "opsz" 6; }
 .app .radar__title, .app .calc__title { font-size: clamp(var(--font-size-28), 4vw, var(--font-size-42)); }
 .app .radar__subtitle, .app .compare__subtitle, .app .ticket__subtitle { font-size: var(--font-size-21); }
-.app .radar .radar__map .radar__digit { font-weight: 800; font-size: var(--font-size-17); }
-.app .radar__map .radar__digit--ground { fill: var(--color-ground); }
-.app .radar__map .radar__digit--ink { fill: var(--color-ink); }
-.app .radar__map .radar__digit--pool { fill: var(--color-on-pool); }
-.app .radar__map .radar__anchor { fill: var(--color-ink); font-weight: 700; }
-:where(.app) a.radar__pin { color: inherit; }
 .app .calc__per { font-size: 0.3em; }
 .app .calc { margin-top: var(--space-4); }
 .app .radar, .app .radar__skeletons + .radar { margin-top: var(--space-6); }
@@ -535,7 +520,6 @@ html { scroll-padding: var(--size-80) 0; }
 /* Proof opens the price source sheet (shot E); it reads as the link beside it. */
 .app .verified__proof { display: inline; border: 0; background: none; padding: 0; cursor: pointer; color: var(--color-acqua-text); text-decoration: underline; text-underline-offset: var(--size-3); font-weight: inherit; }
 .app :is(.ticket__meta, .versus__proof) .verified__proof { display: inline-block; min-height: var(--space-6); vertical-align: top; }
-.app a.radar__pin { text-decoration: none; }
 /* A link styled as a button keeps the button's own width. */
 @media (width >= 768px) { .app .versus__proof a.btn { width: fit-content; } }
 /* Between tablet and desktop the tab bar is still there, so toasts sit above it (L2-047). */
