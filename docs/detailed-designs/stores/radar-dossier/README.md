@@ -61,6 +61,8 @@ The store id from the address is only compared with catalog ids. External links 
 
 ### Test strategy
 
+Open No Frills directly over a loaded best buy. Separately use the sixth ranked store from the expanded leaderboard and use browser Back. Confirm the expanded results and focus survive. Follow the unknown store link all the way to the focused radar.
+
 At 360px and 1280px, verify that the native store dialog is modal, the heading takes focus, Tab wraps in both directions and scrolling the backdrop leaves the page still. Close by Escape, button or backdrop and check the opener and page scroll lock.
 
 At 360px, verify the accessible list button for every pin and open the same store from the map and the list by pointer, Enter and Space. Wait for navigation back to the radar before starting the next action.
@@ -74,7 +76,6 @@ Check each SVG button against the road-sorted fixture and corresponding list row
 ### Not built
 
 - **Short store list (`L2-019`).** The list shows all 8 stores at every width. Below 768px the design shows a short list and a control that reveals the rest. The number of stores in the short list is `<TO SUPPLY>`.
-- Browser tests shall cover marker activation by keyboard, focus return, browser Back and an unknown store.
 
 ## Requirements
 

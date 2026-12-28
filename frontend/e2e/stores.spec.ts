@@ -106,3 +106,47 @@ for (const [width, dismiss] of [[360, 'Escape'], [1280, 'Close'], [1280, 'backdr
     await expect(site.body).not.toHaveCSS('overflow-y', 'hidden');
   });
 }
+
+// Traces to: L2-020.3
+test('dossier navigation opens No Frills over prices on direct entry', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/store/nofrills-vitos');
+  await expect(site.dialog).toHaveAccessibleName("Vito's No Frills");
+  await expect(site.dossierTitle).toBeFocused();
+  await expect(site.heroPrice).toHaveText('$0.27');
+  await site.closeDialog.click();
+  await expect(page).toHaveURL('/');
+  await expect(site.dialog).toHaveCount(0);
+  await expect(site.heading).toBeFocused();
+});
+
+// Traces to: L2-020.4
+test('dossier navigation preserves expanded rows and their opener on Back', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#leaderboard');
+  await expect(site.resultsHeading).toBeFocused();
+  await site.showAllRanked.press('Enter');
+  await expect(site.rankedRows).toHaveCount(9);
+  const before = await site.rankedIds();
+  const opener = site.rankedStore(5);
+  await opener.press('Enter');
+  await expect(site.dialog).toHaveAccessibleName("Vito's No Frills");
+  await page.goBack();
+  await expect(page).toHaveURL('/#leaderboard');
+  await expect(site.dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
+  expect(await site.rankedIds()).toEqual(before);
+});
+
+// Traces to: L2-020.5
+test('dossier navigation takes an unknown store back to the focused store list', async ({ page, guard }) => {
+  const site = new Site(page);
+  guard.allow(/^console error: Failed to load resource: .*status of 404 .*\/store\/unknown\)$/);
+  const response = await site.open('/store/unknown');
+  expect(response?.status()).toBe(404);
+  await expect(site.heading).toHaveText('Store not found');
+  await expect(site.allStoresFromMissing).toHaveAttribute('href', '/#radar');
+  await site.allStoresFromMissing.press('Enter');
+  await expect(site.radarHeading).toBeFocused();
+  await expect(site.pins).toHaveCount(nearby.length);
+});
