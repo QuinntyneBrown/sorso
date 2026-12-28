@@ -42,8 +42,11 @@ export class GuidePage {
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly injector = inject(Injector);
 
-  protected readonly topics = TOPICS;
-  protected readonly atHome = AT_HOME;
+  protected readonly contents: (Pick<Topic, 'id' | 'heading'> & Partial<Topic>)[] = [
+    ...TOPICS,
+    { id: 'home', heading: 'Once it is home', facts: AT_HOME },
+    { id: 'check', heading: 'How we check' },
+  ];
 
   protected readonly state = this.repository.state;
   private readonly data = computed(() => {
@@ -91,8 +94,8 @@ export class GuidePage {
   constructor() {
     const fragment = inject(ActivatedRoute).snapshot.fragment;
     // A link to one topic is honoured once the prices above it have taken their room.
-    // "home" is the advice for once the water is in the house, which Ask sorso links to.
-    let pending = [...TOPICS.map((topic) => topic.id), 'home'].includes(fragment ?? '') ? fragment : null;
+    const target = fragment === 'verify' ? 'check' : fragment;
+    let pending = this.contents.find(({ id }) => id === target)?.id ?? null;
     effect(() => {
       if (!this.data() || !pending) return;
       const id = pending;

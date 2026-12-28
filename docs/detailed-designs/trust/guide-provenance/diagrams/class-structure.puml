@@ -28,6 +28,7 @@ class NoticeArea {
   #staleSince: Signal<string | null>
 }
 class GuidePage {
+  #contents: id and heading[]
   #packs: Signal<PackPrice[]>
   #availability: Signal
   #follow(id, event): void

@@ -13,7 +13,7 @@
 | J11 Compare offers | Put two or three offers side by side and choose. | 5 | 96% |
 | J12 Keep a shopping list | Save offers on the device, remove, undo and see savings. | 5 | 96% |
 | J13 Share a deal | Send or copy a deal card with price, dates and source. | 3 | 96% |
-| J14 Read the buyer's guide | Learn water kinds, pack sizes and how prices are checked. | 3 | 85% |
+| J14 Read the buyer's guide | Learn water kinds, pack sizes and how prices are checked. | 3 | 87% |
 | J15 Check the proof | See when and where any price was checked. | 2 | 100% |
 | J16 Spot old prices | Tell current offers from upcoming, expired and stale ones. | 3 | 100% |
 | J17 Ask sorso | Ask about water prices in plain words, privately on the device. | 9 | 58% |

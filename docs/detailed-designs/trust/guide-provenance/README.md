@@ -30,6 +30,7 @@ The guide makes no promise about stock. A line about prices always has the date 
 
 ### Rules
 
+- Use one ordered set of seven destinations for navigation and deep links. Keep `home` for household advice and `check` for checking prices, as in the mocks. Allow the earlier `verify` fragment to reach the same checking section. The five product topics used by chat keep their existing ids.
 - The eighth Toronto day after the check triggers the warning on every route, even when a flyer is still running. If no offer remains current, show it immediately regardless of age.
 - A lapsed badge belongs to one offer even if the same store has a current flyer. Use the final flyer date on “Expired” and the check date on “Stale”. Pair each badge with the warning icon and keep the list unranked.
 - Every offer view has `verifiedOn`, a source link and a `ProofButton`. A missing source reads "No source link".
@@ -58,7 +59,6 @@ When the catalog fails to load, the guide text still renders and a retry is offe
 ### Not built
 
 - **Folding topics (`L2-028`).** Below 768px each topic becomes a folding heading, and a topic link unfolds its topic. The design uses the `details` element, as `UnpricedStores` does.
-- **Two topics outside the list (`L2-028`).** "Once it is home" and "How we check" are missing from the list of topics, and `TOPICS` does not hold them. A link to either does not move focus. The design adds both with the ids `home` and `verify`.
 
 ## Requirements
 

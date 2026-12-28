@@ -19,7 +19,7 @@ All seven topics can be reached and folded on a phone, and every availability cl
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [136 — Complete the guide topic list](136-complete-the-guide-topic-list.md)
+- [x] [136 — Complete the guide topic list](136-complete-the-guide-topic-list.md)
 - [ ] [137 — Fold guide topics on phones](137-fold-guide-topics-on-phones.md)
 - [ ] [138 — Open and focus a linked guide topic](138-open-and-focus-a-linked-guide-topic.md)
 - [ ] [139 — Date availability claims in the guide](139-date-availability-claims-in-the-guide.md)

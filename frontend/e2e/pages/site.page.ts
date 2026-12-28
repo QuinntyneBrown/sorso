@@ -312,6 +312,9 @@ export class Site {
   });
   get dealWarning() { return this.dealCard.getByRole('alert'); }
   get currentOffers() { return this.page.getByRole('link', { name: 'See current offers' }); }
+  get guideLinks() { return this.page.getByRole('navigation', { name: 'Guide topics' }).getByRole('link'); }
+  get guideHeadings() { return this.page.locator('app-guide-page article[id]').getByRole('heading', { level: 2 }); }
+  guideTopicIds = () => this.page.locator('app-guide-page article[id]').evaluateAll(items => items.map(item => item.id));
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
