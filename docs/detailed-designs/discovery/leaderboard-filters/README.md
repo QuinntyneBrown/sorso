@@ -32,11 +32,12 @@ Stores with no current price appear in their own list with the reason, so a gap 
 | `NoMatches` | `no-matches/no-matches.ts` | Names the filters and offers ways back |
 | `UnpricedStores` | `unpriced-stores/unpriced-stores.ts` | Checked stores without a current price |
 | `board`, `place`, `unpricedStores`, `storeCounts` | `domain/leaderboard.ts` | Split, rank and count |
-| `matches`, `applyFilters`, `activeFilters`, `optionCounts` | `domain/filters.ts` | Filter rules and counts |
+| `matches`, `applyFilters`, `activeFilters`, `filterRecoveries`, `optionCounts` | `domain/filters.ts` | Filter rules and counts |
 | `sortRanked`, `tiedUnder` | `domain/sort.ts` | The three orders and their ties |
 
 ### Rules
 
+- For an empty result, `filterRecoveries` tests each individual removal on the current offers. Only when none works does it try unordered pairs. It keeps the remaining filters, count and lowest offer for every successful change. The lowest price may be a shelf price and still carries its warning.
 - Store choices include every published store in order of driving distance. A store without a current offer stays in the list with a disabled zero count. Other filters leave the store selection intact.
 - The full filters and quick choices read the same `DISTANCES` list. D-02 allows 2, 5 or 10 km by road, or any distance.
 - `board` ranks by whole cents for 24 × 500 mL through `caseCents`. `isShelfPrice` offers and unsized offers go to `unranked`.
@@ -69,7 +70,7 @@ Rows are drawn two at a time after the best buy is painted. `complete` turns tru
 - **Short lists (`L2-006`).** With no filter on, the ranked list shows 5 offers and the unranked list shows 2. A control named with the full count reveals the rest. Every shelf price at or below the best buy stays visible.
 - **Separate score lists (`L2-017`).** Under `value`, the ranked list splits by `kindOf` into two labelled lists, each ranked from 1.
 - **Drive estimate (`L2-006`).** The expanded row shows the driving distance without the drive minutes. `offerView` gains the estimate from `Store.driveMin`.
-- **Pairs of filters (`L2-044`).** `ways` tries single removals only. The design tries pairs when no single removal brings an offer back.
+- **Pairs of filters (`L2-044`).** The domain computes pairs. The empty state still needs to offer these choices.
 
 ## Requirements
 

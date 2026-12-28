@@ -1,7 +1,8 @@
 // Which offers the shopper's choices keep (L2-016). Choices within one filter combine with OR, filters with AND.
 import type { Brand, Pack, Store } from './catalog.ts';
 import { kindOf, type Kind } from './il-sorso.ts';
-import type { Listed } from './leaderboard.ts';
+import { lowestOffer, type Listed } from './leaderboard.ts';
+import { isCurrent } from './offer-status.ts';
 
 export const BRAND_CHOICES: Record<Brand, string> = {
   selection: 'Selection', eska: 'Eska', aquafina: 'Aquafina', irresistible: 'Irresistible', pcBlueMenu: 'PC Blue Menu', perrier: 'Perrier', unnamed: 'Brand not named',
@@ -85,4 +86,38 @@ export function optionCounts(listed: Listed[]): Counts {
     kind: tally(keys(KIND_CHOICES), (e) => [kindOf(e.offer)], listed),
     maxKm: Object.fromEntries(DISTANCES.map((max) => [max, listed.filter((e) => within(e.store.drivingKm, max)).length])),
   };
+}
+
+/** A change that brings back at least one current offer, with the cheapest price it recovers. */
+export interface Recovery {
+  key: string;
+  removed: string[];
+  without: Filters;
+  count: number;
+  lowest: Listed;
+}
+
+/** L2-044.4. Only suggest removing two choices if no single removal will do. */
+export function filterRecoveries(listed: Listed[], filters: Filters, stores: Store[], storeName: (store: Store) => string): Recovery[] {
+  const current = listed.filter((entry) => isCurrent(entry.status));
+  const active = activeFilters(filters, stores, storeName);
+  const check = (choice: ActiveFilter, first?: ActiveFilter): Recovery[] => {
+    const kept = applyFilters(current, choice.without);
+    const lowest = lowestOffer(kept);
+    if (!lowest) return [];
+    const dropped = first ? [first, choice] : [choice];
+    return [{
+      key: dropped.map((item) => item.key).join('+'),
+      removed: dropped.map((item) => item.label),
+      without: choice.without, count: kept.length, lowest,
+    }];
+  };
+  const singles = active.flatMap((choice) => check(choice));
+  if (singles.length) return singles;
+  return active.flatMap((first, index) => {
+    // Rebuild after the first removal so two choices in one set compose correctly.
+    // The following choices now start at the removed choice's index.
+    const remaining = activeFilters(first.without, stores, storeName);
+    return remaining.slice(index).flatMap((second) => check(second, first));
+  });
 }

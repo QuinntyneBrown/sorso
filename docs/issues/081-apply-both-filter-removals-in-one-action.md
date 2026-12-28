@@ -14,6 +14,7 @@ In the two-filter no-results state, name the pair, count and lowest price. Activ
 
 ## Design
 
+- [Water price leaderboard, filters and sorting](../detailed-designs/discovery/leaderboard-filters/README.md)
 - [Device state, notices and recovery](../detailed-designs/platform/resilience-notices/README.md)
 
 ## Definition of done
