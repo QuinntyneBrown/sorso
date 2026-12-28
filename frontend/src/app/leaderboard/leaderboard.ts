@@ -311,13 +311,29 @@ export class Leaderboard {
     afterNextRender(() => this.heading().nativeElement.focus(), { injector: this.injector });
   }
 
+  /** A breakpoint can hide the focused field or dock without opening the dialog. */
+  protected keepFilterFocus(event: FocusEvent): void {
+    if (event.relatedTarget || this.sheet()) return;
+    const field = event.target;
+    if (field instanceof HTMLElement && field.isConnected && !field.offsetParent) this.focusFilters();
+  }
+
+  private focusFilters(): void {
+    const controls = this.host.nativeElement.querySelectorAll<HTMLElement>(
+      '.board__all, app-filter-dock button[aria-haspopup="dialog"]',
+    );
+    const visible = Array.from(controls).find(control => control.offsetParent);
+    (visible ?? this.heading().nativeElement).focus();
+  }
+
   protected closeSheet(): void {
     const opener = this.sheet();
     this.sheet.set(null);
     // The last filter change can remove the opener in the same render that closes the dialog.
     afterNextRender(() => {
-      if (opener?.isConnected && opener.offsetParent) opener.focus();
-      else this.heading().nativeElement.focus();
+      if (!opener?.isConnected) this.heading().nativeElement.focus();
+      else if (opener.offsetParent) opener.focus();
+      else this.focusFilters();
     }, { injector: this.injector });
   }
 

@@ -12,7 +12,7 @@
       @case ('drive') { Sorted by closest drive }
     }
   </p>
-  <div class="board__tools">
+  <div class="board__tools" (focusout)="keepFilterFocus($event)">
     @if (furnished()) {
       <app-filter-sentence [(sort)]="sort" [(filters)]="filters" [counts]="counts()" />
     }
@@ -122,7 +122,7 @@
       <app-unpriced-stores [stores]="unpriced()" />
     }
   </div>
-  <app-filter-dock [(filters)]="filters" [(sort)]="sort" [counts]="counts()" [active]="active().length" (opened)="sheet.set($event)" />
+  <app-filter-dock (focusout)="keepFilterFocus($event)" [(filters)]="filters" [(sort)]="sort" [counts]="counts()" [active]="active().length" (opened)="sheet.set($event)" />
   }
   @if (sheet()) {
     <app-filter-sheet [(filters)]="filters" [counts]="counts()" [stores]="stores()" [active]="active()" [matching]="shown().total" (closed)="closeSheet()" />

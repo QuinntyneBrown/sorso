@@ -1,6 +1,6 @@
 # 019 — Add the filter sentence
 
-**Status:** Open · **Type:** Epic · **Journey:** J05 · **Effort:** 0.275 days
+**Status:** Completed · **Type:** Epic · **Journey:** J05 · **Effort:** 0.275 days
 
 ## Goal
 
@@ -21,7 +21,7 @@ From 768px a shopper filters and sorts by changing words in one sentence; "All f
 - [x] [275 — Put kind and brand into the filter sentence](275-put-kind-and-brand-into-the-filter-sentence.md)
 - [x] [276 — Add pack and radius to the sentence](276-add-pack-and-radius-to-the-sentence.md)
 - [x] [277 — Complete the sentence with sort and all filters](277-complete-the-sentence-with-sort-and-all-filters.md)
-- [ ] [278 — Preserve the filter sentence across resize](278-preserve-the-filter-sentence-across-resize.md)
+- [x] [278 — Preserve the filter sentence across resize](278-preserve-the-filter-sentence-across-resize.md)
 
 ## Notes
 

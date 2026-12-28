@@ -370,3 +370,44 @@ test('the sentence ends with sort and All filters in keyboard order', async ({ p
   await expect(site.count).toContainText('1 offer:');
   await expect(site.storeFilter).toHaveCount(0);
 });
+
+// Traces to: L2-018.2, L2-018.4, L2-018.5
+test('resizing across 768 keeps selections and a visible filter focus target', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const phone = { width: 360, height: 800 };
+  const tablet = { width: 768, height: 800 };
+  await page.setViewportSize(tablet);
+  await site.open();
+  await site.sentencePack.selectOption('cans');
+  await expect(site.count).toContainText('3 offers:');
+  await site.sortBy.selectOption('drive');
+  await expect(site.sortBy).toHaveValue('drive');
+  await site.sortBy.focus();
+  await page.setViewportSize(phone);
+  await expect(site.sentence).toBeHidden();
+  await expect(site.openFilters).toBeFocused({ timeout: 1500 });
+  await expect(site.chip(/^Closest$/)).toHaveAttribute('aria-pressed', 'true');
+  await expect(site.chip(/^Cans$/)).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Enter');
+  await expect(site.filterCheck(/^Cans/)).toBeChecked();
+  await site.filterCheck(/^Small bottles/).press('Space');
+  await page.setViewportSize(tablet);
+  await expect(site.filterCheck(/^Small bottles/)).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(site.openFilters).toBeFocused();
+  await expect(site.sentencePack).toHaveValue('many');
+  await expect(site.sortBy).toHaveValue('drive');
+  await page.keyboard.press('Enter');
+  await site.filterCheck(/^Cans/).press('Space');
+  await page.setViewportSize(phone);
+  await site.applyFilterSheet.press('Enter');
+  await expect(site.openFilters).toBeFocused();
+  await expect(site.openFilters).toHaveAccessibleName('All filters (1 on)');
+  expect(await site.overflow()).toBe(0);
+  await site.chip(/^Closest$/).focus();
+  await page.setViewportSize(tablet);
+  await expect(site.openFilters).toBeFocused();
+  await expect(site.sentencePack).toHaveValue('small_bottles');
+  expect(await site.overflow()).toBe(0);
+});

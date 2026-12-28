@@ -39,6 +39,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- Crossing the 768px breakpoint swaps the controls while retaining filters and sort. If a focused field or the dialog opener becomes hidden, focus the visible All filters button. Keep the current checkbox focused when resizing with the dialog open.
 - The sentence ends with a native sort control followed by All filters. Both desktop and phone read and write the same sort. Open the full filters for store and label choices and for multiple selections. Change filters uses the same dialog at every width.
 - The next two sentence controls are pack and maximum driving distance. A multi-pack choice reads as the number of packs. Counts, disabled zero choices, inclusive 2, 5 and 10 km limits, and clearing a single filter work as in the full filters.
 - From 768px the inline sentence begins with water kind and brand, using the same current-offer counts and selections as the full filters. Multiple brands show their count. A single choice replaces that set and any brand clears it while keeping every other choice.
