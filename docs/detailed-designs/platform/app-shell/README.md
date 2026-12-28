@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- While no theme is stored, follow changes to the device preference. Once the shopper picks a theme, keep it even on a fresh document. Hold the application script to sample the initial canvas and watch the applied theme on each frame through the first render of the theme control.
 - The header theme button shows a moon in light mode and a sun in dark mode. Its accessible name states the current theme and the action. Keep the full 44px target and the focus ring visible.
 - Use a named radio group for the three units and the shared unit-switch styles. Only the checked option is in the tab sequence. Native arrow navigation and a single change event move the price selection and its announcement together.
 - Changing a saved or compared offer updates the number in the corresponding link. At zero omit the number. The mobile label “Lista” keeps “La Mia Lista” in its accessible name.

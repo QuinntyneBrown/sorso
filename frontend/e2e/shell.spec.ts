@@ -184,3 +184,56 @@ test('the theme button names the current choice and shows the other theme', asyn
   await expect(site.themeMoon).toBeHidden();
   await expect(site.documentRoot).toHaveAttribute('data-theme', 'dark');
 });
+
+
+// Traces to: L2-042.1, L2-042.2
+test('system changes apply until an explicit theme wins from the first frame', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  // Fix Date while keeping the browser's animation frames running.
+  await page.clock.setFixedTime(new Date('2026-12-27T17:00:00Z'));
+  await page.goto('/');
+  await expect(site.documentRoot).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(site.documentRoot).toHaveAttribute('data-theme', 'light');
+  await site.themeToggle.click();
+  await expect(site.documentRoot).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(site.documentRoot).toHaveAttribute('data-theme', 'dark');
+
+  // Chromium can defer the first paint of an empty body until the application renders.
+  // Observe the applied choice on every frame from the first body through startup.
+  await page.addInitScript(() => {
+    const frames = new Set<string | undefined>();
+    let sampling = true;
+    Object.assign(window, { finishThemeSample: () => { sampling = false; return [...frames]; } });
+    const observe = () => {
+      if (document.body) frames.add(document.documentElement.dataset['theme']);
+      if (sampling) requestAnimationFrame(observe);
+    };
+    requestAnimationFrame(observe);
+  });
+  let start!: () => void;
+  const ready = new Promise<void>(resolve => { start = resolve; });
+  const main = /\/main-[\w-]+\.js$/;
+  await page.route(main, async route => { await ready; await route.continue(); });
+  const requested = page.waitForRequest(main);
+  const reload = page.reload();
+  try {
+    await requested;
+    await expect(site.canvas).toBeAttached();
+    await expect(site.themeToggle).toHaveCount(0);
+    await expect(site.documentRoot).toHaveAttribute('data-theme', 'dark', { timeout: 1500 });
+    await expect(site.canvas).toHaveCSS('background-color', 'rgb(6, 26, 36)');
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+  } finally {
+    start();
+    await reload;
+  }
+  await expect(site.themeToggle).toBeVisible();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+  expect(await page.evaluate(() => (window as Window & { finishThemeSample(): string[] }).finishThemeSample())).toEqual(['dark']);
+  await expect(site.themeToggle).toHaveAccessibleName('Theme: dark. Switch to light');
+  await expect(site.documentRoot).toHaveAttribute('data-theme', 'dark');
+});
