@@ -1,6 +1,6 @@
-<nav class="tabbar" aria-label="Main, mobile">
+<nav class="tab-bar" aria-label="Main">
   @for (item of items; track item.path) {
-    <a class="tabbar__link" [routerLink]="item.path" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">
+    <a class="tab-bar__link" [routerLink]="item.path" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="match">
       @switch (item.path) {
       @case ('/') {
         <svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
@@ -18,7 +18,12 @@
         <svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M20 14a4 4 0 0 1-4 4H9l-5 4V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4ZM9 10h.1m3 0h.1m3 0h.1" /></svg>
       }
       }
-      <span [attr.lang]="item.lang">{{ item.label }}@if (item.path === '/compare' && compared()) { ({{ compared() }})}@if (item.path === '/lista' && saved()) { ({{ saved() }})}</span>
+      <span [attr.lang]="item.lang">
+        @if (item.path === '/lista') {
+          <span class="visually-hidden">La Mia </span>Lista
+        } @else {
+          {{ item.label }}
+        }@if (item.path === '/compare' && compared()) { ({{ compared() }})}@if (item.path === '/lista' && saved()) { ({{ saved() }})}</span>
     </a>
   }
 </nav>

@@ -70,3 +70,37 @@ test('desktop navigation marks one current view from the tablet breakpoint', asy
   await expect(site.headerLinks).toHaveText(destinations);
   await expect(site.activeDestination).toHaveText('Chat');
 });
+
+
+// Traces to: L2-063.3
+test('phone navigation fixes five large destinations above the safe area', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await site.open('/guide');
+  await expect(site.mainNavigation).toHaveCSS('position', 'fixed', { timeout: 1500 });
+  for (const width of [360, 767]) {
+    await page.setViewportSize({ width, height: 740 });
+    await expect(site.mainNavigation).toHaveCount(1);
+    await expect(site.headerLinks).toHaveCount(0);
+    await expect(site.mainLinks).toHaveCount(5);
+    for (const [i, label] of destinations.entries()) {
+      const link = site.mainLinks.nth(i);
+      await expect(link).toHaveAccessibleName(label);
+      const box = (await link.boundingBox())!;
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+      await expect(link).toBeInViewport({ ratio: 1 });
+    }
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    await expect(site.activeDestination).toHaveText('Guide');
+    expect(await site.activeTabMark()).toBe('3px');
+    const bar = (await site.mainNavigation.boundingBox())!;
+    expect(bar.y + bar.height).toBe(740);
+    const end = (await site.footer.boundingBox())!;
+    expect(end.y + end.height).toBeLessThanOrEqual(bar.y + 1);
+  }
+  await site.mainLinks.nth(1).press('Enter');
+  await expect(site.activeDestination).toHaveText('Compare');
+  await page.setViewportSize({ width: 768, height: 740 });
+  await expect(site.mainNavigation).toHaveCount(1);
+  await expect(site.headerLinks).toHaveCount(5);
+});

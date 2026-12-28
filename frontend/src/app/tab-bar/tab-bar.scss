@@ -1,4 +1,15 @@
-/* The sticky tab bar must stick within the page, not within its host element. */
-:host {
-  display: contents;
+:host { display: none; }
+@media (max-width: 767px) {
+  /* Reserve the space occupied by the fixed bar, including the home indicator. */
+  :host {
+    display: block;
+    flex: none;
+    height: calc(var(--layout-tab-bar) + env(safe-area-inset-bottom));
+  }
+  .tab-bar { position: fixed; inset: auto 0 0; z-index:var(--z-tab-bar); display: grid; grid-template-columns: repeat(5, 1fr); background: var(--color-bg-surface); border-top: 1px solid var(--color-border-default); padding-bottom: env(safe-area-inset-bottom); }
+  .tab-bar__link { position: relative; display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-height: 64px; padding: 6px var(--space-0-5); background: none; border: 0; color: var(--color-fg-muted); font: 550 12px/1.1 var(--font-family-text); white-space: nowrap; }
+  .tab-bar__link[aria-current] { color: var(--color-fg-default); font-weight: 700; }
+  .tab-bar__link[aria-current]::before { content: ''; position: absolute; top: 0; width: 32px; height: 3px; border-radius: 0 0 var(--radius-xs) var(--radius-xs); background: var(--color-water); }
+  .tab-bar__link { text-decoration: none; }
+  .tab-bar__link:focus-visible { outline-offset: -3px; }
 }
