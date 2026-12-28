@@ -41,12 +41,17 @@
         <p class="ledger__head" aria-hidden="true"><span>Store and pack</span><span data-testid="price-heading">Price {{ per() }}</span></p>
         <ol class="ledger" [attr.aria-label]="group.heading ? group.heading + ' by score' : 'Offers'">
           @for (row of group.rows; track row.offer.id) {
-            <li app-offer-row [class.ledger__row--far]="long() && $index >= firstRows" [hidden]="!row.shown" [offer]="row.offer" [level]="levels().get(row.offer.id)" [lead]="row.offer.id === group.lead ? leadText[sort()] : null" (explain)="explain(row.offer.id, $event)">
+            <li app-offer-row [class.ledger__row--far]="long() && $index >= firstRows" [hidden]="!row.shown || (shortRanked() && $index >= rankedLimit)" [offer]="row.offer" [level]="levels().get(row.offer.id)" [lead]="row.offer.id === group.lead ? leadText[sort()] : null" (explain)="explain(row.offer.id, $event)">
               <div class="ledger__rank" data-testid="rank"><span class="visually-hidden">Rank </span>{{ row.rank }}</div>
             </li>
           }
         </ol>
       </div>
+    }
+    @if (shortRanked()) {
+      <button type="button" class="button button--line offer-rows__all" (click)="expandRanked()">
+        Show all {{ shown().ranked }} ranked offers
+      </button>
     }
     @if (rows().unranked.length) {
       <h3 class="board__subheading board__spaced board__minor" [hidden]="!shown().unranked">Listed, not ranked</h3>

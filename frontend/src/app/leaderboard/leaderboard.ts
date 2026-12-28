@@ -157,6 +157,17 @@ export class Leaderboard {
   private workedOut = false;
   private readonly drawn = signal(0);
   private readonly rankedCount = computed(() => this.everything().ranked.length);
+  protected readonly rankedLimit = 5;
+  protected readonly rankedOpen = signal(false);
+  protected readonly shortRanked = computed(() => !this.rankedOpen() && this.sort() !== 'value'
+    && !this.active().length && this.rankedCount() > this.rankedLimit && this.drawn() > this.rankedLimit);
+
+  protected expandRanked(): void {
+    const first = this.host.nativeElement.querySelector<HTMLButtonElement>('ol > li[hidden] button');
+    this.rankedOpen.set(true);
+    afterNextRender(() => first?.focus(), { injector: this.injector });
+  }
+
   private readonly total = computed(() => this.rankedCount() + this.rows().unranked.length);
   readonly complete = computed(() => this.furnished() && this.drawn() >= this.total());
   protected readonly rankedDrawn = computed(() => {

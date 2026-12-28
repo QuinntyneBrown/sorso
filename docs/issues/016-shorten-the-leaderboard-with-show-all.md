@@ -18,7 +18,7 @@ The list opens with 5 ranked and 2 unranked offers, and one control reveals the 
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [100 — Start with five ranked rows](100-start-with-five-ranked-rows.md)
+- [x] [100 — Start with five ranked rows](100-start-with-five-ranked-rows.md)
 - [ ] [101 — Keep qualifying shelf prices in the short list](101-keep-qualifying-shelf-prices-in-the-short-list.md)
 - [ ] [102 — Check the list limits after a filter change](102-check-the-list-limits-after-a-filter-change.md)
 

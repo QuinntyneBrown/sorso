@@ -138,6 +138,9 @@ export class Site {
     const fill = (await this.waterFill(id).boundingBox())!;
     return Math.round(100 * fill.width / track.width);
   }
+  get showAllRanked() { return this.page.getByRole('button', { name: /^Show all \d+ ranked offers$/ }); }
+  get priceRanks() { return this.rankedRows.getByTestId('rank'); }
+  rankedStore = (index: number) => this.rankedRows.nth(index).getByRole('button', { name: /store dossier/ });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

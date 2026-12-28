@@ -5,6 +5,7 @@ import { Site } from './pages/site.page';
 test('cheapest order stays the same in all three display units', async ({ page }) => {
   const site = new Site(page);
   await site.open();
+  await site.showAllRanked.click();
   await expect(site.rankedPrices).toHaveText([
     '$0.27', '$0.50', '$0.74', '$0.92', '$1.25', '$1.35', '$1.35', '$1.52', '$2.84',
   ], { timeout: 2500 });
@@ -21,6 +22,7 @@ test('cheapest order stays the same in all three display units', async ({ page }
 test('drive order starts at Food Basics and keeps unranked prices after filtered ranks', async ({ page }) => {
   const site = new Site(page);
   await site.open();
+  await site.showAllRanked.click();
   await expect(site.visibleOffers).toHaveCount(16);
   const before = await site.visibleIds();
   await site.sortBy.selectOption('drive');
