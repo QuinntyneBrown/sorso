@@ -392,6 +392,8 @@ export class Site {
   dossierOffers = (name = 'Water offers here') => this.dossierSection(name).getByRole('listitem');
   dossierOffer = (id: string) => this.dialog.locator('[data-offer="' + id + '"]');
   dossierOfferSource = (id: string) => this.dossierOffer(id).getByRole('link', { name: /^Source for/ });
+  get dossierAmounts() { return this.dialog.locator('.deal__amount'); }
+  get dossierSaves() { return this.dialog.getByRole('button', { name: /^Add to La Mia Lista/ }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

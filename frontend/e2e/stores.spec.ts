@@ -227,3 +227,34 @@ test('dossier offer groups move a flyer from upcoming to current to expired', as
   await expect(site.dossierOffers('Expired or stale')).toContainText('Expired Dec 30');
   await expect(site.dossierOffers()).toHaveCount(2);
 });
+
+// Traces to: L2-021.3
+test('unavailable dossier facts show the Costco audit without a substitute price', async ({ page }) => {
+  const site = new Site(page);
+  const costco = nearby.find(store => store.id === 'costco-dundas-e')!;
+  await site.open('/store/' + costco.id);
+  const offers = site.dossierSection('Water offers here');
+  await expect(offers).toContainText('No price found.');
+  await expect(offers).toContainText(costco.auditNote);
+  await expect(site.dossierOffers()).toHaveCount(0);
+  await expect(site.dossierAmounts).toHaveCount(0);
+  await expect(site.dossierSaves).toHaveCount(0);
+});
+
+// Traces to: L2-021.4, L2-021.5
+test('unavailable dossier facts prompt a call for unpublished hours', async ({ page }) => {
+  const site = new Site(page);
+  const store = nearby[0];
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    json.stores.find((row: { id: string }) => row.id === store.id).hours = null;
+    await route.fulfill({ json });
+  });
+  await site.open('/store/' + store.id);
+  const hours = site.dossierSection('Regular hours');
+  await expect(hours).toContainText('Not published — call the store');
+  await expect(hours).toContainText(checked(store.verifiedDate));
+  await expect(hours).not.toContainText(store.hours);
+  await expect(site.dossierPhone).toHaveText(store.phone);
+  await expect(site.dialog).not.toContainText(/open now/i);
+});

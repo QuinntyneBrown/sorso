@@ -61,6 +61,8 @@ The store id from the address is only compared with catalog ids. External links 
 
 ### Test strategy
 
+For the unpriced store retain the audit text, including its geographic caveat, without creating any offer or numeric price row. Hold hours at null and require the dated call prompt and correct telephone link.
+
 Verify the current store group against all fixture records. Advance the clock through the beginning and end of one Metro flyer with the drawer still open, and confirm each change of group.
 
 For each fixture store, compare rendered contact, travel, regular hours, check date, holiday note, water aisle, flyer cycle and sources with the original fields. Check the exact telephone action, road precision and estimate labels, including the optional walk.
