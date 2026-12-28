@@ -32,6 +32,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- Do not prune a saved id when the refreshed catalog lacks it. Keep the original position but omit its price, source and contribution to savings until the shopper removes it.
 - Preserve the order added across reloads. A second removal supersedes the first Undo. Focus moves to Undo when a row is removed and returns to the restored row on activation.
 - If the saved ids include the best buy or another flyer tied with it, show each current lower or matching shelf observation once. Keep the original advertised amount and pack, store, conditions, caveat, local check date and direct source together. Do not add observations to the ticket or to a saving.
 - Show “Not a current price” in the ticket body alongside an expired or stale price, with the dated validity badge. The line stays available for removal.

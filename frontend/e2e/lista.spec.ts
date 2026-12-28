@@ -113,3 +113,25 @@ test('three keyboard saves keep their order through reload, removal and Undo', a
   expect(await site.ticketIds()).toEqual([metro, fizz]);
   await expect(site.ticketUndo).toHaveCount(0);
 });
+
+// Traces to: L2-026.5, L2-035.1 (part)
+test('a missing saved offer holds its place until removed', async ({ page }) => {
+  const site = new Site(page);
+  await site.openTicket([food, metro, fizz]);
+  await expect(site.ticketStore).toHaveCount(3);
+  await page.route('**/data/catalog.*.json', async (route) => {
+    const json = await (await route.fetch()).json();
+    json.offers = json.offers.filter((offer: { id: string }) => offer.id !== metro);
+    await route.fulfill({ json });
+  });
+  await page.reload();
+  await expect(site.ticketLines.nth(1)).toContainText('No longer listed', { timeout: 1600 });
+  expect(await site.ticketIds()).toEqual([food, metro, fizz]);
+  await expect(site.ticketLines.nth(1)).not.toContainText('$');
+  await expect(site.ticketStubs).toHaveCount(0);
+  await site.removeUnlisted.press('Enter');
+  await expect(site.ticketLines).toHaveCount(2);
+  await page.reload();
+  await expect(site.ticketLines).toHaveCount(2);
+  expect(await site.ticketIds()).toEqual([food, fizz]);
+});

@@ -24,7 +24,7 @@ The ticket compares still with still and sparkling with sparkling, and visibly m
 - [x] [123 — Make the lapsed ticket warning visible](123-make-the-lapsed-ticket-warning-visible.md)
 - [x] [124 — Name the shelf alternative on the ticket](124-name-the-shelf-alternative-on-the-ticket.md)
 - [x] [125 — Verify ticket order on reload and undo](125-verify-ticket-order-on-reload-and-undo.md)
-- [ ] [126 — Retain a removable missing ticket line](126-retain-a-removable-missing-ticket-line.md)
+- [x] [126 — Retain a removable missing ticket line](126-retain-a-removable-missing-ticket-line.md)
 - [ ] [127 — Enforce the thirty-offer ticket limit](127-enforce-the-thirty-offer-ticket-limit.md)
 
 ## Notes

@@ -265,6 +265,7 @@ export class Site {
   shelfSource = (index: number) => this.shelfAlternatives.nth(index).getByRole('link', { name: /^Source for/ });
   get ticketUndo() { return this.page.getByTestId('lista-removed').getByRole('button', { name: 'Undo' }); }
   ticketIds = () => this.ticketLines.locator('[data-remove]').evaluateAll(rows => rows.map(row => row.getAttribute('data-remove')));
+  get removeUnlisted() { return this.ticketLines.getByRole('button', { name: 'Remove the offer no longer listed' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
