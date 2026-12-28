@@ -58,11 +58,13 @@ The functions accept only offers that passed validation, so they define no error
 
 ### Test strategy
 
+`offer-status.spec.ts` checks the exact seconds on both sides of Toronto midnight in winter and on the 23-hour day of March 14, 2027.
+
 `domain.spec.ts` covers the instant at which the best buy lapses. `journeys.spec.ts` covers a lapsed flyer at `2026-12-31` and the notice at `2027-01-05`.
 
 ### Not built
 
-Unit tests shall add the first-day boundary, the daylight saving change on `2027-03-14`, an old device clock, and the four device time zones that `L2-032` names.
+Check a slow device clock and the four browser time zones from `L2-032`.
 
 ## Requirements
 
