@@ -563,3 +563,6 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 522 | [Keep an early radar action focused](522-keep-an-early-radar-action-focused.md) | J08 | 0.05 |  |
 | 523 | [Name shelf alternatives in the calculator](523-name-shelf-alternatives-in-the-calculator.md) | J06 | 0.075 |  |
 | 524 | [Keep a short toast stack reachable inside a drawer](524-keep-a-short-toast-stack-reachable-inside-a-drawer.md) | J19 | 0.05 |  |
+| 525 | [Preserve an early filter choice after the sheet closes](525-preserve-an-early-filter-choice-after-the-sheet-closes.md) | J05 | 0.05 |  |
+| 526 | [Keep keyboard position when dismissing a notice](526-keep-keyboard-position-when-dismissing-a-notice.md) | J19 | 0.05 |  |
+| 527 | [Return from a dismissed confirmation](527-return-from-a-dismissed-confirmation.md) | J19 | 0.05 |  |
