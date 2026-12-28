@@ -398,6 +398,38 @@ export class Site {
   get storageReset() { return this.page.getByTestId('storage-notice'); }
   get dismissUnsaved() { return this.unsavedNotice.getByRole('button', { name: 'Dismiss notice' }); }
   get listaLink() { return this.page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /La Mia Lista/i }); }
+  get placeholders() { return this.page.getByTestId('skeleton'); }
+  get homeBusy() { return this.page.locator('app-home [aria-busy=true]'); }
+  homeStatus = (text: string) => this.page.getByRole('status').filter({ hasText: text });
+  async holdCatalog() {
+    const gate = Promise.withResolvers<void>();
+    await this.page.route('**/data/catalog.*.json', async route => {
+      await gate.promise;
+      await route.continue();
+    });
+    const loading = this.open();
+    return async () => {
+      gate.resolve();
+      await loading;
+    };
+  }
+
+  async watchLayout() {
+    const measurement = await this.page.evaluateHandle(async () => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      let total = 0;
+      const observer = new PerformanceObserver(records => {
+        for (const item of records.getEntries()) total += (item as PerformanceEntry & { value: number }).value;
+      });
+      observer.observe({ type: 'layout-shift' });
+      return () => {
+        observer.disconnect();
+        return total;
+      };
+    });
+    return () => measurement.evaluate(read => read());
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

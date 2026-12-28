@@ -137,3 +137,36 @@ test('list repair filters and deduplicates before the three and thirty entry lim
   expect(await site.ticketIds()).toEqual(ids.slice(0, 30));
   expect(await site.savedComparison()).toEqual(ids.slice(0, 3));
 });
+
+for (const width of [360, 1280]) {
+  // Traces to: L2-043.1, L2-043.2, L2-043.3
+  test('held catalog shows one busy message and a stable, still placeholder at ' + width, async ({ page }) => {
+    const site = new Site(page);
+    await page.setViewportSize({ width, height: 800 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const release = await site.holdCatalog();
+    let readShift: () => Promise<number>;
+    try {
+      await expect(site.homeBusy).toHaveCount(1);
+      await expect(site.placeholders).toHaveCount(2);
+      await expect(site.placeholders.first()).toContainText('Best Buy of the Week');
+      await expect(site.homeStatus('Loading the prices')).toHaveCount(1);
+      await expect(site.heroPrice).toHaveCount(0);
+      for (const item of await site.placeholders.all()) {
+        await expect(item).not.toContainText(/\$\s*\d|\d+\.\d\d/);
+        expect(await item.evaluate(node => node.getAnimations({ subtree: true }).length)).toBe(0);
+      }
+      readShift = await site.watchLayout();
+    } finally {
+      await release();
+    }
+    await expect(site.homeBusy).toHaveCount(0);
+    await expect(site.placeholders).toHaveCount(0);
+    await expect(site.homeStatus('Loading the prices')).toHaveCount(0);
+    await expect(site.homeStatus('Prices loaded')).toHaveCount(1);
+    await expect(site.heroPrice).toHaveText('$0.27');
+    await expect(site.rankedRows).toHaveCount(5);
+    await site.settle();
+    expect(await readShift()).toBeLessThanOrEqual(0.1);
+  });
+}

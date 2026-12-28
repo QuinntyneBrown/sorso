@@ -70,6 +70,8 @@ Stored text is untrusted. Only shapes that a codec accepts reach a store, and an
 
 ### Test strategy
 
+Hold the catalog response on a narrow and a wide display. Count loading status regions, check the busy state and inspect placeholder animations before release. Observe layout shifts between the settled placeholders and the loaded list. The throttled five-run measurement is separate.
+
 Interleave duplicates and malformed entries with valid ones before both storage limits. The first valid occurrence wins. Compare the repaired storage and rendered lists across navigation and reload.
 
 Seed one unusable stored value alongside three valid values. Compare the full serialized data after repair. Check the named notice, reload with the repaired version and verify that the same notice does not recur.
