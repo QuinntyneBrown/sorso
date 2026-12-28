@@ -258,3 +258,37 @@ test('unavailable dossier facts prompt a call for unpublished hours', async ({ p
   await expect(site.dossierPhone).toHaveText(store.phone);
   await expect(site.dialog).not.toContainText(/open now/i);
 });
+
+for (const store of nearby) {
+  // Traces to: L2-022.1, L2-022.2, L2-022.3, L2-022.4
+  test('dossier directions use only the public route for ' + store.id, async ({ page, context, guard }) => {
+    const site = new Site(page);
+    const origin = 'L5A 4E6, Mississauga, ON';
+    await site.open('/store/' + store.id);
+    await expect(site.dialog).toHaveAccessibleName(nameOf(store));
+    for (const [link, provider, base, params] of [
+      [site.googleDirections, 'Google Maps', 'https://www.google.com/maps/dir/', { api: '1', origin, destination: store.address }],
+      [site.appleDirections, 'Apple Maps', 'https://maps.apple.com/', { saddr: origin, daddr: store.address }],
+    ] as const) {
+      await expect(link).toHaveAccessibleName('Directions to ' + nameOf(store) + ' in ' + provider);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      const url = new URL((await link.getAttribute('href'))!);
+      expect(url.origin + url.pathname).toBe(base);
+      expect(url.search).toContain(encodeURIComponent(store.address));
+      expect([...url.searchParams.entries()]).toEqual(Object.entries(params));
+      expect(url.hash).toBe('');
+      // Only the explicitly requested navigation is permitted. Never call the provider.
+      guard.allow(new RegExp('^request: GET ' + RegExp.escape(url.href) + '$'));
+      await context.route(candidate => candidate.href === url.href, route =>
+        route.fulfill({ contentType: 'text/html', body: '<title>Local map fixture</title>' }), { times: 1 });
+      const opened = context.waitForEvent('page');
+      await link.click();
+      const tab = await opened;
+      await expect(tab).toHaveTitle('Local map fixture');
+      expect(await tab.evaluate(() => [window.opener === null, document.referrer])).toEqual([true, '']);
+      await tab.close();
+    }
+    expect(await guard.problems()).toEqual([]);
+  });
+}

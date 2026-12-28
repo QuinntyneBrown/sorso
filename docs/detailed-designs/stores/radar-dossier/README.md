@@ -61,6 +61,8 @@ The store id from the address is only compared with catalog ids. External links 
 
 ### Test strategy
 
+Compare both provider URLs and query fields at every branch, then activate each link. Intercept the new tab locally before any request can reach a provider. Verify that its opener and referrer are empty and no location prompt occurs.
+
 For the unpriced store retain the audit text, including its geographic caveat, without creating any offer or numeric price row. Hold hours at null and require the dated call prompt and correct telephone link.
 
 Verify the current store group against all fixture records. Advance the clock through the beginning and end of one Metro flyer with the drawer still open, and confirm each change of group.

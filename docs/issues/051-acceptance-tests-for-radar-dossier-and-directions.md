@@ -1,6 +1,6 @@
 # 051 — Acceptance tests for radar, dossier and directions
 
-**Status:** Open · **Type:** Epic · **Journey:** J09 · **Effort:** 0.5 days
+**Status:** Completed · **Type:** Epic · **Journey:** J09 · **Effort:** 0.5 days
 
 ## Goal
 
@@ -31,7 +31,7 @@ Markers, focus return, browser Back, unknown store, dossier facts and map links 
 - [x] [206 — Check every store fact against the catalog](206-check-every-store-fact-against-the-catalog.md)
 - [x] [207 — Separate current and dated dossier offers](207-separate-current-and-dated-dossier-offers.md)
 - [x] [208 — Verify unavailable store facts without a guess](208-verify-unavailable-store-facts-without-a-guess.md)
-- [ ] [209 — Check both mapping links for every store](209-check-both-mapping-links-for-every-store.md)
+- [x] [209 — Check both mapping links for every store](209-check-both-mapping-links-for-every-store.md)
 
 ## Notes
 
