@@ -56,3 +56,31 @@ test('short windows give at least half the height to scrolling prices', async ({
     expect(await site.overflow()).toBeLessThanOrEqual(0);
   }
 });
+
+// Traces to: L2-048.5
+test('phone controls survive text spacing overrides', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await site.open();
+  await page.addStyleTag({ content: `
+    * { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }
+    p { margin-block-end: 2em !important; }
+  ` });
+  await expect(site.count).toBeVisible();
+  await site.settle();
+  expect(await site.overflow()).toBeLessThanOrEqual(0);
+  expect(await site.clippedLabels()).toEqual([]);
+  await site.unit('24-pack').click();
+  await expect(site.heroPrice).toHaveText('$3.29');
+  await site.openFilters.click();
+  await expect(site.dialog).toBeVisible();
+  expect(await site.clippedLabels()).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(site.openFilters).toBeFocused();
+  for (const link of await site.mainLinks.all()) {
+    await link.click();
+    await expect(link).toHaveAttribute('aria-current', 'page');
+    expect(await site.overflow()).toBeLessThanOrEqual(0);
+    expect(await site.clippedLabels()).toEqual([]);
+  }
+});

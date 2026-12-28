@@ -141,8 +141,8 @@
 .dollar { --n: clamp(150px, min(50vw, 62svh), 900px); margin-top: clamp(var(--space-24), 15vw, 260px); }
 .dollar__title { margin: 0; font-weight: 600; }
 .dollar__say { display: block; font: 600 clamp(26px, 8.2vw, 30px)/1 var(--font-family-display); font-size: max(clamp(26px, 8.2vw, 30px), min(5vw, 84px)); font-optical-sizing: none; font-variation-settings: 'opsz' 28; letter-spacing: -0.02em; }
-.dollar__count { display: flex; align-items: flex-start; gap: clamp(10px, 2vw, var(--space-9)); margin-top: calc(var(--n) * 0.09); }
-.dollar__n { font: 600 var(--n)/0.74 var(--font-family-display); letter-spacing: -0.045em; margin-left: -0.03em; font-variant-numeric: lining-nums tabular-nums; }
+.dollar__count { display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(10px, 2vw, var(--space-9)); margin-top: calc(var(--n) * 0.09); }
+.dollar__n { flex: none; font: 600 var(--n)/0.74 var(--font-family-display); letter-spacing: -0.045em; margin-left: -0.03em; font-variant-numeric: lining-nums tabular-nums; }
 .dollar__row { display: grid; grid-template-columns: repeat(var(--all), minmax(0, 1fr)); margin-top: calc(var(--n) * 0.035); }
 .dollar__set { display: contents; }
 .dollar__bottle { display: block; width: 100%; height: auto; overflow: visible; }

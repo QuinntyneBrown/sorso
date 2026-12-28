@@ -6,3 +6,8 @@
 @media (max-height: 500px) {
   .dock { position: static; }
 }
+
+@media (max-width: 380px) {
+  .dock__sort { grid-template-columns: repeat(3, auto); }
+  .dock__filters { padding-inline: var(--space-2); }
+}

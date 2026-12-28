@@ -464,6 +464,11 @@ export class Site {
   get skipLink() { return this.page.getByRole('link', { name: 'Skip to the content' }); }
   get mainContent() { return this.page.getByRole('main'); }
   get sortDock() { return this.page.getByRole('group', { name: 'Sort and filter' }); }
+  async clippedLabels() {
+    return this.page.locator('a, button, label, h1, h2, h3, .dollar__n, .dollar__say').evaluateAll(labels =>
+      labels.filter(el => el.clientWidth > 1 && el.scrollWidth > el.clientWidth + 1)
+        .map(el => el.textContent?.trim().slice(0, 60)));
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
