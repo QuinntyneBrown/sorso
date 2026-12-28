@@ -38,8 +38,11 @@ export class FilterSheet {
     this.dialog().nativeElement.close();
   }
 
-  protected closeOnBackdrop(event: Event): void {
-    if (event.target === this.dialog().nativeElement) this.close();
+  protected closeOnBackdrop(event: MouseEvent): void {
+    const dialog = this.dialog().nativeElement;
+    if (event.target !== dialog) return;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) this.close();
   }
 
   protected clear(): void {

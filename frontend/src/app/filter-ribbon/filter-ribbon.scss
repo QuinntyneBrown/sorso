@@ -1,4 +1,18 @@
-/* The design system lays the groups out as the ribbon's or the sheet's own children. */
-:host {
-  display: contents;
+:host, .filter-fields { display: contents; }
+.check-group { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-7); }
+.check-group__legend { font-weight: 700; padding-bottom: 6px; }
+.check-group__option { display: flex; align-items: center; gap: var(--space-3); min-height: 46px; cursor: pointer; }
+.check-group__box { appearance: none; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-sm); background: transparent; flex: none; }
+.check-group__box:checked { background: var(--color-accent); border-color: var(--color-accent); }
+.check-group__box:checked::before { content: ''; width: 12px; height: 7px; margin-top: -3px; border: solid var(--color-fg-on-accent); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.check-group__count { margin-left: auto; color: var(--color-fg-muted); }
+.check-group__option:has(:disabled) { color: var(--color-fg-muted); cursor: default; }
+.check-group__box:disabled { opacity: 0.5; }
+.field { display: grid; gap: var(--space-2); font-weight: 600; }
+.field__control { width: 100%; min-height: 54px; padding: 10px var(--space-4); border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg-surface); color: var(--color-fg-default); font: 400 var(--font-size-body)/1.4 var(--font-family-text); }
+.check-group, .field, .field__control { min-width: 0; overflow-wrap: anywhere; }
+.check-group { grid-template-columns: minmax(0, 1fr); }
+@media (forced-colors: active) {
+  .check-group__box { appearance: auto; }
+  .check-group__box:checked::before { content: none; }
 }

@@ -21,7 +21,7 @@ The full filter set, active filters and the no-match state take the new look as 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [270 — Style the phone filter and sort controls](270-style-the-phone-filter-and-sort-controls.md)
-- [ ] [271 — Restyle the full phone filter sheet](271-restyle-the-full-phone-filter-sheet.md)
+- [x] [271 — Restyle the full phone filter sheet](271-restyle-the-full-phone-filter-sheet.md)
 - [ ] [272 — Center the full filters above the breakpoint](272-center-the-full-filters-above-the-breakpoint.md)
 - [ ] [273 — Restyle removable filter chips](273-restyle-removable-filter-chips.md)
 - [ ] [274 — Restyle the no-match choices](274-restyle-the-no-match-choices.md)

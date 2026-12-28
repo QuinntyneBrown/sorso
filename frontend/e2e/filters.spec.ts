@@ -144,3 +144,39 @@ test('phone shortcuts and sort stay above the tabs with an active filter count',
   expect(dock.y + dock.height).toBeLessThanOrEqual((await site.mainNavigation.boundingBox())!.y);
   expect(await site.overflow()).toBe(0);
 });
+
+// Traces to: L2-018.1, L2-018.6, L2-016.4 (part)
+test('the full phone sheet offers all six filters and updates its closing count immediately', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await site.open();
+  await site.openFilters.press('Enter');
+  await expect(site.dialog).toHaveAccessibleName('Filters');
+  await expect(site.brandChecks).toHaveCount(7, { timeout: 1400 });
+  await expect(site.packChecks).toHaveCount(4);
+  await expect(site.sheetSelects).toHaveCount(4);
+  await expect(site.unpricedChoice).toBeDisabled();
+  await expect(site.closeDialog).toBeFocused();
+  const box = (await site.dialog.boundingBox())!;
+  expect(box.width).toBe(360);
+  expect(box.y).toBeGreaterThan(0);
+  expect(box.y + box.height).toBeCloseTo(640);
+  await expect(site.filterCount).toHaveText('16 offers match');
+  await expect(site.applyFilterSheet).toHaveText('Show 16 offers');
+  await site.filterCheck(/^Eska/).press('Space');
+  await expect(site.filterCheck(/^Eska/)).toBeChecked();
+  await expect(site.filterCheck(/^Cans/)).toHaveAccessibleName('Cans 3');
+  await expect(site.applyFilterSheet).toHaveText('Show 1 offer');
+  await site.filterCheck(/^Cans/).press('Space');
+  await expect(site.filterCount).toContainText('No matches');
+  await expect(site.applyFilterSheet).toHaveText('Show 0 offers');
+  await site.filterCheck(/^Cans/).press('Space');
+  await expect(site.filterCount).toHaveText('1 offer matches');
+  await expect(site.applyFilterSheet).toHaveText('Show 1 offer');
+  await expect(site.applyFilterSheet).toBeInViewport({ ratio: 1 });
+  await site.applyFilterSheet.press('Enter');
+  await expect(site.openFilters).toBeFocused();
+  await expect(site.count).toHaveText('1 offer: 1 ranked, 0 unranked');
+  expect(await site.overflow()).toBe(0);
+});

@@ -38,6 +38,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- Use a native sheet on phones. Give the two multiple-selection groups real checkboxes and live counts. Four labelled selects complete the choices. Changes apply immediately, including the count on the closing button. Keep the actions reachable while the body scrolls.
 - Below 768px put a horizontally scrollable set of shortcut chips above three sort buttons and All filters, which states how many choices are active. Anchor these controls to the leaderboard above the phone tabs. Release them at short heights. Keep focus within reach without widening the page.
 - Reject closed stores and their offers before computing counts, choices, pins or rankings. Mark a regional store in its name, including the accessible name of the control that opens it. Keep audit notes without a measured branch in the radar explanation alone.
 - For a store without a current price, keep its dossier link in driving order and use the check date and source of the same observation that supplied the reason. For equal dates prefer an available source, then select the first in ordinary price order. Use the store check only when no observation exists. Keep any historical audit text behind a disclosure so it cannot be read as the current price.

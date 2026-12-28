@@ -20,6 +20,7 @@ const toggled = <T>(set: ReadonlySet<T>, value: T) => {
   styleUrl: './filter-ribbon.scss',
 })
 export class FilterRibbon {
+  readonly sheet = input(false);
   readonly filters = model.required<Filters>();
   readonly counts = input.required<Counts>();
   readonly stores = input.required<StoreChoice[]>();
