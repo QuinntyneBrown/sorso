@@ -48,3 +48,30 @@ test('a different best flyer keeps every lower shelf beyond the first two', asyn
   await expect(site.unrankedStore(3)).toHaveAccessibleName(/Loblaws/);
   await expect(site.showAllUnranked).toHaveText('Show all 7 unranked offers');
 });
+
+// Traces to: L2-006.6, L2-006.7, L2-016.2 (part)
+test('short list controls follow filters and remember each expansion independently', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.showAllUnranked).toBeVisible();
+  await site.waterKind.selectOption('sparkling');
+  await expect(site.rankedRows).toHaveCount(7, { timeout: 1500 });
+  await expect(site.unrankedRows).toHaveCount(2);
+  await expect(site.showAllRanked).toHaveCount(0);
+  await expect(site.showAllUnranked).toHaveCount(0);
+  await site.waterKind.selectOption('still');
+  await expect(site.rankedRows).toHaveCount(2);
+  await expect(site.unrankedRows).toHaveCount(5);
+  await expect(site.showAllUnranked).toHaveCount(0);
+  await site.waterKind.selectOption('any');
+  await expect(site.rankedRows).toHaveCount(5);
+  await site.showAllRanked.click();
+  await expect(site.unrankedRows).toHaveCount(2);
+  await site.storeFilter.selectOption('metro-iona');
+  await expect(site.showAllRanked).toHaveCount(0);
+  await expect(site.showAllUnranked).toHaveCount(0);
+  await site.storeFilter.selectOption('');
+  await expect(site.rankedRows).toHaveCount(9);
+  await expect(site.unrankedRows).toHaveCount(2);
+  await expect(site.showAllUnranked).toBeVisible();
+});

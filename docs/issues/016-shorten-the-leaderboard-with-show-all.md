@@ -1,6 +1,6 @@
 # 016 — Shorten the leaderboard with "Show all"
 
-**Status:** Open · **Type:** Epic · **Journey:** J03 · **Effort:** 0.2 days
+**Status:** Completed · **Type:** Epic · **Journey:** J03 · **Effort:** 0.2 days
 
 ## Goal
 
@@ -20,7 +20,7 @@ The list opens with 5 ranked and 2 unranked offers, and one control reveals the 
 
 - [x] [100 — Start with five ranked rows](100-start-with-five-ranked-rows.md)
 - [x] [101 — Keep qualifying shelf prices in the short list](101-keep-qualifying-shelf-prices-in-the-short-list.md)
-- [ ] [102 — Check the list limits after a filter change](102-check-the-list-limits-after-a-filter-change.md)
+- [x] [102 — Check the list limits after a filter change](102-check-the-list-limits-after-a-filter-change.md)
 
 ## Notes
 

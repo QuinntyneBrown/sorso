@@ -144,6 +144,7 @@ export class Site {
   get showAllUnranked() { return this.page.getByRole('button', { name: /^Show all \d+ unranked offers$/ }); }
   get unrankedRows() { return this.page.getByRole('list', { name: 'Listed, not ranked' }).getByRole('listitem'); }
   unrankedStore = (index: number) => this.unrankedRows.nth(index).getByRole('button', { name: /store dossier/ });
+  get waterKind() { return this.page.getByRole('combobox', { name: 'Still or sparkling' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
