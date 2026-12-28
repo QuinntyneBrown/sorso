@@ -19,7 +19,7 @@ A shopper sees how many 500 mL bottles one dollar buys at the two cheapest still
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [072 — Calculate bottles per dollar exactly](072-calculate-bottles-per-dollar-exactly.md)
-- [ ] [073 — Select the two still flyers for one dollar](073-select-the-two-still-flyers-for-one-dollar.md)
+- [x] [073 — Select the two still flyers for one dollar](073-select-the-two-still-flyers-for-one-dollar.md)
 - [ ] [074 — Show both bottle counts with their sources](074-show-both-bottle-counts-with-their-sources.md)
 - [ ] [075 — Draw the last bottle to its fractional level](075-draw-the-last-bottle-to-its-fractional-level.md)
 - [ ] [076 — Respect reduced motion when the bottles appear](076-respect-reduced-motion-when-the-bottles-appear.md)
