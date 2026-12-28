@@ -34,6 +34,7 @@ The unit applies to the whole interface and is kept on the device. Calculator en
 
 ### Rules
 
+- Only explicit selection of a current catalog example sets its attribution. Any typed edit or basis change clears it. Matching a preset’s numbers alone cannot identify a source.
 - For a valid sticker, divide one dollar by the exact bottle cost. Show the equivalent water volume in text with the price, and draw its level beside the local best buy when available. Withhold both the calculated level and price on empty or invalid input.
 - Format the typed amount from its exact cents. Write the calculation, bottle and case amounts and compare the two cases in dollars and percent, including a zero difference. Keep the calculation visible on days without a local winner.
 - Begin with the standard 24 × 500 mL comparison and an empty price. Switching the basis keeps the numeric volume, relabels it and omits the count entirely from totals. Restore the last count on returning to individual sizes. Reset clears all entries.

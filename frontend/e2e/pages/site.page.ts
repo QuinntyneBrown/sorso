@@ -676,6 +676,7 @@ export class Site {
   get stickerWater() { return this.stickerTank.locator('.tank__water'); }
   get stickerLevel() { return this.calculatorRegion.getByTestId('sticker-level'); }
   get stickerBenchmark() { return this.stickerTank.locator('.tank__best-label'); }
+  get stickerExamples() { return this.calculatorRegion.getByRole('group', { name: 'Try a real one' }).getByRole('button'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

@@ -30,3 +30,5 @@
 .calculator__words .heading-small { font-size: clamp(25px, 2.8vw, 40px); }
 .fine-print { font-size: var(--text-size-fine-print); color: var(--color-fg-muted); }
 .fine-print a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.action[aria-pressed="true"] { color: var(--color-fg-link); text-decoration-style: double; }

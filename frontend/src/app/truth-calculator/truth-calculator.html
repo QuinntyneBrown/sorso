@@ -2,7 +2,7 @@
   <h2 class="heading-display" id="calc-title">Truth Calculator</h2>
   <p class="lede">Type any price you see on a shelf or a flyer. We turn it into the true price per litre.</p>
   <div class="calculator">
-    <form class="calculator__form" aria-label="Shelf price" novalidate (submit)="$event.preventDefault()">
+    <form class="calculator__form" aria-label="Shelf price" novalidate (input)="selectedExample.set(null)" (submit)="$event.preventDefault()">
       <div class="sentence">
         It costs $<input #price class="sentence__input" aria-label="Price ($)" placeholder="0.00" id="calc-price" inputmode="decimal" autocomplete="off" [formField]="fields.price"
           [attr.aria-invalid]="!!errors().price" [attr.aria-describedby]="errors().price ? 'calc-price-error' : null" />
@@ -31,9 +31,17 @@
       <button class="action" type="button" (click)="switchBasis()">
         {{ basis() === 'bottles' ? 'I only know the total volume' : 'I know the number of bottles' }}
       </button>
-      <div class="calc__try">
-        <ng-container [ngTemplateOutlet]="examples" />
-      </div>
+      @if (presets().length) {
+        <div class="calculator__more" role="group" aria-label="Try a real one">
+          <p class="fine-print">Try a real one</p>
+          <div class="actions">
+            @for (preset of presets(); track preset.id) {
+              <button class="action" type="button" [attr.aria-pressed]="example()?.id === preset.id"
+                (click)="use(preset)">{{ preset.label }}</button>
+            }
+          </div>
+        </div>
+      }
       <button class="btn" type="button" (click)="reset()">Reset calculator</button>
     </form>
 
@@ -74,13 +82,6 @@
     </div>
   </div>
 </section>
-
-<ng-template #examples>
-  <span class="calc__note">Try a real one:</span>
-  @for (preset of presets(); track preset.id) {
-    <button class="chip" type="button" [attr.aria-pressed]="example()?.id === preset.id" (click)="use(preset)">{{ preset.label }}</button>
-  }
-</ng-template>
 
 <ng-template #warning>
   <svg aria-hidden="true" class="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>

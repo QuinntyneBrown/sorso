@@ -1,5 +1,6 @@
 import { expect, test } from './guard';
 import { Site } from './pages/site.page';
+import fixture from './fixtures/catalog.source.json';
 
 // Traces to: L2-005.4 (part), L2-010.4
 test('regional calculator examples keep their own evidence and a local comparison', async ({ page }) => {
@@ -117,4 +118,30 @@ test('a valid sticker moves the water and states the volume one dollar buys', as
   await site.stickerPrice.fill('0');
   await expect(site.stickerTank).toHaveCount(0);
   await expect(site.stickerLevel).toHaveCount(0);
+});
+
+
+// Traces to: L2-010.4
+test('a preset owns its listing until a shopper edits the sticker', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#calculator');
+  await site.revealCalculator();
+  await expect(site.stickerExamples).toHaveCount(2, { timeout: 1500 });
+  const ids = ['rcss-pc-sparkling-1l-125', 'metro-selection-sparkling-12x355-649'];
+  for (const [i, id] of ids.entries()) {
+    const offer = fixture.offers.find(row => row.id === id)!;
+    const choice = site.stickerExamples.nth(i);
+    await choice.press('Enter');
+    await expect(choice).toHaveAttribute('aria-pressed', 'true');
+    await expect(site.stickerPrice).toHaveValue(offer.price.toFixed(2));
+    await expect(site.packVolume).toHaveValue(String(offer.volumeMl!.min));
+    await expect(site.exampleSource).toContainText('checked on Dec 27, 2026');
+    await expect(site.exampleLink).toHaveAttribute('href', offer.sourceUrl);
+    await expect(site.exampleLink).toHaveAttribute('rel', 'noopener noreferrer');
+    await site.stickerPrice.fill('7.50');
+    await expect(choice).toHaveAttribute('aria-pressed', 'false');
+    await expect(site.exampleSource).toHaveCount(0);
+    await site.stickerPrice.fill(offer.price.toFixed(2));
+    await expect(site.exampleSource).toHaveCount(0);
+  }
 });

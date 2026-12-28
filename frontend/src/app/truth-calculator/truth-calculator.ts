@@ -93,10 +93,12 @@ export class TruthCalculator {
     return 'Finish the form to see a result.';
   });
 
-  /** The example the form still matches; its source is named only while the figures are its own. */
+  protected readonly selectedExample = signal<string | null>(null);
+
+  /** Re-typing a price is not evidence of which listing the shopper read. */
   protected readonly example = computed(() => {
     const { price, basis, ml } = this.model();
-    return this.presets().find((p) => p.price === price && basis === 'pack' && p.ml === ml) ?? null;
+    return this.presets().find((p) => p.id === this.selectedExample() && p.price === price && basis === 'pack' && p.ml === ml) ?? null;
   });
 
   /** Brought here from the hero to check a price off a shelf label. */
@@ -105,16 +107,19 @@ export class TruthCalculator {
   }
 
   protected switchBasis(): void {
+    this.selectedExample.set(null);
     this.fields.basis().value.set(this.basis() === 'bottles' ? 'pack' : 'bottles');
   }
 
   protected use(preset: Preset): void {
     this.fields().reset();
+    this.selectedExample.set(preset.id);
     this.model.set({ price: preset.price, basis: 'pack', count: '', ml: preset.ml });
   }
 
   protected reset(): void {
     this.fields().reset();
+    this.selectedExample.set(null);
     this.model.set({ ...EMPTY });
   }
 }
