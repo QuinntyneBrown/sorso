@@ -19,12 +19,18 @@ declare global {
 export class BrowserTools {
   constructor(private readonly page: Page) {}
 
-  async install() {
-    await this.page.addInitScript(() => {
+  registrations = () => this.page.evaluate(() =>
+    window.sorsoRegistry.tools.map(t => [t.name, t.annotations.readOnlyHint]));
+
+  async install(mode: 'normal' | 'absent' | 'reject-compare' = 'normal') {
+    await this.page.addInitScript(mode => {
       const registry: Registry = { tools: [], calls: [] };
       window.sorsoRegistry = registry;
       const context = {
         registerTool(tool: Tool, { signal }: { signal: AbortSignal }) {
+          if (mode === 'reject-compare' && tool.name === 'compare_water_offers') {
+            throw new DOMException('Registration not permitted', 'NotAllowedError');
+          }
           registry.tools.push(tool);
           signal.addEventListener('abort', () => {
             registry.tools = registry.tools.filter(item => item !== tool);
@@ -36,8 +42,9 @@ export class BrowserTools {
           return tool.execute(input, client);
         },
       };
-      Object.defineProperty(document, 'modelContext', { value: context });
-    });
+      Object.defineProperty(document, 'modelContext', { value: mode === 'absent' ? undefined : context });
+      Object.defineProperty(navigator, 'modelContext', { value: undefined });
+    }, mode);
   }
 
   calls = () => this.page.evaluate(() => window.sorsoRegistry.calls);

@@ -52,9 +52,9 @@ Arguments are untrusted. Each field is checked for type and closed value before 
 
 [Leaderboard](../leaderboard-filters/README.md) supplies the order, [comparison](../../decisions/comparison/README.md) supplies `buildComparison`, and [La Mia Lista](../../decisions/lista-deal-card/README.md) stores an approved offer. [Ask sorso](../ask-sorso/README.md) is the second consumer of the read tools.
 
-### Not built
+### Test strategy
 
-The repository holds no test for these tools. A browser test shall replace the browser interface with a stub and cover discovery, search, comparison, malformed arguments, approval, cancellation, expiry during approval, a duplicate and a full list.
+`browser-tools.spec.ts` uses an in-page registry to inspect the tools Angular registers and exercise their actual handlers. Start with all three tools, no support or one rejected registration. Each scenario must retain the ordinary best price.
 
 ## Requirements
 
