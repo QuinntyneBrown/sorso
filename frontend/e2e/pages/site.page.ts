@@ -349,6 +349,7 @@ export class Site {
       href: link.getAttribute('href')!, rel: [...link.relList].sort(), target: link.target,
     })));
   get catalogMarkup() { return this.page.locator('[data-fixture-label]'); }
+  get allStoresFromMissing() { return this.page.getByRole('link', { name: 'See all stores', exact: true }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

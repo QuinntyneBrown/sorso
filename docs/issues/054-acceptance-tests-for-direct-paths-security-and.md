@@ -31,7 +31,7 @@ Every direct path renders from a plain server, and hostile text, routes and link
 - [x] [175 — Check secrets scanning covers the built files](175-check-secrets-scanning-covers-the-built-files.md)
 - [x] [176 — Check outbound links on each kind of page](176-check-outbound-links-on-each-kind-of-page.md)
 - [x] [177 — Render catalog markup as plain text](177-render-catalog-markup-as-plain-text.md)
-- [ ] [178 — Handle invalid route and saved IDs](178-handle-invalid-route-and-saved-ids.md)
+- [x] [178 — Handle invalid route and saved IDs](178-handle-invalid-route-and-saved-ids.md)
 - [ ] [179 — Refuse non-HTTPS catalog links](179-refuse-non-https-catalog-links.md)
 
 ## Notes

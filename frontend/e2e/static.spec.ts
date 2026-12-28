@@ -120,3 +120,49 @@ for (const route of Object.keys(main)) {
     if (route === '/guide') expect(links).toEqual(expect.arrayContaining(references));
   });
 }
+
+for (const section of ['store', 'deal']) {
+  for (const id of ['unknown', 'bad%20id']) {
+    // Traces to: L2-056.2
+    test(`unrecognized route ID in ${section}/${id} leaves choices alone`, async ({ page, guard }) => {
+      const site = new Site(page);
+      const route = '/' + section + '/' + id;
+      guard.allow(new RegExp('^console error: Failed to load resource: .*status of 404 .*' + route + '\\)$'));
+      const response = await site.open(route);
+      expect(response?.status()).toBe(404);
+      const store = section === 'store';
+      await expect(site.heading).toHaveText(store ? 'Store not found' : 'Offer not found');
+      await expect(site.dialog).toHaveCount(0);
+      await expect(site.shareDeal).toHaveCount(0);
+      expect(await page.evaluate(() => [localStorage.getItem('sorso.v1.lista'), localStorage.getItem('sorso.v1.compare')]))
+        .toEqual([null, null]);
+      const link = store ? site.allStoresFromMissing : site.currentOffers;
+      await link.press('Enter');
+      await expect(page).toHaveURL(store ? '/#radar' : '/#leaderboard');
+      await expect(store ? site.radarRows.first() : site.rankedRows.first()).toBeVisible();
+    });
+  }
+}
+
+// Traces to: L2-056.2, L2-041.3 (part), L2-026.5
+test('malformed saved IDs are removed while retired ticket entries stay removable', async ({ page }) => {
+  const site = new Site(page);
+  const [food, metro] = fixed.offers.map(offer => offer.id);
+  const values = ['bad id', food, 'retired-offer', '+', metro];
+  await site.openTicket(values);
+  await expect(site.ticketLines).toHaveCount(3);
+  await expect(site.ticketLines.nth(1)).toContainText('No longer listed');
+  expect((await site.savedTicket()).map(entry => entry.id)).toEqual([food, 'retired-offer', metro]);
+  await site.removeUnlisted.press('Enter');
+  await expect(site.ticketLines).toHaveCount(2);
+  expect(await site.ticketIds()).toEqual([food, metro]);
+});
+
+// Traces to: L2-056.2, L2-041.3 (part)
+test('malformed saved IDs do not displace listed comparisons', async ({ page }) => {
+  const site = new Site(page);
+  const [food, metro] = fixed.offers.map(offer => offer.id);
+  await site.openComparison(['bad id', food, 'retired-offer', '+', metro]);
+  await expect(site.comparisonProducts).toHaveCount(2);
+  expect(await site.savedComparison()).toEqual([food, metro]);
+});
