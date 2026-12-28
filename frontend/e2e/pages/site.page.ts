@@ -171,6 +171,13 @@ export class Site {
       return messages;
     });
   }
+  get comparedUnit() { return this.page.locator('app-comparison-table [data-attribute="unit"]'); }
+  get firstSavedPrice() { return this.page.getByRole('list', { name: 'Saved offers' }).locator('.ticket__price').first(); }
+  get dealPrice() { return this.page.getByTestId('deal-price'); }
+  get guidePrice() { return this.page.getByRole('figure', { name: 'Know your pack' }).locator('.packs__price').first(); }
+  get chatPrices() { return this.answer.locator('.chat__price'); }
+  get radarAmount() { return this.radarBest.locator('.banco__amount'); }
+  get radarUnit() { return this.radarBest.locator('.banco__what'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

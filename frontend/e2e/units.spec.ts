@@ -33,3 +33,41 @@ test('unit arrows wrap, move focus and announce each price change once', async (
   await expect(site.heroPrice).toHaveText('$0.14');
   await expect(site.unitNotice).toBeEmpty();
 });
+
+for (const [choice, amount, size] of [['500 mL', '$0.14', '500 mL'], ['24-pack', '$3.29', '24 × 500 mL']]) {
+  // Traces to: L2-008.2
+  test(`the selected price follows the shopper across views in ${choice}`, async ({ page }) => {
+    const site = new Site(page);
+    const fact = amount + ' per ' + size;
+    await site.open();
+    await site.unit(choice).click();
+    await expect(site.heroPrice).toHaveText(amount);
+    await expect(site.heroUnit).toContainText('per ' + size, { timeout: 1600 });
+    await expect(site.rankedPrices.first()).toHaveText(amount);
+    await expect(site.leadingUnit('per ' + size)).toBeVisible();
+    await site.saveBest.click();
+    await site.compareBest.click();
+    await site.revealRadar();
+    await expect(site.radarAmount).toHaveText(amount);
+    await expect(site.radarUnit).toContainText('per ' + size);
+    await site.heroDossier.click();
+    await expect(site.dossierWinner).toContainText(fact);
+    await site.closeDialog.click();
+    await expect(site.heroDossier).toBeFocused();
+    await expect(page).toHaveURL('/');
+
+    await page.goto('/compare');
+    await site.chip(/^\+ Metro/).click();
+    await expect(site.comparedUnit).toContainText('Per ' + size);
+    await expect(site.comparedUnit).toContainText(amount);
+    await page.goto('/lista');
+    await expect(site.firstSavedPrice).toHaveText(fact);
+    await page.goto('/deal/foodbasics-selection-spring-24x500-329');
+    await expect(site.dealPrice).toHaveText(fact);
+    await page.goto('/guide');
+    await expect(site.guidePrice).toHaveText(fact);
+    await page.goto('/chat');
+    await site.ask("Where's the cheapest still water?");
+    await expect(site.chatPrices.first()).toHaveText(amount + '/' + size);
+  });
+}

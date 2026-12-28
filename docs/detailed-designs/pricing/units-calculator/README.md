@@ -34,6 +34,7 @@ The unit applies to the whole interface and is kept on the device. Calculator en
 
 ### Rules
 
+- A selected unit applies to every shopping view. Comparison names the unit in the row heading and chat uses the short slash label. Neither changes the advertised pack or its price.
 - Only the selected radio is a tab stop. The four arrow keys wrap, move focus and replace a single polite message with the spoken unit. Restoring the saved unit on load is silent.
 - The board and dossier format expanded facts with the same `IN_UNIT` lookup and `UNIT_NAMES` label as the row amount. An unsized listing never gains a unit equivalent.
 - The calculator occupies a reserved space below the radar. It loads on reaching the viewport or immediately on a request such as `/#calculator`. Explicit navigation focuses the price field.
