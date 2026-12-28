@@ -73,3 +73,36 @@ for (const action of ['click', 'Enter', 'Space']) {
     }
   });
 }
+
+for (const [width, dismiss] of [[360, 'Escape'], [1280, 'Close'], [1280, 'backdrop']] as const) {
+  // Traces to: L2-020.1, L2-020.2
+  test('dossier confines focus and restores it on ' + dismiss + ' at ' + width, async ({ page }) => {
+    const site = new Site(page);
+    await page.setViewportSize({ width, height: 800 });
+    await site.open('/#radar');
+    await expect(site.radarHeading).toBeFocused();
+    const opener = site.radarStore(0);
+    await opener.press('Enter');
+    await expect(site.dialog).toHaveAccessibleName(nameOf(nearby[0]));
+    expect(await site.dialog.evaluate(dialog => dialog.matches(':modal'))).toBe(true);
+    await expect(site.dossierTitle).toBeFocused();
+    await expect(site.body).toHaveCSS('overflow-y', 'hidden');
+    const before = await page.evaluate(() => scrollY);
+    await page.mouse.move(3, 3);
+    await page.mouse.wheel(0, -400);
+    await page.keyboard.press('Tab');
+    await expect(site.closeDialog).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(site.appleDirections).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(site.closeDialog).toBeFocused();
+    expect(await page.evaluate(() => scrollY)).toBe(before);
+    if (dismiss === 'Escape') await page.keyboard.press('Escape');
+    else if (dismiss === 'Close') await site.closeDialog.click();
+    else await site.clickBackdrop();
+    await expect(page).toHaveURL('/#radar');
+    await expect(site.dialog).toHaveCount(0);
+    await expect(opener).toBeFocused();
+    await expect(site.body).not.toHaveCSS('overflow-y', 'hidden');
+  });
+}

@@ -381,6 +381,11 @@ export class Site {
     return { x: e, y: f };
   }));
   get radarHeading() { return this.page.getByRole('heading', { name: 'Store radar' }); }
+  get dossierTitle() { return this.dialog.getByRole('heading', { level: 2 }); }
+  get appleDirections() { return this.dialog.getByRole('link', { name: /in Apple Maps$/ }); }
+  get googleDirections() { return this.dialog.getByRole('link', { name: /in Google Maps$/ }); }
+  get body() { return this.page.locator('body'); }
+  async clickBackdrop() { await this.dialog.click({ position: { x: 3, y: 3 } }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

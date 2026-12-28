@@ -61,6 +61,8 @@ The store id from the address is only compared with catalog ids. External links 
 
 ### Test strategy
 
+At 360px and 1280px, verify that the native store dialog is modal, the heading takes focus, Tab wraps in both directions and scrolling the backdrop leaves the page still. Close by Escape, button or backdrop and check the opener and page scroll lock.
+
 At 360px, verify the accessible list button for every pin and open the same store from the map and the list by pointer, Enter and Space. Wait for navigation back to the radar before starting the next action.
 
 Compare the sign of each SVG translation with the store coordinates relative to the fixture origin. Verify the 2 km and 5 km ring text separately from the road-distance explanation.
