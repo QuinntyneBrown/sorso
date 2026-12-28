@@ -648,6 +648,8 @@ export class Site {
   get radarSources() { return this.radarRows.getByRole('link', { name: /^Source for / }); }
   radarSource = (i: number) => this.radarRows.nth(i).getByRole('link', { name: /^Source for / });
   get radarFlyerSource() { return this.radarBest.getByRole('link', { name: /^Source for / }); }
+  rowListing = (id: string) => this.offerRow(id).getByRole('link', { name: /^Source for / }).first();
+  ticketSource = (index: number) => this.ticketLines.nth(index).getByRole('link', { name: /^Source for / });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

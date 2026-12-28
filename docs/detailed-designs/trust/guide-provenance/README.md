@@ -30,6 +30,7 @@ The guide makes no promise about stock. A line about prices always has the date 
 
 ### Rules
 
+- Follow two same-store records through comparison, the leaderboard and the dossier. Follow the sparkling selection into its card and the saved ticket. Each source must name the right product, retain the check date and link to its own listing.
 - Use the Toronto calendar for dated comparison recommendations, just as for the corresponding proof column.
 - A highlighted winning flyer and a lower shelf observation at the same location keep independent verification dates and links.
 - On the radar, link the lowest offer in each priced store row directly to its source, beside its own Toronto check date. Do not borrow a link from another offer at that store.

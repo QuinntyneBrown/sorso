@@ -114,3 +114,43 @@ test('an unusable source keeps the receipt date and offers no outbound link', as
   await expect(site.receiptSteps.last()).toContainText('No source link is recorded.');
   await expect(site.receiptLinks).toHaveCount(0);
 });
+
+// Traces to: L2-029.1, L2-029.4, L2-025.1 (part), L2-027.6 (part)
+test('a dated source stays with its offer through comparison, row, dossier, card and ticket', async ({ page }) => {
+  const site = new Site(page);
+  const sparkling = 'foodbasics-irresistible-sparkling-6x1l-444';
+  const ids = [flyer, sparkling];
+  const lookup = (id: string) => fixture.offers.find(o => o.id === id)!;
+  const listing = async (link: ReturnType<Site['comparedSource']>, id: string) => {
+    const offer = lookup(id);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', offer.sourceUrl!, { timeout: 1500 });
+    await expect(link).toHaveAccessibleName('Source for ' + offer.productName + ' at Food Basics & Pharmacy');
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  };
+  await site.openComparison(ids);
+  expect(lookup(flyer).sourceUrl).not.toBe(lookup(sparkling).sourceUrl);
+  for (const id of ids) {
+    await listing(site.comparedSource(id), id);
+    await expect(site.comparedFact('proof', id)).toContainText('Checked on Dec 27, 2026');
+  }
+  await page.goto('/');
+  for (const id of ids) {
+    await listing(site.rowListing(id), id);
+    await expect(site.offerRow(id)).toContainText('Checked Dec 27');
+  }
+  await site.offerStore(sparkling).press('Enter');
+  for (const id of ids) {
+    await listing(site.dossierOfferSource(id), id);
+    await expect(site.dossierOffer(id)).toContainText('Checked on Dec 27, 2026');
+  }
+  await site.dossierDeal(sparkling).click();
+  await listing(site.dealSource(lookup(sparkling).productName + ' at Food Basics & Pharmacy'), sparkling);
+  await expect(site.dealCard).toContainText('Dec 27, 2026');
+  await site.saveDeal.press('Enter');
+  await expect(site.saveDeal).toHaveAccessibleName(/^Saved to/);
+  await site.listaLink.click();
+  await listing(site.ticketSource(0), sparkling);
+  await expect(site.ticketLines.first()).toContainText('Checked on Dec 27, 2026');
+});
