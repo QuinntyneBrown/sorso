@@ -2,48 +2,29 @@
 
 /* ---- Primitives: never used by components directly (dimensions and type steps excepted) ---- */
 :root {
-  --palette-ice-50: #f7fafb;
-  --palette-ice-100: #edf3f4;
   --palette-ice-150: #dcecf1;
   --palette-ice-200: #dcedf2;
   --palette-ice-300: #c3d3da;
-  --palette-ice-400: #b8c7d1;
   --palette-skin-200: #b4dce8;
   --palette-skin-300: #a9c9d5;
   --palette-skin-400: #9ac6d3;
-  --palette-slate-400: #7f98a6;
-  --palette-slate-500: #647a86;
-  --palette-slate-600: #425561;
-  --palette-petrol-400: #4d7786;
-  --palette-petrol-500: #2c4654;
-  --palette-petrol-550: #1f5a6e;
   --palette-petrol-600: #1b3946;
-  --palette-petrol-650: #17475a;
-  --palette-petrol-700: #182f3a;
-  --palette-petrol-800: #13262f;
   --palette-petrol-850: #09293a;
   --palette-ink-975: #051720;
   --palette-black: #000000;
-  --palette-cream-50: #fbf6ee;
   --palette-cream-100: #fff4e8;
   --palette-cream-200: #eadfce;
   --palette-peach-300: #bfeaf7;
-  --palette-acqua-200: #8fd9f2;
   --palette-acqua-300: #6ccdf0;
   --palette-acqua-400: #62c4e8;
   --palette-acqua-450: #4fb8e0;
-  --palette-acqua-500: #46b0da;
-  --palette-acqua-550: #3aa5d0;
   --palette-acqua-600: #2583ad;
   --palette-acqua-700: #0b5c85;
-  --palette-amber-200: #ffd166;
   --palette-ink-900-22: #13232c38;
   --palette-ink-950-14: #0b1a2224;
   --palette-ink-950-24: #0b1a223d;
   --palette-ink-950-28: #0b1a2247;
-  --palette-ink-950-60: #0b1a2299;
   --palette-black-55: #0000008c;
-  --palette-black-66: #000000a8;
 
   --font-display: "Bodoni Moda", Georgia, serif;
   --font-ui: "Archivo", system-ui, sans-serif;
@@ -112,7 +93,6 @@
   --size-30: 30px;
   --size-34: 34px;
   --size-36: 36px;
-  --size-38: 38px;
   --size-40: 40px;
   --size-44: 44px;
   --size-52: 52px;
@@ -134,7 +114,6 @@
   --size-132: 132px;
   --size-140: 140px;
   --size-150: 150px;
-  --size-158: 158px;
   --size-180: 180px;
   --size-184: 184px;
   --size-210: 210px;
@@ -153,14 +132,9 @@
   --size-610: 610px;
   --size-620: 620px;
   --size-644: 644px;
-  --size-1240: 1240px;
 
 /* ---- Semantic: theme independent ---- */
-  --font-family-sans: var(--font-ui);
-  --font-size-4xl: var(--font-size-42);
-  --font-size-5xl: var(--font-size-72);
   --font-weight-heavy: 800;
-  --layout-breakpoint-2xl: 1440px;
   --layout-chat-width: 680px;
   --radius-tail-card: 40px;
   --radius-tail-hero: 110px;
@@ -170,14 +144,7 @@
   --duration-reveal: var(--duration-base);
   --duration-slow: 900ms;
   --duration-pulse: 1.4s;
-  --duration-deliberate: var(--duration-pulse);
-  --ease-enter: ease-out;
-  --ease-exit: ease-in;
-  --ease-spring: ease-in-out;
-  --z-dropdown: 40;
   --z-overlay: 50;
-  --z-popover: 65;
-  --control-height-sm: var(--size-36);
   --color-art-13232c: var(--palette-ink-900);
   --color-art-a9c9d5: var(--palette-skin-300);
   --color-art-dcecf1: var(--palette-ice-150);
@@ -199,57 +166,39 @@
 
 /* ---- Semantic: light (default, and any [data-theme="light"] wrapper) ---- */
 :root, [data-theme="light"] {
-  --color-fg-on-danger: var(--palette-white);
-  --color-border-inverse: var(--palette-slate-400);
-  --color-danger-solid-hover: var(--palette-red-900);
   --color-acqua: var(--palette-acqua-600);
   --color-pool: var(--palette-acqua-400);
-  --color-pool-deep: var(--palette-acqua-500);
   --color-on-pool: var(--palette-ink-900);
   --color-marble: var(--palette-cream-100);
   --color-peach: var(--palette-peach-300);
   --color-skin: var(--palette-skin-400);
   --color-ice: var(--palette-ice-200);
-  --color-ice-facet: var(--palette-white);
-  --color-counter: var(--palette-petrol-550);
   --color-counter-deep: var(--palette-petrol-850);
   --color-shadow: var(--palette-ink-900-22);
 }
 
 /* ---- Semantic: dark ---- */
 [data-theme="dark"] {
-  --color-fg-on-danger: var(--palette-ink-950);
-  --color-border-inverse: var(--palette-slate-500);
-  --color-danger-solid-hover: var(--palette-red-100);
   --color-acqua: var(--palette-acqua-300);
   --color-pool: var(--palette-acqua-450);
-  --color-pool-deep: var(--palette-acqua-550);
   --color-on-pool: var(--palette-ink-950);
   --color-marble: var(--palette-cream-100);
   --color-peach: var(--palette-peach-300);
   --color-skin: var(--palette-skin-200);
   --color-ice: var(--palette-petrol-600);
-  --color-ice-facet: var(--palette-petrol-400);
-  --color-counter: var(--palette-petrol-650);
   --color-counter-deep: var(--palette-ink-975);
   --color-shadow: var(--palette-black-55);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-  --color-fg-on-danger: var(--palette-ink-950);
-  --color-border-inverse: var(--palette-slate-500);
-  --color-danger-solid-hover: var(--palette-red-100);
   --color-acqua: var(--palette-acqua-300);
   --color-pool: var(--palette-acqua-450);
-  --color-pool-deep: var(--palette-acqua-550);
   --color-on-pool: var(--palette-ink-950);
   --color-marble: var(--palette-cream-100);
   --color-peach: var(--palette-peach-300);
   --color-skin: var(--palette-skin-200);
   --color-ice: var(--palette-petrol-600);
-  --color-ice-facet: var(--palette-petrol-400);
-  --color-counter: var(--palette-petrol-650);
   --color-counter-deep: var(--palette-ink-975);
   --color-shadow: var(--palette-black-55);
   }
@@ -259,7 +208,6 @@
 :root, [data-theme] {
   --color-ground: var(--color-bg-canvas);
   --color-surface: var(--color-bg-surface);
-  --color-raised: var(--color-bg-surface-raised);
   --color-ink: var(--color-fg-default);
   --color-muted: var(--color-fg-muted);
   --color-line: var(--color-border-default);

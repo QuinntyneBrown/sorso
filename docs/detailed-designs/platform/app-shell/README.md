@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- Remove an old variable only after tracing its uses through all aliases and theme overrides. A required CSS variable must resolve to a declaration or an Angular style binding.
 - Load only controls used by the site. The manual copy textarea keeps its own rules. Count the actual CSS requests before offline preparation at each measured width and compare their compressed bytes with the 30 KB limit.
 - The skip link is the first Tab stop. Show it above the header on focus. Activate it to focus the main landmark on this page without changing the route. Keep its top edge below the bar.
 - Show only the build revision until a catalog loads. Read the edition, schema and check date from that same catalog on every route, including unknown pages.
