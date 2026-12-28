@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- For a ranking question about a named store, read its current chain observation directly. Explain that a chain observation cannot establish the branch price. Use its caveat, check date and source, never a ranked result or another chain.
 - Use the shared shelf notes whenever an answer presents the best buy or a tied winner, including a typed-deal verdict. Keep every current lower or equal observation with its own price, advertised pack, caveat, check date and listing. Never count it as a ranked answer.
 - Route a typed pack directly to the calculator before model interpretation. Keep its inputs on the turn, outside the model and read tools. Ask for the missing value and accept a size reply. Compute the selected unit and the case-price verdict against the current best buy. Without a current reference only state the shopper’s own unit price.
 - Use the same decimal parser as the calculator for the stated price, pack count and volume. Keep exact millilitres for litre inputs. Missing or ambiguous details need a clarification. A budget without a quoted deal stays a spending limit.
@@ -43,7 +44,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 - Use the literal branch address or phone from the requested store. A phone follow-up uses that same branch. A new named chain replaces it. Show the existing check date, listing and details action for either fact.
 - Quote the stored schedule and holiday note as checked, even for “open now”. Give the branch, store check date, first available listing link and details action. A missing schedule reads “Hours not published”. A store answer does not claim live opening status.
 - Resolve a store fact from the shopper’s wording and a catalog branch. A local model can classify a store question but cannot choose a branch, supply a fact or trigger a write. A follow-up can refer to the last named store. A new, unknown name must never fall back to that store.
-- `intent` is `price`, `closest`, `compare`, `end`, `store`, `guide` or `scope`. Only words of the shopper add a constraint, and a follow-up keeps the earlier ones.
+- `intent` is `price`, `closest`, `compare`, `end`, `ranking`, `store`, `guide` or `scope`. Only words of the shopper add a constraint, and a follow-up keeps the earlier ones.
 - "Spring" and "purified" set `water` as well as the still kind, so one never answers for the other.
 - A brand, store or kind of water the catalog does not hold is kept in `unheld`. The reply says there is no price for it, `WaterReader` reads nothing, and earlier brand or store choices are dropped. It lasts over follow-ups until the shopper names something held or asks about water afresh.
 - `unheldNames` blanks every name the catalog holds, then matches a short list of kinds, brands and grocers, then reads the words after "at" or "from" and beside "water", "price", "deals" and "of". A list of ordinary words and adjective endings keeps them from being read as names. A name in another position is missed.

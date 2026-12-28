@@ -8,7 +8,7 @@ import { unheldNames, type Unheld } from './unheld';
 export type Exclusion = Brand | Pack | Kind | LabelChoice | 'spring' | 'purified';
 
 export interface Query {
-  intent: 'price' | 'closest' | 'compare' | 'guide' | 'end' | 'deal' | 'store' | 'scope';
+  intent: 'price' | 'closest' | 'compare' | 'guide' | 'end' | 'ranking' | 'deal' | 'store' | 'scope';
   brand?: Brand;
   pack?: Pack;
   label?: LabelChoice;
@@ -230,6 +230,9 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   if (household.test(words) && !(brand || pack || kind || store)) return { ...query, intent: 'scope' };
 
   const found = unheldNames(words, heldNames(stores));
+  if (store && /\bwhy\b/.test(words) && /\b(first|rank(?:ed|ing)?|cheapest|best|number one)\b/.test(words)) {
+    return { intent: 'ranking', storeId: store };
+  }
   const fact = storeFact(words);
   if (fact && !found.store) {
     // Retain the last shop only on a reference, never on a new or unknown name.

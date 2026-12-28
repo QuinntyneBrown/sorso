@@ -198,3 +198,23 @@ test('chat keeps both matching and cheaper shelf prices beside the best flyer', 
   await expect(site.answer.nth(2)).not.toContainText('may be lower');
   await expect(site.shelfAlternatives).toHaveCount(4);
 });
+
+// Traces to: L2-061.16, L2-035.5 (part)
+test('chat explains why a named shelf observation never wins a flyer ranking', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  await site.ask('Why isn’t No Frills first?');
+  await expect(site.answer).toContainText('I only rank flyer prices', { timeout: 1800 });
+  for (const fact of ["Vito's No Frills", 'chain shelf price', '$0.25 per L', 'confirm in store', 'This store may charge a different price.']) {
+    await expect(site.answer).toContainText(fact);
+  }
+  await expect(site.chatOffers).toHaveCount(0);
+  await expect(site.chatPriceSource).toHaveAttribute('href', /grocerypulse.ca/);
+  await expect(site.chatPriceSource).toContainText('Checked on Dec 24, 2026');
+  await site.unit('24-pack').press('Enter');
+  await expect(site.answer).toContainText('$2.98 per 24 × 500 mL');
+  await site.ask("Why isn't Metro ranked first?");
+  await expect(site.answer.nth(1)).toContainText('no current chain shelf price for Metro');
+  await expect(site.answer.nth(1)).not.toContainText('No Frills');
+  await expect(site.chatPriceSource).toHaveCount(0);
+});

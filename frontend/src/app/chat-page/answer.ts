@@ -4,10 +4,11 @@ import { BRAND_CHOICES } from '../domain/filters';
 import { selectHero, shelfAlternatives } from '../domain/hero';
 import { judge, type dealIn } from './typed-deal';
 import { kindOf } from '../domain/il-sorso';
-import { board, listOffers, type Listed, type Ranked } from '../domain/leaderboard';
+import { board, isShelfPrice, listOffers, type Listed, type Ranked } from '../domain/leaderboard';
 import { isCatalogStale } from '../domain/offer-status';
 import { TOPICS } from '../guide-page/guide.content';
-import { kilometres, longDate, offerView } from '../offer-row/offer-view';
+import { UNIT_NAMES } from '../units/unit-names';
+import { kilometres, longDate, offerView, storeName } from '../offer-row/offer-view';
 import type { Unit } from '../units/unit-store';
 import { forQuantity, withinBudget } from './budget';
 import { leftOut, permits, type Query } from './query';
@@ -113,11 +114,18 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
       : { id: found.id, intro: found.intro, link: 'link' in found ? found.link : `${found.heading} in the buyer’s guide` };
     const ending = query.intent === 'end' && shopping && !expired && !stale
       ? entries[0] ?? unranked.find(entry => matches(query, entry)) : undefined;
-    const proof = ending && offerView(ending, unit);
+    const ranking = query.intent === 'ranking' && !stale
+      ? catalog.stores.find(store => store.id === query.storeId) : undefined;
+    const shelf = ranking && unranked.find(({ offer }) => offer.storeId === ranking.id && isShelfPrice(offer));
+    const reference = ending ?? shelf;
+    const proof = reference && offerView(reference, unit);
+    const reason = ranking && (proof
+      ? `I only rank flyer prices. ${proof.store} has a chain shelf price of ${proof.sized ? proof.amount + ' ' + UNIT_NAMES[unit].per : proof.advertised}. Please confirm in store. ${proof.caveat ?? ''}`
+      : `I have no current chain shelf price for ${storeName(ranking).name}. I only rank flyer prices.`);
     const deadline = ending && proof && (ending.offer.window
       ? `${proof.product} at ${proof.store} ends ${longDate(ending.offer.window.to)}.`
       : `${proof.product} at ${proof.store} is a chain shelf price with no published end date. ${proof.caveat ?? ''}`);
-    const missing = !ending && shopping && !stale && !expired && !cards.length;
+    const missing = !reference && shopping && !stale && !expired && !cards.length;
     const compare = result.total > 1 && cards.length === 1 && query.intent === 'price';
     const purchase = cards.length === 1 && (query.bottles || query.cases)
       ? quantityAnswer(entries[0], query) : undefined;
@@ -129,12 +137,12 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
       : lacked ? notHeld(lacked)
       : stale ? 'These prices need checking. I can’t recommend a current price.'
       : expired ? 'This offer has expired. Check again for a current price.'
-      : deadline ?? spending ?? purchase ?? topic?.intro ?? introduction(query, result, cards);
+      : reason ?? deadline ?? spending ?? purchase ?? topic?.intro ?? introduction(query, result, cards);
     const lead = shopping && query.exclude?.length ? `${reply} ${leftOut(query.exclude)}` : reply;
     const next = stale ? null : expired ? 'Check again' : compare ? 'Compare the top two'
       : missing && query.brand ? 'Try any brand' : null;
     const shelves = shelfAlternatives(listed, cards.map(card => card.id));
-    return { question, lead, shelves, shop, endProof: cards.length ? undefined : proof, cards, amount: '24 × 500 mL', topic, next, missing: missing || !!lacked, stale };
+    return { question, lead, shelves, shop, reference: cards.length ? undefined : proof, cards, amount: '24 × 500 mL', topic, next, missing: missing || !!lacked, stale };
   });
 }
 

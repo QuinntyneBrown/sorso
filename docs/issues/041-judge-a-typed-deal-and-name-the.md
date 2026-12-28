@@ -1,6 +1,6 @@
 # 041 — Judge a typed deal and name the lower shelf price
 
-**Status:** Open · **Type:** Epic · **Journey:** J17 · **Effort:** 0.25 days
+**Status:** Completed · **Type:** Epic · **Journey:** J17 · **Effort:** 0.25 days
 
 ## Goal
 
@@ -22,7 +22,7 @@ A shopper can ask whether a price is good, why a shelf price is not ranked, and 
 - [x] [154 — Recognize a typed pack and price](154-recognize-a-typed-pack-and-price.md)
 - [x] [155 — Judge a typed deal with the calculator](155-judge-a-typed-deal-with-the-calculator.md)
 - [x] [156 — Name the qualifying shelf price in answers](156-name-the-qualifying-shelf-price-in-answers.md)
-- [ ] [157 — Explain why a shelf price is unranked](157-explain-why-a-shelf-price-is-unranked.md)
+- [x] [157 — Explain why a shelf price is unranked](157-explain-why-a-shelf-price-is-unranked.md)
 
 ## Notes
 

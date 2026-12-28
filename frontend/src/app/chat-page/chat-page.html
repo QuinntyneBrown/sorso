@@ -23,7 +23,7 @@
             <ng-container *ngTemplateOutlet="drop" />
             <div class="chat__answer" role="group" aria-label="sorso answer">
               <p>{{ turn.lead }}</p>
-              @if (turn.endProof; as proof) {
+              @if (turn.reference; as proof) {
                 <p class="chat__proof">
                   @if (proof.sourceUrl; as url) {
                     <a [href]="url" target="_blank" rel="noopener noreferrer">{{ proof.verifiedOn }} ↗</a>
