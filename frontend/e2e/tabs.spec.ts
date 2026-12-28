@@ -42,3 +42,16 @@ test('comparison selections follow changes in another tab without a second toast
   await expect(first.compareLink).toHaveAccessibleName('Compare');
   await expect(first.toast).toHaveCount(0);
 });
+
+// Traces to: L2-039.2, L2-026.1 (part)
+test('the ticket and the best buy reflect changes from each other', async ({ page, context }) => {
+  const first = new Site(page);
+  const second = new Site(await context.newPage());
+  await Promise.all([first.open(), second.open('/lista')]);
+  await expect(second.emptyTicket).toBeVisible();
+  await first.saveBest.click();
+  await expect(second.ticketStore).toContainText('Food Basics');
+  await second.removeTicketLine.click();
+  await expect(first.saveBest).toHaveAccessibleName(/^Add to/);
+  await expect(second.emptyTicket).toBeVisible();
+});

@@ -16,6 +16,10 @@ export class Site {
   }
 
   title = (name: string) => this.page.getByRole('heading', { level: 1, name });
+  get saveBest() { return this.hero.getByRole('button', { name: /^(Add|Saved) to (La Mia Lista|list)/i }); }
+  get ticketStore() { return this.page.getByTestId('ticket-store'); }
+  get emptyTicket() { return this.page.getByTestId('lista-empty'); }
+  get removeTicketLine() { return this.page.getByRole('button', { name: /^Remove .* from La Mia Lista/ }); }
   get compareBest() { return this.hero.getByRole('button', { name: /^Compare/ }); }
   get compareLink() { return this.page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /^Compare/ }); }
   get toast() { return this.page.locator('app-toast'); }
