@@ -109,3 +109,31 @@ test('assistant comparisons return every lowest case price without changing choi
     expect(await tools.choices()).toEqual(before);
   }
 });
+
+// Traces to: L2-060.4
+test('assistant rejects malformed inputs and unavailable offers without a prompt or side effect', async ({ page }) => {
+  const site = new Site(page);
+  const tools = new BrowserTools(page);
+  await tools.install();
+  await site.open();
+  await expect(site.heroPrice).toBeVisible();
+  const before = await tools.choices();
+  const prompts: string[] = [];
+  page.on('dialog', async dialog => { prompts.push(dialog.message()); await dialog.dismiss(); });
+  for (const input of [
+    null, [], { limit: 0 }, { limit: 11 }, { limit: 1.5 }, { offset: -1 }, { brand: 'unknown' },
+    { pack: 'unknown' }, { kind: 'unknown' }, { label: 'unknown' }, { order: 'unknown' },
+    { water: 'unknown' }, { maxKm: -1 }, { maxKm: NaN }, { storeId: ' ' }, { extra: 'unexpected' },
+  ]) expect(await tools.search(input)).toMatchObject({ status: 'invalid', message: expect.any(String) });
+  for (const ids of [[], [food], [food, food], [food, ''], [food, ' ' + metro], [food, metro, ...cans]]) {
+    expect(await tools.compare(ids)).toMatchObject({ status: 'invalid', message: expect.any(String) });
+  }
+  expect(await tools.save('')).toMatchObject({ status: 'invalid' });
+  expect(await tools.invoke('save_water_offer', { offerId: food, approve: true })).toMatchObject({ status: 'invalid' });
+  for (const id of ['unknown', 'nofrills-shelf-spring-24x500-298']) {
+    expect(await tools.compare([food, id])).toMatchObject({ status: 'unavailable', message: expect.any(String) });
+    expect(await tools.save(id)).toMatchObject({ status: 'unavailable', message: expect.any(String) });
+  }
+  expect(prompts).toEqual([]);
+  expect(await tools.choices()).toEqual(before);
+});

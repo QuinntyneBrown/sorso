@@ -22,7 +22,7 @@ Discovery, search, compare and approved save are proven with a stub assistant in
 - [x] [181 — Verify assistant search filters and ordering](181-verify-assistant-search-filters-and-ordering.md)
 - [x] [182 — Verify the evidence on assistant results](182-verify-the-evidence-on-assistant-results.md)
 - [x] [183 — Check assistant comparisons including ties](183-check-assistant-comparisons-including-ties.md)
-- [ ] [184 — Reject malformed assistant arguments](184-reject-malformed-assistant-arguments.md)
+- [x] [184 — Reject malformed assistant arguments](184-reject-malformed-assistant-arguments.md)
 - [ ] [185 — Recover assistant queries after catalog retry](185-recover-assistant-queries-after-catalog-retry.md)
 - [ ] [186 — Require explicit approval for an assistant save](186-require-explicit-approval-for-an-assistant-save.md)
 - [ ] [187 — Recheck expiry while approval is pending](187-recheck-expiry-while-approval-is-pending.md)

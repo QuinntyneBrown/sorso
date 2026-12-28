@@ -54,6 +54,8 @@ Arguments are untrusted. Each field is checked for type and closed value before 
 
 ### Test strategy
 
+Malformed arguments and unavailable identifiers must have different failure statuses. Neither path may ask for approval, change the shopping list or modify any choice.
+
 Compare pairs and triples in different request orders. Verify all lowest ids and check storage before and after these read-only operations.
 
 Check the structured evidence returned for a member price and the offers that remain after its final day. The browser clock controls both reads.
