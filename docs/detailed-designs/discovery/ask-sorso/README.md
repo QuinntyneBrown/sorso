@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- Read exclusions from the shopper’s words before positive terms. Preserve the other words, including “No Frills”. A negation can cover alternatives joined with “or”. A model’s optional exclusion list accepts catalog keys only and cannot add a restriction of its own.
 - Keep a valid budget across refinements and comparisons. Apply it to whole packs locally after validating the read tool’s first page. Search all matches so an affordable single can beat an unaffordable multipack. A price outside the limit is never recommended. Refuse ambiguous money before searching.
 - For a budget, divide integer cents by the advertised whole-pack price and round down. Calculate the total from that price. Count bottles or cans only for an explicit unambiguous pack matching its published volume. Never treat an unsized listing as a single item.
 - Read one explicit spending amount from the question, independently of kilometres and bottle counts. Use the calculator’s decimal price rules to get integer cents. A typed price for a particular pack is a deal question. An invalid or ambiguous budget needs clarification.

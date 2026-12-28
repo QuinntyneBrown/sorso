@@ -5,6 +5,8 @@ import { TOPICS } from '../guide-page/guide.content';
 import { budgetIn } from './budget';
 import { unheldNames, type Unheld } from './unheld';
 
+export type Exclusion = Brand | Pack | Kind | LabelChoice | 'spring' | 'purified';
+
 export interface Query {
   intent: 'price' | 'closest' | 'compare' | 'guide' | 'end' | 'store' | 'scope';
   brand?: Brand;
@@ -22,10 +24,11 @@ export interface Query {
   storeFact?: 'hours' | 'address' | 'phone' | 'distance';
   water?: 'spring' | 'purified';
   unheld?: Unheld;
+  exclude?: Exclusion[];
 }
 
 type Preference = 'brand' | 'pack' | 'kind' | 'label';
-export type Plan = Pick<Query, 'intent' | 'bottles' | 'maxKm' | 'topic'> & {
+export type Plan = Pick<Query, 'intent' | 'bottles' | 'maxKm' | 'topic' | 'exclude'> & {
   [K in Preference]?: Query[K] | 'any';
 };
 
@@ -39,16 +42,22 @@ const choices = {
   label: filter(LABEL_CHOICES),
   topic: choice(['none', ...TOPICS.map(t => t.id)]),
 };
-const properties = { ...choices, bottles: { type: 'integer' }, maxKm: { type: 'number' } };
+const exclusions = [
+  ...Object.keys(BRAND_CHOICES), ...Object.keys(PACK_CHOICES), ...Object.keys(KIND_CHOICES),
+  ...Object.keys(LABEL_CHOICES), 'spring', 'purified',
+];
+const required = { ...choices, bottles: { type: 'integer' }, maxKm: { type: 'number' } };
+const properties = { ...required, exclude: { type: 'array', items: choice(exclusions), uniqueItems: true } };
 
 export const constraint = {
-  type: 'object', properties, required: Object.keys(properties), additionalProperties: false,
+  type: 'object', properties, required: Object.keys(required), additionalProperties: false,
 };
 
 export const instructions = `Interpret one local bottled water shopping question. Return only the requested JSON.
 Use price for buying, best deal or availability, closest for shortest drive, compare for two prices,
 store for opening hours, address, phone or road distance to a branch,
 guide for information about a kind of water or a pack, scope if unrelated. Use topic none unless asking for guide information.
+For exclusions like "not cans", use exclude ["cans"] and keep pack unchanged.
 Only extract constraints the shopper requested. For omitted filters output keep. Use any only to remove a filter.
 bottles is how much water is wanted, counted in 500 mL bottles: a case is 24. maxKm is a driving radius. Use 0 for either if not specified.
 For "How much for 2 cases of Eska?" return {"intent":"price","brand":"eska","pack":"keep","kind":"keep","label":"keep","topic":"none","bottles":48,"maxKm":0}.
@@ -64,6 +73,9 @@ export function parsePlan(raw: string): Plan {
   if (!plan || typeof plan !== 'object' || Array.isArray(plan)
     || Object.keys(plan).some(key => !Object.hasOwn(properties, key))
     || Object.entries(choices).some(([key, field]) => !field.enum.includes(plan[key]))
+    || (plan.exclude !== undefined && (!Array.isArray(plan.exclude)
+      || plan.exclude.some((value: unknown) => typeof value !== 'string' || !exclusions.includes(value))
+      || new Set(plan.exclude).size !== plan.exclude.length))
     || !Number.isInteger(plan.bottles) || plan.bottles < 0 || plan.bottles > MOST_BOTTLES
     || !Number.isFinite(plan.maxKm) || plan.maxKm < 0 || plan.maxKm > 1000) {
     throw new Error('Invalid local plan');
@@ -73,6 +85,7 @@ export function parsePlan(raw: string): Plan {
     if (plan[key] !== 'keep') query[key] = plan[key];
   }
   if (plan.topic !== 'none') query.topic = plan.topic;
+  if (plan.exclude?.length) query.exclude = plan.exclude;
   if (plan.bottles) query.bottles = plan.bottles;
   if (plan.maxKm) query.maxKm = plan.maxKm;
   return query;
@@ -133,6 +146,25 @@ const labelTerms: Record<LabelChoice, RegExp> = { store: /\b(store|house|generic
 
 const mentioned = <T extends string>(words: string, terms: Record<T, RegExp>): T | undefined =>
   (Object.keys(terms) as T[]).find(key => terms[key].test(words));
+
+const negativeTerms: Record<Exclusion, RegExp> = {
+  ...brandTerms, ...packTerms, ...labelTerms, spring: /\bspring\b/, purified: /\bpurified\b/, ...kindTerms,
+};
+const negativePattern = Object.values(negativeTerms).map(term => term.source).join('|');
+const negative = new RegExp('\\b(?:not|no|without|except|excluding|anything but)\\s+(?:the\\s+)?('
+  + negativePattern + ')(?<more>\\s+(?:or|nor)\\s+)?');
+
+/** Strip only a recognized negated term, before looking for positive filters. */
+export function splitExclusions(text: string) {
+  const exclude = new Set<Exclusion>();
+  let words = text;
+  for (let match; (match = negative.exec(words));) {
+    const key = mentioned(match[1], negativeTerms);
+    if (key) exclude.add(key);
+    words = words.replace(negative, match.groups?.['more'] ? ' not ' : ' ');
+  }
+  return { words: words.trim(), exclude: [...exclude] };
+}
 
 const TOPIC_TERMS: [string, RegExp][] = [
   ['spring', /\bspring\b/], ['purified', /\b(purified|aquafina)\b/], ['sparkling', /\b(sparkling|fizzy|carbonated)\b/],

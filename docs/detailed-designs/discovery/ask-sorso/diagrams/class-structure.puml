@@ -44,13 +44,11 @@ class Query {
   +storeFact?: hours | address | phone | distance
   +water?: 'spring' | 'purified'
   +unheld?: Unheld
+  +exclude?: Exclusion[]
 }
 class Unheld {
   +product?: string
   +store?: string
-}
-class "Query additions" as qa <<Not built>> {
-  +exclude?: Set
 }
 class Result {
   +ids: string[]
@@ -70,7 +68,6 @@ ChatPage o-- Turn
 Turn --> Query
 Query --> Unheld
 Turn --> Result
-Query <.. qa : extends
 ChatPage --> LocalModel
 ChatPage --> WaterReader
 WaterReader ..> Result
