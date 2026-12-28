@@ -7,7 +7,7 @@ export type Sort = 'price' | 'value' | 'drive';
 
 const compare = <T extends number | bigint | string>(a: T, b: T) => (a < b ? -1 : a > b ? 1 : 0);
 /** Exact, so two offers that print the same price still order by what they really cost. */
-const byExactPrice = (x: Rational, y: Rational) => compare(x.num * y.den, y.num * x.den);
+export const byExactPrice = (x: Rational, y: Rational) => compare(x.num * y.den, y.num * x.den);
 
 /** A new list in the chosen order. Every offer given is rankable, so each has a price and a score. */
 export function sortRanked<T extends Listed>(ranked: T[], sort: Sort, scores: Map<string, Score>): T[] {

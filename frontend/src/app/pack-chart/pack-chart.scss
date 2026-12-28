@@ -6,3 +6,13 @@
 p {
   max-width: 50ch;
 }
+
+@media (width < 768px) {
+  :host .packs__src a {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: var(--size-44);
+    scroll-margin-block: var(--size-80);
+  }
+}

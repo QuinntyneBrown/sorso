@@ -7,6 +7,7 @@ import type { Pack } from '../domain/catalog.ts';
 import { IN_UNIT, pricePerLitre, unitPrices } from '../domain/conversion';
 import { isShelfPrice, listOffers, type Listed } from '../domain/leaderboard';
 import { isCurrent, torontoDate } from '../domain/offer-status';
+import { byExactPrice } from '../domain/sort';
 import { Marble } from '../marble/marble';
 import { longDate, placedName, shortDate, storeName } from '../offer-row/offer-view';
 import { TimeStore } from '../time/time-store';
@@ -19,17 +20,17 @@ interface Availability {
   source?: { label: string; url: string };
 }
 
-const PACKS: { name: string; what: string; pack: Pack }[] = [
-  { name: 'Small bottles', what: 'Sold by the case, mostly 500 mL', pack: 'small_bottles' },
-  { name: '1 L bottles', what: 'Singles and packs of six', pack: 'large_bottles' },
-  { name: 'Cans', what: 'Twelve at a time, 355 mL each', pack: 'cans' },
+const PACKS: { name: string; pack: Pack }[] = [
+  { name: 'Small bottles', pack: 'small_bottles' },
+  { name: '1 L bottles', pack: 'large_bottles' },
+  { name: 'Cans', pack: 'cans' },
 ];
 
-const perLitre = (entry: Listed) => {
-  const { num, den } = pricePerLitre(entry.offer)!;
-  return Number(num) / Number(den);
-};
-const cheapest = (entries: Listed[]) => [...entries].sort((a, b) => perLitre(a) - perLitre(b))[0];
+const cheapest = (entries: Listed[]) => entries
+  .filter(({ offer }) => !isShelfPrice(offer) && pricePerLitre(offer))
+  .sort((a, b) => byExactPrice(pricePerLitre(a.offer)!, pricePerLitre(b.offer)!)
+    || a.store.drivingKm - b.store.drivingKm
+    || a.offer.id.localeCompare(b.offer.id))[0];
 const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
 /** The buyer's guide (L2-028): what each water is, and what the catalog holds of it today. */
@@ -68,25 +69,26 @@ export class GuidePage {
   private readonly data = computed(() => {
     const state = this.state();
     if (state.kind !== 'ready') return null;
-    const { offers, stores, metadata } = state.catalog;
-    return { listed: listOffers(offers, stores, this.time.asOf()), verified: longDate(metadata.verifiedDate) };
+    const { offers, stores } = state.catalog;
+    return { listed: listOffers(offers, stores, this.time.asOf()) };
   });
-
-  protected readonly verified = computed(() => this.data()?.verified);
 
   /** The lowest flyer price for each kind of pack in Mississauga. */
   protected readonly packs = computed((): PackPrice[] => {
     const data = this.data();
     if (!data) return [];
     const unit = this.units.unit();
-    return PACKS.map(({ name, what, pack }, i) => {
-      const best = cheapest(data.listed.filter((e) => e.offer.pack === pack && e.store.inMississauga && isCurrent(e.status) && !isShelfPrice(e.offer) && pricePerLitre(e.offer)));
-      const base = { no: i + 1, name, what, sourceUrl: best?.offer.sourceUrl ?? null };
+    return PACKS.map(({ name, pack }, i) => {
+      const best = cheapest(data.listed.filter((e) => e.offer.pack === pack && e.store.inMississauga && isCurrent(e.status)));
+      const base = { no: i + 1, name, what: best?.offer.advertisedUnit ?? '', sourceUrl: best?.offer.sourceUrl ?? null };
       if (!best) return { ...base, amount: null, per: '', note: 'No flyer price for this pack today.', sourceLabel: '' };
       const store = storeName(best.store).name;
+      const checked = longDate(torontoDate(Date.parse(best.offer.verifiedAt)));
+      const terms = best.offer.memberCondition ? ' ' + best.offer.memberCondition : '';
       return {
         ...base, amount: unitPrices(best.offer)![IN_UNIT[unit]], per: UNIT_NAMES[unit].per,
-        note: `${best.offer.productName}. ${store}, flyer ends ${shortDate(best.offer.window!.to)}.`, sourceLabel: `Source for the ${name.toLowerCase()} price at ${store}`,
+        note: `${best.offer.productName}. ${store}, flyer ends ${shortDate(best.offer.window!.to)}. Checked ${checked}.${terms}`,
+        sourceLabel: `Source for the ${name.toLowerCase()} price at ${store}`,
       };
     });
   });
@@ -110,7 +112,7 @@ export class GuidePage {
     const last = dates[dates.length - 1];
     const span = first === last ? longDate(first) : `${longDate(first)} to ${longDate(last)}`;
     const summary = `Checked ${span}. ${count(current.length, 'offer')} listed.`;
-    const best = cheapest(current.filter((e) => pricePerLitre(e.offer) && !isShelfPrice(e.offer)));
+    const best = cheapest(current);
     if (!best) return { text: `${summary} No comparable flyer price.` };
     const unit = this.units.unit();
     const { offer, store } = best;

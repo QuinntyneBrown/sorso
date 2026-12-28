@@ -20,5 +20,4 @@ export interface PackPrice {
 })
 export class PackChart {
   readonly packs = input.required<PackPrice[]>();
-  readonly verified = input.required<string>();
 }

@@ -30,6 +30,8 @@ The guide makes no promise about stock. A line about prices always has the date 
 
 ### Rules
 
+- On phones, place each pack source on its own line with a 44px target and space to focus it clear of the tab bar.
+- For each pack and availability line, compare exact price fractions and break a tie by shorter drive then offer id. Use the listed pack description, the Toronto date of that specific check, membership terms, flyer end and original URL. No current example means no suggested size or source.
 - For each topic, date the count using the earliest and latest Toronto check dates of the current matching offers. Name only the selected flyer product and store, with its source and any member condition. When there are no matches, omit the dates and product.
 - A valid fragment opens the requested topic, including on a failed price load. Focus its visible fold button below 768px or its heading on wider screens, even when only the fragment changes.
 - Below 768px each heading has a button controlling its topic body. Spring starts open. Keep expansion choices independent. From 768px show every body and the contents list, with plain headings.

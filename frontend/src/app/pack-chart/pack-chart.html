@@ -1,7 +1,7 @@
 <figure class="packs" aria-labelledby="packs-title">
   <figcaption class="packs__head">
     <h2 class="packs__title" id="packs-title">Know your pack</h2>
-    <p class="packs__lede" data-testid="availability">The lowest flyer price we hold for each kind of pack in Mississauga. Checked {{ verified() }}.</p>
+    <p class="packs__lede" data-testid="availability">The lowest flyer price we hold for each kind of pack in Mississauga.</p>
   </figcaption>
   @for (theme of ['light', 'dark']; track theme) {
     <img class="packs__art" [class]="'packs__art--' + theme" [src]="'art/packs-' + theme + '.svg'" width="1000" height="312" alt="Drawing of three packs of water: 1 a case of small bottles, 2 one-litre bottles, 3 cans" />

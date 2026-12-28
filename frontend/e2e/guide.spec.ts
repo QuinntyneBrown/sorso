@@ -89,3 +89,34 @@ test('guide availability uses only the checks for the current offers in each top
   await expect(spring).toContainText('5 offers listed.');
   await expect(spring).toContainText('Eska');
 });
+
+// Traces to: L2-028.7, L2-029.1 (part), L2-029.4 (part)
+test('the guide pack chart chooses the cheapest current flyer with dated proof for each pack', async ({ page }) => {
+  const site = new Site(page);
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    json.offers.reverse();
+    await route.fulfill({ json });
+  });
+  await site.open('/guide');
+  await expect(site.guidePacks).toHaveCount(3);
+  for (const [i, name, pack, store, price, source] of [
+    [0, 'Small bottles', '24 × 500 mL', 'Food Basics & Pharmacy', '$0.27', '73528669'],
+    [1, '1 L bottles', '6 × 1 L', 'Food Basics & Pharmacy', '$0.74', '73528651'],
+    [2, 'Cans', '12 × 355 mL cans', "Vito's No Frills", '$1.35', '73622888'],
+  ] as const) {
+    const row = site.guidePacks.nth(i);
+    await expect(row).toContainText(pack, { timeout: 1700 });
+    for (const fact of [name, store, price, 'per L', 'ends Dec 30', 'Checked Dec 27, 2026']) {
+      await expect(row).toContainText(fact);
+    }
+    await expect(site.packSource(i)).toHaveAttribute('href', new RegExp(source + '/$'));
+    await expect(site.packSource(i)).toHaveAttribute('target', '_blank');
+    await expect(site.packSource(i)).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+  await page.clock.fastForward(4 * 86_400_000);
+  await expect(site.guidePacks.first()).toContainText('No current price');
+  await expect(site.packSource(0)).toHaveCount(0);
+  await expect(site.guidePacks.nth(1)).toContainText('Metro');
+  await expect(site.packSource(1)).toHaveAttribute('href', /72602028/);
+});
