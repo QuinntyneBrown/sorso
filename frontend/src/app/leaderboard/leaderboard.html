@@ -28,6 +28,9 @@
         }
       </div>
     </div>
+    <button #allFilters class="action board__all" type="button" aria-haspopup="dialog" (click)="sheet.set(allFilters)">
+      {{ active().length ? 'All filters (' + active().length + ' on)' : 'All filters' }}
+    </button>
     <p class="fine-print" role="status">
       <span data-testid="board-count">{{ resultCount() }}</span>@if (resultCount() && !noMatches()) {. Prices {{ per() }}.}
     </p>

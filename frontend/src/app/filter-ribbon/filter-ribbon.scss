@@ -11,7 +11,9 @@
 .field { display: grid; gap: var(--space-2); font-weight: 600; }
 .field__control { width: 100%; min-height: 54px; padding: 10px var(--space-4); border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg-surface); color: var(--color-fg-default); font: 400 var(--font-size-body)/1.4 var(--font-family-text); }
 .check-group, .field, .field__control { min-width: 0; overflow-wrap: anywhere; }
-.check-group { grid-template-columns: minmax(0, 1fr); }
+@media (width < 768px) {
+  .check-group { grid-template-columns: minmax(0, 1fr); }
+}
 @media (forced-colors: active) {
   .check-group__box { appearance: auto; }
   .check-group__box:checked::before { content: none; }

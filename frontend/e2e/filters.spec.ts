@@ -180,3 +180,41 @@ test('the full phone sheet offers all six filters and updates its closing count 
   await expect(site.count).toHaveText('1 offer: 1 ranked, 0 unranked');
   expect(await site.overflow()).toBe(0);
 });
+
+// Traces to: L2-018.2 (part), L2-018.6, L2-016.1
+test('the full filters center from 768px and retain both selections and focus', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 768, height: 860 });
+  await site.open();
+  await expect(site.openFilters).toHaveAccessibleName('All filters', { timeout: 1400 });
+  for (const width of [768, 1280]) {
+    await page.setViewportSize({ width, height: 860 });
+    await site.openFilters.press('Enter');
+    await expect(site.closeDialog).toBeFocused();
+    const rect = (await site.dialog.boundingBox())!;
+    expect(rect.width).toBe(620);
+    expect(rect.x * 2 + rect.width).toBeCloseTo(width);
+    expect(rect.y * 2 + rect.height).toBeCloseTo(860);
+    await expect(site.brandChecks).toHaveCount(7);
+    await expect(site.sheetSelects).toHaveCount(4);
+    const cans = site.filterCheck(/^Cans/);
+    if (width === 768) {
+      await cans.press('Space');
+      await expect(site.filterCount).toHaveText('3 offers match');
+      await expect(site.applyFilterSheet).toHaveText('Show 3 offers');
+      await page.keyboard.press('Escape');
+      await expect(site.openFilters).toHaveAccessibleName('All filters (1 on)');
+      await expect(site.count).toContainText('3 offers:');
+    } else {
+      await expect(cans).toBeChecked();
+      await site.resetSheet.press('Enter');
+      await expect(site.closeDialog).toBeFocused();
+      await expect(site.applyFilterSheet).toHaveText('Show 16 offers');
+      await site.closeDialog.press('Enter');
+      await expect(site.count).toContainText('16 offers:');
+    }
+    await expect(site.openFilters).toBeFocused();
+    expect(await site.overflow()).toBe(0);
+  }
+});

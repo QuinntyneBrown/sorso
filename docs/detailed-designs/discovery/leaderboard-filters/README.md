@@ -38,6 +38,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- At 768px and wider, All filters opens the same form as a centered dialog, up to 620px wide, with two checkbox columns. Escape keeps current selections. Closing returns focus to the persistent opener and clearing inside the dialog moves focus to Close.
 - Use a native sheet on phones. Give the two multiple-selection groups real checkboxes and live counts. Four labelled selects complete the choices. Changes apply immediately, including the count on the closing button. Keep the actions reachable while the body scrolls.
 - Below 768px put a horizontally scrollable set of shortcut chips above three sort buttons and All filters, which states how many choices are active. Anchor these controls to the leaderboard above the phone tabs. Release them at short heights. Keep focus within reach without widening the page.
 - Reject closed stores and their offers before computing counts, choices, pins or rankings. Mark a regional store in its name, including the accessible name of the control that opens it. Keep audit notes without a measured branch in the radar explanation alone.
