@@ -50,7 +50,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 009 | [Restyle notices and toasts and finish their behaviour](009-restyle-notices-and-toasts-and-finish-their.md) | J19 | 2 |  |
 | 010 | Epic · [Keep unit, theme and comparison in step across tabs](010-keep-unit-theme-and-comparison-in-step.md) | J19 | 0.3 |  |
 | 011 | [Restyle the best buy](011-restyle-the-best-buy.md) | J01 | 3 |  |
-| 012 | [Complete the best buy: shelf price actions, score and saving](012-complete-the-best-buy-shelf-price-actions.md) | J01 | 2 |  |
+| 012 | Epic · [Complete the best buy: shelf price actions, score and saving](012-complete-the-best-buy-shelf-price-actions.md) | J01 | 0.5 |  |
 | 013 | Epic · [Add "One dollar buys"](013-add-one-dollar-buys.md) | J02 | 0.525 |  |
 | 014 | [Restyle the leaderboard and the unpriced stores](014-restyle-the-leaderboard-and-the-unpriced-stores.md) | J03 | 3 |  |
 | 015 | [Give every offer row all its facts in the chosen unit](015-give-every-offer-row-all-its-facts.md) | J04 | 2 |  |
@@ -123,3 +123,12 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 082 | [Keep cheapest order independent of units](082-keep-cheapest-order-independent-of-units.md) | J05 | 0.05 |  |
 | 083 | [Keep unranked offers last when sorting by drive](083-keep-unranked-offers-last-when-sorting-by-drive.md) | J05 | 0.05 |  |
 | 084 | [Rank still and sparkling scores separately](084-rank-still-and-sparkling-scores-separately.md) | J05 | 0.125 |  |
+| 085 | [Keep an equal shelf price beside the winner](085-keep-an-equal-shelf-price-beside-the-winner.md) | J01 | 0.05 |  |
+| 086 | [Show the actual shelf caveat and proof](086-show-the-actual-shelf-caveat-and-proof.md) | J01 | 0.075 |  |
+| 087 | [Call the store from the shelf note](087-call-the-store-from-the-shelf-note.md) | J01 | 0.05 |  |
+| 088 | [Open the shelf store from the best buy](088-open-the-shelf-store-from-the-best-buy.md) | J01 | 0.05 |  |
+| 089 | [Open the score from the best buy](089-open-the-score-from-the-best-buy.md) | J01 | 0.05 |  |
+| 090 | [Show the usual case price beside the saving](090-show-the-usual-case-price-beside-the-saving.md) | J01 | 0.075 |  |
+| 091 | [Suppress savings without enough evidence](091-suppress-savings-without-enough-evidence.md) | J01 | 0.05 |  |
+| 092 | [Check best buy eligibility and tied stores](092-check-best-buy-eligibility-and-tied-stores.md) | J01 | 0.05 |  |
+| 093 | [Check membership terms beside the winning price](093-check-membership-terms-beside-the-winning-price.md) | J01 | 0.05 |  |

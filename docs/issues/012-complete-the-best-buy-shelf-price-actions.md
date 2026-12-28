@@ -1,6 +1,6 @@
 # 012 — Complete the best buy: shelf price actions, score and saving
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J01 · **Effort:** 0.5 days
 
 ## Goal
 
@@ -18,23 +18,24 @@ A shopper can call or open the store with the lower shelf price, see the score, 
 
 - [Best Buy of the Week](../detailed-designs/discovery/best-buy/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [085 — Keep an equal shelf price beside the winner](085-keep-an-equal-shelf-price-beside-the-winner.md)
+- [ ] [086 — Show the actual shelf caveat and proof](086-show-the-actual-shelf-caveat-and-proof.md)
+- [ ] [087 — Call the store from the shelf note](087-call-the-store-from-the-shelf-note.md)
+- [ ] [088 — Open the shelf store from the best buy](088-open-the-shelf-store-from-the-best-buy.md)
+- [ ] [089 — Open the score from the best buy](089-open-the-score-from-the-best-buy.md)
+- [ ] [090 — Show the usual case price beside the saving](090-show-the-usual-case-price-beside-the-saving.md)
+- [ ] [091 — Suppress savings without enough evidence](091-suppress-savings-without-enough-evidence.md)
+- [ ] [092 — Check best buy eligibility and tied stores](092-check-best-buy-eligibility-and-tied-stores.md)
+- [ ] [093 — Check membership terms beside the winning price](093-check-membership-terms-beside-the-winning-price.md)
 
 ## Notes
 
 - Add a call link and a dossier control to the shelf note (L2-002.5) and a score control (L2-002.6).
 - A shelf price equal to the best buy must show too (L2-001.5).
 - The shelf note has no date or source (L2-029.1) and says "in Toronto stores" as fixed text (`hero/hero.html:34`); render the offer caveat instead.
-- L2-003.1 also gives the usual price as $3.48 per 24 x 500 mL; the app and the mock show $0.29/L only. Confirm which is meant and align L2 or the page.
-- Depends on 011.
+- L2-003.1 also gives the usual price as $3.48 per 24 x 500 mL; the app and the mock show $0.29/L only. Use both amounts as required by L2 and align the design and page.
+- Apply these behaviours to the existing view. Keep them in the restyle tracked by [011](011-restyle-the-best-buy.md).
