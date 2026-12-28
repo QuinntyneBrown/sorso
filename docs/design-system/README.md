@@ -29,7 +29,7 @@ The fonts in `assets/fonts/` are shared by both.
 
 ## Components
 
-60 components. 51 come from the mocks. 9 are the rest of the core set, held in reserve: no mock uses them.
+60 components. 52 come from the mocks. The remaining 8 are held in reserve.
 
 | Component | Shown | States | Source mocks |
 |---|---|---|---|
@@ -82,7 +82,7 @@ The fonts in `assets/fonts/` are shared by both.
 | [Facts](components/description-list.html) | An offer’s facts | container | dialogs/copy-deal/default, dialogs/dossier/default (70 in all) |
 | [Store initial](components/avatar.html) | Three sizes | container | in reserve |
 | [Flag](components/flag.html) | Shelf price, Lapsed | container | dialogs/filters/default, dialogs/proof/default (61 in all) |
-| [Chip](components/chip.html) | Off and on | default, hover, focus, pressed, disabled | in reserve |
+| [Chip](components/chip.html) | Off and on | default, hover, focus, pressed, disabled | pages/leaderboard/default, pages/leaderboard/filtered (54 in all) |
 | [Conversation](components/conversation.html) | One turn, Starters | default, hover, focus | pages/chat/default, pages/chat/answered (25 in all) |
 | [Toast](components/toast.html) | Added, with a next step, Undo | container | notifications/toast/compare-added, notifications/toast/copied (10 in all) |
 | [Notice](components/notice.html) | One notice, Stacked | container | notifications/banner/dropped-offer, notifications/banner/info (7 in all) |

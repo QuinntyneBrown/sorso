@@ -78,22 +78,10 @@ html { scroll-padding: var(--size-80) 0; }
 .score { align-items: center; gap: var(--space-2); border: var(--border-1_5) solid var(--color-line-strong); cursor: pointer; background: 0 0; border-radius: var(--radius-full); min-height: var(--size-36); padding: var(--size-2) var(--space-3) var(--size-2) var(--space-1); font-size: var(--font-size-13); font-weight: 650; display: inline-flex; }
 .score__num { background: conic-gradient(var(--color-acqua) calc(var(--v) * 1%), var(--color-line) 0); isolation: isolate; border-radius: 50%; place-items: center; width: var(--size-28); height: var(--size-28); font-size: var(--font-size-12); font-weight: 800; display: grid; position: relative; }
 .score__num::before { content: ""; background: var(--color-surface); z-index: -1; border-radius: 50%; position: absolute; inset: var(--size-3); }
-.dock { z-index: calc(var(--z-sticky) - 5); margin: var(--space-4) calc(-1 * var(--space-4)) 0; padding: var(--space-2) var(--space-4); gap: var(--space-2); background: var(--color-surface); border-top: var(--border-1) solid var(--color-line); border-radius: var(--radius-md) var(--radius-md) 0 0; flex-direction: column; display: flex; position: sticky; bottom: var(--size-56); box-shadow: var(--color-dock-shadow) 0 calc(-1 * var(--space-2)) var(--space-6); }
-.dock__quick { gap: var(--space-2); scrollbar-width: none; margin-inline: calc(-1 * var(--space-4)); padding: var(--size-3) var(--size-56) var(--size-3) var(--space-4); display: flex; overflow-x: auto; mask-image: linear-gradient(90deg, var(--color-mask) calc(100% - var(--size-56)), transparent); }
-.dock__chip { flex: 0 0 auto; min-height: var(--size-40); }
-.dock__bar { gap: var(--space-2); display: flex; }
-.dock__sort { border: var(--border-1_5) solid var(--color-line-strong); border-radius: var(--radius-full); flex: 1 1 0%; grid-template-columns: repeat(3, 1fr); padding: var(--size-3); display: grid; }
-.dock__opt { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; background: 0 0; border: 0; border-radius: var(--radius-full); min-height: var(--size-40); padding: 0 var(--size-2); font-size: var(--font-size-13); font-weight: 700; }
-.app a.dock__opt { color: var(--color-ink); text-decoration: none; }
-.dock__opt[aria-pressed="true"], .app a.dock__opt[aria-pressed="true"] { background: var(--color-action); color: var(--color-on-action); }
-.dock__filters { align-items: center; gap: var(--space-1); min-height: var(--space-12); padding: 0 var(--space-3); background: var(--color-action); cursor: pointer; white-space: nowrap; border: 0; border-radius: var(--radius-full); font-size: var(--font-size-14); font-weight: 750; display: inline-flex; color: var(--color-on-action) !important; }
 @media (width <= 767px) {
   html { scroll-padding-bottom: var(--size-184); }
   .ribbon { display: none; }
   .app:has(.dock) .toasts { bottom: var(--size-184); }
-}
-@media (width >= 768px) {
-  .dock { display: none; }
 }
 .notice { gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-surface); border: var(--border-1_5) solid var(--color-line-strong); align-items: flex-start; display: flex; }
 .notice > svg { flex: 0 0 auto; margin-top: var(--size-2); }
@@ -151,7 +139,7 @@ html { scroll-padding: var(--size-80) 0; }
 @media (width <= 767px) {
   .board--empty { padding-top: var(--space-3); }
   .app .board--empty :is(h1, .board__head h2) { font-size: var(--font-size-24); }
-  .board--empty .ribbon, .board--empty .dock { display: none; }
+  .board--empty .ribbon { display: none; }
 }
 .closed { background: var(--color-surface); border: var(--border-1) solid var(--color-line); border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-tail-card); max-width: var(--size-560); margin-inline: auto; overflow: hidden; }
 .closed__head { gap: var(--space-3); background: var(--color-pool); color: var(--color-on-pool); border-bottom: var(--border-8) solid var(--color-skin); padding: var(--space-3) var(--space-4); align-items: center; display: flex; }
@@ -251,7 +239,6 @@ html { scroll-padding: var(--size-80) 0; }
 /* Controls that became links keep the look they had as buttons. The low specificity lets each
    component's own rules (such as the score pill on the salmon row) still win. */
 :where(.app) a.chip, :where(.app) a.score,
-:where(.app) a.dock__filters { text-decoration: none; }
 :where(.app) a.chip, :where(.app) a.score { color: inherit; }
 .app a.chip[aria-current="true"] { background: var(--color-action); color: var(--color-on-action); }
 /* Published logo and artwork come as one file per theme. */

@@ -118,3 +118,29 @@ test('empty choices show zero and unnamed offers require an explicit label', asy
   await expect(site.visibleOffers).toHaveCount(3);
   expect(await site.visibleIds()).toContain(unnamed);
 });
+
+// Traces to: L2-018.5, L2-016.1 (part)
+test('phone shortcuts and sort stay above the tabs with an active filter count', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await site.open();
+  await site.count.scrollIntoViewIfNeeded();
+  await expect(site.openFilters).toHaveAccessibleName('All filters', { timeout: 1400 });
+  await expect(site.quickChoices).toHaveText(['Still', 'Sparkling', 'Within 5 km', 'Store brand', 'Cans']);
+  await site.quickChoices.first().focus();
+  for (const choice of await site.quickChoices.all()) {
+    await expect(choice).toBeFocused();
+    await expect(choice).toBeInViewport({ ratio: 1 });
+    expect((await choice.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await page.keyboard.press('Tab');
+  }
+  await site.chip(/^Cans$/).press('Enter');
+  await expect(site.openFilters).toHaveAccessibleName('All filters (1 on)');
+  await site.chip(/^Closest$/).press('Enter');
+  await expect(site.sortAnnouncement).toHaveText('Sorted by closest drive');
+  await expect(site.chip(/^Closest$/)).toHaveAttribute('aria-pressed', 'true');
+  await expect(site.openFilters).toBeInViewport({ ratio: 1 });
+  const dock = (await site.sortDock.boundingBox())!;
+  expect(dock.y + dock.height).toBeLessThanOrEqual((await site.mainNavigation.boundingBox())!.y);
+  expect(await site.overflow()).toBe(0);
+});

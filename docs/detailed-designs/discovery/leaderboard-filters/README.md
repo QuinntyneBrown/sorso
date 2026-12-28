@@ -38,6 +38,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- Below 768px put a horizontally scrollable set of shortcut chips above three sort buttons and All filters, which states how many choices are active. Anchor these controls to the leaderboard above the phone tabs. Release them at short heights. Keep focus within reach without widening the page.
 - Reject closed stores and their offers before computing counts, choices, pins or rankings. Mark a regional store in its name, including the accessible name of the control that opens it. Keep audit notes without a measured branch in the radar explanation alone.
 - For a store without a current price, keep its dossier link in driving order and use the check date and source of the same observation that supplied the reason. For equal dates prefer an available source, then select the first in ordinary price order. Use the store check only when no observation exists. Keep any historical audit text behind a disclosure so it cannot be read as the current price.
 - Place the dated flag next to the pack for any inactive price. Lapsed offers have a solid warning border, icon, past date and struck price. Upcoming offers show a dashed start date. Give each group its own heading and associate its disclosure with its list.
