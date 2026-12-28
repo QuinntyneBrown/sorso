@@ -1,5 +1,6 @@
 // Serves dist/ the way a plain static host does: no rewrite rule, 404.html for unknown paths.
 import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -8,11 +9,18 @@ import path from 'node:path';
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../dist');
 const flag = process.argv.indexOf('--port');
 const port = Number(flag > 0 ? process.argv[flag + 1] : (process.env['PORT'] ?? 4173));
-// --catalog <dir> answers for the built price list with the one `catalog:build --out <dir>` wrote there, so tests
-// can hold the market still.
+// --catalog <dir> answers for the built price list with the one `catalog:build --out <dir>` wrote there, and for the
+// addresses of its stores and offers, so tests can hold the market still.
 const swap = process.argv.indexOf('--catalog');
 const held = swap > 0 ? path.resolve(process.argv[swap + 1]) : null;
 const catalog = held && path.join(held, readdirSync(held).find((name) => /^catalog\.[0-9a-f]+\.json$/.test(name))!);
+
+// The build wrote a page for each store and offer of its own price list, which may since have changed.
+const heldRoutes = new Set<string>();
+if (catalog) {
+  const { stores, offers }: Record<'stores' | 'offers', { id: string }[]> = JSON.parse(readFileSync(catalog, 'utf8'));
+  for (const route of [...stores.map((store) => `store/${store.id}`), ...offers.map((offer) => `deal/${offer.id}`)]) heldRoutes.add(`/${route}`);
+}
 
 const types: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -34,7 +42,7 @@ function compressed(file: string, encoding: 'br' | 'gzip'): Buffer {
 
 const isFile = (file: string) => existsSync(file) && statSync(file).isFile();
 
-createServer((request, response) => {
+const server = createServer((request, response) => {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405).end();
     return;
@@ -45,11 +53,13 @@ createServer((request, response) => {
     response.writeHead(400).end();
     return;
   }
-  if (!url.pathname.endsWith('/') && !isFile(target) && isFile(path.join(target, 'index.html'))) {
+  const isHeld = heldRoutes.has(url.pathname.replace(/\/$/, ''));
+  if (!url.pathname.endsWith('/') && !isFile(target) && (isHeld || isFile(path.join(target, 'index.html')))) {
     response.writeHead(301, { location: `${url.pathname}/${url.search}` }).end();
     return;
   }
   let file = url.pathname.endsWith('/') ? path.join(target, 'index.html') : target;
+  if (isHeld) file = path.join(dist, 'index.html');
   if (catalog && /^\/data\/catalog\.[0-9a-f]+\.json$/.test(url.pathname)) file = catalog;
   let status = 200;
   if (!isFile(file)) {
@@ -70,4 +80,6 @@ createServer((request, response) => {
   }
   headers['content-length'] = String(body.length);
   response.writeHead(status, headers).end(request.method === 'HEAD' ? undefined : body);
-}).listen(port, '127.0.0.1', () => console.log(`sorso served at http://127.0.0.1:${port}`));
+});
+// Port 0 takes any free port, so the line names the one that was given.
+server.listen(port, '127.0.0.1', () => console.log(`sorso served at http://127.0.0.1:${(server.address() as AddressInfo).port}`));

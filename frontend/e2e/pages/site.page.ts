@@ -24,6 +24,9 @@ export class Site {
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
   unit = (name: string) => this.page.getByRole('radio', { name });
   chip = (name: RegExp) => this.page.getByRole('button', { name });
+  get heading() { return this.page.getByRole('heading', { level: 1 }); }
+  get clearFilters() { return this.noMatches.getByRole('button', { name: 'Clear filters' }); }
+  get alert() { return this.page.getByRole('alert'); }
   get dialog() { return this.page.getByRole('dialog'); }
   get verdict() { return this.page.getByTestId('verdict'); }
   get truePrice() { return this.page.getByTestId('true-price'); }

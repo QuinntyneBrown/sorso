@@ -1,0 +1,659 @@
+{
+  "metadata": {
+    "edition": "sorso-v1",
+    "schemaVersion": "1.0",
+    "verifiedDate": "2026-12-27",
+    "verifiedAt": "2026-12-27T09:00:00-05:00",
+    "currency": "CAD",
+    "constants": {
+      "bottleMl": 500,
+      "caseMl": 12000
+    }
+  },
+  "anchor": {
+    "postalCode": "L5A 4E6",
+    "lat": 43.571173,
+    "lon": -79.602794
+  },
+  "stores": [
+    {
+      "id": "freshco-hurontario",
+      "name": "FreshCo (Hurontario & Dundas)",
+      "chain": "FreshCo",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "2500 Hurontario St, Mississauga, ON L5B 1N4",
+      "phone": "(905) 279-1441",
+      "hours": "Mon-Sun 7:00 AM - 10:00 PM",
+      "holidayNote": "Holiday hours can differ. Call before a special trip.",
+      "flyerCycle": "Ontario weekly flyer, Thursday to Wednesday",
+      "tips": "The closest big grocer to L5A 4E6. Its 24-pack here is a national brand, so check for a store-brand case beside it.",
+      "coordinates": {
+        "lat": 43.577456,
+        "lon": -79.613893
+      },
+      "drivingKm": 1.5,
+      "driveMin": {
+        "min": 3,
+        "max": 5
+      },
+      "transitMin": {
+        "min": 7,
+        "max": 10
+      },
+      "transitRoute": "MiWay Route 2 Hurontario Northbound",
+      "auditNote": "No bottled water was found on the current FreshCo flyer listing. A chain shelf price is shown, to be confirmed.",
+      "sourceUrls": [
+        "https://flyermaple.com/freshco",
+        "https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml"
+      ],
+      "verifiedDate": "2026-12-24",
+      "walkNote": "15-18 min walk"
+    },
+    {
+      "id": "foodbasics-hurontario",
+      "name": "Food Basics & Pharmacy (Hurontario & Dundas)",
+      "chain": "Food Basics",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "2550 Hurontario St, Mississauga, ON L5B 1N5",
+      "phone": "(905) 275-1848",
+      "hours": "Mon-Fri 8:00 AM - 9:00 PM; Sat-Sun 8:00 AM - 8:00 PM",
+      "holidayNote": "Holiday hours can differ. Call before a special trip.",
+      "flyerCycle": "Ontario weekly flyer, Thursday to Wednesday",
+      "tips": "Beside FreshCo. Selection is the store brand and is on this week's flyer; the same brand is sold at Metro.",
+      "coordinates": {
+        "lat": 43.578859,
+        "lon": -79.615272
+      },
+      "drivingKm": 1.77,
+      "driveMin": {
+        "min": 4,
+        "max": 6
+      },
+      "transitMin": {
+        "min": 8,
+        "max": 11
+      },
+      "transitRoute": "MiWay Route 2 Hurontario Northbound",
+      "auditNote": "Three water offers were found on the Dec 24 to 30 flyer.",
+      "sourceUrls": [
+        "https://www.flyerdeals.ca/specials/water/food-basics"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "metro-iona",
+      "name": "Metro (Iona Plaza / Mississauga Valley)",
+      "chain": "Metro",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "1585 Mississauga Valley Blvd, Mississauga, ON L5A 3W9",
+      "phone": "(905) 279-8872",
+      "hours": "Mon-Fri 7:00 AM - 10:00 PM (seasonal up to 11 PM); Sat-Sun 8:00 AM - 9:00 PM",
+      "holidayNote": "Holiday hours can differ. Call before a special trip.",
+      "flyerCycle": "Ontario weekly flyer, Thursday to Wednesday",
+      "tips": "Two of the sparkling offers run to Jan 6, a week longer than the usual flyer.",
+      "coordinates": {
+        "lat": 43.592264,
+        "lon": -79.625769
+      },
+      "drivingKm": 3.51,
+      "driveMin": {
+        "min": 6,
+        "max": 9
+      },
+      "transitMin": {
+        "min": 16,
+        "max": 22
+      },
+      "transitRoute": "MiWay Route 2 Hurontario North -> Route 3 Bloor / Route 61",
+      "auditNote": "Three water offers were found on current Metro flyers.",
+      "sourceUrls": [
+        "https://www.flyerdeals.ca/specials/water/metro"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "loblaws-port-credit",
+      "name": "Loblaws (Port Credit)",
+      "chain": "Loblaws",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "250 Lakeshore Rd W, Mississauga, ON L5H 1G6",
+      "phone": "(905) 271-1474",
+      "hours": "Mon-Sun 7:00 AM - 9:00 PM",
+      "holidayNote": "Holiday hours can differ. Call before a special trip.",
+      "flyerCycle": "Ontario weekly flyer, Thursday to Wednesday",
+      "tips": "Same family as No Frills and Superstore, which list lower prices for a 24-pack.",
+      "coordinates": {
+        "lat": 43.546864,
+        "lon": -79.592291
+      },
+      "drivingKm": 4.0,
+      "driveMin": {
+        "min": 8,
+        "max": 11
+      },
+      "transitMin": {
+        "min": 16,
+        "max": 22
+      },
+      "transitRoute": "MiWay Route 2 Hurontario South -> Route 23 Lakeshore West",
+      "auditNote": "No water offer was found on a current Loblaws flyer. A chain shelf price is shown, to be confirmed.",
+      "sourceUrls": [
+        "https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "nofrills-vitos",
+      "name": "Vito's No Frills (Silver Creek)",
+      "chain": "No Frills",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "680 Silver Creek Blvd, Mississauga, ON L5A 3Z1",
+      "phone": "(905) 279-1449",
+      "hours": "Mon-Sat 7:00 AM - 9:00 PM; Sun 8:00 AM - 9:00 PM",
+      "holidayNote": "Holiday hours can differ. Call before a special trip.",
+      "flyerCycle": "Ontario weekly flyer; listings disagree on whether it runs Dec 24 to 30 or Dec 25 to 31",
+      "tips": "The lowest 24-pack we saw listed anywhere is a No Frills shelf price from Toronto stores. Ask for it here before you load the cart.",
+      "coordinates": {
+        "lat": 43.595339,
+        "lon": -79.603942
+      },
+      "drivingKm": 4.17,
+      "driveMin": {
+        "min": 7,
+        "max": 10
+      },
+      "transitMin": {
+        "min": 18,
+        "max": 24
+      },
+      "transitRoute": "MiWay Route 2 Hurontario North -> Route 1 Dundas East / Route 8 Cawthra",
+      "auditNote": "Two sparkling offers were found on the current flyer. The still 24-pack is a chain shelf price, to be confirmed.",
+      "sourceUrls": [
+        "https://www.flyers-on-line.com/no-frills/ontario",
+        "https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "rcss-mavis",
+      "name": "Real Canadian Superstore (Mavis & Dundas)",
+      "chain": "Real Canadian Superstore",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "3045 Mavis Rd, Mississauga, ON L5C 1T7",
+      "phone": "(905) 273-4900",
+      "hours": "Mon-Sun 7:00 AM - 11:00 PM",
+      "holidayNote": "Holiday hours can differ. Call before a special trip.",
+      "flyerCycle": "Ontario weekly flyer, Thursday to Wednesday",
+      "tips": "Good for cans and one-litre bottles this week.",
+      "coordinates": {
+        "lat": 43.572236,
+        "lon": -79.640936
+      },
+      "drivingKm": 4.66,
+      "driveMin": {
+        "min": 7,
+        "max": 11
+      },
+      "transitMin": {
+        "min": 16,
+        "max": 22
+      },
+      "transitRoute": "MiWay Route 2 Hurontario North -> Route 1 Dundas West to Mavis",
+      "auditNote": "Three sparkling offers were found on the current flyer. The still 24-pack is a chain shelf price, to be confirmed.",
+      "sourceUrls": [
+        "https://www.flyers-on-line.com/real-canadian-superstore/ontario",
+        "https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "walmart-sq1",
+      "name": "Walmart Supercentre (Square One)",
+      "chain": "Walmart",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "100 City Centre Dr, Mississauga, ON L5B 2C9",
+      "phone": "(905) 270-7151",
+      "hours": "Mon-Sun 7:00 AM - 11:00 PM",
+      "holidayNote": "Holiday hours can differ. Call before a special trip.",
+      "flyerCycle": "Ontario weekly flyer, Thursday to Wednesday",
+      "tips": "Walmart's own site could not be read, so the price here is a national figure.",
+      "coordinates": {
+        "lat": 43.592464,
+        "lon": -79.642981
+      },
+      "drivingKm": 4.94,
+      "driveMin": {
+        "min": 8,
+        "max": 12
+      },
+      "transitMin": {
+        "min": 13,
+        "max": 17
+      },
+      "transitRoute": "MiWay Route 2 Hurontario North direct to Square One",
+      "auditNote": "No bottled water was found on the current Walmart flyer. A national shelf price is shown, to be confirmed.",
+      "sourceUrls": [
+        "https://www.flyerdeals.ca/specials/water/walmart",
+        "https://grocerypulse.ca/product/bottled-water-24-pack-500ml"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "costco-dundas-e",
+      "name": "Costco Wholesale (Central Mississauga — Dundas E)",
+      "chain": "Costco",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "1570 Dundas St E, Mississauga, ON L4X 1L4",
+      "phone": "(905) 624-8886",
+      "hours": "Mon-Fri 9:00 AM - 8:30 PM; Sat 9:00 AM - 6:00 PM; Sun 10:00 AM - 6:00 PM",
+      "holidayNote": "Holiday hours can differ. Call before a special trip.",
+      "flyerCycle": "Costco publishes its own savings periods",
+      "tips": "Costco sells its spring water 40 bottles at a time (20 L). Divide by 20 for the litre price before you compare. A membership is needed.",
+      "coordinates": {
+        "lat": 43.6111,
+        "lon": -79.580729
+      },
+      "drivingKm": 6.11,
+      "driveMin": {
+        "min": 9,
+        "max": 14
+      },
+      "transitMin": {
+        "min": 22,
+        "max": 30
+      },
+      "transitRoute": "MiWay Route 2 Hurontario -> Route 1 Dundas Eastbound",
+      "auditNote": "No current Ontario price was found. The Kirkland Signature 40-pack was seen at $5.39 in western Canada on Nov 6, 2026, which does not apply here.",
+      "sourceUrls": [
+        "https://www.costclubweekly.com/items/500666/"
+      ],
+      "verifiedDate": "2026-12-24"
+    }
+  ],
+  "offers": [
+    {
+      "id": "foodbasics-selection-spring-24x500-329",
+      "storeId": "foodbasics-hurontario",
+      "productName": "Selection Spring Water",
+      "brand": "selection",
+      "label": "store",
+      "water": "spring",
+      "pack": "small_bottles",
+      "price": 3.29,
+      "basis": "pack",
+      "advertisedUnit": "24 × 500 mL",
+      "volumeMl": {
+        "min": 12000,
+        "max": 12000
+      },
+      "window": {
+        "from": "2026-12-24",
+        "to": "2026-12-30"
+      },
+      "verification": "flyer_listing",
+      "verifiedAt": "2026-12-27T09:00:00-05:00",
+      "sourceUrl": "https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/"
+    },
+    {
+      "id": "metro-eska-spring-24x500-599",
+      "storeId": "metro-iona",
+      "productName": "Eska Spring Water",
+      "brand": "eska",
+      "label": "national",
+      "water": "spring",
+      "pack": "small_bottles",
+      "price": 5.99,
+      "basis": "pack",
+      "advertisedUnit": "24 × 500 mL",
+      "volumeMl": {
+        "min": 12000,
+        "max": 12000
+      },
+      "window": {
+        "from": "2026-12-24",
+        "to": "2026-12-30"
+      },
+      "verification": "flyer_listing",
+      "verifiedAt": "2026-12-27T09:00:00-05:00",
+      "sourceUrl": "https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/"
+    },
+    {
+      "id": "foodbasics-irresistible-sparkling-6x1l-444",
+      "storeId": "foodbasics-hurontario",
+      "productName": "Irresistible Sparkling Spring Water",
+      "brand": "irresistible",
+      "label": "store",
+      "water": "sparkling",
+      "pack": "large_bottles",
+      "price": 4.44,
+      "basis": "pack",
+      "advertisedUnit": "6 × 1 L",
+      "volumeMl": {
+        "min": 6000,
+        "max": 6000
+      },
+      "window": {
+        "from": "2026-12-24",
+        "to": "2026-12-30"
+      },
+      "verification": "flyer_listing",
+      "verifiedAt": "2026-12-27T09:00:00-05:00",
+      "sourceUrl": "https://www.flyerdeals.ca/stores/food-basics/specials/irresistible-sparkling-spring-water-offer-73528651/"
+    },
+    {
+      "id": "metro-irresistible-sparkling-6x1l-549",
+      "storeId": "metro-iona",
+      "productName": "Irresistible Sparkling Water",
+      "brand": "irresistible",
+      "label": "store",
+      "water": "sparkling",
+      "pack": "large_bottles",
+      "price": 5.49,
+      "basis": "pack",
+      "advertisedUnit": "6 × 1 L",
+      "volumeMl": {
+        "min": 6000,
+        "max": 6000
+      },
+      "window": {
+        "from": "2026-12-10",
+        "to": "2027-01-06"
+      },
+      "verification": "flyer_listing",
+      "verifiedAt": "2026-12-27T09:00:00-05:00",
+      "sourceUrl": "https://www.flyerdeals.ca/stores/metro/specials/irresistible-sparkling-water-offer-72602028/"
+    },
+    {
+      "id": "metro-selection-sparkling-12x355-649",
+      "storeId": "metro-iona",
+      "productName": "Selection Sparkling Water",
+      "brand": "selection",
+      "label": "store",
+      "water": "sparkling",
+      "pack": "cans",
+      "price": 6.49,
+      "basis": "pack",
+      "advertisedUnit": "12 × 355 mL cans",
+      "volumeMl": {
+        "min": 4260,
+        "max": 4260
+      },
+      "window": {
+        "from": "2026-12-10",
+        "to": "2027-01-06"
+      },
+      "verification": "flyer_listing",
+      "verifiedAt": "2026-12-27T09:00:00-05:00",
+      "sourceUrl": "https://www.flyerdeals.ca/specials/water"
+    },
+    {
+      "id": "nofrills-pc-sparkling-12x355-575",
+      "storeId": "nofrills-vitos",
+      "productName": "PC Blue Menu Sparkling Water",
+      "brand": "pcBlueMenu",
+      "label": "store",
+      "water": "sparkling",
+      "pack": "cans",
+      "price": 5.75,
+      "basis": "pack",
+      "advertisedUnit": "12 × 355 mL cans",
+      "volumeMl": {
+        "min": 4260,
+        "max": 4260
+      },
+      "window": {
+        "from": "2026-12-25",
+        "to": "2026-12-30"
+      },
+      "verification": "flyer_listing",
+      "verifiedAt": "2026-12-27T09:00:00-05:00",
+      "sourceUrl": "https://www.flyerdeals.ca/stores/no-frills/specials/pc-blue-menu-sparkling-water-offer-73622888/",
+      "caveat": "Listings disagree on this flyer’s dates (Dec 24 to 30 or Dec 25 to 31). We use only the days both agree on."
+    },
+    {
+      "id": "rcss-pc-sparkling-12x355-575",
+      "storeId": "rcss-mavis",
+      "productName": "PC or PC Blue Menu Sparkling Water",
+      "brand": "pcBlueMenu",
+      "label": "store",
+      "water": "sparkling",
+      "pack": "cans",
+      "price": 5.75,
+      "basis": "pack",
+      "advertisedUnit": "12 × 355 mL cans",
+      "volumeMl": {
+        "min": 4260,
+        "max": 4260
+      },
+      "window": {
+        "from": "2026-12-24",
+        "to": "2026-12-30"
+      },
+      "verification": "flyer_listing",
+      "verifiedAt": "2026-12-27T09:00:00-05:00",
+      "sourceUrl": "https://www.flyers-on-line.com/real-canadian-superstore/ontario"
+    },
+    {
+      "id": "rcss-pc-sparkling-1l-125",
+      "storeId": "rcss-mavis",
+      "productName": "PC Blue Menu or Free & Clear Sparkling Water",
+      "brand": "pcBlueMenu",
+      "label": "store",
+      "water": "sparkling",
+      "pack": "large_bottles",
+      "price": 1.25,
+      "basis": "pack",
+      "advertisedUnit": "1 L bottle",
+      "volumeMl": {
+        "min": 1000,
+        "max": 1000
+      },
+      "window": {
+        "from": "2026-12-24",
+        "to": "2026-12-30"
+      },
+      "verification": "flyer_listing",
+      "verifiedAt": "2026-12-27T09:00:00-05:00",
+      "sourceUrl": "https://ca-flyers.com/real-canadian-superstore-flyers/flyer-267531-0#page_7"
+    },
+    {
+      "id": "rcss-perrier-750",
+      "storeId": "rcss-mavis",
+      "productName": "Maison Perrier Sparkling Water",
+      "brand": "perrier",
+      "label": "national",
+      "water": "sparkling",
+      "pack": "small_bottles",
+      "price": 7.5,
+      "basis": "pack",
+      "advertisedUnit": "6 × 500 mL or 8 × 330 mL",
+      "volumeMl": {
+        "min": 2640,
+        "max": 3000
+      },
+      "window": {
+        "from": "2026-12-24",
+        "to": "2026-12-30"
+      },
+      "verification": "flyer_listing",
+      "verifiedAt": "2026-12-27T09:00:00-05:00",
+      "sourceUrl": "https://www.flyers-on-line.com/real-canadian-superstore/ontario"
+    },
+    {
+      "id": "nofrills-perrier-699",
+      "storeId": "nofrills-vitos",
+      "productName": "Maison Perrier Sparkling Water",
+      "brand": "perrier",
+      "label": "national",
+      "water": "sparkling",
+      "pack": "unstated",
+      "price": 6.99,
+      "basis": "unsized",
+      "advertisedUnit": "a pack, size not given",
+      "volumeMl": null,
+      "window": {
+        "from": "2026-12-25",
+        "to": "2026-12-30"
+      },
+      "verification": "flyer_listing",
+      "verifiedAt": "2026-12-27T09:00:00-05:00",
+      "sourceUrl": "https://www.flyers-on-line.com/no-frills/ontario",
+      "caveat": "Listings disagree on this flyer’s dates (Dec 24 to 30 or Dec 25 to 31). We use only the days both agree on."
+    },
+    {
+      "id": "foodbasics-sanpellegrino-perrier-899",
+      "storeId": "foodbasics-hurontario",
+      "productName": "San Pellegrino or Maison Perrier Carbonated Water",
+      "brand": "perrier",
+      "label": "national",
+      "water": "sparkling",
+      "pack": "unstated",
+      "price": 8.99,
+      "basis": "unsized",
+      "advertisedUnit": "a pack, size not given",
+      "volumeMl": null,
+      "window": {
+        "from": "2026-12-24",
+        "to": "2026-12-30"
+      },
+      "verification": "flyer_listing",
+      "verifiedAt": "2026-12-27T09:00:00-05:00",
+      "sourceUrl": "https://www.flyerdeals.ca/stores/food-basics/specials/san-pellegrino-or-maison-perrier-carbonated-water-offer-73529023/"
+    },
+    {
+      "id": "nofrills-shelf-spring-24x500-298",
+      "storeId": "nofrills-vitos",
+      "productName": "Natural Spring Water (24-pack)",
+      "brand": "unnamed",
+      "label": "unspecified",
+      "water": "spring",
+      "pack": "small_bottles",
+      "price": 2.98,
+      "basis": "pack",
+      "advertisedUnit": "24 × 500 mL",
+      "volumeMl": {
+        "min": 12000,
+        "max": 12000
+      },
+      "window": null,
+      "verification": "chain_shelf_price",
+      "verifiedAt": "2026-12-24T12:00:00-05:00",
+      "sourceUrl": "https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml",
+      "caveat": "Seen online for the chain's Toronto stores on Dec 24, 2026. This store may charge a different price."
+    },
+    {
+      "id": "rcss-shelf-spring-24x500-329",
+      "storeId": "rcss-mavis",
+      "productName": "Natural Spring Water (24-pack)",
+      "brand": "unnamed",
+      "label": "unspecified",
+      "water": "spring",
+      "pack": "small_bottles",
+      "price": 3.29,
+      "basis": "pack",
+      "advertisedUnit": "24 × 500 mL",
+      "volumeMl": {
+        "min": 12000,
+        "max": 12000
+      },
+      "window": null,
+      "verification": "chain_shelf_price",
+      "verifiedAt": "2026-12-24T12:00:00-05:00",
+      "sourceUrl": "https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml",
+      "caveat": "Seen online for the chain's Toronto stores on Dec 24, 2026. This store may charge a different price."
+    },
+    {
+      "id": "loblaws-shelf-spring-24x500-399",
+      "storeId": "loblaws-port-credit",
+      "productName": "Natural Spring Water (24-pack)",
+      "brand": "unnamed",
+      "label": "unspecified",
+      "water": "spring",
+      "pack": "small_bottles",
+      "price": 3.99,
+      "basis": "pack",
+      "advertisedUnit": "24 × 500 mL",
+      "volumeMl": {
+        "min": 12000,
+        "max": 12000
+      },
+      "window": null,
+      "verification": "chain_shelf_price",
+      "verifiedAt": "2026-12-24T12:00:00-05:00",
+      "sourceUrl": "https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml",
+      "caveat": "Seen online for the chain's Toronto stores on Dec 24, 2026. This store may charge a different price."
+    },
+    {
+      "id": "freshco-shelf-aquafina-24x500-999",
+      "storeId": "freshco-hurontario",
+      "productName": "Aquafina Bottled Water",
+      "brand": "aquafina",
+      "label": "national",
+      "water": "purified",
+      "pack": "small_bottles",
+      "price": 9.99,
+      "basis": "pack",
+      "advertisedUnit": "24 × 500 mL",
+      "volumeMl": {
+        "min": 12000,
+        "max": 12000
+      },
+      "window": null,
+      "verification": "chain_shelf_price",
+      "verifiedAt": "2026-12-24T12:00:00-05:00",
+      "sourceUrl": "https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml",
+      "caveat": "Seen online for the chain's Toronto stores on Dec 24, 2026. This store may charge a different price."
+    },
+    {
+      "id": "walmart-shelf-water-24x500-348",
+      "storeId": "walmart-sq1",
+      "productName": "Bottled Water (24-pack)",
+      "brand": "unnamed",
+      "label": "unspecified",
+      "water": "spring",
+      "pack": "small_bottles",
+      "price": 3.48,
+      "basis": "pack",
+      "advertisedUnit": "24 × 500 mL",
+      "volumeMl": {
+        "min": 12000,
+        "max": 12000
+      },
+      "window": null,
+      "verification": "chain_shelf_price",
+      "verifiedAt": "2026-12-23T12:00:00-05:00",
+      "sourceUrl": "https://grocerypulse.ca/product/bottled-water-24-pack-500ml",
+      "caveat": "A national middle price for the chain, collected Dec 23, 2026 with partial coverage. This store may charge a different price."
+    }
+  ],
+  "notes": [
+    {
+      "id": "giant-tiger",
+      "storeName": "Giant Tiger",
+      "storeId": null,
+      "text": "Ice River Spring Water, 24 × 500 mL, was listed at $4.47 in Toronto on Dec 24, 2026. We have not measured the drive to a Mississauga store yet."
+    },
+    {
+      "id": "shoppers",
+      "storeName": "Shoppers Drug Mart",
+      "storeId": null,
+      "text": "Montellier or bubly sparkling packs are on the flyer at $7.00 from Dec 26 to 30, 2026. We have not chosen a nearest store yet."
+    }
+  ]
+}

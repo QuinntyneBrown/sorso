@@ -22,6 +22,12 @@ class Site {
   +violations(): Promise<string[]>
   +overflow(): Promise<number>
 }
+class Guard {
+  +watch(origin): Promise<void>
+  +allow(pattern): void
+  +problems(): Promise<string[]>
+  +forget(): Promise<void>
+}
 class "journeys.spec.ts" as js <<spec>> {
   +journeys
   +PAGES by theme and width
@@ -36,6 +42,7 @@ class "Trace check" as tc <<Not built>> {
   +missing(): string[]
 }
 js --> Site : uses
+js --> Guard : is watched by
 tc ..> js : reads comments
 tc ..> ds : reads comments
 @enduml

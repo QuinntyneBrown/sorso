@@ -13,5 +13,6 @@ export default defineConfig({
   use: { ...devices['Desktop Chrome'], baseURL: `http://127.0.0.1:${port}`, viewport: { width: 1280, height: 800 }, timezoneId: 'America/Toronto', trace: 'retain-on-failure',
     // Set CHROMIUM_PATH to use a browser that is already installed.
     launchOptions: { executablePath: process.env['CHROMIUM_PATH'] } },
-  webServer: { command: `node ../tools/build/serve.ts --port ${port}`, port, reuseExistingServer: false, timeout: 30_000 },
+  // The tests buy from a fixed copy of the catalog checked on 2026-12-27, so a price refresh changes no result.
+  webServer: { command: `node ../tools/catalog/build.ts --source e2e/fixtures/catalog.source.json --out ../test-results/fixture-catalog && node ../tools/build/serve.ts --port ${port} --catalog ../test-results/fixture-catalog`, port, reuseExistingServer: false, timeout: 30_000 },
 });

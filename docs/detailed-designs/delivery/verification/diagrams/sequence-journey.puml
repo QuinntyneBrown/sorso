@@ -17,6 +17,7 @@ skinparam package {
 box "Test tools — Playwright and Vitest" #D1FADF
   participant "journeys.spec.ts" as t
   participant "Site" as p
+  participant "Guard" as g
 end box
 box "Build tools — Node" #E0F2FE
   participant "serve.ts" as s
@@ -24,6 +25,7 @@ end box
 box "Frontend UI — sorso application" #E0F2FE
   participant "sorso application" as a
 end box
+t -> g : watch(origin)
 t -> p : open(path, now)
 p -> a : Install the test clock (L2-057)
 p -> s : GET path
@@ -37,4 +39,6 @@ t -> p : violations()
 p --> t : Axe findings, none expected
 t -> p : overflow()
 p --> t : Zero or less
+t -> g : problems()
+g --> t : Undeclared breaches, none expected
 @enduml

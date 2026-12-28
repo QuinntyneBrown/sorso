@@ -20,12 +20,15 @@ const stores = [store('near', 2), store('far', 10)];
 const list = (offers: Offer[], now = NOON) => listOffers(offers, stores, now);
 
 describe('price per litre', () => {
+  // Traces to: L2-009.1 (part)
   it('turns a case into a litre, a bottle and 24 bottles', () => {
     expect(unitPrices(offer('a', 3.29))).toEqual({ perLitre: '$0.27', perBottle: '$0.14', perCase: '$3.29' });
   });
+  // Traces to: L2-009.1 (part)
   it('compares cans with bottles by volume', () => {
     expect(unitPrices(offer('cans', 5.75, { volumeMl: { min: 4260, max: 4260 } }))).toEqual({ perLitre: '$1.35', perBottle: '$0.67', perCase: '$16.20' });
   });
+  // Traces to: L2-006.8 (part), L2-009.3
   it('prices a pack of uncertain size by the smaller, and gives no figure without a size', () => {
     expect(unitPrices(offer('p', 7.5, { volumeMl: { min: 2640, max: 3000 } }))!.perLitre).toBe('$2.84');
     expect(pricePerLitre(offer('u', 6.99, { basis: 'unsized', volumeMl: null }))).toBeNull();
@@ -34,16 +37,19 @@ describe('price per litre', () => {
 
 describe('best buy of the week', () => {
   const shelf = offer('shelf', 2.98, { window: null, verification: 'chain_shelf_price', storeId: 'far' });
+  // Traces to: L2-001.2 (part)
   it('is the lowest still water on a flyer, never sparkling', () => {
     const pick = selectHero(list([offer('dear', 5.99), offer('cheap', 3.29), offer('fizzy', 1, { water: 'sparkling' })]))!;
     expect(pick.hero.offer.id).toBe('cheap');
   });
+  // Traces to: L2-001.2 (part), L2-001.5 (part)
   it('never leads with a shelf price, but always points out a lower one', () => {
     const pick = selectHero(list([offer('cheap', 3.29), shelf]))!;
     expect(pick.hero.offer.id).toBe('cheap');
     expect(pick.cheaperShelf?.offer.id).toBe('shelf');
     expect(selectHero(list([offer('cheap', 2.5), shelf]))!.cheaperShelf).toBeNull();
   });
+  // Traces to: L2-032.1 (part)
   it('is nobody once the flyer has ended', () => {
     const later = Date.parse('2026-12-31T00:00:00-05:00');
     expect(selectHero(list([offer('cheap', 3.29)], later))).toBeNull();
@@ -52,6 +58,7 @@ describe('best buy of the week', () => {
 });
 
 describe('leaderboard and score', () => {
+  // Traces to: L2-006.4 (part), L2-006.5 (part)
   it('ranks flyer prices, shares a rank on a tie and leaves shelf and unsized prices unranked', () => {
     const { ranked, unranked } = board(list([
       offer('b', 5.99), offer('a', 3.29), offer('tie', 3.29, { storeId: 'far' }),
@@ -60,6 +67,7 @@ describe('leaderboard and score', () => {
     expect(ranked.map((e) => [e.offer.id, e.rank])).toEqual([['a', 1], ['tie', 1], ['b', 3]]);
     expect(unranked.map((e) => e.offer.id).sort()).toEqual(['shelf', 'unsized']);
   });
+  // Traces to: L2-012.1 (part), L2-012.3 (part), L2-014.1 (part)
   it('scores still water only against still water', () => {
     const scores = scoreAll(list([offer('a', 3.29), offer('b', 5.99), offer('fizzy', 0.5, { water: 'sparkling' })]));
     // Price 100, 2 km = 90, checked today = 100: 60 + 22.5 + 15 = 97.5.
@@ -71,6 +79,7 @@ describe('leaderboard and score', () => {
 
 describe('filters, comparison and calculator', () => {
   const offers = [offer('a', 3.29), offer('eska', 5.99, { brand: 'eska', label: 'national', storeId: 'far' }), offer('cans', 5.75, { water: 'sparkling', pack: 'cans', volumeMl: { min: 4260, max: 4260 } })];
+  // Traces to: L2-016.1 (part), L2-018.3 (part)
   it('combines filters and can take one off', () => {
     const filters = { ...NO_FILTERS, brand: new Set(['eska'] as const), maxKm: 5 };
     expect(applyFilters(list(offers), filters)).toHaveLength(0);
@@ -78,11 +87,13 @@ describe('filters, comparison and calculator', () => {
     expect(brand.label).toBe('Eska');
     expect(applyFilters(list(offers), { ...NO_FILTERS, kind: 'sparkling' }).map((e) => e.offer.id)).toEqual(['cans']);
   });
+  // Traces to: L2-025.2 (part)
   it('calls the cheaper of two and says by how much for the same water', () => {
     const made = call(list(offers.slice(0, 2)))!;
     expect(made.winner.offer.id).toBe('a');
     expect(made.less).toBe(270n);
   });
+  // Traces to: L2-010.1 (part), L2-010.3 (part), L2-011.1 (part)
   it('works out a typed price', () => {
     const typed = calculate({ cents: { num: 500n, den: 1n }, basis: 'bottles', count: { num: 40n, den: 1n }, ml: { num: 500n, den: 1n } });
     expect(typed).toEqual({ perLitre: '$0.25', perBottle: '$0.13', perCase: '$3.00' });
@@ -93,6 +104,7 @@ describe('filters, comparison and calculator', () => {
 
 describe('Ask sorso', () => {
   const named = [store('nf', 4, { name: "Vito's No Frills (Silver Creek)", chain: 'No Frills' })];
+  // Traces to: L2-061.5 (part), L2-061.7 (part), L2-061.9 (part)
   it.each([
     ['How much for 3 cases of Eska?', { intent: 'price', brand: 'eska', bottles: 72 }],
     ['Any sparkling water within 5 km?', { intent: 'price', kind: 'sparkling', maxKm: 5 }],
@@ -101,6 +113,7 @@ describe('Ask sorso', () => {
     ['What is spring water?', { intent: 'guide', topic: 'spring' }],
     ['who won the hockey game', { intent: 'scope' }],
   ])('%s', (question, wanted) => expect(shoppingQuery(question, named)).toEqual(wanted));
+  // Traces to: L2-061.6 (part)
   it('keeps the brand on a follow-up', () => {
     expect(shoppingQuery('anything closer?', named, { intent: 'price', brand: 'eska' })).toEqual({ intent: 'closest', brand: 'eska' });
   });

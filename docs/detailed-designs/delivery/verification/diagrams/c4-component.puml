@@ -6,6 +6,8 @@ title Components — Verification and traceability
 Container_Boundary(testtools, "Test tools") {
   Component(js, "journeys.spec.ts", "Playwright spec", "Assertions")
   Component(po, "Site", "Page object", "Locators and actions")
+  Component(gd, "Guard", "Playwright fixture", "Fails a breach")
+  ComponentDb(fx, "Fixture catalog", "JSON", "Fixed prices")
   Component(un, "domain.spec.ts", "Vitest spec", "Domain functions")
   Component(tr, "check-traces.ts", "Not built", "Criteria without a test")
 }
@@ -17,6 +19,8 @@ Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
   Component(dm, "domain/", "Pure functions", "Rules under test")
 }
 Rel(js, po, "Acts through")
+Rel(js, gd, "Is watched by")
+Rel(sv, fx, "Serves")
 Rel(po, sv, "Opens pages from")
 Rel(sv, db_out, "Serves")
 Rel(un, dm, "Calls")

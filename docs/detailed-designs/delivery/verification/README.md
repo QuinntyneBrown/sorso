@@ -12,7 +12,7 @@ A price site earns trust only when each stated behaviour is proven. This feature
 
 **fixture catalog** — fixed copy of the catalog checked on 2026-12-27
 
-Tests run against the production build and a controlled clock. The result therefore does not depend on the day of the run.
+Tests run against the production build, a controlled clock and the fixture catalog. The result therefore depends on neither the day of the run nor the last price refresh.
 
 ## Description
 
@@ -23,12 +23,19 @@ Tests run against the production build and a controlled clock. The result theref
 | `npm test` | `package.json` | Catalog, unit, build, browser, budget and secret checks in order |
 | Unit tests | `frontend/src/app/domain/domain.spec.ts` | Domain functions and `shoppingQuery` |
 | Browser tests | `frontend/e2e/journeys.spec.ts` | Journeys, accessibility scans and width checks |
+| Test tool tests | `frontend/e2e/guard.spec.ts`, `fixture.spec.ts` | Each breach the guard reports, and the served fixture catalog |
+| `Guard` | `frontend/e2e/guard.ts` | The `test` every browser spec imports; fails a test on an undeclared breach |
+| Fixture catalog | `frontend/e2e/fixtures/catalog.source.json` | Source of the fixed copy |
 | `Site` | `frontend/e2e/pages/site.page.ts` | The page object |
-| Playwright settings | `frontend/playwright.config.ts` | Serves `dist/` through `serve.ts` and sets the Toronto time zone |
+| Playwright settings | `frontend/playwright.config.ts` | Builds the fixture catalog, serves `dist/` through `serve.ts --catalog` and sets the Toronto time zone |
 
 ### Rules
 
 - `Site.open` installs the test clock before the page loads, at `2026-12-27T12:00:00-05:00` unless a test gives another time.
+- The fixture catalog is built into `test-results/fixture-catalog/` before the server starts. `serve.ts` answers every `data/catalog.<hash>.json` with it, and answers the `store/<id>` and `deal/<id>` addresses of its records, which the build writes only for the live catalog.
+- A change to the catalog schema also changes the fixture, or the browser tests do not start.
+- The guard reports console errors and warnings, uncaught errors, requests that are not `GET` or leave the site's origin, cookies, permission requests and policy violations. A test declares an expected report with `guard.allow`. The `/nowhere` scan declares its 404.
+- A trace names criteria, as in `// Traces to: L2-008.4`. `(part)` marks a criterion the test proves only in part, so it still needs a test.
 - `Site.settle` waits for deferred parts and finishes animations. Fixed sleeps are not used.
 - `Site.violations` runs axe with the WCAG A and AA rule sets. `Site.overflow` measures horizontal scroll.
 - Components are standalone, one folder each, with separate `.ts`, `.html` and `.scss` files. The application has no `NgModule`.
@@ -56,11 +63,8 @@ A failed test keeps a Playwright trace under `test-results/`. A failure in any s
 
 ### Not built
 
-- **Traces (`L2-058`).** No test has a trace. The design adds the comment to each acceptance test and a script `check-traces.ts` that fails when a criterion has neither a test nor a recorded manual reason.
-- **Locators (`L2-057`).** `journeys.spec.ts` holds three role queries. The design moves them into `Site`.
-- **Fixture catalog (`L2-057`).** The browser tests read the live catalog, so a price refresh changes their results. The design keeps a fixed copy and serves it through the `--catalog` option of `serve.ts`.
+- **Trace check (`L2-058`).** Many criteria have no test. The design adds a script `check-traces.ts` that fails when a criterion has neither a full trace nor a recorded manual reason.
 - **State matrix (`L2-057`).** The design adds the missing states of groups A to G at 360px and 1280px in both themes, with a layout check at 768px.
-- **Console guard (`L2-059`).** A shared fixture shall fail a test on a console error or warning that the test did not declare.
 
 ## Requirements
 
@@ -87,19 +91,19 @@ The browser tests exercise the output of the build tools through a local static 
 
 ### Components
 
-The specs hold assertions, and `Site` holds the locators. Both run against the served build.
+The specs hold assertions, `Site` holds the locators and `Guard` watches each test. All run against the served build.
 
 ![C4 component view for verification and traceability](diagrams/c4-component.png)
 
 ### Class structure
 
-`Site` is the only class of the tests. The trace check is part of the design and is not built.
+`Site` and `Guard` are the classes of the tests. The trace check is part of the design and is not built.
 
 ![Class diagram for verification and traceability](diagrams/class-structure.png)
 
 ### Behaviour — verify one state
 
-The clock is fixed before the page opens, and each state is asserted, scanned and measured.
+The guard starts watching and the clock is fixed before the page opens. Each state is asserted, scanned and measured.
 
 ![Sequence diagram: verify one state](diagrams/sequence-journey.png)
 
