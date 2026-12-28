@@ -30,6 +30,7 @@ All days are Toronto calendar days, whatever the time zone of the device. Daylig
 
 ### Rules
 
+- At Toronto midnight the same clock tick removes newly expired and stale prices from the current results and adds them to the collapsed list. The page stays open.
 | Status | Condition |
 |---|---|
 | `upcoming` | Today is before the first day |

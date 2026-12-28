@@ -36,3 +36,27 @@ test('each of the ten lapsed prices has a dated warning and no score or rank', a
   await expect(site.offerRow('metro-eska-spring-24x500-599')).toContainText('Expired Dec 30');
   await expect(site.offerRow('metro-irresistible-sparkling-6x1l-549')).toContainText('Ends Jan 6');
 });
+
+// Traces to: L2-033.1 (part), L2-033.2 (part), L2-033.5
+test('the open page moves old prices at Toronto midnight without reloading', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/', '2026-12-30T23:59:30-05:00');
+  await site.showAllUnranked.click();
+  const shelf = site.offerRow('walmart-shelf-water-24x500-348');
+  const flyer = site.offerRow('foodbasics-selection-spring-24x500-329');
+  await page.clock.pauseAt(new Date('2026-12-31T04:59:59Z'));
+  await expect(shelf).toContainText('Shelf price, confirm in store');
+  await expect(flyer).toContainText('Ends tonight');
+  await expect(site.lapsedToggle).toHaveCount(0);
+  const navigations: string[] = [];
+  page.on('framenavigated', frame => navigations.push(frame.url()));
+  await page.clock.runFor(2000);
+  await expect(site.lapsedToggle).toHaveText('Show 10 expired and stale offers', { timeout: 1800 });
+  await expect(shelf).toHaveCount(0);
+  await expect(flyer).toHaveCount(0);
+  await page.clock.resume();
+  await site.lapsedToggle.press('Enter');
+  await expect(shelf).toContainText('Stale — checked Dec 23, 2026');
+  await expect(flyer).toContainText('Expired Dec 30');
+  expect(navigations).toEqual([]);
+});

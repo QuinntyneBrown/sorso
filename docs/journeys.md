@@ -15,7 +15,7 @@
 | J13 Share a deal | Send or copy a deal card with price, dates and source. | 3 | 85% |
 | J14 Read the buyer's guide | Learn water kinds, pack sizes and how prices are checked. | 3 | 85% |
 | J15 Check the proof | See when and where any price was checked. | 2 | 100% |
-| J16 Spot old prices | Tell current offers from upcoming, expired and stale ones. | 3 | 97% |
+| J16 Spot old prices | Tell current offers from upcoming, expired and stale ones. | 3 | 98% |
 | J17 Ask sorso | Ask about water prices in plain words, privately on the device. | 9 | 58% |
 | J18 Use a browser assistant | Let an assistant search, compare and, with approval, save offers. | 3 | 90% |
 | J19 Recover from trouble | Continue after failed loads, lost connection, blocked storage or no matches. Keep choices in sync across tabs. | 4 | 92% |
