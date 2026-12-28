@@ -34,7 +34,7 @@ Blocked or corrupted storage, slow or failed loads, offline use and the unit con
 - [x] [221 — Check the busy state while the catalog is delayed](221-check-the-busy-state-while-the-catalog-is.md)
 - [x] [222 — Calculate during a held load](222-calculate-during-a-held-load.md)
 - [x] [223 — Exercise failed requests and inline retry](223-exercise-failed-requests-and-inline-retry.md)
-- [ ] [224 — Recover after reconnecting without a reload](224-recover-after-reconnecting-without-a-reload.md)
+- [x] [224 — Recover after reconnecting without a reload](224-recover-after-reconnecting-without-a-reload.md)
 - [ ] [225 — Contain and retry a failed section](225-contain-and-retry-a-failed-section.md)
 - [ ] [226 — Calculate after a failed load](226-calculate-after-a-failed-load.md)
 

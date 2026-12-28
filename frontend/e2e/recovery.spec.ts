@@ -240,3 +240,44 @@ for (const [fault, reason] of [
     expect(messages).toHaveLength(1);
   });
 }
+
+// Traces to: L2-046.3, L2-046.4
+test('offline start retries once on return and keeps prices through another disconnection', async ({ page, context, guard }) => {
+  const site = new Site(page);
+  guard.allow(loadWarning);
+  guard.allow(transportError);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value: false });
+  });
+  let calls = 0;
+  await page.route(catalogRequest, route => ++calls === 1 ? route.abort('internetdisconnected') : route.continue());
+  await site.open();
+  await expect(site.heading).toHaveText('No signal at the banco');
+  await expect(site.loadAlert).toContainText('You are offline.');
+  await expect(site.heroPrice).toHaveCount(0);
+  expect(calls).toBe(1);
+  const original = await page.evaluateHandle(() => document);
+  await page.evaluate(() => {
+    Reflect.deleteProperty(navigator, 'onLine');
+    window.dispatchEvent(new Event('online'));
+  });
+  await expect(site.heroPrice).toHaveText('$0.27');
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await page.keyboard.press('Tab');
+  await expect(site.documentRoot).toHaveAttribute('data-offline-ready', '');
+  await expect(site.rankedRows).toHaveCount(5);
+  await site.settle();
+  expect(calls).toBe(2);
+  await context.setOffline(true);
+  try {
+    await expect(site.offlineNotice).toBeVisible();
+    await site.unit('24-pack').click();
+    await expect(site.heroPrice).toHaveText('$3.29');
+    await expect(site.rankedRows).toHaveCount(5);
+    expect(await original.evaluate(previous => previous === document)).toBe(true);
+  } finally {
+    await context.setOffline(false);
+  }
+  await expect(site.offlineNotice).toHaveCount(0);
+  expect(calls).toBe(2);
+});
