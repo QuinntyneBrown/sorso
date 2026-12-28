@@ -25,7 +25,7 @@ Chosen controls stay distinct in forced colours, sticky bars release in short wi
 - [x] [233 — Check the target size of primary actions](233-check-the-target-size-of-primary-actions.md)
 - [x] [234 — Make each status understandable without colour](234-make-each-status-understandable-without-colour.md)
 - [x] [235 — Stop motion in reduced-motion mode](235-stop-motion-in-reduced-motion-mode.md)
-- [ ] [236 — Check continuous motion and flash limits](236-check-continuous-motion-and-flash-limits.md)
+- [x] [236 — Check continuous motion and flash limits](236-check-continuous-motion-and-flash-limits.md)
 - [ ] [237 — Check English and Italian language markup](237-check-english-and-italian-language-markup.md)
 
 - [x] [510 — Limit the bottle drops to five seconds](510-limit-the-bottle-drops-to-five-seconds.md)

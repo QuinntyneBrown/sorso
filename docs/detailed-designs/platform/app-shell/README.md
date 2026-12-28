@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- Check each repeated loading effect at normal speed. Limit both the pulse and dial to five seconds. Review opacity and rotation changes for flashes together with the single-entry dialog and water animations.
 - Reduced motion also covers the root scroller and decorative pseudo-elements. The count starts at its final value, and sheets and drawers open without their entry animation.
 - Give the best buy, each shelf warning, a saved selection, stale prices and loading errors readable labels. A line marks the active page independently of its colour.
 - Keep inline source links at least 24px in both dimensions. The main action, filter sheet controls and close buttons have a 44px minimum on phones.

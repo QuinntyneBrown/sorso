@@ -166,3 +166,25 @@ test('reduced motion leaves no moving header, drawer, filters or water', async (
   await expect(site.dossierTitle).toBeVisible();
   await still();
 });
+
+// Traces to: L2-049.2
+test('loading motion finishes within five seconds even if prices are still pending', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const release = await site.holdCatalog();
+  try {
+    await expect(site.homeBusy).toBeVisible();
+    const animations = await site.homeBusy.evaluate(area => area.getAnimations({ subtree: true }).map(a => {
+      const timing = a.effect!.getComputedTiming();
+      return { duration: timing.activeDuration, cycle: Number(timing.duration), iterations: timing.iterations };
+    }));
+    expect(animations.length).toBeGreaterThan(0);
+    for (const animation of animations) {
+      expect(animation.duration).toBeLessThanOrEqual(5000);
+      if (animation.iterations > 1) expect(animation.cycle).toBeGreaterThanOrEqual(1000 / 3);
+    }
+  } finally {
+    await release();
+  }
+  await expect(site.heroPrice).toBeVisible();
+});
