@@ -1,6 +1,6 @@
 # 064 — Propose a price refresh for review
 
-**Status:** Open · **Type:** Slice · **Journey:** J21 · **Effort:** 3 days
+**Status:** Open · **Type:** Epic · **Journey:** J21 · **Effort:** 0.4 days
 
 ## Goal
 
@@ -16,18 +16,17 @@ A maintainer runs or is sent a proposed catalog change with sources, and approve
 
 - [Catalog schema and validation](../detailed-designs/catalog/catalog-validation/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [483 — Read one approved source into a proposal](483-read-one-approved-source-into-a-proposal.md)
+- [ ] [484 — Check proposal links and flyer windows](484-check-proposal-links-and-flyer-windows.md)
+- [ ] [485 — Keep unconfirmed shelf proposals unranked](485-keep-unconfirmed-shelf-proposals-unranked.md)
+- [ ] [486 — Keep unknown proposal sizes unsized](486-keep-unknown-proposal-sizes-unsized.md)
+- [ ] [487 — Validate the proposed catalog without publishing](487-validate-the-proposed-catalog-without-publishing.md)
+- [ ] [488 — Produce a reviewable price change report](488-produce-a-reviewable-price-change-report.md)
+- [ ] [489 — Verify a dry run leaves published prices alone](489-verify-a-dry-run-leaves-published-prices-alone.md)
 
 ## Notes
 

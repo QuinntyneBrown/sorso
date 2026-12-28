@@ -1,6 +1,6 @@
 # 062 — Add an Ontario Costco price
 
-**Status:** Open · **Type:** Slice · **Journey:** J21 · **Effort:** 0.5 days
+**Status:** Open · **Type:** Epic · **Journey:** J21 · **Effort:** 0.15 days
 
 ## Goal
 
@@ -15,18 +15,13 @@ Costco shows a checked water price instead of "no price found".
 
 - [Catalog schema and validation](../detailed-designs/catalog/catalog-validation/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: catalog data only
-- [ ] 4. HTML mocks match the design (UI) — N/A: catalog data only
-- [ ] 5. Design system updated (UI) — N/A: catalog data only
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [477 — Check for Ontario warehouse price evidence](477-check-for-ontario-warehouse-price-evidence.md)
+- [ ] [478 — Obtain a dated Costco source if none is public](478-obtain-a-dated-costco-source-if-none-is.md)
+- [ ] [479 — Publish only an applicable Ontario Costco listing](479-publish-only-an-applicable-ontario-costco-listing.md)
 
 ## Notes
 

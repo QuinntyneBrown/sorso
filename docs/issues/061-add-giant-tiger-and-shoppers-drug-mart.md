@@ -1,6 +1,6 @@
 # 061 — Add Giant Tiger and Shoppers Drug Mart stores
 
-**Status:** Open · **Type:** Slice · **Journey:** J21 · **Effort:** 1 day
+**Status:** Open · **Type:** Epic · **Journey:** J21 · **Effort:** 0.6 days
 
 ## Goal
 
@@ -16,18 +16,19 @@ Both chains appear as stores with measured distances and checked prices.
 
 - [Catalog schema and validation](../detailed-designs/catalog/catalog-validation/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: catalog data only
-- [ ] 4. HTML mocks match the design (UI) — N/A: catalog data only
-- [ ] 5. Design system updated (UI) — N/A: catalog data only
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [468 — Record the Giant Tiger branch](468-record-the-giant-tiger-branch.md)
+- [ ] [469 — Record the Shoppers Drug Mart branch](469-record-the-shoppers-drug-mart-branch.md)
+- [ ] [470 — Separate fixture counts from store additions](470-separate-fixture-counts-from-store-additions.md)
+- [ ] [471 — Check Giant Tiger travel and branch facts](471-check-giant-tiger-travel-and-branch-facts.md)
+- [ ] [472 — Check Shoppers travel and branch facts](472-check-shoppers-travel-and-branch-facts.md)
+- [ ] [473 — Add the verified Giant Tiger record](473-add-the-verified-giant-tiger-record.md)
+- [ ] [474 — Add the verified Shoppers record](474-add-the-verified-shoppers-record.md)
+- [ ] [475 — Check the Giant Tiger water listing](475-check-the-giant-tiger-water-listing.md)
+- [ ] [476 — Check the Shoppers water listing](476-check-the-shoppers-water-listing.md)
 
 ## Notes
 

@@ -99,10 +99,10 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 058 | Epic · [Fail the build on an untested acceptance criterion](058-fail-the-build-on-an-untested-acceptance.md) | J22 | 0.5 |  |
 | 059 | Epic · [Choose a host and publish the site](059-choose-a-host-and-publish-the-site.md) | J22 | 0.275 | Yes |
 | 060 | Epic · [Give the site a domain](060-give-the-site-a-domain.md) | J22 | 0.15 | Yes |
-| 061 | [Add Giant Tiger and Shoppers Drug Mart stores](061-add-giant-tiger-and-shoppers-drug-mart.md) | J21 | 1 | Yes |
-| 062 | [Add an Ontario Costco price](062-add-an-ontario-costco-price.md) | J21 | 0.5 | Yes |
-| 063 | [Decide how prices are refreshed automatically](063-decide-how-prices-are-refreshed-automatically.md) | J21 | 1 | Yes |
-| 064 | [Propose a price refresh for review](064-propose-a-price-refresh-for-review.md) | J21 | 3 | Yes |
+| 061 | Epic · [Add Giant Tiger and Shoppers Drug Mart stores](061-add-giant-tiger-and-shoppers-drug-mart.md) | J21 | 0.6 | Yes |
+| 062 | Epic · [Add an Ontario Costco price](062-add-an-ontario-costco-price.md) | J21 | 0.15 | Yes |
+| 063 | Epic · [Decide how prices are refreshed automatically](063-decide-how-prices-are-refreshed-automatically.md) | J21 | 0.15 | Yes |
+| 064 | Epic · [Propose a price refresh for review](064-propose-a-price-refresh-for-review.md) | J21 | 0.4 | Yes |
 | 065 | [Check the content security policy in the built page](065-check-the-built-content-security-policy.md) | J22 | 0.05 |  |
 | 066 | [Reject shelf prices without a readable caveat](066-reject-shelf-prices-without-a-caveat.md) | J21 | 0.05 |  |
 | 067 | [Sync the selected unit between tabs](067-sync-the-selected-unit-between-tabs.md) | J19 | 0.05 |  |
@@ -506,3 +506,25 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 465 | [Confirm the domain and registrar](465-confirm-the-domain-and-registrar.md) | J22 | 0.05 | Yes |
 | 466 | [Configure the approved name and HTTPS](466-configure-the-approved-name-and-https.md) | J22 | 0.05 | Yes |
 | 467 | [Use the public name on links and shares](467-use-the-public-name-on-links-and-shares.md) | J22 | 0.05 |  |
+| 468 | [Record the Giant Tiger branch](468-record-the-giant-tiger-branch.md) | J21 | 0.05 | Yes |
+| 469 | [Record the Shoppers Drug Mart branch](469-record-the-shoppers-drug-mart-branch.md) | J21 | 0.05 | Yes |
+| 470 | [Separate fixture counts from store additions](470-separate-fixture-counts-from-store-additions.md) | J21 | 0.05 |  |
+| 471 | [Check Giant Tiger travel and branch facts](471-check-giant-tiger-travel-and-branch-facts.md) | J21 | 0.075 |  |
+| 472 | [Check Shoppers travel and branch facts](472-check-shoppers-travel-and-branch-facts.md) | J21 | 0.075 |  |
+| 473 | [Add the verified Giant Tiger record](473-add-the-verified-giant-tiger-record.md) | J21 | 0.075 |  |
+| 474 | [Add the verified Shoppers record](474-add-the-verified-shoppers-record.md) | J21 | 0.075 |  |
+| 475 | [Check the Giant Tiger water listing](475-check-the-giant-tiger-water-listing.md) | J21 | 0.075 |  |
+| 476 | [Check the Shoppers water listing](476-check-the-shoppers-water-listing.md) | J21 | 0.075 |  |
+| 477 | [Check for Ontario warehouse price evidence](477-check-for-ontario-warehouse-price-evidence.md) | J21 | 0.05 |  |
+| 478 | [Obtain a dated Costco source if none is public](478-obtain-a-dated-costco-source-if-none-is.md) | J21 | 0.05 | Yes |
+| 479 | [Publish only an applicable Ontario Costco listing](479-publish-only-an-applicable-ontario-costco-listing.md) | J21 | 0.05 |  |
+| 480 | [Record permitted catalog sources](480-record-permitted-catalog-sources.md) | J21 | 0.05 | Yes |
+| 481 | [Record where price proposals may run](481-record-where-price-proposals-may-run.md) | J21 | 0.05 | Yes |
+| 482 | [Write the refresh decision and acceptance criteria](482-write-the-refresh-decision-and-acceptance-criteria.md) | J21 | 0.05 | Yes |
+| 483 | [Read one approved source into a proposal](483-read-one-approved-source-into-a-proposal.md) | J21 | 0.075 |  |
+| 484 | [Check proposal links and flyer windows](484-check-proposal-links-and-flyer-windows.md) | J21 | 0.05 |  |
+| 485 | [Keep unconfirmed shelf proposals unranked](485-keep-unconfirmed-shelf-proposals-unranked.md) | J21 | 0.05 |  |
+| 486 | [Keep unknown proposal sizes unsized](486-keep-unknown-proposal-sizes-unsized.md) | J21 | 0.05 |  |
+| 487 | [Validate the proposed catalog without publishing](487-validate-the-proposed-catalog-without-publishing.md) | J21 | 0.075 |  |
+| 488 | [Produce a reviewable price change report](488-produce-a-reviewable-price-change-report.md) | J21 | 0.05 |  |
+| 489 | [Verify a dry run leaves published prices alone](489-verify-a-dry-run-leaves-published-prices-alone.md) | J21 | 0.05 |  |
