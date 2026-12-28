@@ -392,7 +392,7 @@ export class Site {
   dossierOffers = (name = 'Water offers here') => this.dossierSection(name).getByRole('listitem');
   dossierOffer = (id: string) => this.dialog.locator('[data-offer="' + id + '"]');
   dossierOfferSource = (id: string) => this.dossierOffer(id).getByRole('link', { name: /^Source for/ });
-  get dossierAmounts() { return this.dialog.locator('.deal__amount'); }
+  get dossierAmounts() { return this.dialog.locator('.store-offers__item .figure'); }
   get dossierSaves() { return this.dialog.getByRole('button', { name: /^Add to La Mia Lista/ }); }
   get unsavedNotice() { return this.page.getByTestId('unsaved-notice'); }
   get storageReset() { return this.page.getByTestId('storage-notice'); }
@@ -439,7 +439,7 @@ export class Site {
   get failedSection() { return this.page.locator('app-section-error').getByRole('alert'); }
   get retrySection() { return this.failedSection.getByRole('button', { name: 'Try again' }); }
   rowNotRated = (id: string) => this.offerRow(id).getByRole('button', { name: /^Not rated/ });
-  dossierAmount = (id: string) => this.dossierOffer(id).locator('.deal__amount');
+  dossierAmount = (id: string) => this.dossierOffer(id).locator('.figure');
   dossierDeal = (id: string) => this.dossierOffer(id).getByRole('link', { name: /^Deal card/ });
   get pageContainer() { return this.page.getByRole('main').locator('.container').first(); }
   get canvas() { return this.page.locator('body'); }
@@ -662,6 +662,9 @@ export class Site {
   get hoursPhone() { return this.dossierSection('Regular hours').getByRole('link', { name: /[0-9]{3}[- ]?[0-9]{4}/ }); }
   get travelFacts() { return this.dossierSection('Address').locator('.facts__row'); }
   get aisleSources() { return this.dossierSection('In the water aisle').getByRole('link', { name: /^Store source/ }); }
+  get storeOfferRows() { return this.dialog.locator('.store-offers__item'); }
+  get storePrices() { return this.storeOfferRows.locator('.figure'); }
+  get storeActions() { return this.storeOfferRows.locator('.actions'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

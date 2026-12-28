@@ -1,6 +1,6 @@
 # 027 — Restyle the store dossier
 
-**Status:** Open · **Type:** Epic · **Journey:** J09 · **Effort:** 0.3 days
+**Status:** Completed · **Type:** Epic · **Journey:** J09 · **Effort:** 0.3 days
 
 ## Goal
 
@@ -22,7 +22,7 @@ The dossier takes the new drawer and sheet, including offers in the new rows.
 - [x] [290 — Style the dossier drawer and phone sheet](290-style-the-dossier-drawer-and-phone-sheet.md)
 - [x] [291 — Lay out dossier contact and hours facts](291-lay-out-dossier-contact-and-hours-facts.md)
 - [x] [292 — Lay out dossier access and travel facts](292-lay-out-dossier-access-and-travel-facts.md)
-- [ ] [293 — Group the dossier offers by status](293-group-the-dossier-offers-by-status.md)
+- [x] [293 — Group the dossier offers by status](293-group-the-dossier-offers-by-status.md)
 
 ## Notes
 

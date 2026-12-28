@@ -21,10 +21,10 @@
         <div class="notice__body"><strong>{{ note.title }}. </strong>{{ note.text }}</div>
       </div>
     }
-    <section class="dossier__offers" aria-labelledby="dossier-offers">
-      <h3 id="dossier-offers">Water offers here</h3>
+    <section class="dialog__sect" aria-labelledby="dossier-offers">
+      <h3 class="heading-small" id="dossier-offers">Water offers here</h3>
       @if (view().current.length) {
-        <ul class="board board--drawer">
+        <ul class="store-offers">
           @for (offer of view().current; track offer.id) {
             <li app-dossier-offer [offer]="offer" (explain)="explain(offer.id, $event)"></li>
           }
@@ -84,9 +84,9 @@
       <p>{{ view().store.flyerCycle }}</p>
     </section>
     @if (view().upcoming.length) {
-      <section class="dossier__offers" aria-labelledby="dossier-soon">
-        <h3 id="dossier-soon">Starting soon</h3>
-        <ul class="board board--drawer">
+      <section class="dialog__sect" aria-labelledby="dossier-soon">
+        <h3 class="heading-small" id="dossier-soon">Starting soon</h3>
+        <ul class="store-offers">
           @for (offer of view().upcoming; track offer.id) {
             <li app-dossier-offer [offer]="offer" (explain)="explain(offer.id, $event)"></li>
           }
@@ -94,9 +94,9 @@
       </section>
     }
     @if (view().lapsed.length) {
-      <section class="dossier__offers" aria-labelledby="dossier-lapsed">
-        <h3 id="dossier-lapsed">Expired or stale</h3>
-        <ul class="board board--drawer">
+      <section class="dialog__sect" aria-labelledby="dossier-lapsed">
+        <h3 class="heading-small" id="dossier-lapsed">Expired or stale</h3>
+        <ul class="store-offers">
           @for (offer of view().lapsed; track offer.id) {
             <li app-dossier-offer [offer]="offer" [lapsed]="true" (explain)="explain(offer.id, $event)"></li>
           }

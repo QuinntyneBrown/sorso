@@ -36,3 +36,5 @@ dialog.dialog--side {
 .facts__row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-6); align-items: baseline; }
 .facts .facts__name { font-size: inherit; color: var(--color-fg-muted); }
 .facts .facts__value { font-size: inherit; font-weight: 600; text-align: right; }
+
+.store-offers { display: grid; gap: 26px; list-style: none; padding: 0; margin: 0; }

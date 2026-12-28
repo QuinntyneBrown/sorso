@@ -120,13 +120,13 @@ app-root > main {
 .offer-row__more .facts__name { color: var(--color-fg-muted); font-size: var(--font-size-md); }
 .offer-row__more .facts__value { font-weight: 600; }
 .offer-row__more .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-1) 30px; }
-.app .offer-row__more .actions :is(.action, .btn) {
+.app :is(.offer-row__more, .store-offers__item) .actions :is(.action, .btn) {
   display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0;
   background: none; border: 0; color: var(--color-fg-default); font: 600 var(--font-size-md)/1.2 var(--font-family-text);
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
   white-space: normal; text-align: left;
 }
-.app .offer-row__more .actions :is([aria-pressed="true"], .save--saved) { color: var(--color-fg-link); text-decoration-style: double; }
+.app :is(.offer-row__more, .store-offers__item) .actions :is([aria-pressed="true"], .save--saved) { color: var(--color-fg-link); text-decoration-style: double; }
 @media (width < 992px) {
   .offer-row__more { padding: var(--space-7) var(--space-7) var(--space-9) 60px; }
 }

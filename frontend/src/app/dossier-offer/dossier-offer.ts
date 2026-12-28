@@ -12,8 +12,8 @@ import { ProofButton } from '../proof-button/proof-button';
   templateUrl: './dossier-offer.html',
   styleUrl: './dossier-offer.scss',
   host: {
-    class: 'deal',
-    '[class.deal--stale]': 'lapsed()',
+    class: 'store-offers__item',
+    '[class.store-offers__item--lapsed]': 'lapsed()',
     '[attr.data-offer]': 'offer().id',
   },
 })

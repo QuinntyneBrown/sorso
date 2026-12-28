@@ -235,13 +235,6 @@ html { scroll-padding: var(--size-80) 0; }
 .dossier__go { width: 100%; }
 .dossier__directions { flex-wrap: nowrap; }
 .dossier__go .btn { white-space: nowrap; flex: 1 1 0%; min-height: var(--space-12); }
-.dossier__offers h3 { margin-bottom: var(--space-2); }
-.dossier__offers .deal__store { display: none; }
-.dossier__offers .deal__main p { font-weight: 700; line-height: 1.3; }
-.app .dossier__offers .deal:first-child { --color-ink: var(--color-on-pool); --color-muted: var(--color-on-pool); --color-acqua-text: var(--color-on-pool); --color-line-strong: var(--color-on-pool); --color-focus: var(--color-on-pool); --color-surface: var(--color-marble); background: var(--color-pool); color: var(--color-on-pool); border-top: 0; border-right: 0; border-left: 0; border-image: initial; border-bottom: var(--border-8) solid var(--color-skin); border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-tail-card); padding: var(--space-4); }
-.app .dossier__offers .deal:first-child .deal__amount { font-size: var(--font-size-44); }
-.app .dossier__offers .deal:first-child .score { background: var(--color-marble); color: var(--color-ink-fixed); --color-line: var(--color-line-fixed); border-color: transparent; }
-[data-theme="dark"][data-theme] .app .dossier__offers .deal:first-child { --color-surface: var(--color-marble); --color-action: var(--color-paper-night); --color-on-action: var(--color-marble-fixed); }
 .banco { margin-top: var(--space-4); background: var(--color-pool); color: var(--color-on-pool); border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-tail-card); border-bottom: var(--border-8) solid var(--color-skin); padding: var(--space-3) var(--space-3) var(--space-2) var(--space-4); }
 .banco__head { align-items: center; gap: var(--space-3); display: flex; }
 .app .banco__amount { letter-spacing: -0.02em; font-variation-settings: "opsz" 6; flex: 0 0 auto; font-size: var(--font-size-46); font-weight: 800; line-height: 1; }

@@ -682,3 +682,23 @@ test('travel facts share the address and aisle guidance includes its sources', a
     expect(await site.dialogOverflow()).toBe(0);
   }
 });
+
+
+// Traces to: L2-021.2, L2-021.3
+test('dossier offer rows keep each price in line with the product and wrap the actions', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/store/metro-iona');
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await site.waitForDialogPosition();
+    await expect(site.storeOfferRows).toHaveCount(3, { timeout: 1400 });
+    await expect(site.storePrices).toHaveCount(3);
+    await expect(site.storeActions).toHaveCount(3);
+    await expect(site.storeOfferRows.first()).toHaveCSS('display', 'grid');
+    await expect(site.storeActions.first()).toHaveCSS('flex-wrap', 'wrap');
+    const amounts = await site.storePrices.evaluateAll(prices =>
+      prices.map(price => price.getBoundingClientRect().right));
+    expect(Math.max(...amounts) - Math.min(...amounts)).toBeLessThan(1);
+    expect(await site.dialogOverflow()).toBe(0);
+  }
+});

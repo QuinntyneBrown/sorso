@@ -1,42 +1,37 @@
-<div class="deal__main">
-  <p>{{ offer().product }}</p>
-</div>
-<div class="deal__price">
-  <div class="deal__amount">{{ offer().amount }}</div>
-  <div class="deal__note">{{ offer().sized ? offer().per : 'as sold' }}</div>
-</div>
-<div class="deal__meta">
-  <span>{{ offer().kind }}</span>
-  <span class="deal__intro">{{ offer().detailFacts }}</span>
+<strong>{{ offer().product }}</strong>
+<span class="figure">{{ offer().amount }}</span>
+<span class="fine-print">{{ offer().kind }} · {{ offer().detailFacts }}</span>
+<span class="fine-print store-offers__unit">{{ offer().sized ? offer().per : 'as sold' }}</span>
+<div class="store-offers__facts">
   @for (badge of offer().badges; track badge.text) {
-    <span class="badge" [class]="'badge--' + badge.tone">{{ badge.text }}</span>
+    <span class="flag" [class.flag--lapsed]="badge.tone === 'danger'">{{ badge.text }}</span>
   }
   @for (line of [offer().condition, offer().packRange, offer().caveat]; track $index) {
     @if (line) {
-      <span class="deal__line">{{ line }}</span>
+      <span class="fine-print">{{ line }}</span>
     }
   }
-</div>
-<div class="deal__acts">
-  @if (offer().score !== null) {
-    <button class="score" type="button" aria-haspopup="dialog" (click)="explainScore($event)">
-      <span class="score__num" [style.--v]="offer().score">{{ offer().score }}</span>&ngsp;
-      <span lang="it">Il Sorso</span><span class="visually-hidden"> score out of 100, how this is scored: {{ offer().product }}</span>
-    </button>
-  } @else {
-    <span class="badge">Not rated: {{ offer().notRated }}</span>
-  }
-  <app-save-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
-  <app-compare-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
-  <a class="btn btn--sm btn--quiet" [routerLink]="['/deal', offer().id]"><svg aria-hidden="true" class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" /></svg>Deal card<span class="visually-hidden">: {{ offer().product }} at {{ offer().store }}</span></a>
-  <span class="deal__note" data-testid="offer-verified">
+  <span class="fine-print store-offers__links" data-testid="offer-verified">
     <svg aria-hidden="true" class="icon icon--inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
     {{ offer().verifiedOn }} ·
     @if (offer().sourceUrl; as url) {
-      <a [href]="url" [attr.aria-label]="offer().sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+      <a class="link" [href]="url" [attr.aria-label]="offer().sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
     } @else {
       No source link
     }
     · <app-proof-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
   </span>
+</div>
+<div class="actions">
+  @if (offer().score !== null) {
+    <button class="action" type="button" aria-haspopup="dialog" (click)="explainScore($event)">
+      <span>{{ offer().score }}</span>&ngsp;
+      <span lang="it">Il Sorso</span><span class="visually-hidden"> score out of 100, how this is scored: {{ offer().product }}</span>
+    </button>
+  } @else {
+    <span class="fine-print">Not rated: {{ offer().notRated }}</span>
+  }
+  <app-save-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
+  <app-compare-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
+  <a class="action" [routerLink]="['/deal', offer().id]"><svg aria-hidden="true" class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" /></svg>Deal card<span class="visually-hidden">: {{ offer().product }} at {{ offer().store }}</span></a>
 </div>
