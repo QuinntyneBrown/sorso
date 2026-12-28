@@ -781,6 +781,20 @@ export class Site {
       first.click();
     });
   }
+  async noticeLayout() {
+    return this.page.evaluate(() => {
+      const notices = Array.from(document.querySelectorAll<HTMLElement>('.notices .notice'));
+      const tabs = document.querySelector('.tab-bar')!.getBoundingClientRect();
+      const heading = document.querySelector('main h1:not(.visually-hidden)')?.getBoundingClientRect();
+      const boxes = notices.map(item => item.getBoundingClientRect());
+      return {
+        stacked: boxes.every((box, i) => box.top >= (boxes[i - 1]?.bottom ?? 0)) &&
+          notices.every(item => item.scrollWidth <= item.clientWidth && item.scrollHeight <= item.clientHeight),
+        heading: !!heading && boxes.at(-1)!.bottom <= heading.top && heading.bottom <= tabs.top,
+        fits: document.documentElement.scrollWidth <= innerWidth,
+      };
+    });
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

@@ -27,7 +27,7 @@ Notices and toasts look and read as designed, leave when they should and appear 
 - [x] [319 — Keep the toast clear of focused controls](319-keep-the-toast-clear-of-focused-controls.md)
 - [x] [320 — Apply the lasting notice pattern](320-apply-the-lasting-notice-pattern.md)
 - [x] [321 — Show invalid record notices on direct routes](321-show-invalid-record-notices-on-direct-routes.md)
-- [ ] [322 — Stack the notices on a phone](322-stack-the-notices-on-a-phone.md)
+- [x] [322 — Stack the notices on a phone](322-stack-the-notices-on-a-phone.md)
 - [ ] [323 — Clear unsaved status on a successful write](323-clear-unsaved-status-on-a-successful-write.md)
 - [ ] [324 — Clear each resolved notice independently](324-clear-each-resolved-notice-independently.md)
 

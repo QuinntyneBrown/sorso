@@ -369,3 +369,28 @@ test('lasting notices explain available actions before navigation on every direc
     await expect(site.staleNotice).toBeVisible();
   }
 });
+
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  // Traces to: L2-064.5
+  test('stacked notices keep the whole heading above the tabs in ' + colorScheme, async ({ page, guard }) => {
+    const site = new Site(page);
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    guard.allow(storageProblem);
+    guard.allow(/^console error: .*status of 404.*\/nowhere\)$/);
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Denied', 'SecurityError'); } });
+      Object.defineProperty(navigator, 'onLine', { value: false });
+    });
+    await site.open('/deal/' + food, '2027-01-04T10:00:00-05:00');
+    for (const path of ['', '/', '/guide', '/compare', '/lista', '/chat', '/nowhere']) {
+      if (path) await page.goto(path);
+      await expect(site.noticeItems).toHaveCount(3);
+      await expect(site.heading).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      await expect.poll(() => site.noticeLayout(), { message: path || 'expired deal', timeout: 1700 })
+        .toEqual({ stacked: true, heading: true, fits: true });
+    }
+  });
+}

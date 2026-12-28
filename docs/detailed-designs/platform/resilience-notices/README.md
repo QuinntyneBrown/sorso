@@ -35,6 +35,7 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 
 ### Rules
 
+- Use compact vertical spacing only for multiple notices on phones. Keep the entire page heading between the last notice and the tabs at 360 × 640, including an expired deal with its own warning.
 - Give the shared notice area the number of excluded records. Never render their names, identifiers or prices. Show one dismissible warning for the loaded catalog, including a direct entry to a valid card.
 - Place the named Notices region before the header on every route. Explain the limits of loaded prices offline, show the last verification date when stale and state how long blocked device choices last. Only optional notices offer dismissal.
 - Only the newest outlet renders messages. Keep an ordinary confirmation’s unused time with the message when a dialog opens or closes. The dialog’s links and dismissal buttons stay keyboard reachable.

@@ -883,6 +883,7 @@ a.link:has(+ button.link) { margin-right: var(--space-4); }
   .topic:not(.topic--open) .topic__body { display: none; }
   .guide__nav { display: none; }
   .notice__in { padding-block: var(--space-2); font-size: var(--font-size-fine); line-height: 1.4; gap: 10px; }
+  .notices:has(.notice + .notice) .notice__in { padding-block: var(--space-1); line-height: 1.3; }
   .dialog-layer { place-items: end stretch; }
   .hero__crest { stroke-width: 3; }
   .waiting__split { grid-template-columns: minmax(0, 1fr); }
