@@ -162,3 +162,29 @@ test('comparison columns retain the advertised pack, trip and dated source', asy
   await expect(site.comparedSource(food)).toHaveAttribute('href', 'https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/');
   await expect(site.comparedSource(metro)).toHaveAttribute('href', 'https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/');
 });
+
+// Traces to: L2-025.9, L2-062.2 (part), L2-047.5 (part)
+test('comparison water levels keep their bottle count when units change', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await site.compareFirstThree();
+  for (const [id, litres, bottles, fill] of [
+    [food, '3.65', '7.3', '85%'], [metro, '2.00', '4.0', '47%'], [fizz, '1.35', '2.7', '32%'],
+  ]) {
+    const vessel = site.comparisonVessel(id);
+    await expect(vessel).toHaveAccessibleName(
+      `One dollar buys ${litres} L, the equivalent of ${bottles} bottles of 500 mL`, { timeout: 1500 },
+    );
+    await expect(vessel).toContainText(bottles + ' × 500 mL');
+    expect(await site.comparisonFill(id)).toBe(fill);
+  }
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 740 });
+    for (const id of [food, metro, fizz]) expect(await site.vesselLabelFits(id), id).toBe(true);
+  }
+  await site.unit('24-pack').press('Enter');
+  await expect(site.comparedUnit).toContainText('Per 24 × 500 mL');
+  await expect(site.comparisonVessel(food)).toContainText('7.3 × 500 mL');
+  expect(await site.overflow()).toBeLessThanOrEqual(0);
+});

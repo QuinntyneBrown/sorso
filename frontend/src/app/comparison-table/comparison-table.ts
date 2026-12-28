@@ -7,6 +7,7 @@ export interface Column {
   id: string;
   heading: string;
   product: string;
+  level: { litres: string; tenths: number; fill: number } | null;
   /** Set when the price does not apply today. */
   status: Badge | null;
   notes: string[];

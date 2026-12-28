@@ -35,6 +35,7 @@ class ComparePage {
 class Column {
   +heading: string
   +product: string
+  +level: litres, tenths, fill | null
   +status: Badge | null
   +inCase: amount, cheapest, verdict | null
   +unit: amount, more | null

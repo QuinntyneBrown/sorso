@@ -392,8 +392,10 @@ td + td + td .vessel__water { animation-delay: var(--duration-turn); }
 .vessel__crest { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 14px; fill: var(--color-shallow-strong); }
 .vessel--best .vessel__crest { fill: var(--color-water); }
 .vessel__label { position: absolute; left: clamp(12px, 2vw, 28px); right: 8px; bottom: clamp(14px, 2vw, 28px); font-size: var(--font-size-fine); line-height: 1.35; }
-/* The figure floats just under its own waterline, where the eye already is. */
-.vessel__label { bottom: auto; top: min(calc(100% - var(--fill) + clamp(18px, 2vw, 30px)), calc(100% - clamp(82px, 9vw, 142px))); }
+/* The figure stays on the side with room for the text. */
+.vessel__label { bottom: auto; top: min(calc(100% - var(--fill) + clamp(18px, 2vw, 30px)), calc(100% - clamp(118px, 12vw, 160px))); }
+.vessel--low .vessel__label { top: auto; bottom: calc(var(--fill, 0%) + 20px); }
+.vessel__equivalent { display: block; font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; }
 .vessel__amount { display: block; font: 600 clamp(28px, 5.4vw, 80px)/1 var(--font-family-display); letter-spacing: -0.035em; }
 .vessel--best p { color: var(--color-foam); }
 .vessel__cap { position: absolute; top: clamp(10px, 1.6vw, 20px); right: clamp(10px, 1.6vw, 20px); padding: 7px 14px; border-radius: var(--radius-full); background: var(--color-winner); color: var(--color-on-winner); font-size: var(--font-size-fine); font-weight: 700; }
@@ -983,3 +985,8 @@ a.link:has(+ button.link) { margin-right: var(--space-4); }
 .chip:active, .chip[data-state='active'] { background: var(--color-bg-subtle-hover); }
 .chip[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-fg-on-accent); }
 .chip:disabled { opacity: 0.55; cursor: default; }
+
+@media (width < 410px) {
+  .vessel__label { left: var(--space-2); right: var(--space-2); font-size: var(--font-size-xs); }
+  .versus.versus--3 .vessel__amount { font-size: var(--font-size-xl); }
+}

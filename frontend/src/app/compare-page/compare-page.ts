@@ -7,6 +7,7 @@ import { ComparisonTable, type Column } from '../comparison-table/comparison-tab
 import { buildComparison, call, casePrice } from '../domain/compare';
 import { formatCad, inUnit, pricePerLitre, wholeCents } from '../domain/conversion';
 import { scoreAll } from '../domain/il-sorso';
+import { comparisonLevels } from '../domain/one-dollar';
 import { isCurrent } from '../domain/offer-status';
 import { BRAND_CHOICES } from '../domain/filters';
 import { selectHero } from '../domain/hero';
@@ -54,6 +55,11 @@ export class ComparePage {
     return state.kind === 'ready' ? listOffers(state.catalog.offers, state.catalog.stores, this.time.asOf()) : [];
   });
 
+  private readonly levels = computed(() => {
+    const state = this.state();
+    return comparisonLevels(state.kind === 'ready' ? state.catalog.offers : []);
+  });
+
   private readonly chosen = computed(() => {
     const byId = new Map(this.listed().map((entry) => [entry.offer.id, entry]));
     return this.store.ids().map((id) => byId.get(id)).filter((entry): entry is Listed => !!entry);
@@ -94,6 +100,7 @@ export class ComparePage {
         id: offer.id,
         heading: shared(view.store) && view.branch ? `${view.store}, ${view.branch}` : view.store,
         product: view.product,
+        level: this.levels().get(offer.id) ?? null,
         status: isCurrent(status) ? null : validity,
         notes: [...warnings.map((badge) => badge.text), view.condition, view.packRange, offer.caveat].filter((note): note is string => !!note),
         inCase: inCase === null ? null : {

@@ -1,6 +1,29 @@
-<table class="versus" [attr.data-n]="columns().length">
+<table class="versus" [class.versus--3]="columns().length === 3" [attr.data-n]="columns().length">
   <caption class="visually-hidden">Offers side by side</caption>
   <thead>
+    <tr data-attribute="water-level">
+      @for (column of columns(); track column.id) {
+        <td class="versus__top" [attr.data-column]="column.id">
+          @if (column.level; as level) {
+            @let bottles = (level.tenths / 10).toFixed(1);
+            <div class="vessel" [class.vessel--low]="level.fill <= 50" role="img" [style.--fill]="level.fill + '%'"
+              [attr.aria-label]="'One dollar buys ' + level.litres + ' L, the equivalent of ' + bottles + ' bottles of 500 mL'">
+              <div class="vessel__water">
+                <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" class="vessel__crest">
+                  <path d="M0 14V8C30 0 52 1 86 7S152 13 200 5V14Z" />
+                </svg>
+              </div>
+              <p class="vessel__label">
+                <b class="vessel__amount">{{ level.litres }} L</b>for one dollar
+                <span class="vessel__equivalent">{{ bottles }} × 500 mL</span>
+              </p>
+            </div>
+          } @else {
+            <div class="vessel vessel--low"><p class="vessel__label">No size given, so we cannot measure it</p></div>
+          }
+        </td>
+      }
+    </tr>
     <tr>
       @for (column of columns(); track column.id) {
         <th class="versus__store" scope="col">{{ column.heading }}</th>

@@ -217,6 +217,15 @@ export class Site {
   get droppedComparison() { return this.page.getByRole('status').filter({ hasText: 'removed from your comparison' }); }
   comparedFact = (key: string, id: string) => this.page.locator(`app-comparison-table [data-attribute="${key}"] [data-column="${id}"]`);
   comparedSource = (id: string) => this.comparedFact('proof', id).getByRole('link', { name: /^Source for/ });
+  comparisonVessel = (id: string) => this.comparedFact('water-level', id).getByRole('img');
+  comparisonFill = (id: string) => this.comparisonVessel(id).evaluate(el => (el as HTMLElement).style.getPropertyValue('--fill'));
+  vesselLabelFits = (id: string) => this.comparisonVessel(id).evaluate((vessel) => {
+    const label = vessel.querySelector('.vessel__label')!.getBoundingClientRect();
+    const wave = vessel.querySelector('.vessel__crest')!.getBoundingClientRect();
+    const glass = vessel.getBoundingClientRect();
+    return label.top >= glass.top && label.bottom <= glass.bottom &&
+      (label.bottom <= wave.top || label.top >= wave.bottom);
+  });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
