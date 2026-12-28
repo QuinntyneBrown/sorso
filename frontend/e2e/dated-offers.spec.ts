@@ -95,3 +95,17 @@ test('a future flyer appears only under Starting soon and cannot change the medi
   await expect(site.heroSaving).toContainText('2.8% below the usual $3.39');
   await expect(site.heroSaving).toContainText('the middle of 6 still water prices');
 });
+
+// Traces to: L2-033.3
+test('an older Metro flyer keeps its check date and rank through its last day', async ({ page }) => {
+  const site = new Site(page);
+  const id = 'metro-irresistible-sparkling-6x1l-549';
+  await site.open('/', '2027-01-04T12:00:00-05:00');
+  await expect(site.offerRow(id)).toContainText('Ends Jan 6');
+  await expect(site.offerRow(id)).toContainText('Checked Dec 27, 2026 · 8 days ago', { timeout: 1500 });
+  await expect(site.rowRank(id)).toHaveText('Rank 1');
+  await page.clock.fastForward(2 * 86_400_000);
+  await expect(site.offerRow(id)).toContainText('Ends tonight');
+  await expect(site.offerRow(id)).toContainText('Checked Dec 27, 2026 · 10 days ago');
+  await expect(site.rowRank(id)).toHaveText('Rank 1');
+});

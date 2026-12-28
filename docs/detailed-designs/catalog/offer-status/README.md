@@ -30,6 +30,7 @@ All days are Toronto calendar days, whatever the time zone of the device. Daylig
 
 ### Rules
 
+- For flyers older than seven days, a collapsed row gives the check date including the year and the number of days since the check. The window still decides whether the flyer is current.
 - A new shelf observation replaces the old check time. The board and the median use the same status, including the last second of day seven.
 - The leaderboard puts upcoming flyers behind a counted disclosure. Opening it shows “Starting soon” and the first day beside each price. Current ranks, scores, water levels, the winner and the usual price all ignore those rows.
 - At Toronto midnight the same clock tick removes newly expired and stale prices from the current results and adds them to the collapsed list. The page stays open.
