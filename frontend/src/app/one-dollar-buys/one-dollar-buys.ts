@@ -5,6 +5,7 @@ import { listOffers, type Listed } from '../domain/leaderboard';
 import { dollarComparison } from '../domain/one-dollar';
 import { torontoDate } from '../domain/offer-status';
 import { shortDate, storeName } from '../offer-row/offer-view';
+import { dropSchedule } from './drop-schedule';
 import { TimeStore } from '../time/time-store';
 
 const bottles = (tenths: number) => (tenths / 10).toFixed(1);
@@ -57,32 +58,31 @@ export class OneDollarBuys {
       const count = this.comparison()?.extraCount;
       if (!row || !count) return;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-      if (reduce.matches || !('IntersectionObserver' in window)) {
+      const drops = dropSchedule(count);
+      if (!drops.length || reduce.matches || !('IntersectionObserver' in window)) {
         this.landed.set(count);
         return;
       }
 
       this.landed.set(0);
-      let timer: number;
-      const drop = (index: number) => {
-        this.landed.set(index);
-        if (index < count) timer = window.setTimeout(() => drop(index + 1), 340);
-      };
+      const timers: number[] = [];
       const observer = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        timer = window.setTimeout(() => drop(1), 500);
+        drops.forEach((delay, i) => {
+          timers.push(window.setTimeout(() => this.landed.set(i + 1), delay));
+        });
       }, { threshold: 0.45 });
       const finish = () => {
         observer.disconnect();
-        window.clearTimeout(timer);
+        timers.forEach(timer => window.clearTimeout(timer));
         this.landed.set(count);
       };
       observer.observe(row);
       reduce.addEventListener('change', finish);
       cleanup(() => {
         observer.disconnect();
-        window.clearTimeout(timer);
+        timers.forEach(timer => window.clearTimeout(timer));
         reduce.removeEventListener('change', finish);
       });
     });

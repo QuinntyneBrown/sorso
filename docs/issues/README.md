@@ -84,7 +84,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 043 | Epic · [Restyle loading, failure and not-found states](043-restyle-loading-failure-and-not-found-states.md) | J19 | 0.575 |  |
 | 044 | Epic · [Name not-found views correctly and keep focus after the dossier](044-name-not-found-views-correctly-and-keep.md) | J20 | 0.15 |  |
 | 045 | Epic · [Remove the old stylesheets](045-remove-the-old-stylesheets.md) | J20 | 0.475 |  |
-| 046 | Epic · [Support forced colours, short windows and text spacing](046-support-forced-colours-short-windows-and-text.md) | J20 | 0.5 |  |
+| 046 | Epic · [Support forced colours, short windows and text spacing](046-support-forced-colours-short-windows-and-text.md) | J20 | 0.55 |  |
 | 047 | Epic · [Prove the layout from 320px to 1440px](047-prove-the-layout-from-320px-to-1440px.md) | J20 | 0.5 |  |
 | 048 | Epic · [Prove every journey by keyboard with announcements](048-prove-every-journey-by-keyboard-with-announcements.md) | J20 | 0.425 |  |
 | 049 | Epic · [Record the originality and licence review](049-record-the-originality-and-licence-review.md) | J22 | 0.275 | Yes |
@@ -548,3 +548,4 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 507 | [Run shopping journeys from a plain static origin](507-run-shopping-journeys-from-a-plain-static-origin.md) | J22 | 0.05 |  |
 | 508 | [Drop the unused control examples](508-drop-the-unused-control-examples.md) | J20 | 0.05 |  |
 | 509 | [Trim old token declarations](509-trim-old-token-declarations.md) | J20 | 0.05 |  |
+| 510 | [Limit the bottle drops to five seconds](510-limit-the-bottle-drops-to-five-seconds.md) | J20 | 0.05 |  |
