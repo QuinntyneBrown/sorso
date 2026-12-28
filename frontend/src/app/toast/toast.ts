@@ -4,6 +4,8 @@ import type { Toast as Message } from '../toasts/toast-store';
 
 /** How long a confirmation stays. */
 const LASTS_MS = 5000;
+// A message may move from the page to a modal outlet and back during its five seconds.
+const remaining = new WeakMap<Message, number>();
 
 /** One message. */
 @Component({
@@ -19,13 +21,12 @@ export class Toast {
   /** The list's Italian name is marked as Italian wherever a message says it (L2-049). */
   protected readonly parts = computed(() => this.toast().text.split(/(La Mia Lista)/).filter(Boolean));
 
-  private remaining = LASTS_MS;
   private started = 0;
   private readonly destroy = inject(DestroyRef);
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    this.destroy.onDestroy(() => clearTimeout(this.timer));
+    this.destroy.onDestroy(() => this.pause());
     queueMicrotask(() => this.wait());
   }
 
@@ -33,7 +34,8 @@ export class Toast {
     if (this.timer === undefined) return;
     clearTimeout(this.timer);
     this.timer = undefined;
-    this.remaining = Math.max(0, this.remaining - (performance.now() - this.started));
+    const left = remaining.get(this.toast()) ?? LASTS_MS;
+    remaining.set(this.toast(), Math.max(0, left - (performance.now() - this.started)));
   }
 
   protected wait(): void {
@@ -42,6 +44,6 @@ export class Toast {
     this.timer = setTimeout(() => {
       this.timer = undefined;
       this.dismissed.emit();
-    }, this.remaining);
+    }, remaining.get(this.toast()) ?? LASTS_MS);
   }
 }

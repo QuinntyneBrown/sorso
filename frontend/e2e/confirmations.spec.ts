@@ -143,8 +143,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.clock.runFor(32);
     await expect(site.visibleToasts).toHaveCount(1, { timeout: 1600 });
     const clear = async () => {
-      await page.clock.runFor(32);
-      await expect.poll(() => site.toastClearance()).toEqual({ focused: true, tabs: true, centered: true, visible: true });
+      // Scroll/resize events arrive on browser frames. Let Angular render each change on the paused clock.
+      await expect.poll(async () => {
+        await page.clock.runFor(32);
+        return site.toastClearance();
+      }).toEqual({ focused: true, tabs: true, centered: true, visible: true });
     };
     await expect(site.saveBest).toBeFocused();
     await clear();
@@ -164,3 +167,38 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   });
 }
+
+
+// Traces to: L2-064.3, L2-064.2, L2-047.2 (part), L2-020.1 (part)
+test('a drawer confirmation keeps its lifetime and moves with the active outlet', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await site.open('/#radar');
+  await expect(site.radarHeading).toBeFocused();
+  const opener = site.radarStore(1);
+  await opener.press('Enter');
+  await expect(site.dossierTitle).toBeFocused();
+  await site.waitForDialogPosition();
+  await site.dossierSaves.first().scrollIntoViewIfNeeded();
+  await page.clock.pauseAt(new Date('2026-12-27T12:01:00-05:00'));
+  await site.dossierSaves.first().press('Enter');
+  await page.clock.runFor(2000);
+  await expect(site.toast).toHaveCount(1);
+  await expect(site.dialogConfirmation).toBeInViewport({ ratio: 1 });
+  await expect(site.confirmationLink).toHaveAccessibleName('See list');
+  await site.confirmationLink.focus();
+  await page.clock.fastForward(6000);
+  await expect(site.confirmationLink).toBeFocused();
+  await site.confirmationLink.press('Tab');
+  await expect(site.dismissToast).toBeFocused();
+  await expect(site.dismissToast).toBeInViewport({ ratio: 1 });
+  await site.closeDialog.press('Enter');
+  await page.clock.runFor(200);
+  await expect(site.dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
+  await expect(site.toast).toHaveCount(1);
+  await expect(site.confirmationLink).toBeInViewport({ ratio: 1 });
+  await page.clock.runFor(2900);
+  await expect(site.toast).toHaveCount(0, { timeout: 1500 });
+});

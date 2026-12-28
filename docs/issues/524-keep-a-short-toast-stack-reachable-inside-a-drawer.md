@@ -1,6 +1,6 @@
 # 524 — Keep a short toast stack reachable inside a drawer
 
-**Status:** Open · **Type:** Slice · **Journey:** J19 · **Effort:** 0.05 days
+**Status:** Completed · **Type:** Slice · **Journey:** J19 · **Effort:** 0.05 days
 
 **Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
 
@@ -23,15 +23,19 @@ Keep confirmations usable while the store drawer or sheet is open at short heigh
 
 See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Exercise the active modal outlet with visible controls and a move back to the underlying page. Check L2-064.3 and L2-020.1.
+
+## Done
+
+At 640 × 360 the single confirmation stays in the dialog through both keyboard stops, then returns with the opener and expires on its original five-second allowance.

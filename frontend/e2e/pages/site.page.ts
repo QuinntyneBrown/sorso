@@ -755,6 +755,7 @@ export class Site {
       window.scrollBy({ top: control.top - stack.top, behavior: 'instant' });
     });
   }
+  get dialogConfirmation() { return this.dialog.getByRole('link', { name: 'See list' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

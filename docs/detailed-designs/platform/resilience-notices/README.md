@@ -35,6 +35,7 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 
 ### Rules
 
+- Only the newest outlet renders messages. Keep an ordinary confirmation’s unused time with the message when a dialog opens or closes. The dialog’s links and dismissal buttons stay keyboard reachable.
 - Keep confirmations centered, above the tab bar on phones and below the header on wide screens. Reposition a stack if a focused control moves into its space, keeping a scrollable stack for short windows.
 - Leave a refusal until a dismissal or a change that frees space, including in another tab. When the stack fills, evict the oldest ordinary confirmation ahead of any refusal or available Undo. The browser assistant returns its own unavailable result for an ineligible ID without starting a UI action.
 - Count only unfocused time toward a routine confirmation’s five-second lifetime. Moving between its link and dismiss button retains the remaining time. Undo has no automatic deadline and ends when the underlying edit is superseded.
