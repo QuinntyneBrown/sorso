@@ -8,7 +8,7 @@
 | J06 Check a sticker price | Type a shelf price and compare it with the best buy. | 3 | 85% |
 | J07 Understand a score | See how price, distance and freshness make an Il Sorso score. | 3 | 95% |
 | J08 Find nearby stores | See stores around L5A 4E6 on the radar and list. | 4 | 95% |
-| J09 Open store details | Read offers, hours, address, phone, aisle note and travel times. | 4 | 97% |
+| J09 Open store details | Read offers, hours, address, phone, aisle note and travel times. | 4 | 98% |
 | J10 Get directions | Open a route from L5A 4E6 to the store. | 1 | 100% |
 | J11 Compare offers | Put two or three offers side by side and choose. | 5 | 96% |
 | J12 Keep a shopping list | Save offers on the device, remove, undo and see savings. | 5 | 96% |

@@ -150,3 +150,34 @@ test('dossier navigation takes an unknown store back to the focused store list',
   await expect(site.radarHeading).toBeFocused();
   await expect(site.pins).toHaveCount(nearby.length);
 });
+
+const minutes = ({ min, max }: { min: number; max: number }) => min + '–' + max + ' min';
+const checked = (date: string) => new Intl.DateTimeFormat('en-CA', {
+  year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+}).format(Date.parse(date));
+
+for (const store of nearby) {
+  // Traces to: L2-021.1, L2-021.5, L2-023.1, L2-023.2
+  test('dossier facts match ' + store.id, async ({ page }) => {
+    const site = new Site(page);
+    await site.open('/store/' + store.id);
+    await expect(site.dialog).toHaveAccessibleName(nameOf(store));
+    await expect(site.dossierSection('Address')).toContainText(store.address);
+    await expect(site.dossierPhone).toHaveText(store.phone);
+    await expect(site.dossierPhone).toHaveAttribute('href', 'tel:' + store.phone.replace(/\D/g, ''));
+    const hours = site.dossierSection('Regular hours');
+    await expect(hours).toContainText(store.hours);
+    await expect(hours).toContainText('As checked on ' + checked(store.verifiedDate) + '. ' + store.holidayNote);
+    await expect(site.dialog).not.toContainText(/open now/i);
+    await expect(site.dossierSection('In the water aisle')).toContainText(store.tips);
+    await expect(site.dossierSection('Flyer cycle')).toContainText(store.flyerCycle);
+    await expect(site.dossierFact('drive')).toHaveText(minutes(store.driveMin) + ' (estimate)');
+    const walk = store.walkNote ? ' (or ' + store.walkNote + ')' : '';
+    await expect(site.dossierFact('transit')).toHaveText(minutes(store.transitMin) + walk + ' (estimate)');
+    await expect(site.dossierFact('route')).toHaveText(store.transitRoute);
+    await expect(site.dossierFact('road-distance')).toHaveText(store.drivingKm.toFixed(2) + ' km');
+    await expect(site.dialog).toContainText('Store details checked on ' + checked(store.verifiedDate));
+    expect(await site.dossierSources.evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))))
+      .toEqual(store.sourceUrls);
+  });
+}

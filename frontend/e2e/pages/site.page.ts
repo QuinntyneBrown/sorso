@@ -386,6 +386,9 @@ export class Site {
   get googleDirections() { return this.dialog.getByRole('link', { name: /in Google Maps$/ }); }
   get body() { return this.page.locator('body'); }
   async clickBackdrop() { await this.dialog.click({ position: { x: 3, y: 3 } }); }
+  get dossierPhone() { return this.dialog.locator('a[href^="tel:"]'); }
+  dossierFact = (name: string) => this.dialog.getByTestId('fact-' + name).locator('dd');
+  dossierSection = (name: string) => this.dialog.getByRole('region', { name, exact: true });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

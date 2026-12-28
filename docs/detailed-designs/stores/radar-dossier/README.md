@@ -61,6 +61,8 @@ The store id from the address is only compared with catalog ids. External links 
 
 ### Test strategy
 
+For each fixture store, compare rendered contact, travel, regular hours, check date, holiday note, water aisle, flyer cycle and sources with the original fields. Check the exact telephone action, road precision and estimate labels, including the optional walk.
+
 Open No Frills directly over a loaded best buy. Separately use the sixth ranked store from the expanded leaderboard and use browser Back. Confirm the expanded results and focus survive. Follow the unknown store link all the way to the focused radar.
 
 At 360px and 1280px, verify that the native store dialog is modal, the heading takes focus, Tab wraps in both directions and scrolling the backdrop leaves the page still. Close by Escape, button or backdrop and check the opener and page scroll lock.

@@ -28,7 +28,7 @@ Markers, focus return, browser Back, unknown store, dossier facts and map links 
 - [x] [203 — Exercise small-screen store selection](203-exercise-small-screen-store-selection.md)
 - [x] [204 — Check dossier focus containment and dismissal](204-check-dossier-focus-containment-and-dismissal.md)
 - [x] [205 — Verify direct store paths and Back](205-verify-direct-store-paths-and-back.md)
-- [ ] [206 — Check every store fact against the catalog](206-check-every-store-fact-against-the-catalog.md)
+- [x] [206 — Check every store fact against the catalog](206-check-every-store-fact-against-the-catalog.md)
 - [ ] [207 — Separate current and dated dossier offers](207-separate-current-and-dated-dossier-offers.md)
 - [ ] [208 — Verify unavailable store facts without a guess](208-verify-unavailable-store-facts-without-a-guess.md)
 - [ ] [209 — Check both mapping links for every store](209-check-both-mapping-links-for-every-store.md)
