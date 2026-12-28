@@ -1,6 +1,6 @@
 # 035 — Complete sharing: shelf price, list, compare and copy
 
-**Status:** Open · **Type:** Epic · **Journey:** J13 · **Effort:** 0.4 days
+**Status:** Completed · **Type:** Epic · **Journey:** J13 · **Effort:** 0.4 days
 
 ## Goal
 
@@ -26,7 +26,7 @@ A shared best buy names any lower shelf price, and the card can save, compare an
 - [x] [132 — Offer a direct copy action on a card](132-offer-a-direct-copy-action-on-a-card.md)
 - [x] [133 — Check native sharing and cancellation](133-check-native-sharing-and-cancellation.md)
 - [x] [134 — Exercise both share fallbacks](134-exercise-both-share-fallbacks.md)
-- [ ] [135 — Exercise lapsed and unknown card links](135-exercise-lapsed-and-unknown-card-links.md)
+- [x] [135 — Exercise lapsed and unknown card links](135-exercise-lapsed-and-unknown-card-links.md)
 
 ## Notes
 

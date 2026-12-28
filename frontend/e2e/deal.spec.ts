@@ -192,3 +192,30 @@ test('share falls back to selected text and returns focus when the clipboard is 
   await site.manualDealText.press('Escape');
   await expect(site.shareDeal).toBeFocused();
 });
+
+// Traces to: L2-027.5
+test('old deal cards show when the flyer ended or the shelf was checked', async ({ page }) => {
+  const site = new Site(page);
+  await site.open(`/deal/${food}`, '2027-01-01T12:00:00-05:00');
+  await expect(site.dealWarning).toContainText('This deal has expired.', { timeout: 1650 });
+  await expect(site.dealWarning).toContainText('It ended on Dec 30, 2026.');
+  await expect(site.shelfAlternatives).toHaveCount(0);
+  await page.goto(`/deal/${shelf}`);
+  await expect(site.dealWarning).toContainText('This price is stale.');
+  await expect(site.dealWarning).toContainText('It was last checked on Dec 24, 2026.');
+});
+
+// Traces to: L2-027.7, L2-056.2 (part)
+test('an unknown deal card links to the current leaderboard and cannot be shared', async ({ page, guard }) => {
+  const site = new Site(page);
+  guard.allow(/^console error: Failed to load resource: .*status of 404 .*\/deal\/unknown\)$/);
+  const response = page.waitForResponse(res => res.request().isNavigationRequest() && res.url().endsWith('/deal/unknown'));
+  await site.open('/deal/unknown');
+  expect((await response).status()).toBe(404);
+  await expect(site.title('Offer not found')).toBeVisible();
+  await expect(site.shareDeal).toHaveCount(0);
+  await expect(site.currentOffers).toHaveAttribute('href', '/#leaderboard');
+  await site.currentOffers.press('Enter');
+  await expect(page).toHaveURL(/\/#leaderboard$/);
+  await expect(site.rankedRows.first()).toBeVisible();
+});

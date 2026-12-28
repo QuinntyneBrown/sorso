@@ -310,6 +310,8 @@ export class Site {
   disableSharing = () => this.page.addInitScript(() => {
     Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
   });
+  get dealWarning() { return this.dealCard.getByRole('alert'); }
+  get currentOffers() { return this.page.getByRole('link', { name: 'See current offers' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
