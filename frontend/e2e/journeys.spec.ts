@@ -29,7 +29,7 @@ test('filters by brand, and recovers when nothing matches', async ({ page }) => 
   await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');
   await site.brand.selectOption('eska');
   await expect(site.count).toHaveText('1 offer: 1 ranked, 0 unranked');
-  await site.chip(/^Cans/).click();
+  await site.sentencePack.selectOption('cans');
   await expect(site.noMatches).toBeVisible();
   await site.clearFilters.click();
   await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');

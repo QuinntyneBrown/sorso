@@ -6,7 +6,7 @@ test('the distance control offers three radii and keeps only the four nearby off
   const site = new Site(page);
   await site.open();
   const choices = ['Any', '2 km', '5 km', '10 km'];
-  await expect(site.distanceOptions).toHaveText(choices, { timeout: 2000 });
+  await expect(site.distanceOptions).toHaveText(['any distance', '2 km', '5 km', '10 km'], { timeout: 2000 });
   await site.distance.selectOption('2');
   await expect(site.count).toHaveText('4 offers: 2 ranked, 2 unranked');
   await expect(site.rowStores).toHaveCount(4);
@@ -40,7 +40,7 @@ test('the shortest way back removes only the filters named and focuses the resul
   const site = new Site(page);
   await site.open();
   await site.brand.selectOption('eska');
-  await site.chip(/^Cans/).click();
+  await site.sentencePack.selectOption('cans');
   await expect(site.recoveryChoices).toHaveCount(2, { timeout: 1500 });
   await site.distance.selectOption('2');
   await expect(site.noMatches).toContainText('Eska + Cans + Within 2 km');
@@ -70,9 +70,9 @@ test('two brands combine before the pack narrows the visible prices', async ({ p
   await expect(site.count).toHaveText('7 offers: 2 ranked, 5 unranked');
   await expect(site.visibleOffers).toHaveCount(7);
   await site.waterKind.selectOption('any');
-  await site.chip(/^Cans/).click();
+  await site.sentencePack.selectOption('cans');
   await expect(site.count).toHaveText('3 offers: 3 ranked, 0 unranked', { timeout: 1500 });
-  await site.chip(/^Cans/).click();
+  await site.sentencePack.selectOption('');
   await expect(site.count).toContainText('16 offers:');
   await site.brand.selectOption('selection');
   await expect(site.openFilters).toHaveAccessibleName('All filters (1 on)');
@@ -80,15 +80,15 @@ test('two brands combine before the pack narrows the visible prices', async ({ p
   await site.filterCheck(/^PC Blue Menu/).check();
   await site.applyFilterSheet.click();
   await expect(site.visibleOffers).toHaveCount(5);
-  await site.chip(/^Cans/).click();
+  await site.sentencePack.selectOption('cans');
   await expect(site.visibleOffers).toHaveCount(3);
   expect(await site.visibleIds()).toEqual([
     'nofrills-pc-sparkling-12x355-575',
     'rcss-pc-sparkling-12x355-575',
     'metro-selection-sparkling-12x355-649',
   ]);
-  await site.chip(/^Cans/).click();
-  await site.chip(/^1 L bottles/).click();
+  await site.sentencePack.selectOption('');
+  await site.sentencePack.selectOption('large_bottles');
   await expect(site.visibleOffers).toHaveCount(1);
   expect(await site.visibleIds()).toEqual(['rcss-pc-sparkling-1l-125']);
 });
@@ -98,7 +98,7 @@ test('empty choices show zero and unnamed offers require an explicit label', asy
   const site = new Site(page);
   await site.open('/', '2026-12-31T12:00:00-05:00');
   await expect(site.zeroEska).toBeDisabled();
-  await expect(site.chip(/^Size not given 0$/)).toBeDisabled();
+  await expect(site.zeroUnsized).toBeDisabled();
   await site.labelFilter.selectOption('store');
   await expect(site.visibleOffers).toHaveCount(2, { timeout: 1600 });
   expect(await site.visibleIds()).toEqual([
@@ -305,5 +305,36 @@ test('the inline sentence shares water and brand choices with the full filters',
   await site.brand.selectOption('');
   await expect(site.count).toContainText('7 offers:');
   await expect(site.waterKind).toHaveValue('still');
+  expect(await site.overflow()).toBe(0);
+});
+
+// Traces to: L2-018.2 (part), L2-018.4, L2-016.2, L2-016.3
+test('pack and radius in the sentence follow the same multiple choices and limits', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 768, height: 820 });
+  await site.open();
+  await expect(site.packChoices).toHaveText([
+    'any pack', 'small bottles', '1 L bottles', 'cans', 'packs with no size',
+  ], { timeout: 1500 });
+  await site.brand.press('Tab');
+  await expect(site.sentencePack).toBeFocused();
+  await site.sentencePack.selectOption('cans');
+  await expect(site.count).toContainText('3 offers:');
+  await site.sentencePack.press('Tab');
+  await expect(site.distance).toBeFocused();
+  await site.distance.press('2');
+  await expect(site.distance).toHaveValue('2');
+  await expect(site.noMatches).toBeVisible();
+  await site.openFilters.press('Enter');
+  await expect(site.filterCheck(/^Cans/)).toBeChecked();
+  await site.filterCheck(/^Small bottles/).press('Space');
+  await site.applyFilterSheet.press('Enter');
+  await expect(site.sentencePack).toHaveValue('many');
+  await expect(site.packChoices).toContainText(['2 packs']);
+  await expect(site.distance).toHaveValue('2');
+  await site.sentencePack.selectOption('');
+  await expect(site.count).toContainText('4 offers:');
+  await site.distance.selectOption('');
+  await expect(site.count).toContainText('16 offers:');
   expect(await site.overflow()).toBe(0);
 });

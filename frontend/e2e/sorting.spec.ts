@@ -59,7 +59,7 @@ test('score order ranks still and sparkling separately and hides an empty group'
   for (const kind of ['Still', 'Sparkling'] as const) {
     await expect(site.ranks(kind).first()).toHaveText('Rank 1');
   }
-  await site.chip(/^Cans/).click();
+  await site.sentencePack.selectOption('cans');
   await expect(site.scoreList('Still')).toHaveCount(0);
   await expect(site.ranks('Sparkling')).toHaveText(['Rank 1', 'Rank 2', 'Rank 3']);
   await expect(site.scores('Sparkling')).toHaveText(['60', '59', '46']);

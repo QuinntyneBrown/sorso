@@ -602,6 +602,9 @@ export class Site {
   get brandChoices() { return this.brand.getByRole('option'); }
   get zeroEska() { return this.brand.getByRole('option', { name: 'Eska (0)' }); }
   get kindChoices() { return this.sentence.getByRole('combobox', { name: 'Still or sparkling' }).getByRole('option'); }
+  get sentencePack() { return this.sentence.getByRole('combobox', { name: 'Pack', exact: true }); }
+  get packChoices() { return this.sentencePack.getByRole('option'); }
+  get zeroUnsized() { return this.sentencePack.getByRole('option', { name: 'packs with no size (0)' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

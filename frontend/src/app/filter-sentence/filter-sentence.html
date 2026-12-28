@@ -18,4 +18,23 @@
         [disabled]="!counts().brand[key]">{{ key === 'unnamed' ? 'no named brand' : brandNames[key] }}{{ counts().brand[key] ? '' : ' (0)' }}</option>
     }
   </select>
+  in
+  <select class="sentence__select" #pack aria-label="Pack" (change)="choosePack(pack.value)">
+    <option class="sentence__option" value="" [selected]="!filters().pack.size">any pack</option>
+    @if (filters().pack.size > 1) {
+      <option class="sentence__option" value="many" disabled selected>{{ filters().pack.size }} packs</option>
+    }
+    @for (key of packKeys; track key) {
+      <option class="sentence__option" [value]="key" [selected]="filters().pack.size === 1 && filters().pack.has(key)"
+        [disabled]="!counts().pack[key]">{{ packs[key] }}{{ counts().pack[key] ? '' : ' (0)' }}</option>
+    }
+  </select>
+  within
+  <select class="sentence__select" #radius aria-label="Max driving distance" (change)="chooseDistance(radius.value)">
+    <option class="sentence__option" value="" [selected]="filters().maxKm === null">any distance</option>
+    @for (km of distances; track km) {
+      <option class="sentence__option" [value]="km" [selected]="filters().maxKm === km"
+        [disabled]="!counts().maxKm[km]">{{ km }} km{{ counts().maxKm[km] ? '' : ' (0)' }}</option>
+    }
+  </select>
 </div>

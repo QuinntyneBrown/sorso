@@ -19,18 +19,6 @@
       </label>
     }
   </fieldset>
-} @else {
-  <fieldset class="filters__group">
-    <legend class="filters__legend">Pack</legend>
-    <div class="filters__chips">
-      @for (choice of packs; track choice.key) {
-        <button class="chip" type="button" [attr.aria-pressed]="filters().pack.has(choice.key)"
-          [disabled]="!counts().pack[choice.key] && !filters().pack.has(choice.key)" (click)="togglePack(choice.key)">
-          {{ choice.label }} <span class="chip__count">{{ counts().pack[choice.key] }}</span>
-        </button>
-      }
-    </div>
-  </fieldset>
 }
 <div [class]="sheet() ? 'filter-fields' : 'filters__selects'">
   <label [class]="sheet() ? 'field' : 'ribbon__label'">
@@ -56,16 +44,16 @@
         }
       </select>
     </label>
+    <label [class]="sheet() ? 'field' : 'ribbon__label'">
+      Max driving distance
+      <select [class.field__control]="sheet()" (change)="set('maxKm', $event)">
+        <option value="" [selected]="filters().maxKm === null">Any</option>
+        @for (km of distances; track km) {
+          <option [value]="km" [selected]="filters().maxKm === km" [disabled]="!counts().maxKm[km]">{{ km }} km{{ counts().maxKm[km] ? '' : ' (0)' }}</option>
+        }
+      </select>
+    </label>
   }
-  <label [class]="sheet() ? 'field' : 'ribbon__label'">
-    Max driving distance
-    <select [class.field__control]="sheet()" (change)="set('maxKm', $event)">
-      <option value="" [selected]="filters().maxKm === null">Any</option>
-      @for (km of distances; track km) {
-        <option [value]="km" [selected]="filters().maxKm === km" [disabled]="!counts().maxKm[km]">{{ km }} km{{ counts().maxKm[km] ? '' : ' (0)' }}</option>
-      }
-    </select>
-  </label>
   <label [class]="sheet() ? 'field' : 'ribbon__label'">
     Store
     <select [class.field__control]="sheet()" (change)="set('store', $event)">
