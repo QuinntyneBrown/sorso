@@ -1,7 +1,7 @@
 import fixture from '../../../e2e/fixtures/catalog.source.json';
 import type { Offer, Store } from './catalog.ts';
 import { wholeCents, type Rational } from './conversion.ts';
-import { scoreAll } from './il-sorso.ts';
+import { distanceComponent, freshnessComponent, scoreAll } from './il-sorso.ts';
 import { listOffers } from './leaderboard.ts';
 
 const listedOn = (day: string) =>
@@ -46,4 +46,24 @@ it('scores the two remaining offers exactly as if the expired prices had been re
   expect(after.size).toBe(2);
   expect(after).toEqual(scoreAll(survivors));
   for (const score of after.values()) expect(score.cohort.n).toBe(2);
+});
+
+
+// Traces to: L2-013.1
+it('retains hundredths of a kilometre and floors the distance component at zero', () => {
+  expect(hundredths(distanceComponent(0))).toBe(10000n);
+  expect(hundredths(distanceComponent(1.77))).toBe(9115n);
+  expect(hundredths(distanceComponent(19.99))).toBe(5n);
+  expect(hundredths(distanceComponent(20))).toBe(0n);
+  expect(hundredths(distanceComponent(20.01))).toBe(0n);
+});
+
+// Traces to: L2-013.2
+it('retains fractional freshness through day six and scores nothing after it', () => {
+  expect(hundredths(freshnessComponent(-1))).toBe(10000n);
+  expect(hundredths(freshnessComponent(0))).toBe(10000n);
+  const sixth = freshnessComponent(6);
+  expect(sixth.num * 7n).toBe(sixth.den * 100n);
+  expect(hundredths(freshnessComponent(7))).toBe(0n);
+  expect(hundredths(freshnessComponent(8))).toBe(0n);
 });

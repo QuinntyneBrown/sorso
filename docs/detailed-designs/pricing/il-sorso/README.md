@@ -55,13 +55,15 @@ An offer that is expired, stale, upcoming, a shelf price or unsized has no score
 
 ### Test strategy
 
+Check both sides of the 20 km and seven-day cutoffs, the worked 1.77 km example and the exact fraction remaining on day six.
+
 Check each cohort against the fixture, including half credit for the two tied cans and a neutral price component for a singleton. Compare the Dec 31 results with and without the expired records.
 
 `domain.spec.ts` covers separate cohorts and one worked score. `dated-offers.spec.ts` compares both still scores on Dec 30 across four browser time zones.
 
 ### Not built
 
-Unit tests shall cover the nine fixture scores of `L2-014`, the distance and age limits of `L2-013`, and each tie-break of `L2-015`. Separate score lists belong to the [leaderboard](../../discovery/leaderboard-filters/README.md) design.
+Unit tests shall cover the nine fixture scores of `L2-014` and each tie-break of `L2-015`. Separate score lists belong to the [leaderboard](../../discovery/leaderboard-filters/README.md) design.
 
 ## Requirements
 
