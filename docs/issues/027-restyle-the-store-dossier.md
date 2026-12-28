@@ -19,7 +19,7 @@ The dossier takes the new drawer and sheet, including offers in the new rows.
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [290 — Style the dossier drawer and phone sheet](290-style-the-dossier-drawer-and-phone-sheet.md)
+- [x] [290 — Style the dossier drawer and phone sheet](290-style-the-dossier-drawer-and-phone-sheet.md)
 - [ ] [291 — Lay out dossier contact and hours facts](291-lay-out-dossier-contact-and-hours-facts.md)
 - [ ] [292 — Lay out dossier access and travel facts](292-lay-out-dossier-access-and-travel-facts.md)
 - [ ] [293 — Group the dossier offers by status](293-group-the-dossier-offers-by-status.md)

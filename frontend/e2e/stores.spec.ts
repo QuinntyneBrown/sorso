@@ -617,3 +617,27 @@ test('the radar key explains distances and excluded stores from the keyboard', a
     await expect(site.excludedStores).toBeHidden();
   }
 });
+
+
+// Traces to: L2-020.1, L2-020.2, L2-020.3
+test('the store sheet becomes a right drawer with reachable directions from 768 px', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/store/nofrills-vitos');
+  await expect(site.dossierTitle).toBeFocused();
+  for (const width of [360, 767, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await site.waitForDialogPosition();
+    const sheet = width < 768;
+    expect(await site.dialog.boundingBox()).toMatchObject({
+      x: sheet ? 0 : width - 640, width: sheet ? width : 640, y: sheet ? 64 : 0, height: sheet ? 736 : 800,
+    });
+    await expect(site.closeDialog).toHaveCSS('width', '44px');
+    await expect(site.closeDialog).toBeInViewport();
+    await site.dialogBody.evaluate(body => body.scrollTop = body.scrollHeight);
+    await expect(site.dossierTitle).toBeInViewport();
+    await expect(site.appleDirections).toBeInViewport({ ratio: 1 });
+    expect(await site.dialogOverflow()).toBe(0);
+    await site.dialogBody.click({ position: { x: 4, y: 4 } });
+    await expect(site.dialog).toBeVisible();
+  }
+});

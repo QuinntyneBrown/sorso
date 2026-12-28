@@ -1,4 +1,5 @@
 /* Keep both actions in view as the options scroll. */
+.app:has(dialog.dialog[open]) { overflow: hidden; }
 dialog.dialog:not([open]) { display: none; }
 dialog.dialog {
   margin: auto 0 0;

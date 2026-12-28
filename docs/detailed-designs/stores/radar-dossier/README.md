@@ -33,6 +33,7 @@ The radar uses no map service. A list beside it has the same stores and actions,
 
 ### Rules
 
+- Use the native modal as a full-width bottom sheet up to 767px and a 640px right drawer above that. Scroll the facts between the heading and directions when space permits. Only a click outside the panel dismisses it via the backdrop.
 - Use a native disclosure below the map and list. Count omitted stores in the summary. Keep the road and straight-line distinction above the map and repeat it with the pin key and dated audit notes.
 - Present the map and numbered list on a deep water background. Each list button opens the store and carries its number and name. Show the amount with its unit and status or an explicit absence, plus the catalog road distance and drive estimate. Make Directions and Source separate keyboard targets.
 - Pointing to a store in either view marks its numbered pin and underlines the same store name. The focused store takes priority. The halo never intercepts a touch. Returning from a dossier restores the original pin or list control.

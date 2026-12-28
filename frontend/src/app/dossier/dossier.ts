@@ -113,8 +113,11 @@ export class Dossier {
     else void this.router.navigateByUrl('/', { replaceUrl: true });
   }
 
-  protected closeOnBackdrop(event: Event): void {
-    if (event.target === this.dialog().nativeElement) this.close();
+  protected closeOnBackdrop(event: MouseEvent): void {
+    const dialog = this.dialog().nativeElement;
+    if (event.target !== dialog) return;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) this.close();
   }
 
   /** A modal dialog still lets Tab reach the browser's own controls; here it goes round instead. */

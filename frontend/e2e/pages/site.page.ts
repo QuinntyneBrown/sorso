@@ -385,7 +385,7 @@ export class Site {
   get appleDirections() { return this.dialog.getByRole('link', { name: /in Apple Maps$/ }); }
   get googleDirections() { return this.dialog.getByRole('link', { name: /in Google Maps$/ }); }
   get body() { return this.page.locator('body'); }
-  async clickBackdrop() { await this.dialog.click({ position: { x: 3, y: 3 } }); }
+  async clickBackdrop() { await this.waitForDialogPosition(); await this.page.mouse.click(3, 3); }
   get dossierPhone() { return this.dialog.locator('a[href^="tel:"]'); }
   dossierFact = (name: string) => this.dialog.getByTestId('fact-' + name).locator('dd');
   dossierSection = (name: string) => this.dialog.getByRole('region', { name, exact: true });
@@ -658,6 +658,7 @@ export class Site {
   radarDirections = (i: number) => this.radarRows.nth(i).getByRole('link', { name: /^Directions to / });
   get radarKey() { return this.page.locator('#radar summary'); }
   get radarNotes() { return this.page.locator('#radar .radar-notes__body'); }
+  get dialogBody() { return this.dialog.locator('.dialog__body'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
