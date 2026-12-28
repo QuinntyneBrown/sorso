@@ -1,4 +1,4 @@
-<div class="notice" [class.notice--good]="toast().tone === 'good'" [class.notice--warn]="toast().tone === 'warn'" [attr.role]="toast().tone === 'warn' ? 'alert' : 'status'">
+<div class="notice" (focusin)="pause()" (focusout)="wait()" [class.notice--good]="toast().tone === 'good'" [class.notice--warn]="toast().tone === 'warn'" [attr.role]="toast().tone === 'warn' ? 'alert' : 'status'">
   @if (toast().tone === 'good') {
     <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
   } @else {

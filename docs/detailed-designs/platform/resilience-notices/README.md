@@ -35,6 +35,7 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 
 ### Rules
 
+- Count only unfocused time toward a routine confirmation’s five-second lifetime. Moving between its link and dismiss button retains the remaining time. Undo has no automatic deadline and ends when the underlying edit is superseded.
 - A successful confirmation stays until five seconds after it appears. The shopper keeps focus on the initiating control. Focused messages and Undo are separate cases.
 - Announce additions as a status. Use “See list” for /lista and “Compare” for /compare, with an explicit dismiss button. Following the link dismisses that confirmation.
 - Before adding to the ticket, refresh its validated contents from the device. Read the current value on a storage event too, so an older queued event cannot undo a newer save. Leave visit-only choices intact when storage is unavailable.

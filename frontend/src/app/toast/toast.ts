@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, computed, inject, input, output } from '@angular/core';
+import { Component, DestroyRef, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Toast as Message } from '../toasts/toast-store';
 
@@ -19,20 +19,29 @@ export class Toast {
   /** The list's Italian name is marked as Italian wherever a message says it (L2-049). */
   protected readonly parts = computed(() => this.toast().text.split(/(La Mia Lista)/).filter(Boolean));
 
-  private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
+  private remaining = LASTS_MS;
+  private started = 0;
+  private readonly destroy = inject(DestroyRef);
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+    this.destroy.onDestroy(() => clearTimeout(this.timer));
     queueMicrotask(() => this.wait());
   }
 
-  private wait(): void {
-    if (this.toast().tone !== 'good' || this.toast().undo) return;
+  protected pause(): void {
+    if (this.timer === undefined) return;
+    clearTimeout(this.timer);
+    this.timer = undefined;
+    this.remaining = Math.max(0, this.remaining - (performance.now() - this.started));
+  }
+
+  protected wait(): void {
+    if (this.destroy.destroyed || this.timer !== undefined || this.toast().tone !== 'good' || this.toast().undo) return;
+    this.started = performance.now();
     this.timer = setTimeout(() => {
-      // Not taken from under someone who is on it.
-      if (this.host.nativeElement.contains(document.activeElement)) this.wait();
-      else this.dismissed.emit();
-    }, LASTS_MS);
+      this.timer = undefined;
+      this.dismissed.emit();
+    }, this.remaining);
   }
 }

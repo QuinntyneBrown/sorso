@@ -39,3 +39,31 @@ test('a routine confirmation stays for five seconds from the save', async ({ pag
   await expect(site.toast).toHaveCount(0, { timeout: 1500 });
   await expect(site.saveBest).toBeFocused();
 });
+
+
+// Traces to: L2-064.2 (part)
+test('a focused confirmation preserves its remaining time through both controls', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.saveBest).toBeVisible();
+  await page.clock.pauseAt(new Date('2026-12-27T12:01:00-05:00'));
+  await site.saveBest.press('Enter');
+  await page.clock.runFor(1);
+  await expect(site.addedToTicket).toBeVisible();
+  await page.clock.runFor(2000);
+  await site.confirmationLink.focus();
+  await page.clock.fastForward(12000);
+  await expect(site.confirmationLink).toBeFocused();
+  await site.confirmationLink.press('Tab');
+  await expect(site.dismissToast).toBeFocused();
+  await page.clock.fastForward(12000);
+  await expect(site.dismissToast).toBeFocused();
+  await site.saveBest.focus();
+  await page.clock.runFor(2999);
+  await expect(site.addedToTicket).toBeVisible({ timeout: 1400 });
+  await page.clock.runFor(1);
+  // The callback expires at 3,000 ms. Angular paints its removal on the next scheduler turn.
+  await page.clock.runFor(1);
+  await expect(site.toast).toHaveCount(0, { timeout: 1400 });
+  await expect(site.saveBest).toBeFocused();
+});

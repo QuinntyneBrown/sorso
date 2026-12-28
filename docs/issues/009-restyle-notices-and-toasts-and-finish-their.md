@@ -22,7 +22,7 @@ Notices and toasts look and read as designed, leave when they should and appear 
 
 - [x] [315 — Link an added offer to the right page](315-link-an-added-offer-to-the-right-page.md)
 - [x] [316 — Clear routine confirmations after five seconds](316-clear-routine-confirmations-after-five-seconds.md)
-- [ ] [317 — Preserve a focused toast and Undo](317-preserve-a-focused-toast-and-undo.md)
+- [x] [317 — Preserve a focused toast and Undo](317-preserve-a-focused-toast-and-undo.md)
 - [ ] [318 — Keep refusal messages until resolved](318-keep-refusal-messages-until-resolved.md)
 - [ ] [319 — Keep the toast clear of focused controls](319-keep-the-toast-clear-of-focused-controls.md)
 - [ ] [320 — Apply the lasting notice pattern](320-apply-the-lasting-notice-pattern.md)
