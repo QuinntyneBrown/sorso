@@ -454,6 +454,8 @@ export class Site {
   activeUnderline = () => this.activeDestination.evaluate(link => getComputedStyle(link, '::after').transform);
   get footer() { return this.page.getByRole('contentinfo'); }
   activeTabMark = () => this.activeDestination.evaluate(link => getComputedStyle(link, '::before').height);
+  get unitLabels() { return this.header.locator('.unit-switch__label'); }
+  get selectedUnitLabel() { return this.header.locator('.unit-switch__input:checked + .unit-switch__label'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

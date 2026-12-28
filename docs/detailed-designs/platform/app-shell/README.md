@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- Use a named radio group for the three units and the shared unit-switch styles. Only the checked option is in the tab sequence. Native arrow navigation and a single change event move the price selection and its announcement together.
 - Changing a saved or compared offer updates the number in the corresponding link. At zero omit the number. The mobile label “Lista” keeps “La Mia Lista” in its accessible name.
 - Below 768px replace the header navigation with one fixed bottom bar. Keep all five links at least 44px square. Display “Lista” and expose its full Italian label to assistive technology. Reserve the bottom safe area and keep the final footer line reachable.
 - At 768px and up use the five named header links. Mark the current route with aria-current and a solid underline. Query strings and fragments do not change the selected page. Expose just one main navigation at the breakpoint.

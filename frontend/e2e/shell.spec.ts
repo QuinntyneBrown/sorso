@@ -134,3 +134,29 @@ test('navigation counts follow compare and save on both sides of 768px', async (
   await site.removeTicketLine.press('Enter');
   await check(false, false);
 });
+
+
+// Traces to: L2-063.1 (part), L2-008.6
+test('price units highlight one 44px label and move with the arrow keys', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await site.open();
+  await expect(site.unitLabels).toHaveText(['$/L', '500 mL', '24-pack'], { timeout: 1500 });
+  for (const label of await site.unitLabels.all()) {
+    const box = (await label.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    expect(await label.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+  }
+  await expect(site.selectedUnitLabel).toHaveText('$/L');
+  await expect(site.selectedUnitLabel).toHaveCSS('background-color', 'rgb(9, 41, 58)');
+  await site.unit('$/L').press('ArrowRight');
+  await expect(site.selectedUnitLabel).toHaveText('500 mL');
+  await expect(site.unit('500 mL')).toBeFocused();
+  await expect(site.selectedUnitLabel).toHaveCSS('outline-width', '3px');
+  await expect(site.unitNotice).toHaveText('Prices shown per 500 millilitre bottle');
+  await site.themeToggle.click();
+  await expect(site.selectedUnitLabel).toHaveCSS('background-color', 'rgb(234, 246, 251)');
+  await site.unit('24-pack').press('Enter');
+  await expect(site.selectedUnitLabel).toHaveText('24-pack');
+  await expect(site.heroPrice).toHaveText('$3.29');
+});
