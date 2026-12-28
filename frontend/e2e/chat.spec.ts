@@ -296,3 +296,30 @@ test('stopping a model download ignores late events and keeps basic search usabl
   await expect(site.answer).toContainText('$17.97 total');
   expect(await model.started()).toBe(1);
 });
+
+// Traces to: L2-061.4, L2-061.5
+test('the case and sparkling examples calculate actual packs and respect the inclusive road limit', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  await site.chatExamples.nth(1).press('Enter');
+  for (const text of ['3 packs', 'Eska Spring Water at Metro', '72 × 500 mL', '$17.97 total']) {
+    await expect(site.answer).toContainText(text);
+  }
+  await expect(site.chatPriceSource).toHaveAttribute('href', /73529641/);
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    for (const store of json.stores) {
+      if (store.id === 'foodbasics-hurontario') store.drivingKm = 5.01;
+      if (store.id === 'metro-iona') store.drivingKm = 5;
+    }
+    await route.fulfill({ json });
+  });
+  await page.reload();
+  await site.chatExamples.nth(2).press('Enter');
+  await expect(site.chatOffers).toHaveCount(1);
+  await expect(site.chatOffers).toContainText('Metro', { timeout: 1600 });
+  await expect(site.chatOffers).toContainText('Irresistible Sparkling Water');
+  await expect(site.chatOffers).toContainText('5.00 km drive from L5A 4E6');
+  await expect(site.chatPriceSource).toHaveAttribute('href', /72602028/);
+  await expect(site.answer).not.toContainText('Food Basics');
+});
