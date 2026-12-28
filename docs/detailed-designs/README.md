@@ -110,7 +110,6 @@ A Content Security Policy allows same-origin scripts, connections and fonts only
 
 | Gap | L2 | Design |
 |---|---|---|
-| Score control on the winner | `L2-002` | [Best Buy of the Week](discovery/best-buy/README.md) |
 | Filter sentence, short lists, drive estimate in a row | `L2-006`, `L2-018` | [Water price leaderboard, filters and sorting](discovery/leaderboard-filters/README.md) |
 | Pairs of filters in the no-match state | `L2-044` | [Water price leaderboard, filters and sorting](discovery/leaderboard-filters/README.md) |
 | Chat answers about stores, budgets, exclusions, end dates, typed deals and the shelf price | `L2-061` | [Ask sorso](discovery/ask-sorso/README.md) |

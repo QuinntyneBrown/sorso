@@ -6,6 +6,7 @@ title Components — Best Buy of the Week
 Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
   Component(home, "Home", "Angular component", "Hosts the section")
   Component(hero, "Hero", "Angular component", "Deal or lapsed view")
+  Component(score, "ScoreDialog", "Angular component", "Winner score breakdown")
   Component(cd, "Countdown", "Angular component", "Time left")
   Component(odb, "OneDollarBuys", "Angular component", "Bottles per dollar")
   Component(sel, "selectHero", "Pure function", "Best buy, saving, shelf price")
@@ -16,6 +17,7 @@ Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
 }
 Rel(home, hero, "Passes catalog to")
 Rel(home, odb, "Passes catalog to")
+Rel(hero, score, "Opens")
 Rel(hero, cd, "Shows")
 Rel(hero, sel, "Calls")
 Rel(hero, last, "Calls")

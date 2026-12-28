@@ -1,10 +1,12 @@
 import { RouterLink } from '@angular/router';
-import { Component, computed, inject, input, output } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { injectOpenDossier } from '../core/open-dossier';
 import type { Catalog, Offer, Store } from '../domain/catalog.ts';
 import { convert, formatCad, IN_UNIT, unitPrices } from '../domain/conversion';
 import { directionsUrls } from '../domain/directions';
 import { BRAND_CHOICES } from '../domain/filters';
+import { scoreAll } from '../domain/il-sorso';
+import { ScoreDialog } from '../score-dialog/score-dialog';
 import { lastBest, selectHero } from '../domain/hero';
 import { listOffers, type Listed } from '../domain/leaderboard';
 import { LABELS, longDate, shortDate, storeName, WATER_NAMES } from '../offer-row/offer-view';
@@ -32,7 +34,7 @@ import { ProofButton } from '../proof-button/proof-button';
 /** The Best Buy of the Week: the lowest still water on a flyer today, or plainly that there is none (L2-001). */
 @Component({
   selector: 'app-hero',
-  imports: [ProofButton, RouterLink, SaveButton, CompareButton, Countdown],
+  imports: [ProofButton, ScoreDialog, RouterLink, SaveButton, CompareButton, Countdown],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
@@ -49,6 +51,14 @@ export class Hero {
 
   private readonly listed = computed(() => listOffers(this.catalog().offers, this.catalog().stores, this.time.asOf()));
   private readonly selection = computed(() => selectHero(this.listed()));
+
+  protected readonly scoreId = signal<string | null>(null);
+  protected readonly score = computed(() => {
+    const entry = this.selection()?.hero;
+    if (!entry) return null;
+    const score = scoreAll(this.listed()).get(entry.offer.id);
+    return score ? { entry, score } : null;
+  });
 
   private price(entry: Listed) {
     return unitPrices(entry.offer)![IN_UNIT[this.units.unit()]];

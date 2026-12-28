@@ -23,3 +23,6 @@
 .action:not(:has(svg)) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .action:hover, .action[data-state='hover'] { text-decoration: underline; text-underline-offset: 5px; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-1) 30px; }
+
+.hero__score { grid-column: 1 / -1; }
+.hero__score .action { text-align: start; }

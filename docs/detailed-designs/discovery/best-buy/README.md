@@ -24,6 +24,7 @@ When no flyer price applies, the section states that there is no current deal an
 | `Countdown` | `countdown/countdown.ts` | Shows the time left; the only part that changes each minute |
 | `selectHero` | `domain/hero.ts` | Selects the best buy, ties, saving and qualifying shelf prices |
 | `stillWater` | `domain/hero.ts` | Current still flyer prices, cheapest first |
+| `ScoreDialog` | `score-dialog/score-dialog.ts` | Explains the winner using the same breakdown as the board |
 | `OneDollarBuys` | `one-dollar-buys/one-dollar-buys.ts` | Shows the flyer counts, dated sources and difference below the best buy |
 | `dollarComparison` | `domain/one-dollar.ts` | The first two eligible still flyers, with their counts and the difference in tenths |
 | `bottlesPerDollar`, `bottleTenths` | `domain/one-dollar.ts` | Exact 500 mL count per dollar and half-up rounding for display |
@@ -34,6 +35,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Rules
 
+- The winner’s score is computed with `scoreAll` over the unfiltered catalog. A button names its still-water group and opens `ScoreDialog` for the winner. Closing returns focus to that button.
 - Each shelf note opens its own store via `injectOpenDossier`. Dismissing the dossier restores focus to the button that opened it.
 - A shelf call link displays `Store.phone` as published. Its `tel:` URL uses those digits alone. Omit the action if the field has no digits.
 - The best buy repeats a note for each qualifying shelf offer, naming the store, advertised pack, price, actual caveat and checked date. Its source and proof are the shelf offer’s own.
@@ -61,10 +63,6 @@ When no flyer price applies, the section states that there is no current deal an
 ### Test strategy
 
 `domain.spec.ts` covers selection, the shelf price and the lapse. `journeys.spec.ts` covers the visible best buy, its shelf note and the state with no deal.
-
-### Not built
-
-- **Score control (`L2-002`).** The best buy has no control for its score. The design adds one that opens `ScoreDialog`.
 
 ## Requirements
 

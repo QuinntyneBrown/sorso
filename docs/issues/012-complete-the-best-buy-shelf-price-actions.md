@@ -26,7 +26,7 @@ A shopper can call or open the store with the lower shelf price, see the score, 
 - [x] [086 — Show the actual shelf caveat and proof](086-show-the-actual-shelf-caveat-and-proof.md)
 - [x] [087 — Call the store from the shelf note](087-call-the-store-from-the-shelf-note.md)
 - [x] [088 — Open the shelf store from the best buy](088-open-the-shelf-store-from-the-best-buy.md)
-- [ ] [089 — Open the score from the best buy](089-open-the-score-from-the-best-buy.md)
+- [x] [089 — Open the score from the best buy](089-open-the-score-from-the-best-buy.md)
 - [ ] [090 — Show the usual case price beside the saving](090-show-the-usual-case-price-beside-the-saving.md)
 - [ ] [091 — Suppress savings without enough evidence](091-suppress-savings-without-enough-evidence.md)
 - [ ] [092 — Check best buy eligibility and tied stores](092-check-best-buy-eligibility-and-tied-stores.md)

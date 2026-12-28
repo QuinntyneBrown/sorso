@@ -62,3 +62,25 @@ test('the shelf store opens its own dossier and takes focus back', async ({ page
     await expect(control).toBeFocused();
   }
 });
+
+// Traces to: L2-002.6 (part), L2-015.3 (part)
+test('the winning score opens its own breakdown and takes focus back', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.heroScore).toHaveAccessibleName(/Il Sorso 98 of 100 among still waters/, { timeout: 1800 });
+  for (const width of [1280, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(site.heroScore).toBeVisible();
+    expect(await site.heroScore.evaluate((button) => {
+      const style = getComputedStyle(button);
+      return button.clientHeight <= Math.max(parseFloat(style.minHeight), 2 * parseFloat(style.lineHeight)) + 1;
+    })).toBe(true);
+  }
+  await site.heroScore.press('Enter');
+  await expect(site.dialog).toHaveAccessibleName('How this is scored');
+  await expect(site.dialog).toContainText('Selection Spring Water, Food Basics & Pharmacy');
+  await expect(site.scoreTotal).toHaveText('98 / 100');
+  await page.keyboard.press('Escape');
+  await expect(site.heroScore).toBeFocused();
+  await expect(site.dialog).toHaveCount(0);
+});

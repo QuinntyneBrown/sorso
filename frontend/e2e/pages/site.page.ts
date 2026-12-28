@@ -100,6 +100,8 @@ export class Site {
     await this.page.locator('#radar').evaluate((region) => region.scrollIntoView({ block: 'start', behavior: 'instant' }));
     await this.radarRows.first().waitFor({ state: 'visible' });
   }
+  get heroScore() { return this.hero.getByRole('button', { name: /^Il Sorso/ }); }
+  get scoreTotal() { return this.dialog.getByTestId('score-total'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
