@@ -13,11 +13,20 @@ for (const width of [360, 1280]) {
     await expect(site.unitLabels.first()).toHaveCSS('text-decoration-line', 'none');
     await expect(site.activeDestination).toHaveCSS('text-decoration-line', 'underline');
     await expect(site.mainLinks.nth(1)).toHaveCSS('text-decoration-line', 'none');
-    const filter = site.chip(width === 360 ? /^Cans/ : /^Eska/);
-    await filter.click();
-    await expect(filter).toHaveAttribute('aria-pressed', 'true');
-    await expect(filter).toHaveCSS('text-decoration-line', 'underline');
-    if (width === 360) {
+    if (width === 1280) {
+      await site.openFilters.press('Enter');
+      const filter = site.filterCheck(/^Eska/);
+      await filter.press('Space');
+      await expect(filter).toBeChecked();
+      await expect(filter).toBeFocused();
+      await expect(filter).toHaveCSS('appearance', 'auto');
+      await site.applyFilterSheet.press('Enter');
+      await expect(site.brand).toHaveValue('eska');
+    } else {
+      const filter = site.chip(/^Cans/);
+      await filter.click();
+      await expect(filter).toHaveAttribute('aria-pressed', 'true');
+      await expect(filter).toHaveCSS('text-decoration-line', 'underline');
       const closest = site.chip(/^Closest$/);
       await closest.click();
       await expect(closest).toHaveAttribute('aria-pressed', 'true');

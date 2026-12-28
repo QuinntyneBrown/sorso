@@ -71,7 +71,7 @@ test('collapsed rows explain both the chain price and the priced end of a pack r
   await expect(site.offerRow(shelf)).toContainText('This store may charge a different price.');
   await expect(site.rowScore(shelf)).toHaveCount(0);
   await expect(site.rowRank(shelf)).toHaveText('Unranked');
-  await site.chip(/^Perrier/).click();
+  await site.brand.selectOption('perrier');
   await expect(site.rowAmount(range)).toHaveText('$2.84');
   await expect(site.offerRow(range)).toContainText('The pack holds 2.64 to 3 L. We price it by the smaller one.');
   await expect(site.rowDetails).toHaveCount(0);
@@ -81,7 +81,7 @@ test('collapsed rows explain both the chain price and the priced end of a pack r
 test('unsized rows keep the exact sticker in every unit mode', async ({ page }) => {
   const site = new Site(page);
   await site.open();
-  await site.chip(/^Perrier/).click();
+  await site.brand.selectOption('perrier');
   for (const choice of ['$/L', '500 mL', '24-pack']) {
     await site.unit(choice).click();
     for (const [id, sticker] of [['nofrills-perrier-699', '$6.99'], ['foodbasics-sanpellegrino-perrier-899', '$8.99']]) {
@@ -111,7 +111,7 @@ test('water levels show the same bottle counts as the expanded row', async ({ pa
   }
   await site.moreForRank(0).click();
   await expect(site.rowDetails).toContainText('One dollar buys 7.3 × 500 mL');
-  await site.chip(/^Perrier/).click();
+  await site.brand.selectOption('perrier');
   await expect(site.offerRow('nofrills-perrier-699')).toBeVisible();
   await expect(site.waterTrack('nofrills-perrier-699')).toHaveCount(0);
 });

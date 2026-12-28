@@ -1,0 +1,21 @@
+<div class="sentence" role="group" aria-label="Filter and sort">
+  Show
+  <select class="sentence__select" #water aria-label="Still or sparkling" (change)="chooseKind(water.value)">
+    <option class="sentence__option" value="any" [selected]="!filters().kind">every water</option>
+    @for (kind of kinds; track kind) {
+      <option class="sentence__option" [value]="kind" [selected]="filters().kind === kind"
+        [disabled]="!counts().kind[kind]">{{ kind }} water{{ counts().kind[kind] ? '' : ' (0)' }}</option>
+    }
+  </select>
+  from
+  <select class="sentence__select" #brand aria-label="Brand" (change)="chooseBrand(brand.value)">
+    <option class="sentence__option" value="" [selected]="!filters().brand.size">any brand</option>
+    @if (filters().brand.size > 1) {
+      <option class="sentence__option" value="many" disabled selected>{{ filters().brand.size }} brands</option>
+    }
+    @for (key of brands; track key) {
+      <option class="sentence__option" [value]="key" [selected]="filters().brand.size === 1 && filters().brand.has(key)"
+        [disabled]="!counts().brand[key]">{{ key === 'unnamed' ? 'no named brand' : brandNames[key] }}{{ counts().brand[key] ? '' : ' (0)' }}</option>
+    }
+  </select>
+</div>

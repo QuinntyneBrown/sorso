@@ -5,6 +5,7 @@ import { activeFilters, filterRecoveries, matches, NO_FILTERS, optionCounts, typ
 import { kindOf, scoreAll } from '../domain/il-sorso';
 import { sortRanked, tiedUnder, type Sort } from '../domain/sort';
 import { FilterDock } from '../filter-dock/filter-dock';
+import { FilterSentence } from '../filter-sentence/filter-sentence';
 import { FilterSheet } from '../filter-sheet/filter-sheet';
 import { stillWater } from '../domain/hero';
 import { board, listOffers, offerCents, place, unpricedStores, type Listed, type Placed } from '../domain/leaderboard';
@@ -29,7 +30,7 @@ const FONT_WAIT_MS = 1500;
 /** The water offers that apply now, and on request those that have lapsed. */
 @Component({
   selector: 'app-leaderboard',
-  imports: [ActiveFilters, FilterDock, FilterRibbon, FilterSheet, NoMatches, OfferRow, ScoreDialog, UnpricedStores],
+  imports: [ActiveFilters, FilterDock, FilterRibbon, FilterSentence, FilterSheet, NoMatches, OfferRow, ScoreDialog, UnpricedStores],
   templateUrl: './leaderboard.html',
   styleUrl: './leaderboard.scss',
 })

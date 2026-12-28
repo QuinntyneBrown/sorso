@@ -65,7 +65,7 @@ test('only four versioned choices persist after shopping and asking a question',
   await site.themeToggle.click();
   await site.saveBest.click();
   await site.compareBest.click();
-  await site.chip(/^Eska/).click();
+  await site.brand.selectOption('eska');
   await site.calculate('5.39', '40', '500');
   await expect(site.truePrice).toContainText('$0.27');
   await page.goto('/chat');

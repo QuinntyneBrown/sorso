@@ -39,7 +39,7 @@ test('a store with no price remains in the choices with a disabled zero', async 
 test('the shortest way back removes only the filters named and focuses the results', async ({ page }) => {
   const site = new Site(page);
   await site.open();
-  await site.chip(/^Eska/).click();
+  await site.brand.selectOption('eska');
   await site.chip(/^Cans/).click();
   await expect(site.recoveryChoices).toHaveCount(2, { timeout: 1500 });
   await site.distance.selectOption('2');
@@ -56,7 +56,7 @@ test('the shortest way back removes only the filters named and focuses the resul
   await expect(site.resultsHeading).toBeFocused();
   await expect(site.distance).toHaveValue('2');
   await expect(site.rowStores).toHaveCount(4);
-  await site.chip(/^Eska/).click();
+  await site.brand.selectOption('eska');
   await site.clearFilters.click();
   await expect(site.resultsHeading).toBeFocused();
   await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');
@@ -73,8 +73,12 @@ test('two brands combine before the pack narrows the visible prices', async ({ p
   await site.chip(/^Cans/).click();
   await expect(site.count).toHaveText('3 offers: 3 ranked, 0 unranked', { timeout: 1500 });
   await site.chip(/^Cans/).click();
-  await site.chip(/^Selection/).click();
-  await site.chip(/^PC Blue Menu/).click();
+  await expect(site.count).toContainText('16 offers:');
+  await site.brand.selectOption('selection');
+  await expect(site.openFilters).toHaveAccessibleName('All filters (1 on)');
+  await site.openFilters.click();
+  await site.filterCheck(/^PC Blue Menu/).check();
+  await site.applyFilterSheet.click();
   await expect(site.visibleOffers).toHaveCount(5);
   await site.chip(/^Cans/).click();
   await expect(site.visibleOffers).toHaveCount(3);
@@ -93,7 +97,7 @@ test('two brands combine before the pack narrows the visible prices', async ({ p
 test('empty choices show zero and unnamed offers require an explicit label', async ({ page }) => {
   const site = new Site(page);
   await site.open('/', '2026-12-31T12:00:00-05:00');
-  await expect(site.chip(/^Eska 0$/)).toBeDisabled();
+  await expect(site.zeroEska).toBeDisabled();
   await expect(site.chip(/^Size not given 0$/)).toBeDisabled();
   await site.labelFilter.selectOption('store');
   await expect(site.visibleOffers).toHaveCount(2, { timeout: 1600 });
@@ -104,7 +108,7 @@ test('empty choices show zero and unnamed offers require an explicit label', asy
   await expect(site.visibleOffers).toHaveCount(1);
   expect(await site.visibleIds()).toEqual(['freshco-shelf-aquafina-24x500-999']);
   await site.labelFilter.selectOption('any');
-  await site.chip(/^Brand not named/).click();
+  await site.brand.selectOption('unnamed');
   await expect(site.visibleOffers).toHaveCount(3);
 
   const unnamed = 'rcss-shelf-spring-24x500-329';
@@ -272,4 +276,34 @@ test('single removals show a readable lowest price and source on the phone', asy
   await site.applyFilterSheet.press('Enter');
   await expect(site.resultsHeading).toBeFocused();
   await expect(site.rowStores).toHaveCount(1);
+});
+
+// Traces to: L2-018.2 (part), L2-016.1 (part), L2-016.3
+test('the inline sentence shares water and brand choices with the full filters', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 768, height: 820 });
+  await site.open();
+  await expect(site.sentence).toBeVisible({ timeout: 1500 });
+  await expect(site.sentence).toContainText('Show');
+  await expect(site.kindChoices).toHaveText(['every water', 'still water', 'sparkling water']);
+  await expect(site.brandChoices).toHaveText([
+    'any brand', 'Selection', 'Eska', 'Aquafina', 'Irresistible', 'PC Blue Menu', 'Perrier', 'no named brand',
+  ]);
+  await site.waterKind.press('s');
+  await expect(site.waterKind).toHaveValue('still');
+  await expect(site.count).toContainText('7 offers:');
+  await page.keyboard.press('Tab');
+  await expect(site.brand).toBeFocused();
+  await site.brand.selectOption('eska');
+  await expect(site.count).toContainText('1 offer:');
+  await site.openFilters.press('Enter');
+  await expect(site.filterCheck(/^Eska/)).toBeChecked();
+  await site.filterCheck(/^Perrier/).press('Space');
+  await site.applyFilterSheet.press('Enter');
+  await expect(site.brand).toHaveValue('many');
+  await expect(site.brandChoices).toContainText(['2 brands']);
+  await site.brand.selectOption('');
+  await expect(site.count).toContainText('7 offers:');
+  await expect(site.waterKind).toHaveValue('still');
+  expect(await site.overflow()).toBe(0);
 });

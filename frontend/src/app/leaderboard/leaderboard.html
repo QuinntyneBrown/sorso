@@ -13,6 +13,9 @@
     }
   </p>
   <div class="board__tools">
+    @if (furnished()) {
+      <app-filter-sentence [(filters)]="filters" [counts]="counts()" />
+    }
     <div class="ribbon">
       <label class="ribbon__label">
         Sort by

@@ -18,7 +18,7 @@ From 768px a shopper filters and sorts by changing words in one sentence; "All f
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [275 — Put kind and brand into the filter sentence](275-put-kind-and-brand-into-the-filter-sentence.md)
+- [x] [275 — Put kind and brand into the filter sentence](275-put-kind-and-brand-into-the-filter-sentence.md)
 - [ ] [276 — Add pack and radius to the sentence](276-add-pack-and-radius-to-the-sentence.md)
 - [ ] [277 — Complete the sentence with sort and all filters](277-complete-the-sentence-with-sort-and-all-filters.md)
 - [ ] [278 — Preserve the filter sentence across resize](278-preserve-the-filter-sentence-across-resize.md)

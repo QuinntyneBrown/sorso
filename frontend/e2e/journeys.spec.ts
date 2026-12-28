@@ -27,7 +27,7 @@ test('filters by brand, and recovers when nothing matches', async ({ page }) => 
   const site = new Site(page);
   await site.open();
   await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');
-  await site.chip(/^Eska/).click();
+  await site.brand.selectOption('eska');
   await expect(site.count).toHaveText('1 offer: 1 ranked, 0 unranked');
   await site.chip(/^Cans/).click();
   await expect(site.noMatches).toBeVisible();

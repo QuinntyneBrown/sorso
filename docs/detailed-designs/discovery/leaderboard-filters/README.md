@@ -38,6 +38,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- From 768px the inline sentence begins with water kind and brand, using the same current-offer counts and selections as the full filters. Multiple brands show their count. A single choice replaces that set and any brand clears it while keeping every other choice.
 - When nothing matches, each recovery action names the filters, count and lowest amount. Its description gives the store, distance, qualifications and verification with a separate source link. Keep both Clear filters and Change filters. If the opener disappears, focus returns to the results heading.
 - Filters in use groups the named remove buttons on the board and in the dialog. Focus stays in the same position or falls back to the last choice. Removing the final filter focuses the results heading or the dialog close button. An empty group leaves no vertical gap.
 - At 768px and wider, All filters opens the same form as a centered dialog, up to 620px wide, with two checkbox columns. Escape keeps current selections. Closing returns focus to the persistent opener and clearing inside the dialog moves focus to Close.
