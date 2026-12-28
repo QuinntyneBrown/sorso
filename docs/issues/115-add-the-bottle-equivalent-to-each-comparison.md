@@ -33,5 +33,5 @@ See [the definition of done](../definition-of-done.md). Mark steps that don't ap
 
 ## Notes
 
-- Part of [031](031-give-each-kind-of-comparison-its-own.md). Check L2-025.1, L2-062.2.
+- Part of [031](031-give-each-kind-of-comparison-its-own.md). Check L2-025.1, L2-025.9 and L2-062.2. Use [384](384-measure-water-per-dollar-for-the-comparison.md).
 - Depends on [002](002-pin-browser-tests-to-a-fixture-catalog.md), [013](013-add-one-dollar-buys.md).

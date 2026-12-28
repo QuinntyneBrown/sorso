@@ -6,7 +6,7 @@ Each design describes the code that exists. A part that the requirements ask for
 
 ## Coverage
 
-The 16 designs cover all 64 L2 requirements, each exactly once, with their 317 acceptance criteria.
+The 16 designs cover all 64 L2 requirements, each exactly once, with their 318 acceptance criteria.
 
 | Feature design | Subsystem | L2 requirements |
 |---|---|---|
@@ -160,7 +160,7 @@ A Content Security Policy allows same-origin scripts, connections and fonts only
 | `L2-022` Directions | `L1-006` | 4 | [stores/radar-dossier](stores/radar-dossier/README.md) |
 | `L2-023` Distance and travel-time labels | `L1-006` | 3 | [stores/radar-dossier](stores/radar-dossier/README.md) |
 | `L2-024` Comparison selection | `L1-007` | 6 | [decisions/comparison](decisions/comparison/README.md) |
-| `L2-025` Comparison content | `L1-007` | 8 | [decisions/comparison](decisions/comparison/README.md) |
+| `L2-025` Comparison content | `L1-007` | 9 | [decisions/comparison](decisions/comparison/README.md) |
 | `L2-026` La Mia Lista | `L1-007` | 8 | [decisions/lista-deal-card](decisions/lista-deal-card/README.md) |
 | `L2-027` Deal card | `L1-007` | 7 | [decisions/lista-deal-card](decisions/lista-deal-card/README.md) |
 | `L2-028` Buyer's guide | `L1-008` | 7 | [trust/guide-provenance](trust/guide-provenance/README.md) |
