@@ -6,11 +6,17 @@ export class PriceSourceStore {
   private readonly id = signal<string | null>(null);
   readonly offerId = this.id.asReadonly();
 
-  open(offerId: string): void {
+  private opener?: HTMLButtonElement;
+
+  open(offerId: string, opener: HTMLButtonElement): void {
+    this.opener = opener;
     this.id.set(offerId);
   }
 
   close(): void {
+    const opener = this.opener;
+    this.opener = undefined;
     this.id.set(null);
+    if (opener?.isConnected) opener.focus();
   }
 }

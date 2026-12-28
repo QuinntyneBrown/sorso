@@ -31,3 +31,40 @@ test('the flyer receipt shows the advertised pack and calculation at either widt
     await expect(site.dialog).toHaveCount(0);
   }
 });
+
+const shelf = 'nofrills-shelf-spring-24x500-298';
+const unsized = 'foodbasics-sanpellegrino-perrier-899';
+const range = 'rcss-perrier-750';
+
+// Traces to: L2-029.2, L2-029.3
+test('chain, unsized and range receipts keep their own qualifications and amounts', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await site.showAllRanked.click();
+  await site.showAllUnranked.click();
+  await site.rowProof(shelf).press('Enter');
+  await expect(site.shelfDisclosure).toContainText('Confirm it in store.', { timeout: 1600 });
+  await expect(site.shelfDisclosure).toContainText('It is not scored.');
+  await expect(site.receiptPrice).toHaveText('$2.98');
+  await expect(site.receiptSteps.first()).toContainText('Listed online for the chain');
+  await expect(site.receiptSteps.first()).toContainText(fixture.offers.find(o => o.id === shelf)!.caveat!);
+  await expect(site.receiptSteps.nth(1)).toContainText('$2.98 ÷ 12 L = $0.25 per L');
+  await expect(site.receiptSteps.last()).toContainText('Checked on Dec 24, 2026');
+  await site.closeDialog.press('Enter');
+  await expect(site.rowProof(shelf)).toBeFocused();
+  await expect(site.dialog).toHaveCount(0);
+
+  await site.rowProof(unsized).press('Enter');
+  await expect(site.receiptPrice).toHaveText('$8.99');
+  await expect(site.receipt).toContainText('for a pack, size not given');
+  await expect(site.receiptSteps.nth(1)).toContainText('The listing gives no pack size');
+  await expect(site.receipt).not.toContainText('÷');
+  await expect(site.receipt).not.toContainText('per L');
+  await expect(site.shelfDisclosure).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(site.dialog).toHaveCount(0);
+
+  await site.rowProof(range).press('Enter');
+  await expect(site.receiptSteps.first()).toContainText('The pack holds 2.64 to 3 L. We price it by the smaller one.');
+  await expect(site.receiptSteps.nth(1)).toContainText('$7.50 ÷ 2.64 L = $2.84 per L');
+});

@@ -642,6 +642,8 @@ export class Site {
   get receiptSteps() { return this.receipt.getByRole('listitem'); }
   get receiptSource() { return this.dialog.getByRole('link', { name: /^Open the source for / }); }
   get receiptOverflow() { return this.receipt.evaluate(el => el.scrollWidth - el.clientWidth); }
+  rowProof = (id: string) => this.offerRow(id).getByRole('button', { name: /^Proof for/ });
+  get shelfDisclosure() { return this.dialog.getByTestId('shelf-disclosure'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

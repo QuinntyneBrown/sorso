@@ -19,7 +19,7 @@ The proof of a price shows as the designed receipt.
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [282 — Show flyer proof as a receipt](282-show-flyer-proof-as-a-receipt.md)
-- [ ] [283 — Show shelf and unsized proof variants](283-show-shelf-and-unsized-proof-variants.md)
+- [x] [283 — Show shelf and unsized proof variants](283-show-shelf-and-unsized-proof-variants.md)
 - [ ] [284 — Verify receipt source destinations](284-verify-receipt-source-destinations.md)
 
 ## Notes

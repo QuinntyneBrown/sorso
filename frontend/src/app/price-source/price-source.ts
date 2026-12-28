@@ -1,4 +1,4 @@
-import { Component, ElementRef, afterNextRender, computed, inject, viewChild } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, computed, inject, viewChild } from '@angular/core';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import type { Offer } from '../domain/catalog.ts';
 import { formatCad, unitPrices } from '../domain/conversion';
@@ -58,11 +58,11 @@ export class PriceSource {
       stamp: stamp(listed, checked),
       sticker: cents(offer.price),
       advertisedUnit: offer.advertisedUnit,
-      advertisedHeading: flyer ? 'Advertised on the flyer' : 'Listed by the chain',
+      advertisedHeading: flyer ? 'Advertised on the flyer' : 'Listed online for the chain',
       advertised: view.advertised.replace(/^(Advertised|Listed) /, ''),
       notes: [offer.caveat, offer.memberCondition].filter((note): note is string => !!note),
       extra: [view.packRange].filter((line): line is string => !!line),
-      arithmetic: view.sized ? arithmetic(offer, unitPrices(offer)!.perLitre) : 'The listing gives no pack size, so no price per litre is worked out.',
+      arithmetic: view.sized ? arithmetic(offer, unitPrices(offer)!.perLitre) : 'None. The listing gives no pack size, and we do not guess it.',
       checked: longDate(checked),
       age: status.ageDays > 7 ? `${status.ageDays} days ago` : null,
       site: offer.sourceUrl ? new URL(offer.sourceUrl).hostname.replace(/^www\./, '') : null,
@@ -72,12 +72,17 @@ export class PriceSource {
   });
 
   constructor() {
-    afterNextRender(() => this.dialog()?.nativeElement.showModal());
+    afterRenderEffect(() => {
+      if (!this.source.offerId()) return;
+      const dialog = this.dialog()?.nativeElement;
+      if (dialog && !dialog.open) dialog.showModal();
+    });
   }
 
-  /** Closing the element fires its close event, which Escape does too; focus goes back to what opened it. */
+  /** Handle Escape and the button together. Never let a queued close event dismiss a newer proof. */
   protected close(): void {
     this.dialog()?.nativeElement.close();
+    this.source.close();
   }
 
   protected closeOnBackdrop(event: MouseEvent): void {

@@ -1,5 +1,5 @@
 @if (view(); as view) {
-  <dialog #dialog class="dialog" aria-labelledby="price-source-title" (close)="source.close()" (click)="closeOnBackdrop($event)">
+  <dialog #dialog class="dialog" aria-labelledby="price-source-title" (cancel)="$event.preventDefault(); close()" (click)="closeOnBackdrop($event)">
     <div class="dialog__head">
       <div>
         <h2 class="heading-title" id="price-source-title">Where this price came from</h2>
@@ -11,9 +11,10 @@
     </div>
     <div class="dialog__body">
       @if (view.shelf) {
-        <div class="notice notice--warn">
-          <div class="notice__body"><strong>Shelf price. </strong>This was seen for the chain, not for this store, and it is not on a flyer. Confirm it in store. It is not ranked or scored.</div>
-        </div>
+        <p data-testid="shelf-disclosure">
+          <strong>Shelf price.</strong> This was seen for the chain, not for this store, and it is not on a flyer.
+          Confirm it in store. It is not scored.
+        </p>
       }
       <div class="paper receipt" role="group" aria-label="Proof of price" tabindex="0">
         <p>
