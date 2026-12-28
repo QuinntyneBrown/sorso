@@ -62,3 +62,11 @@ test('every direct static address in the published catalog has its own page', ()
 test('the site has no CNAME before a domain is chosen', () => {
   assert.deepEqual(files.filter(file => path.basename(file).toUpperCase() === 'CNAME'), []);
 });
+
+// Traces to: L2-036.4, L2-050.2 (part), L2-052.3 (part)
+test('the winner reuses one copy of the tilted bottle from the mock', () => {
+  const bottle = 'art/bottle-tilted.webp';
+  assert.deepEqual(files.filter(name => name.endsWith('bottle-tilted.webp')), [bottle]);
+  assert.ok(readFileSync(path.join(dist, bottle)).equals(
+    readFileSync(path.join(dist, '../docs/mocks/assets', bottle))));
+});
