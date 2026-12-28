@@ -12,7 +12,7 @@ sorso runs as plain files with no server code. This feature produces those files
 
 **Content Security Policy** — rule in the page that limits where scripts, styles, fonts, images and connections may come from
 
-No accounts, forms, cookies or analytics exist, so there is nothing to sign in to and no visitor data to protect on a server.
+There are no accounts, cookies or analytics. The calculator and chat forms process their inputs entirely in the browser.
 
 ## Description
 
@@ -30,6 +30,7 @@ No accounts, forms, cookies or analytics exist, so there is nothing to sign in t
 
 ### Rules
 
+- Only the public purchase research paths and the fallback are registered. Check the rendered pages for account controls, uploads and server forms. A submit event on a local form must be cancelled.
 - Run `npm audit --omit=dev --audit-level=high` in `npm test`. A high or critical production finding or a failed registry check stops the command. The browser app makes no registry requests.
 - Compare each workspace’s runtime declarations with the root lockfile. Require exact versions and integrity for every external production entry, including transitive dependencies. Check the installed versions in a clean `npm ci` checkout.
 - Reject non-HTTPS store and offer sources at build time. For an already loaded damaged file, keep the usable facts and check date. Drop invalid anchors, including links on chat offer cards.

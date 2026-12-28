@@ -352,6 +352,23 @@ export class Site {
   get allStoresFromMissing() { return this.page.getByRole('link', { name: 'See all stores', exact: true }); }
   get chatCardEvidence() { return this.chatOffers.locator('.chat__proof a'); }
   get dossierSources() { return this.dialog.getByRole('link', { name: /^Store source/ }); }
+  async privilegedControls() {
+    return this.page.locator('form, input, button, a, [role=button], [formaction]').evaluateAll(nodes => {
+      const found = new Set<string>();
+      for (const node of nodes) {
+        if (node.matches('input[type=file]')) found.add('upload');
+        if (node.matches('input[type=password], [autocomplete*=password], [autocomplete=username]') ||
+          /\b(?:sign in|log in|sign up|register|admin(?:istrator)?)\b/i.test(
+            [node.getAttribute('aria-label'), node.getAttribute('href'), node.textContent].join(' '))) found.add('account');
+        if (node.matches('[formaction], form[action], form[method=post]')) found.add('server form');
+        // A synthetic event exercises the local handler without actually submitting the form.
+        if (node instanceof HTMLFormElement && node.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))) {
+          found.add('uncancelled submit');
+        }
+      }
+      return [...found].sort();
+    });
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

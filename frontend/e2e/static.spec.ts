@@ -17,12 +17,17 @@ const main = {
 };
 
 for (const [route, title] of Object.entries(main)) {
-  // Traces to: L2-037.1
+  // Traces to: L2-037.1, L2-054.1
   test('direct static page ' + route, async ({ page }) => {
     const site = new Site(page);
     const response = await site.open(route);
     expect(response?.status()).toBe(200);
     await expect(site.heading).toHaveText(title);
+    if (route === '/') {
+      await site.calculatorRegion.scrollIntoViewIfNeeded();
+      await expect(site.stickerPrice).toBeVisible();
+    }
+    expect(await site.privilegedControls()).toEqual([]);
   });
 }
 
@@ -83,6 +88,7 @@ const destinations = new Set([
 ]);
 
 async function checkLinks(site: Site) {
+  expect(await site.privilegedControls()).toEqual([]);
   const links = await site.outboundLinks();
   expect(links.length).toBeGreaterThan(0);
   for (const link of links) {
@@ -165,4 +171,20 @@ test('malformed saved IDs do not displace listed comparisons', async ({ page }) 
   await site.openComparison(['bad id', food, 'retired-offer', '+', metro]);
   await expect(site.comparisonProducts).toHaveCount(2);
   expect(await site.savedComparison()).toEqual([food, metro]);
+});
+
+// Traces to: L2-054.1
+test('the public page check rejects sign-in, upload and server form controls', async ({ page }) => {
+  const site = new Site(page);
+  for (const [fixture, reports] of [
+    ['<button>Sign in</button>', ['account']],
+    ['<input type="password">', ['account']],
+    ['<input type="file">', ['upload']],
+    ['<a href="/admin">Settings</a>', ['account']],
+    ['<form action="/send"></form>', ['server form', 'uncancelled submit']],
+    ['<button formaction="/send">Send</button>', ['server form']],
+  ] as const) {
+    await page.setContent(fixture);
+    expect(await site.privilegedControls(), fixture).toEqual(reports);
+  }
 });
