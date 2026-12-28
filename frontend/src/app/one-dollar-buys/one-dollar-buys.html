@@ -1,0 +1,31 @@
+@if (comparison(); as deal) {
+  <section class="depth sea" aria-label="One dollar buys">
+    <div class="container dollar">
+      <h2 class="dollar__title">
+        <span class="visually-hidden">One dollar buys {{ deal.total }} bottles.</span>
+        <span aria-hidden="true" class="dollar__say">One dollar buys</span>
+        <span aria-hidden="true" class="dollar__count">
+          <span class="dollar__n">{{ deal.total }}</span>
+          <span class="dollar__say">bottles.</span>
+        </span>
+      </h2>
+      <div class="dollar__who">
+        @for (line of deal.captions; track line.offer.id) {
+          <p>
+            <strong class="dollar__figure">{{ line.figure }}</strong> {{ line.words }} {{ line.name }}.
+            <span class="fine-print">
+              {{ line.offer.productName }}, {{ line.price }} for {{ line.offer.advertisedUnit }}.
+              @if (line.offer.memberCondition) { {{ line.offer.memberCondition }} }
+              Checked {{ line.checked }}.
+              @if (line.offer.sourceUrl; as url) {
+                <a class="link" [href]="url" target="_blank" rel="noopener noreferrer"
+                  [attr.aria-label]="'Source for ' + line.offer.productName + ' at ' + line.name">Source</a>
+              } @else { No source link }
+            </span>
+          </p>
+        }
+      </div>
+      <p class="fine-print dollar__note">Counted in 500 mL bottles, from flyer prices.</p>
+    </div>
+  </section>
+}

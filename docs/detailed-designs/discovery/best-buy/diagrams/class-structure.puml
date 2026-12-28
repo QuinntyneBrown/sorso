@@ -46,14 +46,14 @@ class Countdown {
   +lastDay: boolean
   +checkedAt: number
 }
-class OneDollarBuys <<Not built>> {
+class OneDollarBuys {
   +catalog: Catalog
-  +bottlesPerDollar(offer): string
+  #comparison: Signal
 }
 Hero ..> HeroSelection : selectHero
 Hero *-- Countdown
 HeroSelection --> Listed
 HeroSelection --> Saving
 Countdown ..> Remaining
-OneDollarBuys ..> Listed : stillWater
+OneDollarBuys ..> Listed : dollarComparison
 @enduml

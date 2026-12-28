@@ -33,6 +33,11 @@
           <div class="container region"><app-section-error name="Best Buy of the Week" [top]="true" (retry)="reset()" /></div>
         }
         <div class="container"><app-marble /></div>
+        @defer (on immediate) {
+          <app-one-dollar-buys [catalog]="summary.catalog" />
+        } @error {
+          <div class="container region"><app-section-error name="One dollar buys" (retry)="retry()" /></div>
+        }
         <!-- The best buy is painted first; the long list and the calculator follow it (L2-052). -->
         <section class="container region home__below" id="prices" tabindex="-1" aria-labelledby="board-title">
           @boundary {

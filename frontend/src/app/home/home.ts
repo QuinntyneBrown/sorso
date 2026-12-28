@@ -6,6 +6,7 @@ import { CatalogRepository } from '../catalog/catalog-repository';
 import { Dossier } from '../dossier/dossier';
 import { Radar } from '../radar/radar';
 import { StoreNotFound } from '../store-not-found/store-not-found';
+import { OneDollarBuys } from '../one-dollar-buys/one-dollar-buys';
 import { Hero } from '../hero/hero';
 import { Leaderboard } from '../leaderboard/leaderboard';
 import { LoadError } from '../load-error/load-error';
@@ -20,7 +21,7 @@ import { TimeStore } from '../time/time-store';
 
 @Component({
   selector: 'app-home',
-  imports: [Radar, Dossier, StoreNotFound, Hero, LoadingSkeleton, LoadError, Leaderboard, Marble, TruthCalculator, SectionError],
+  imports: [Radar, Dossier, StoreNotFound, Hero, OneDollarBuys, LoadingSkeleton, LoadError, Leaderboard, Marble, TruthCalculator, SectionError],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

@@ -31,6 +31,7 @@
               }
             ],
             "styles": [
+              "../docs/design-system/tokens/tokens.css",
               "src/styles/tokens.css",
               "src/styles/components.css",
               "src/styles.scss"

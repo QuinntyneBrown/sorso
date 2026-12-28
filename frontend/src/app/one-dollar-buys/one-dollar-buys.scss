@@ -1,0 +1,43 @@
+.sea {
+  --color-acqua-text: var(--color-foam);
+  --color-focus: var(--color-foam);
+  --color-fg-default: var(--color-foam);
+  --color-fg-muted: var(--color-foam-muted);
+  --color-fg-link: var(--color-foam);
+  --color-border-default: var(--color-foam-line);
+  --color-border-strong: var(--color-foam-soft);
+  --color-accent: var(--color-foam);
+  --color-fg-on-accent: var(--color-water-deep-fixed);
+  --color-focus-ring: var(--color-white-fixed);
+  --color-focus-ring-offset: var(--color-water-deep-fixed);
+  color: var(--color-fg-default);
+}
+.fine-print { font-size: var(--text-size-fine-print); line-height: 1.5; color: var(--color-fg-muted); }
+.link { color: var(--color-fg-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; background: none; border: 0; padding: var(--space-1) 0; font: inherit; }
+.link:hover, .link[data-state='hover'] { text-decoration-thickness: 2px; }
+.depth { scroll-margin-top: 72px; position: relative; background: linear-gradient(var(--color-water), var(--color-water-deep) 88%); padding-block: clamp(var(--space-14), 7vw, 112px) clamp(88px, 11vw, 176px); }
+.dollar { --n: clamp(150px, min(50vw, 62svh), 900px);  }
+.dollar__title { margin: 0; font-weight: 600; }
+.dollar__say { display: block; font: 600 clamp(26px, 8.2vw, 30px)/1 var(--font-family-display); font-size: max(clamp(26px, 8.2vw, 30px), min(5vw, 84px)); font-optical-sizing: none; font-variation-settings: 'opsz' 28; letter-spacing: -0.02em; }
+.dollar__count { display: flex; align-items: flex-start; gap: clamp(10px, 2vw, var(--space-9)); margin-top: calc(var(--n) * 0.09); }
+.dollar__n { font: 600 var(--n)/0.74 var(--font-family-display); letter-spacing: -0.045em; margin-left: -0.03em; font-variant-numeric: lining-nums tabular-nums; }
+.dollar__who { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-8); margin-top: clamp(14px, 2vw, var(--space-8)); font-size: clamp(18px, 1.7vw, 24px); }
+.dollar__figure { font: 600 clamp(32px, 4vw, 60px)/1.1 var(--font-family-display); font-optical-sizing: none; font-variation-settings: 'opsz' 15; margin-right: 0.12em; }
+.dollar__who .fine-print { display: block; margin-top: var(--space-2); }
+.dollar__note { grid-column: 1 / -1; margin-top: clamp(var(--space-5), 2vw, var(--space-8)); }
+@media (max-width: 560px) {
+  .dollar__who { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 901px) and (min-height: 600px) {
+  .dollar { --n: clamp(260px, min(37vw, 52svh), 620px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40%); }
+  .dollar__title { grid-area: 1 / 1 / 2 / 3; }
+  .dollar__who { grid-area: 1 / 2; align-self: end; grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 0; }
+  .dollar__who .fine-print { margin-top: var(--space-0-5); }
+}
+@media (min-width: 901px) and (max-width: 1240px) and (min-height: 600px) {
+  .dollar { grid-template-columns: minmax(0, 1fr) minmax(0, 45%); }
+  .dollar__who { gap: 10px; font-size: var(--font-size-body); }
+  .dollar__figure { font-size: var(--font-size-3xl); }
+  .dollar__who .fine-print { font-size: var(--font-size-sm); }
+}
+@media (max-width: 767px) { .dollar { --n: clamp(130px, min(44vw, 62svh), 340px); } }

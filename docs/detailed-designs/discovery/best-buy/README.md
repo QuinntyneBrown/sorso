@@ -24,6 +24,7 @@ When no flyer price applies, the section states that there is no current deal an
 | `Countdown` | `countdown/countdown.ts` | Shows the time left; the only part that changes each minute |
 | `selectHero` | `domain/hero.ts` | Selects the best buy, ties, saving and cheaper shelf price |
 | `stillWater` | `domain/hero.ts` | Current still flyer prices, cheapest first |
+| `OneDollarBuys` | `one-dollar-buys/one-dollar-buys.ts` | Shows the flyer counts, dated sources and difference below the best buy |
 | `dollarComparison` | `domain/one-dollar.ts` | The first two eligible still flyers, with their counts and the difference in tenths |
 | `bottlesPerDollar`, `bottleTenths` | `domain/one-dollar.ts` | Exact 500 mL count per dollar and half-up rounding for display |
 | `savingPercent` | `domain/hero.ts` | Saving to one decimal, rounded half up from exact fractions |
@@ -36,6 +37,7 @@ When no flyer price applies, the section states that there is no current deal an
 - `selectHero` admits an offer only when it is still water with a volume, is current, is on a flyer, and is sold at an open Mississauga store.
 - `order` compares whole cents for 24 × 500 mL, then driving distance, store id and offer id. The input order of the catalog has no effect.
 - `saving` is `null` with fewer than 3 prices in the median, or when the percentage prints as `0.0`.
+- `OneDollarBuys` reads the catalog and `TimeStore.asOf`. `dollarComparison` takes the first two entries of `stillWater` and subtracts the exact counts before rounding. A single flyer has no comparison. An empty selection renders no section.
 - The other stores at the same whole-cent price appear in `alsoAt`.
 
 ### Data and state
@@ -56,7 +58,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Not built
 
-- **One dollar buys (`L2-062`).** The design adds the component `OneDollarBuys`. `OneDollarBuys` reads `dollarComparison`, which takes the first two entries of `stillWater` and subtracts the exact bottle counts before rounding. It draws whole bottles and one part-filled bottle, shows both sources, and states that the counts come from flyer prices.
+- **One dollar buys (`L2-062`).** The bottle illustration and its counting motion remain.
 - **Shelf price actions (`L2-002`).** The shelf note is text only. The design adds a telephone link built from `Store.phone` and a control that opens the dossier through `injectOpenDossier`.
 - **Score control (`L2-002`).** The best buy has no control for its score. The design adds one that opens `ScoreDialog`.
 - **Equal shelf price (`L2-001`).** `selectHero` finds a shelf price strictly below the best buy. The requirement also covers an equal one, so the comparison shall become less than or equal.
@@ -89,13 +91,13 @@ The section reads the catalog that the static host serves; no other container ta
 
 ### Components
 
-`Home` passes the catalog to `Hero`, which calls the pure selection functions. `OneDollarBuys` is part of the design and is not built.
+`Home` passes the catalog to `Hero`, which calls the pure selection functions. `Home` defers `OneDollarBuys` until after the initial render.
 
 ![C4 component view for Best Buy of the Week](diagrams/c4-component.png)
 
 ### Class structure
 
-`HeroSelection` groups `Listed` entries with an optional `Saving`. The stereotype marks the parts that are not built.
+`HeroSelection` groups `Listed` entries with an optional `Saving`. `OneDollarBuys` reads the same eligible offers.
 
 ![Class diagram for Best Buy of the Week](diagrams/class-structure.png)
 
@@ -105,8 +107,8 @@ The section reads the catalog that the static host serves; no other container ta
 
 ![Sequence diagram: show the best buy](diagrams/sequence-select.png)
 
-### Behaviour — show what one dollar buys (not built)
+### Behaviour — show what one dollar buys
 
 The section uses flyer prices only, and it is absent when no still offer is rankable.
 
-![Sequence diagram: show what one dollar buys (not built)](diagrams/sequence-one-dollar.png)
+![Sequence diagram: show what one dollar buys](diagrams/sequence-one-dollar.png)

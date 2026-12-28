@@ -1,5 +1,5 @@
 @startuml
-title UML sequence behaviour — Show what one dollar buys (not built)
+title UML sequence behaviour — Show what one dollar buys
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam roundcorner 12
@@ -17,22 +17,23 @@ skinparam package {
 actor "Shopper" as u
 box "Frontend UI — sorso application" #E0F2FE
   participant "Home" as h
-  participant "OneDollarBuys (not built)" as o
+  participant "OneDollarBuys" as o
 end box
 box "Frontend domain — pure TypeScript" #ECFDF3
-  participant "stillWater" as s
+  participant "dollarComparison" as s
   participant "bottlesPerDollar" as b
 end box
 h -> o : catalog
-o -> s : stillWater(listed)
+o -> s : Select the first two stillWater(listed) entries
 s --> o : Flyer prices, cheapest first
 alt no offer
   o --> u : Nothing rendered (L2-062)
 else one or more
   loop the first two offers at most
-    o -> b : volume ÷ 500 ÷ price, exact
-    b --> o : Exact count for display in tenths
+    s -> b : volume ÷ 500 ÷ price, exact
+    b --> s : Exact count for display in tenths
   end
-  o --> u : Counts, bottles, sources and difference (L2-062)
+  s --> o : Best, next and difference if available
+  o --> u : Counts and dated sources (L2-062)
 end
 @enduml

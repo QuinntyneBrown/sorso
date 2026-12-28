@@ -6,7 +6,7 @@ Prices, stores and dates in the examples are copied from the mocks. They are not
 
 ## Status
 
-**The running app does not use this system yet.** It still ships its first look from `frontend/src/styles/`, which used to live in this folder. This folder now holds the look of the mocks, which come from the Magic Patterns design. Moving the app over is separate work: its class names and layout differ, and its CSS budget is 30 KB.
+The app loads these tokens before its original styles. [One dollar buys](components/dollar.html) uses the new design. Existing screens retain their styles in `frontend/src/styles/` until their migration. The CSS budget stays at 30 KB.
 
 The fonts in `assets/fonts/` are shared by both.
 
