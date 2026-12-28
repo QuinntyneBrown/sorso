@@ -21,6 +21,7 @@ import { pasteable, ShareService } from '../share/share-service';
 import { TimeStore } from '../time/time-store';
 import { ToastStore } from '../toasts/toast-store';
 import { UnitStore } from '../units/unit-store';
+import { SaveButton } from '../save-button/save-button';
 import { ShelfNotes } from '../shelf-notes/shelf-notes';
 import { ProofButton } from '../proof-button/proof-button';
 
@@ -46,7 +47,7 @@ function validity({ offer, status }: Listed): string {
 /** One offer on its own card, with its proof and a way to send it (L2-027). */
 @Component({
   selector: 'app-deal-page',
-  imports: [ShelfNotes, ProofButton, LoadError, LoadingSkeleton, ManualCopy, RouterLink, ScoreDialog],
+  imports: [SaveButton, ShelfNotes, ProofButton, LoadError, LoadingSkeleton, ManualCopy, RouterLink, ScoreDialog],
   templateUrl: './deal-page.html',
   styleUrl: './deal-page.scss',
 })

@@ -46,3 +46,20 @@ test('the card displays the lower and matching shelves with proof, never as firm
   await site.shareDeal.press('Enter');
   expect((await site.sharedDeals())[0].text).toContain('confirm in store');
 });
+
+// Traces to: L2-027.8, L2-026.1 (part)
+test('saving from the card adds the displayed deal once and keeps its saved state', async ({ page }) => {
+  const site = new Site(page);
+  await site.open(`/deal/${metro}`);
+  await expect(site.saveDeal).toHaveAccessibleName(/Add to .*Eska Spring Water at Metro/, { timeout: 1600 });
+  await site.saveDeal.press('Enter');
+  await expect(site.addedToTicket).toHaveCount(1);
+  await expect(site.saveDeal).toHaveAccessibleName(/^Saved to/);
+  await page.reload();
+  await expect(site.saveDeal).toHaveAccessibleName(/^Saved to/);
+  await site.saveDeal.press('Enter');
+  await expect(site.alreadyOnTicket).toHaveCount(1);
+  await page.goto('/lista');
+  await expect(site.ticketLines).toHaveCount(1);
+  expect(await site.ticketIds()).toEqual([metro]);
+});

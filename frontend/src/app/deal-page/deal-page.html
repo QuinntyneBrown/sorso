@@ -89,6 +89,9 @@
             </button>
             <a class="btn" routerLink="/" fragment="leaderboard">See current offers</a>
           </div>
+          <div class="dealcard__actions">
+            <app-save-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.store" />
+          </div>
           @if (deal.score !== null) {
             <button class="score" type="button" aria-haspopup="dialog" (click)="explaining.set(true)">
               <span class="score__num" [style.--v]="deal.score">{{ deal.score }}</span>&ngsp;

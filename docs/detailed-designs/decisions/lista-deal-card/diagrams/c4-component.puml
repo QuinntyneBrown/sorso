@@ -15,6 +15,7 @@ Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
   Component(mc, "ManualCopy", "Angular component", "Selected text")
 }
 Rel(sb, sl, "Adds to")
+Rel(dp, sb, "Saves displayed offer")
 Rel(dp, sn, "Shows alongside a current best buy")
 Rel(lp, sn, "Shows alongside a saved best buy")
 Rel(lp, sl, "Reads, removes, undoes")
