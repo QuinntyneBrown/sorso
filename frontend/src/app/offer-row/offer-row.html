@@ -74,23 +74,52 @@
   </div>
 }
 @if (open()) {
-  <div class="offer-row__detail" data-testid="detail" [id]="detailId()">
-    <p><strong>{{ offer().product }}</strong></p>
-    <p>{{ offer().facts }}</p>
-    @if (bottles(); as count) { <p>One dollar buys {{ count }} × 500 mL</p> }
-    <p class="offer-row__detail-facts">{{ offer().detailFacts }}</p>
-    <div class="deal__acts">
+  <div class="offer-row__more" data-testid="detail" [id]="detailId()">
+    <dl class="facts">
+      <div class="facts__row">
+        <dt class="facts__name">{{ offer().shelf ? 'Listed' : 'Advertised' }}&ngsp;</dt>
+        <dd class="facts__value">{{ offer().pack }}</dd>
+      </div>
+      @if (bottles(); as count) {
+        <div class="facts__row">
+          <dt class="facts__name">One dollar buys&ngsp;</dt>
+          <dd class="facts__value">{{ count }} × 500 mL</dd>
+        </div>
+      }
+      <div class="facts__row">
+        <dt class="facts__name">Drive (estimate)&ngsp;</dt>
+        <dd class="facts__value">{{ offer().estimate }}</dd>
+      </div>
+    </dl>
+    <div>
+      <p><strong>{{ offer().product }}</strong></p>
+      <p>{{ offer().facts }}</p>
+      @if (offer().sized) { <p>{{ offer().amount }} {{ offer().per }}</p> }
+      @if (offer().condition) { <p>{{ offer().condition }}</p> }
+      @if (offer().caveat) { <p>{{ offer().caveat }}</p> }
+      <p class="ticketfacts__source">
+        {{ offer().verifiedOn }} ·
+        @if (offer().sourceUrl; as url) {
+          <a [href]="url" [attr.aria-label]="offer().sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+        } @else {
+          No source link
+        }
+      </p>
+    </div>
+    <div class="actions">
       <app-save-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
       <app-compare-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
-      <a class="btn btn--sm btn--quiet" [routerLink]="['/deal', offer().id]">Deal card<span class="visually-hidden">: {{ offer().product }} at {{ offer().store }}</span></a>
+      <a class="action" [routerLink]="['/deal', offer().id]">Deal card<span class="visually-hidden">: {{ offer().product }} at {{ offer().store }}</span></a>
+      <button type="button" class="action" aria-haspopup="dialog" (click)="explainScore($event)">
+        @if (offer().score !== null) {
+          <span lang="it">Il Sorso</span> {{ offer().score }} of 100
+        } @else {
+          Not rated: {{ offer().notRated }}
+        }
+      </button>
+      <button type="button" class="action" aria-haspopup="dialog" (click)="openDossier(offer().storeId, $event)">
+        Store details<span class="visually-hidden">: {{ offer().store }}</span>
+      </button>
     </div>
-    <p class="ticketfacts__source">
-      {{ offer().verifiedOn }} ·
-      @if (offer().sourceUrl; as url) {
-        <a [href]="url" [attr.aria-label]="offer().sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
-      } @else {
-        No source link
-      }
-    </p>
   </div>
 }

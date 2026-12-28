@@ -110,3 +110,25 @@ app-root > main {
   .dry { grid-template-columns: minmax(0, 1fr); }
   .dry__acts .button { width: 100%; }
 }
+
+/* Row actions share the same targets whether they link out or update the list. */
+.offer-row__more { position: relative; z-index:var(--z-raised); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7) clamp(var(--space-8), 6vw, var(--space-24)); padding: var(--space-8) 50px var(--space-11) var(--space-18); }
+.offer-row__more .facts { grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-3); }
+.offer-row__more .facts__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-4); }
+.offer-row__more .facts__name { color: var(--color-fg-muted); font-size: var(--font-size-md); }
+.offer-row__more .facts__value { font-weight: 600; }
+.offer-row__more .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-1) 30px; }
+.app .offer-row__more .actions :is(.action, .btn) {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0;
+  background: none; border: 0; color: var(--color-fg-default); font: 600 var(--font-size-md)/1.2 var(--font-family-text);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
+  white-space: normal; text-align: left;
+}
+.app .offer-row__more .actions :is([aria-pressed="true"], .save--saved) { color: var(--color-fg-link); text-decoration-style: double; }
+@media (width < 992px) {
+  .offer-row__more { padding: var(--space-7) var(--space-7) var(--space-9) 60px; }
+}
+@media (width < 768px) {
+  .offer-row__more { grid-template-columns: minmax(0, 1fr); padding: var(--space-6) 0 30px; gap: 26px; }
+  .offer-row__more .actions { gap: var(--space-0-5) 26px; }
+}

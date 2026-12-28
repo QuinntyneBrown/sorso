@@ -35,7 +35,6 @@
 .offer-row__amount, .score { font-variant-numeric: tabular-nums; }
 .offer-row__status { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
 .offer-row__verified a { color: inherit; }
-.offer-row__detail { display: grid; gap: var(--space-2); padding-block: var(--space-4); }
 .score { margin-top: var(--space-1); color: var(--color-fg-default); }
 :host(.offer-row--stale) .offer-row__amount { color: var(--color-fg-muted); text-decoration: line-through; }
 :host(.offer-row--win) .offer-row__water, :host(:hover) .offer-row__water { background: var(--color-water); }

@@ -252,3 +252,50 @@ test('every collapsed phone offer keeps its product, pack and proof in a single 
     await expect(site.rowDetails).toHaveCount(0);
   }
 });
+
+// Traces to: L2-006.3, L2-035.4 (part)
+test('expanded facts keep member terms, score and store controls together', async ({ page }) => {
+  const site = new Site(page);
+  const id = 'foodbasics-selection-spring-24x500-329';
+  const terms = 'Test only · Use the membership card at checkout';
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    json.offers.find((offer: { id: string }) => offer.id === id).memberCondition = terms;
+    await route.fulfill({ json });
+  });
+  await site.open();
+  await site.moreForRank(0).press('Enter');
+  await expect(site.expandedFacts).toContainText('Advertised $3.29 for 24 × 500 mL', { timeout: 1300 });
+  await expect(site.expandedFacts).toContainText('One dollar buys 7.3 × 500 mL');
+  await expect(site.expandedFacts).toContainText('Drive (estimate) 4–6 min, 1.77 km');
+  await expect(site.rowDetails).toContainText(terms);
+  await expect(site.detailScore).toHaveAccessibleName(/Il Sorso 98 of 100/);
+  await site.detailScore.press('Enter');
+  await expect(site.scoreTotal).toHaveText('98 / 100');
+  await page.keyboard.press('Escape');
+  await expect(site.detailScore).toBeFocused();
+  await page.setViewportSize({ width: 360, height: 740 });
+  await site.detailStore.press('Enter');
+  await expect(site.dialog).toHaveAccessibleName(/Food Basics/);
+  await page.keyboard.press('Escape');
+  await expect(site.detailStore).toBeFocused();
+  await expect(site.rowDeal(id)).toHaveAttribute('href', '/deal/' + id);
+  await expect(site.rowSave(id)).toBeVisible();
+  await expect(site.rowCompare(id)).toBeVisible();
+  expect(await site.overflow()).toBe(0);
+});
+
+// Traces to: L2-006.3 (part), L2-020.2 (part), L2-047.2 (part)
+test('store navigation does not take focus back from the next row action', async ({ page }) => {
+  const site = new Site(page);
+  const id = 'foodbasics-selection-spring-24x500-329';
+  await site.open();
+  await site.moreForRank(0).press('Enter');
+  await site.detailStore.press('Enter');
+  await expect(site.dialog).toBeVisible();
+  await site.closeStoreAndFocusSave(id);
+  await expect(site.dossierHost).toHaveCount(0);
+  await expect(site.rowSave(id)).toBeFocused({ timeout: 1000 });
+  await page.keyboard.press('Enter');
+  await expect(site.rowSave(id)).toHaveAccessibleName(/^Saved to/);
+});

@@ -71,7 +71,8 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
   const verified = torontoDate(Date.parse(offer.verifiedAt));
   const brand = BRAND_CHOICES[offer.brand];
   const label = LABELS[offer.label];
-  const drive = `Drive (estimate) ${store.driveMin.min}–${store.driveMin.max} min, ${kilometres(store.drivingKm)}`;
+  const estimate = `${store.driveMin.min}–${store.driveMin.max} min, ${kilometres(store.drivingKm)}`;
+  const drive = `Drive (estimate) ${estimate}`;
   const pack = `${money(offer.price)} for ${offer.advertisedUnit}`;
   const amount = units?.[IN_UNIT[unit]] ?? money(offer.price);
   const per = UNIT_NAMES[unit].per;
@@ -100,6 +101,9 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
     sourceUrl: offer.sourceUrl,
     sourceLabel: `Source for ${offer.productName} at ${name}`,
     advertised,
+    estimate,
+    pack,
+    shelf: isShelfPrice(offer),
     serving: unit === 'case' || perCase === pack ? null : perCase,
     detailFacts: [advertised, units && `${amount} ${per}`, drive].filter(Boolean).join(' · '),
     amount,

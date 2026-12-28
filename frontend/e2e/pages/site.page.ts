@@ -540,6 +540,14 @@ export class Site {
       proof: row.querySelector('app-proof-button button')?.checkVisibility(),
     };
   }));
+  get expandedFacts() { return this.rowDetails.locator('dl'); }
+  get detailScore() { return this.rowDetails.getByRole('button', { name: /^Il Sorso/ }); }
+  get detailStore() { return this.rowDetails.getByRole('button', { name: /^Store details/ }); }
+  get dossierHost() { return this.page.locator('app-dossier'); }
+  closeStoreAndFocusSave = (id: string) => this.rowSave(id).evaluate(button => {
+    document.querySelector<HTMLDialogElement>('dialog[open]')!.close();
+    button.focus();
+  });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

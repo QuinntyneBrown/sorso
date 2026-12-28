@@ -92,7 +92,12 @@ export class Dossier {
     });
     // However it goes (the controls here, or the browser's Back), focus returns to what opened it.
     inject(DestroyRef).onDestroy(() => {
-      this.dialog().nativeElement.close();
+      const dialog = this.dialog().nativeElement;
+      dialog.close();
+      // Native close can restore focus a full history change before this callback.
+      // Keep any new destination the shopper has already chosen outside the drawer.
+      const active = this.document.activeElement;
+      if (active && active !== this.document.body && !dialog.contains(active)) return;
       const target = opener?.isConnected && opener !== this.document.body ? opener : this.document.querySelector<HTMLElement>('main h1');
       target?.focus({ preventScroll: true });
     });
