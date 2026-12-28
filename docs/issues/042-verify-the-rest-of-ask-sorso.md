@@ -29,7 +29,7 @@ Download, stop, failure, privacy and follow-up behaviour of the chat are proven 
 - [x] [165 — Check composer and new chat keyboard actions](165-check-composer-and-new-chat-keyboard-actions.md)
 - [x] [166 — Prevent a stopped question from answering late](166-prevent-a-stopped-question-from-answering-late.md)
 - [x] [167 — Retain the question on a recoverable failure](167-retain-the-question-on-a-recoverable-failure.md)
-- [ ] [168 — Treat model output and chat input as plain data](168-treat-model-output-and-chat-input-as-plain.md)
+- [x] [168 — Treat model output and chat input as plain data](168-treat-model-output-and-chat-input-as-plain.md)
 - [ ] [169 — Keep questions off the network and out of storage](169-keep-questions-off-the-network-and-out-of.md)
 
 ## Notes

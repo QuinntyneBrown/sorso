@@ -75,6 +75,8 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Test strategy
 
+The model boundary test registers the real application tools in a page-local registry. Invalid extra plan fields must run nothing. Fallback may read prices. Plain question text must not turn into markup or change La Mia Lista.
+
 Reject a request without turning the failed submission into a conversation entry. Retry with the exact question, then require one answer and a focused, empty composer.
 
 Control a separate model session per question. Stop and Escape must both abort and release the first session. A late reply arriving during the next question must not replace it.

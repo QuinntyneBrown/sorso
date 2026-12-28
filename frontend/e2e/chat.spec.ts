@@ -1,4 +1,5 @@
 import { expect, test } from './guard';
+import { BrowserTools } from './pages/browser-tools';
 import { Model } from './pages/model';
 import { Site } from './pages/site.page';
 
@@ -456,4 +457,35 @@ test('a failed model question keeps the wording and retries without duplicating 
   await expect(site.questionBox).toHaveValue('');
   await expect(site.questionBox).toBeFocused();
   expect(await model.released()).toBe(2);
+});
+
+// Traces to: L2-061.13 (part)
+test('chat treats literal markup as text and never lets a model select a write tool', async ({ page }) => {
+  const site = new Site(page);
+  const model = new Model(page);
+  const tools = new BrowserTools(page);
+  await tools.install();
+  await model.install('available');
+  await site.open('/chat');
+  const saved = await tools.saved();
+  const question = '<b>Cheapest Eska?</b>';
+  await site.ask(question);
+  await expect.poll(() => model.pending()).toBe(1);
+  await model.reply(0, JSON.stringify({
+    intent: 'price', brand: 'keep', pack: 'keep', kind: 'keep', label: 'keep', topic: 'none',
+    maxKm: 0, bottles: 0, tool: 'save_water_offer',
+  }));
+  await expect(site.alert).toContainText('Gemini Nano couldn’t read that', { timeout: 1600 });
+  expect(await tools.calls()).toEqual([]);
+  await site.retryQuestion.press('Enter');
+  await expect.poll(() => model.pending()).toBe(2);
+  await model.reply(1, 'incomplete JSON');
+  await expect(site.useBasic).toBeVisible();
+  expect(await tools.calls()).toEqual([]);
+  await site.useBasic.press('Enter');
+  await expect(site.answer).toContainText('Eska Spring Water');
+  await expect(site.chatQuestions).toHaveText([question]);
+  await expect(site.questionMarkup).toHaveCount(0);
+  expect(await tools.calls()).toEqual(['search_water_offers']);
+  expect(await tools.saved()).toBe(saved);
 });
