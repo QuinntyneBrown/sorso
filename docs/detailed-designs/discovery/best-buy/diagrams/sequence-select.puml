@@ -34,8 +34,8 @@ s -> s : Median of still prices, saving (L2-003)
 alt a flyer price applies
   s --> x : HeroSelection
   x --> u : Price, store, drive, source, countdown (L2-002, L2-004)
-  opt cheaperShelf exists
-    x --> u : Lower shelf price, to be confirmed
+  loop each qualifying shelf price
+    x --> u : Price, caveat, checked date and source
   end
 else none applies
   s --> x : null

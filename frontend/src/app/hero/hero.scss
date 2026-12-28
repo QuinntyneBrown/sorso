@@ -6,3 +6,15 @@
 .icon--inline {
   margin-inline-end: var(--space-1);
 }
+
+.hero__shelves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+.hero__shelf {
+  border-top: 1px solid var(--color-border-default);
+  padding-top: var(--space-4);
+  line-height: 1.5;
+}

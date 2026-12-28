@@ -57,7 +57,7 @@ export class Hero {
   protected readonly deal = computed(() => {
     const selection = this.selection();
     if (!selection) return null;
-    const { hero, alsoAt, saving, count, cheaperShelf } = selection;
+    const { hero, alsoAt, saving, count, shelfPrices } = selection;
     const { offer, store } = hero;
     const name = storeName(store).name;
     const verified = torontoDate(Date.parse(offer.verifiedAt));
@@ -74,12 +74,13 @@ export class Hero {
       name,
       alsoAt: others.length ? together.format(others) : null,
       saving: saving && { percent: saving.percent, median: `${convert(saving.median)[IN_UNIT[unit]]}${UNIT_NAMES[unit].slash}`, count },
-      shelf: cheaperShelf && {
-        store: storeName(cheaperShelf.store).name,
-        price: dollars(cheaperShelf.offer.price),
-        what: cheaperShelf.offer.advertisedUnit,
-        storeId: cheaperShelf.store.id,
-      },
+      shelves: shelfPrices.map(({ offer, store }) => ({
+        id: offer.id, storeId: store.id, store: storeName(store).name,
+        price: dollars(offer.price), what: offer.advertisedUnit,
+        caveat: offer.caveat, condition: offer.memberCondition,
+        verified: shortDate(torontoDate(Date.parse(offer.verifiedAt))),
+        sourceUrl: offer.sourceUrl, subject: `${offer.productName} at ${storeName(store).name}`,
+      })),
       product: offer.productName,
       badges: badges(offer),
       drive: `${store.driveMin.min}–${store.driveMin.max} min drive (estimate)`,

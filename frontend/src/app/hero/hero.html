@@ -30,9 +30,6 @@
           }
         </ul>
         <app-countdown [end]="deal.end" [expiresAt]="deal.expiresAt" [lastDay]="deal.lastDay" [checkedAt]="deal.checkedAt" [verified]="deal.verified" />
-        @if (deal.shelf; as shelf) {
-          <p class="slab__what" data-testid="hero-shelf">Worth a call: {{ shelf.store }} lists {{ shelf.what }} at {{ shelf.price }} in Toronto stores. It is not on a flyer here, so confirm it first.</p>
-        }
         @if (deal.condition) {
           <p class="slab__what">{{ deal.condition }}</p>
         }
@@ -84,6 +81,25 @@
         </p>
       </div>
     </div>
+    @if (deal.shelves.length) {
+      <div class="hero__shelves" data-testid="hero-shelf">
+        @for (shelf of deal.shelves; track shelf.id) {
+          <div class="hero__shelf">
+            <p><strong>{{ shelf.store }} lists {{ shelf.what }} at {{ shelf.price }}.</strong>
+              @if (shelf.condition) { {{ shelf.condition }} }
+              Shelf price, confirm in store. {{ shelf.caveat }}
+            </p>
+            <p class="ticketfacts__source">
+              Checked {{ shelf.verified }}.
+              @if (shelf.sourceUrl; as url) {
+                <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Source for ' + shelf.subject">Source</a>
+              } @else { No source link }
+              · <app-proof-button [offerId]="shelf.id" [subject]="shelf.subject" />
+            </p>
+          </div>
+        }
+      </div>
+    }
   } @else if (lapsed(); as lapsed) {
     <div class="lapsed">
       <div class="lapsed__head">
