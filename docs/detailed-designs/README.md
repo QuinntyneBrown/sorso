@@ -6,7 +6,7 @@ Each design describes the code that exists. A part that the requirements ask for
 
 ## Coverage
 
-The 16 designs cover all 64 L2 requirements, each exactly once, with their 321 acceptance criteria.
+The 16 designs cover all 64 L2 requirements, each exactly once, with their 322 acceptance criteria.
 
 | Feature design | Subsystem | L2 requirements |
 |---|---|---|
@@ -193,7 +193,7 @@ A Content Security Policy allows same-origin scripts, connections and fonts only
 | `L2-058` Code structure and traceability | `L1-018` | 3 | [delivery/verification](delivery/verification/README.md) |
 | `L2-059` Build and data diagnostics | `L1-018` | 3 | [platform/app-shell](platform/app-shell/README.md) |
 | `L2-060` Tools for browser assistants (WebMCP) | `L1-002` | 6 | [discovery/webmcp](discovery/webmcp/README.md) |
-| `L2-061` Ask sorso | `L1-019` | 14 | [discovery/ask-sorso](discovery/ask-sorso/README.md) |
+| `L2-061` Ask sorso | `L1-019` | 15 | [discovery/ask-sorso](discovery/ask-sorso/README.md) |
 | `L2-062` One dollar buys | `L1-001` | 6 | [discovery/best-buy](discovery/best-buy/README.md) |
 | `L2-063` Page shell and navigation | `L1-015` | 6 | [platform/app-shell](platform/app-shell/README.md) |
 | `L2-064` Notices and confirmations | `L1-013` | 6 | [platform/resilience-notices](platform/resilience-notices/README.md) |

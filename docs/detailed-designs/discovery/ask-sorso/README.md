@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- Use the same decimal parser as the calculator for the stated price, pack count and volume. Keep exact millilitres for litre inputs. Missing or ambiguous details need a clarification. A budget without a quoted deal stays a spending limit.
 - Apply exclusions locally to every candidate before selecting the two offers, including comparison follow-ups. Say which terms were left out, including on an empty result. An explicit new positive choice can replace an earlier exclusion.
 - Read exclusions from the shopper’s words before positive terms. Preserve the other words, including “No Frills”. A negation can cover alternatives joined with “or”. A model’s optional exclusion list accepts catalog keys only and cannot add a restriction of its own.
 - Keep a valid budget across refinements and comparisons. Apply it to whole packs locally after validating the read tool’s first page. Search all matches so an affordable single can beat an unaffordable multipack. A price outside the limit is never recommended. Refuse ambiguous money before searching.
@@ -84,7 +85,7 @@ The feature realizes the following level-2 (L2) requirements. Each refines the l
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| `L2-061` | `L1-019` | A chat at `/chat` that answers water price questions on the device, from the catalog only. It uses basic search, or Gemini Nano through the browser's Prompt API when the shopper has it. |
+| `L2-061` | `L1-019` | A chat at `/chat` that answers water price questions on the device, using only catalog facts and the shopper’s inputs. It uses basic search, or Gemini Nano through the browser's Prompt API when the shopper has it. |
 
 ## Diagrams
 
