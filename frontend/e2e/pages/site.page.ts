@@ -33,6 +33,35 @@ export class Site {
   get bottleGroups() { return this.dollar.getByRole('img'); }
   get bottles() { return this.dollar.locator('.dollar__bottle'); }
   get bottleFill() { return this.bottles.last().locator('clipPath rect'); }
+  async omitSecondStillFlyer() {
+    await this.page.route('**/data/catalog.*.json', async (route) => {
+      const json = await (await route.fetch()).json();
+      json.offers = json.offers.filter((offer: { id: string }) => offer.id !== 'metro-eska-spring-24x500-599');
+      await route.fulfill({ json });
+    });
+  }
+
+  async dollarLayoutProblems() {
+    return this.dollar.evaluate(async (section) => {
+      await document.fonts.ready;
+      const selectors = '.dollar__say, .dollar__n, .dollar__bottle, .dollar__who p, .dollar__note';
+      const parts = [...section.querySelectorAll(selectors)].map((el) => ({
+        name: el.getAttribute('class') || el.tagName, box: el.getBoundingClientRect(),
+      }));
+      const errors: string[] = [];
+      for (const [i, { name, box }] of parts.entries()) {
+        if (!box.width || !box.height || box.left < 0 || box.right > innerWidth) errors.push(name + ' clipped');
+        for (const other of parts.slice(i + 1)) {
+          if (box.left < other.box.right && box.right > other.box.left &&
+              box.top < other.box.bottom && box.bottom > other.box.top) {
+            errors.push(name + ' overlaps ' + other.name);
+          }
+        }
+      }
+      return errors;
+    });
+  }
+
   get dollarSources() { return this.dollar.getByRole('link', { name: /^Source for/ }); }
   get hero() { return this.page.getByTestId('hero'); }
   get shelfTip() { return this.page.getByTestId('hero-shelf'); }

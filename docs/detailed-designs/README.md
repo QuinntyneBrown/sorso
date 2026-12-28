@@ -110,7 +110,6 @@ A Content Security Policy allows same-origin scripts, connections and fonts only
 
 | Gap | L2 | Design |
 |---|---|---|
-| One dollar buys comparison | `L2-062` | [Best Buy of the Week](discovery/best-buy/README.md) |
 | Call link and dossier control beside the lower shelf price; score control; equal shelf price | `L2-001`, `L2-002` | [Best Buy of the Week](discovery/best-buy/README.md) |
 | Filter sentence, short lists, separate score lists, distance choices 8 and 15, drive estimate in a row | `L2-006`, `L2-016`, `L2-017`, `L2-018` | [Water price leaderboard, filters and sorting](discovery/leaderboard-filters/README.md) |
 | Pairs of filters in the no-match state | `L2-044` | [Water price leaderboard, filters and sorting](discovery/leaderboard-filters/README.md) |

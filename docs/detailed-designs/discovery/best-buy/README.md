@@ -38,7 +38,7 @@ When no flyer price applies, the section states that there is no current deal an
 - `order` compares whole cents for 24 × 500 mL, then driving distance, store id and offer id. The input order of the catalog has no effect.
 - `saving` is `null` with fewer than 3 prices in the median, or when the percentage prints as `0.0`.
 - `OneDollarBuys` reads the catalog and `TimeStore.asOf`. `dollarComparison` takes the first two entries of `stillWater` and subtracts the exact counts before rounding. A single flyer has no comparison. An empty selection renders no section.
-- Each bottle group names its count. An SVG clip keeps the last bottle full to the displayed fraction over a faint outline. A single flyer uses one group.
+- Each bottle group names its count. An SVG clip keeps the last bottle full to the displayed fraction over a faint outline. A single flyer uses one group. On a phone the groups stack. On a wide, tall screen the captions sit beside the large count, above the bottles. Short screens keep captions below the bottles.
 - As the row comes into view, the extra bottles drop one at a time. The visible count starts at the second price and lands on the exact rounded total. The accessible heading always gives the final number. A single flyer or a preference for reduced motion shows the result immediately, including when the preference changes mid-count.
 - The other stores at the same whole-cent price appear in `alsoAt`.
 

@@ -18,11 +18,7 @@ test('one dollar compares only the two still flyers and links to each source', a
 // Traces to: L2-062.3
 test('one dollar needs one current still flyer and only compares two', async ({ page }) => {
   const site = new Site(page);
-  await page.route('**/data/catalog.*.json', async (route) => {
-    const json = await (await route.fetch()).json();
-    json.offers = json.offers.filter((offer: { id: string }) => offer.id !== 'metro-eska-spring-24x500-599');
-    await route.fulfill({ json });
-  });
+  await site.omitSecondStillFlyer();
   await site.open();
   await expect(site.dollar).toContainText('7.3 at Food Basics & Pharmacy.');
   await expect(site.dollar).not.toContainText('more');
@@ -68,3 +64,23 @@ test('the count starts on entry and finishes immediately on a reduced motion req
   await expect(site.pendingBottles).toHaveCount(0);
   await expect(site.bottles.last()).toHaveCSS('opacity', '1');
 });
+
+for (const flyers of [1, 2]) {
+  // Traces to: L2-062.6
+  test(`bottle layout keeps labels and bottles apart with ${flyers} flyer(s)`, async ({ page }) => {
+    const site = new Site(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    if (flyers === 1) await site.omitSecondStillFlyer();
+    await site.open();
+    await expect(site.bottleGroups).toHaveCount(flyers);
+    await expect(site.bottles).toHaveCount(8);
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme });
+      for (const width of [360, 560, 561, 576, 767, 768, 900, 901, 992, 1024, 1200, 1240, 1241, 1280, 1440]) {
+        const height = width === 901 || width === 1241 ? 600 : width === 1024 ? 599 : 800;
+        await page.setViewportSize({ width, height });
+        expect(await site.dollarLayoutProblems(), `${colorScheme} ${width}×${height}`).toEqual([]);
+      }
+    }
+  });
+}
