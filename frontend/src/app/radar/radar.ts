@@ -80,7 +80,7 @@ export class Radar {
           view?.condition,
           entry && isShelfPrice(entry.offer) && 'shelf price',
           best.has(store.id) && 'lowest still water on a flyer',
-          !store.inMississauga && 'outside Mississauga',
+          !store.inMississauga && 'Outside Mississauga',
         ];
         return {
           id: store.id,

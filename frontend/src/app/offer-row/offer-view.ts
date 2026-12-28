@@ -86,11 +86,6 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
   const rowBadges: Badge[] = datedShelf || dateFlag ? [] : [date];
   const badges: Badge[] = [date];
   if (offer.basis === 'unsized') badges.push({ tone: 'warn', text: 'Pack size not given' });
-  if (!store.inMississauga) {
-    const outside: Badge = { tone: 'warn', text: 'Outside Mississauga' };
-    badges.push(outside);
-    rowBadges.push(outside);
-  }
   const volume = offer.volumeMl;
   return {
     id: offer.id,
@@ -98,7 +93,7 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
     kind: [...new Set([brand, WATER_NAMES[offer.water], capital(PACK_NAMES[offer.pack]), label])].join(' · '),
     score: score?.total ?? null,
     notRated: reason && NOT_RATED[reason],
-    store: name,
+    store: placedName(store, name),
     branch,
     product: offer.productName,
     what: `${offer.productName}, ${pack} · ${kilometres(store.drivingKm)}`,
@@ -110,7 +105,7 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
     verified: age ? `Checked ${longDate(verified)} · ${age}` : `Checked ${shortDate(verified)}`,
     verifiedOn: [`Checked on ${longDate(verified)}`, age].filter(Boolean).join(' · '),
     sourceUrl: offer.sourceUrl,
-    sourceLabel: `Source for ${offer.productName} at ${name}`,
+    sourceLabel: `Source for ${offer.productName} at ${placedName(store, name)}`,
     advertised,
     estimate,
     pack,

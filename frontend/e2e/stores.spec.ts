@@ -382,3 +382,61 @@ test('unpriced stores use the check dates and sources for the reasons shown', as
     await expect(site.unpricedButtons.nth(index)).toBeFocused();
   }
 });
+
+// Traces to: L2-007.2
+test('unmeasured chains stay audit notes without pins, stores or offers', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await site.showAllRanked.click();
+  await site.showAllUnranked.click();
+  await site.revealRadar();
+  await expect(site.pins).toHaveCount(8);
+  await expect(site.radarRows).toHaveCount(8);
+  await expect(site.visibleOffers).toHaveCount(16);
+  for (const note of fixture.notes) {
+    await expect(site.excludedStores).toContainText(note.storeName + '. ' + note.text);
+    await expect(site.radarPin(note.storeName)).toHaveCount(0);
+    for (const list of [site.radarRows, site.visibleOffers, site.storeChoices]) {
+      expect((await list.allTextContents()).join(' ')).not.toContain(note.storeName);
+    }
+  }
+});
+
+// Traces to: L2-005.4 (part), L2-005.5
+test('closed stores disappear and regional names remain qualified in price and store controls', async ({ page }) => {
+  const site = new Site(page);
+  const id = 'metro-eska-spring-24x500-599';
+  const branch = fixture.offers.find(o => o.id === id)!.storeId;
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    for (const store of json.stores) {
+      if (store.id === 'foodbasics-hurontario') store.status = 'closed';
+      if (store.id === branch) {
+        store.status = 'regional_outside_mississauga';
+        store.inMississauga = false;
+      }
+    }
+    await route.fulfill({ json });
+  });
+  await site.open();
+  await expect(site.coverage).toContainText('7 stores checked');
+  await expect(site.heroStore).toHaveCount(0);
+  await expect(site.unpricedList).not.toContainText('Food Basics');
+  await expect(site.count).toHaveText('13 offers: 7 ranked, 6 unranked');
+  await site.showAllRanked.click();
+  await site.showAllUnranked.click();
+  expect((await site.visibleOffers.allTextContents()).join(' ')).not.toContain('Food Basics');
+  const options = (await site.storeChoices.allTextContents()).join(' ');
+  expect(options).not.toContain('Food Basics');
+  expect(options).toContain('Metro (Outside Mississauga)');
+  await site.revealRadar();
+  await expect(site.pins).toHaveCount(7);
+  await expect(site.radarRows).toHaveCount(7);
+  await expect(site.radarPin('Food Basics')).toHaveCount(0);
+  expect((await site.radarRows.allTextContents()).join(' ')).not.toContain('Food Basics');
+  await expect(site.regionalRow).toContainText('Outside Mississauga');
+  await expect(site.radarPin('Metro')).toHaveAccessibleName(/Outside Mississauga/);
+  await expect(site.offerStore(id)).toHaveAccessibleName(/Outside Mississauga/, { timeout: 1300 });
+  await site.offerStore(id).press('Enter');
+  await expect(site.dialog).toContainText('Outside Mississauga');
+});

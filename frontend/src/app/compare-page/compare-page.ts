@@ -159,7 +159,7 @@ export class ComparePage {
     const { winner, next, cents, less } = called;
     const of = (entry: Listed) => this.views().find((one) => one.entry === entry)!.view;
     const [a, b] = [of(winner), of(next)];
-    const [first, second] = [placedName(winner.store, a.store), placedName(next.store, b.store)];
+    const [first, second] = [a.store, b.store];
     const what = (entry: Listed) => `${WATER_NAMES[entry.offer.water].toLowerCase()} in ${PACK_NAMES[entry.offer.pack]}`;
     const other = a.store === b.store ? `the ${b.product}` : second;
     const validity = winner.offer.window

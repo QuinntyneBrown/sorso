@@ -1,6 +1,6 @@
 # 014 — Restyle the leaderboard and the unpriced stores
 
-**Status:** Open · **Type:** Epic · **Journey:** J03 · **Effort:** 0.575 days
+**Status:** Completed · **Type:** Epic · **Journey:** J03 · **Effort:** 0.575 days
 
 ## Goal
 
@@ -28,7 +28,7 @@ Ranked, unranked, lapsed and upcoming offers and stores with no price take the n
 - [x] [266 — Restyle shelf and unsized rows](266-restyle-shelf-and-unsized-rows.md)
 - [x] [267 — Distinguish expired, stale and upcoming rows](267-distinguish-expired-stale-and-upcoming-rows.md)
 - [x] [268 — Style the stores with no current price](268-style-the-stores-with-no-current-price.md)
-- [ ] [269 — Check store exclusions and audit notes](269-check-store-exclusions-and-audit-notes.md)
+- [x] [269 — Check store exclusions and audit notes](269-check-store-exclusions-and-audit-notes.md)
 
 ## Notes
 

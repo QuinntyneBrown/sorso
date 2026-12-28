@@ -557,6 +557,9 @@ export class Site {
   get unpricedSources() { return this.unpricedRows.getByRole('link', { name: /^Source for/ }); }
   get auditSummary() { return this.unpricedList.locator('summary'); }
   get auditNote() { return this.unpricedList.getByTestId('audit-note'); }
+  get excludedStores() { return this.page.getByTestId('radar-excluded'); }
+  get regionalRow() { return this.radarRows.filter({ hasText: 'Metro' }); }
+  offerStore = (id: string) => this.offerRow(id).getByRole('button', { name: /store dossier/ });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
