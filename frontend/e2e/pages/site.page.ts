@@ -266,6 +266,9 @@ export class Site {
   get ticketUndo() { return this.page.getByTestId('lista-removed').getByRole('button', { name: 'Undo' }); }
   ticketIds = () => this.ticketLines.locator('[data-remove]').evaluateAll(rows => rows.map(row => row.getAttribute('data-remove')));
   get removeUnlisted() { return this.ticketLines.getByRole('button', { name: 'Remove the offer no longer listed' }); }
+  savedTicket = () => this.page.evaluate(() =>
+    JSON.parse(localStorage.getItem('sorso.v1.lista')!).value as { id: string; addedAt: string }[],
+  );
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

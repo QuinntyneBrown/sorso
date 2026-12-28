@@ -135,3 +135,24 @@ test('a missing saved offer holds its place until removed', async ({ page }) => 
   await expect(site.ticketLines).toHaveCount(2);
   expect(await site.ticketIds()).toEqual([food, fizz]);
 });
+
+// Traces to: L2-026.6
+test('the thirtieth saved offer fills the ticket without displacing an earlier one', async ({ page }) => {
+  const site = new Site(page);
+  const entries = [metro, ...Array.from({ length: 28 }, (_, index) => `retired-${index}`)];
+  await site.openTicket(entries);
+  await expect(site.ticketLines).toHaveCount(29);
+  await page.goto('/');
+  await site.saveBest.press('Enter');
+  await expect(site.saveBest).toHaveAccessibleName(/^Saved to/);
+  const full = await site.savedTicket();
+  expect(full.map(line => line.id)).toEqual([...entries, food]);
+  await site.moreForRank(2).press('Enter');
+  await site.rowSave(fizz).press('Enter');
+  await expect(site.alert).toHaveText('La Mia Lista holds 30 offers. Remove one first.', { timeout: 1600 });
+  await expect(site.rowSave(fizz)).toHaveAccessibleName(/^Add to/);
+  expect(await site.savedTicket()).toEqual(full);
+  await page.goto('/lista');
+  await expect(site.ticketLines).toHaveCount(30);
+  expect(await site.ticketIds()).toEqual([...entries, food]);
+});
