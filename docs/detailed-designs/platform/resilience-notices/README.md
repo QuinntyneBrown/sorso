@@ -31,7 +31,7 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 | `NoticeArea` | `notice-area/notice-area.ts` | Offline, unsaved, stale, reset and dropped notices |
 | `ToastStore`, `Toasts`, `Toast` | `toasts/toast-store.ts`, `toasts/toasts.ts`, `toast/toast.ts` | At most three messages in one live region |
 | `ConnectivityStore` | `connectivity/connectivity-store.ts` | Online state of the device |
-| `prepareForOffline` | `offline/offline-ready.ts` | Fetches the remaining code after the first page settles |
+| `prepareForOffline` | `offline/offline-ready.ts` | Fetches the remaining code during idle time after the first pointer, wheel or keyboard action |
 
 ### Rules
 

@@ -18,7 +18,7 @@ const LATER = [
   () => import('../manual-copy/manual-copy'),
 ];
 
-/** After the first screen has settled, fetches the rest, so it is there if the connection is not (L2-046.4). */
+/** Warm other routes after the first interaction, outside the initial transfer (L2-046.4, L2-052.3). */
 export function prepareForOffline(): void {
   const document = inject(DOCUMENT);
   const window = document.defaultView!;
@@ -29,6 +29,13 @@ export function prepareForOffline(): void {
       () => {},
     );
   const whenIdle = () => (window.requestIdleCallback ? window.requestIdleCallback(fetchAll, { timeout: 4000 }) : window.setTimeout(fetchAll, 1000));
-  if (document.readyState === 'complete') whenIdle();
-  else window.addEventListener('load', whenIdle, { once: true });
+  const firstInput = new AbortController();
+  const prepare = () => {
+    firstInput.abort();
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
+  };
+  for (const type of ['pointerdown', 'keydown', 'wheel']) {
+    window.addEventListener(type, prepare, { capture: true, passive: true, signal: firstInput.signal });
+  }
 }

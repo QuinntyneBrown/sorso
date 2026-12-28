@@ -88,6 +88,7 @@ export class Site {
   get shelfCalls() { return this.shelfTip.getByRole('link', { name: /^Call / }); }
   get shelfStores() { return this.shelfTip.getByRole('button', { name: /^About the store/ }); }
   get closeDialog() { return this.dialog.getByRole('button', { name: 'Close', exact: true }); }
+  get offlineNotice() { return this.page.getByText('You are offline.', { exact: true }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
