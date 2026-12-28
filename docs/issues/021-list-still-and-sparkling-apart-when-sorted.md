@@ -1,6 +1,6 @@
 # 021 — List still and sparkling apart when sorted by score
 
-**Status:** Open · **Type:** Slice · **Journey:** J05 · **Effort:** 1 day
+**Status:** Open · **Type:** Epic · **Journey:** J05 · **Effort:** 0.225 days
 
 ## Goal
 
@@ -15,20 +15,15 @@
 - [Leaderboard, filters and sorting](../detailed-designs/discovery/leaderboard-filters/README.md)
 - [Il Sorso score](../detailed-designs/pricing/il-sorso/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [082 — Keep cheapest order independent of units](082-keep-cheapest-order-independent-of-units.md)
+- [ ] [083 — Keep unranked offers last when sorting by drive](083-keep-unranked-offers-last-when-sorting-by-drive.md)
+- [ ] [084 — Rank still and sparkling scores separately](084-rank-still-and-sparkling-scores-separately.md)
 
 ## Notes
 
 - L2-017.3. Mock: `pages/leaderboard/sort-score.html`. Test the three sorts (L2-017).
-- Depends on 014.
+- The existing ranked list supports the sort independently of the restyle in [014](014-restyle-the-leaderboard-and-the-unpriced-stores.md).

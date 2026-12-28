@@ -58,9 +58,9 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 017 | [Say so when the leaderboard has no current offer](017-say-so-when-the-leaderboard-has-no.md) | J16 | 1 |  |
 | 018 | [Restyle the filters, chips and no-match state](018-restyle-the-filters-chips-and-no-match.md) | J05 | 2 |  |
 | 019 | [Add the filter sentence](019-add-the-filter-sentence.md) | J05 | 3 |  |
-| 020 | [Correct the distance and store filter choices](020-correct-the-distance-and-store-filter-choices.md) | J05 | 1 |  |
-| 021 | [List still and sparkling apart when sorted by score](021-list-still-and-sparkling-apart-when-sorted.md) | J05 | 1 |  |
-| 022 | [Offer pairs of filters to remove when nothing matches](022-offer-pairs-of-filters-to-remove-when.md) | J19 | 1 |  |
+| 020 | Epic · [Correct the distance and store filter choices](020-correct-the-distance-and-store-filter-choices.md) | J05 | 0.1 |  |
+| 021 | Epic · [List still and sparkling apart when sorted by score](021-list-still-and-sparkling-apart-when-sorted.md) | J05 | 0.225 |  |
+| 022 | Epic · [Offer pairs of filters to remove when nothing matches](022-offer-pairs-of-filters-to-remove-when.md) | J19 | 0.15 |  |
 | 023 | [Restyle the score dialog and say the kinds are scored apart](023-restyle-the-score-dialog-and-say-the.md) | J07 | 1 |  |
 | 024 | [Restyle the proof dialog](024-restyle-the-proof-dialog.md) | J15 | 1 |  |
 | 025 | [Restyle the store radar and list](025-restyle-the-store-radar-and-list.md) | J08 | 2 |  |
@@ -116,3 +116,10 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 075 | [Draw the last bottle to its fractional level](075-draw-the-last-bottle-to-its-fractional-level.md) | J02 | 0.1 |  |
 | 076 | [Respect reduced motion when the bottles appear](076-respect-reduced-motion-when-the-bottles-appear.md) | J02 | 0.1 |  |
 | 077 | [Check bottle captions at every breakpoint](077-check-bottle-captions-at-every-breakpoint.md) | J02 | 0.1 |  |
+| 078 | [Limit distance choices to the agreed radii](078-limit-distance-choices-to-the-agreed-radii.md) | J05 | 0.05 |  |
+| 079 | [Include unpriced stores in the store choices](079-include-unpriced-stores-in-the-store-choices.md) | J05 | 0.05 |  |
+| 080 | [Find pairs of filters that restore results](080-find-pairs-of-filters-that-restore-results.md) | J19 | 0.05 |  |
+| 081 | [Apply both filter removals in one action](081-apply-both-filter-removals-in-one-action.md) | J19 | 0.1 |  |
+| 082 | [Keep cheapest order independent of units](082-keep-cheapest-order-independent-of-units.md) | J05 | 0.05 |  |
+| 083 | [Keep unranked offers last when sorting by drive](083-keep-unranked-offers-last-when-sorting-by-drive.md) | J05 | 0.05 |  |
+| 084 | [Rank still and sparkling scores separately](084-rank-still-and-sparkling-scores-separately.md) | J05 | 0.125 |  |
