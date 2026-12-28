@@ -28,7 +28,7 @@ Selection, content, saving, countdown, ranking rows and filter counts are each p
 - [x] [192 — Check every part of the lapsed best buy](192-check-every-part-of-the-lapsed-best-buy.md)
 - [x] [193 — Check the complete winning flyer in all units](193-check-the-complete-winning-flyer-in-all-units.md)
 - [x] [194 — Check every winner action and direction target](194-check-every-winner-action-and-direction-target.md)
-- [ ] [195 — Exercise the saving boundaries in the browser](195-exercise-the-saving-boundaries-in-the-browser.md)
+- [x] [195 — Exercise the saving boundaries in the browser](195-exercise-the-saving-boundaries-in-the-browser.md)
 - [ ] [196 — Check days left and the final night](196-check-days-left-and-the-final-night.md)
 - [ ] [197 — Roll through the last minute of a flyer](197-roll-through-the-last-minute-of-a-flyer.md)
 - [ ] [198 — Check the skipped rank and all expanded controls](198-check-the-skipped-rank-and-all-expanded-controls.md)

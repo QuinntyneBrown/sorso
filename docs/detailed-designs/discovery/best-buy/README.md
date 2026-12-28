@@ -67,7 +67,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Test strategy
 
-`domain.spec.ts` covers selection, the shelf price and the lapse. `hero.spec.ts` checks shelf ties, the minimum sample for savings and nonpositive savings. `journeys.spec.ts` covers the visible best buy, its shelf note and the state with no deal.
+`domain.spec.ts` covers selection, the shelf price and the lapse. `hero.spec.ts` checks shelf ties, the minimum sample for savings and nonpositive savings. `best-buy.spec.ts` checks flyer facts, actions, member terms and the lapsed view. It loads the full fixture and smaller sets to verify both the saving and the removal of the whole claim when the sample is too small or there is no saving.
 
 ## Requirements
 

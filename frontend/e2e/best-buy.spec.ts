@@ -206,3 +206,22 @@ test('all winner actions point to the winning flyer and directions open a separa
   expect(await map.evaluate(() => window.opener === null)).toBe(true);
   await map.close();
 });
+
+// Traces to: L2-003.1, L2-003.2, L2-003.3, L2-035.3 (part)
+test('no usual amount survives a smaller sample or a zero saving', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.heroSaving).toContainText('5.5% below the usual $3.48');
+  await expect(site.heroSaving).toContainText('7 still water prices');
+  for (const stores of [['foodbasics-hurontario', 'metro-iona'], ['foodbasics-hurontario', 'rcss-mavis', 'nofrills-vitos']]) {
+    await page.route('**/data/catalog.*.json', async (route) => {
+      const json = await (await route.fetch()).json();
+      json.offers = json.offers.filter((o: { storeId: string }) => stores.includes(o.storeId));
+      await route.fulfill({ json });
+    }, { times: 1 });
+    await page.reload();
+    await expect(site.heroPrice).toHaveText('$0.27');
+    await expect(site.heroSaving).toHaveCount(0, { timeout: 1200 });
+    await expect(site.hero).not.toContainText('the usual');
+  }
+});
