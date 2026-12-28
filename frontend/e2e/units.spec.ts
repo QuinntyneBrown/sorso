@@ -71,3 +71,21 @@ for (const [choice, amount, size] of [['500 mL', '$0.14', '500 mL'], ['24-pack',
     await expect(site.chatPrices.first()).toHaveText(amount + '/' + size);
   });
 }
+
+// Traces to: L2-008.5
+test('shopping figures use tabular numerals on a phone and desktop', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await site.revealRadar();
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const fact of [
+      site.heroPrice, site.heroCountdown, site.heroDrive, site.dollarNumber.first(),
+      site.rankedPrices.first(), site.rowPack(0, '24 × 500 mL'),
+      site.rowScore('foodbasics-selection-spring-24x500-329'), site.radarAmount,
+    ]) {
+      await expect(fact).toBeVisible();
+      await expect(fact).toHaveCSS('font-variant-numeric', /tabular-nums/, { timeout: 1500 });
+    }
+  }
+});
