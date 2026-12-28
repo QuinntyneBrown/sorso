@@ -40,3 +40,34 @@ test('blocked storage keeps four choices in memory and warns just once', async (
   await expect(site.unsavedNotice).toHaveCount(0);
   expect(warnings).toEqual([warning]);
 });
+
+// Traces to: L2-040.2, L2-040.3
+test('a quota refusal keeps the ticket and the next edit persists both offers', async ({ page, guard }) => {
+  const site = new Site(page);
+  guard.allow(storageProblem);
+  await site.open();
+  await expect(site.heroPrice).toHaveText('$0.27');
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (this === localStorage && key === 'sorso.v1.lista') {
+        Storage.prototype.setItem = original;
+        throw new DOMException('Quota exceeded', 'QuotaExceededError');
+      }
+      original.call(this, key, value);
+    };
+  });
+  await site.saveBest.click();
+  await expect(site.unsavedNotice).toBeVisible();
+  await expect(site.saveBest).toHaveAccessibleName(/^Saved to/);
+  await expect(site.listaLink).toHaveAccessibleName('La Mia Lista (1)');
+  expect(await page.evaluate(() => localStorage.getItem('sorso.v1.lista'))).toBeNull();
+  await site.moreForRank(1).press('Enter');
+  await site.rowSave(metro).press('Enter');
+  await expect(site.listaLink).toHaveAccessibleName('La Mia Lista (2)');
+  await site.listaLink.click();
+  await expect(site.ticketLines).toHaveCount(2);
+  await page.reload();
+  await expect(site.ticketLines).toHaveCount(2);
+  expect(await site.ticketIds()).toEqual([food, metro]);
+});

@@ -28,7 +28,7 @@ Blocked or corrupted storage, slow or failed loads, offline use and the unit con
 - [x] [215 — Carry the same unit through every shopping view](215-carry-the-same-unit-through-every-shopping-view.md)
 - [x] [216 — Check tabular numerals on shopping facts](216-check-tabular-numerals-on-shopping-facts.md)
 - [x] [217 — Block device storage on first load](217-block-device-storage-on-first-load.md)
-- [ ] [218 — Recover a ticket after a quota failure](218-recover-a-ticket-after-a-quota-failure.md)
+- [x] [218 — Recover a ticket after a quota failure](218-recover-a-ticket-after-a-quota-failure.md)
 - [ ] [219 — Isolate a corrupted preference and repair it once](219-isolate-a-corrupted-preference-and-repair-it-once.md)
 - [ ] [220 — Keep valid stored IDs and apply both limits](220-keep-valid-stored-ids-and-apply-both-limits.md)
 - [ ] [221 — Check the busy state while the catalog is delayed](221-check-the-busy-state-while-the-catalog-is.md)
