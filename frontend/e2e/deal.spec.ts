@@ -63,3 +63,29 @@ test('saving from the card adds the displayed deal once and keeps its saved stat
   await expect(site.ticketLines).toHaveCount(1);
   expect(await site.ticketIds()).toEqual([metro]);
 });
+
+// Traces to: L2-027.9, L2-024.1 (part), L2-024.2 (part)
+test('comparison from each card preserves the order and enforces the shared limit', async ({ page }) => {
+  const site = new Site(page);
+  await site.open(`/deal/${food}`);
+  await expect(site.compareDeal).toHaveAccessibleName(/Selection Spring Water at Food Basics/, { timeout: 1550 });
+  const ids = [food, metro, shelf];
+  for (const id of ids) {
+    if (id !== food) await page.goto(`/deal/${id}`);
+    await expect(site.compareDeal).toHaveAttribute('aria-pressed', 'false');
+    await site.compareDeal.press('Enter');
+    await expect(site.compareDeal).toHaveAttribute('aria-pressed', 'true');
+  }
+  await page.goto('/deal/foodbasics-irresistible-sparkling-6x1l-444');
+  await site.compareDeal.press('Enter');
+  await expect(site.alert).toContainText('You can compare three offers.');
+  await expect(site.compareDeal).toHaveAttribute('aria-pressed', 'false');
+  expect(await site.savedComparison()).toEqual(ids);
+  await page.goto(`/deal/${shelf}`);
+  await expect(site.compareDeal).toHaveAttribute('aria-pressed', 'true');
+  await site.compareDeal.press('Enter');
+  await expect(site.compareDeal).toHaveAttribute('aria-pressed', 'false');
+  await page.goto('/compare');
+  await expect(site.comparisonProducts).toHaveCount(2);
+  expect(await site.comparisonIds()).toEqual([food, metro]);
+});

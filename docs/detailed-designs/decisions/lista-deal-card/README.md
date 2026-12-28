@@ -32,6 +32,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- Each card reuses `CompareButton`. Only the displayed id is toggled, and the comparison selection, three-offer refusal and Undo stay with `CompareStore`.
 - The card uses the shared `SaveButton` with the displayed id and a product and store label. Saved state and announcements come from `ShortlistStore`, including after a reload.
 - Use the same `shelfAlternatives` result for the card and its shared text. Never label a matching price as lower. A shelf card itself carries its caveat and confirmation advice.
 - The share text carries the primary source and all lower and equal shelf observations for a current best buy. Include each store, its advertised pack and amount, any condition, the check date and source. Require confirmation in store and never include the shopper’s saved list or query string.

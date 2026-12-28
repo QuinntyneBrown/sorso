@@ -286,6 +286,7 @@ export class Site {
   sharedDeals = () => this.page.evaluate(() => (window as Window & { shares?: ShareData[] }).shares ?? []);
   get dealCard() { return this.page.getByRole('article'); }
   get saveDeal() { return this.dealCard.getByRole('button', { name: /^(Add|Saved) to (La Mia Lista|list)/ }); }
+  get compareDeal() { return this.dealCard.getByRole('button', { name: /^Compar(e|ing)\b/ }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

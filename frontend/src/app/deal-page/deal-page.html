@@ -91,6 +91,7 @@
           </div>
           <div class="dealcard__actions">
             <app-save-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.store" />
+            <app-compare-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.store" />
           </div>
           @if (deal.score !== null) {
             <button class="score" type="button" aria-haspopup="dialog" (click)="explaining.set(true)">
