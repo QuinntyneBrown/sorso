@@ -30,6 +30,7 @@ There are no accounts, cookies or analytics. The calculator and chat forms proce
 
 ### Rules
 
+- The browser suites run against one plain static origin with no reused server. Each imports the guarded test that reports outside requests and non-GET requests. Verify both the Playwright settings and the import in every spec.
 - Only the public purchase research paths and the fallback are registered. Check the rendered pages for account controls, uploads and server forms. A submit event on a local form must be cancelled.
 - Run `npm audit --omit=dev --audit-level=high` in `npm test`. A high or critical production finding or a failed registry check stops the command. The browser app makes no registry requests.
 - Compare each workspace’s runtime declarations with the root lockfile. Require exact versions and integrity for every external production entry, including transitive dependencies. Check the installed versions in a clean `npm ci` checkout.
