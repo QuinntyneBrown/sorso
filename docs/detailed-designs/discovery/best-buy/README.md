@@ -24,6 +24,7 @@ When no flyer price applies, the section states that there is no current deal an
 | `Countdown` | `countdown/countdown.ts` | Shows the time left; the only part that changes each minute |
 | `selectHero` | `domain/hero.ts` | Selects the best buy, ties, saving and cheaper shelf price |
 | `stillWater` | `domain/hero.ts` | Current still flyer prices, cheapest first |
+| `bottlesPerDollar`, `bottleTenths` | `domain/one-dollar.ts` | Exact 500 mL count per dollar and half-up rounding for display |
 | `savingPercent` | `domain/hero.ts` | Saving to one decimal, rounded half up from exact fractions |
 | `lastBest` | `domain/hero.ts` | Best buy on the day of the check, when it has since lapsed |
 | `remaining` | `domain/countdown.ts` | Days, hours and minutes, never below one minute |
@@ -54,7 +55,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Not built
 
-- **One dollar buys (`L2-062`).** The design introduces a component `OneDollarBuys` and a pure function `bottlesPerDollar`. The function divides the volume by 500 mL and by the price, on exact fractions, and rounds half up to one decimal. `OneDollarBuys` takes the first two entries of `stillWater`. It draws whole bottles and one part-filled bottle, shows both sources, and states that the counts come from flyer prices.
+- **One dollar buys (`L2-062`).** The design adds the component `OneDollarBuys`. `OneDollarBuys` takes the first two entries of `stillWater`. It draws whole bottles and one part-filled bottle, shows both sources, and states that the counts come from flyer prices.
 - **Shelf price actions (`L2-002`).** The shelf note is text only. The design adds a telephone link built from `Store.phone` and a control that opens the dossier through `injectOpenDossier`.
 - **Score control (`L2-002`).** The best buy has no control for its score. The design adds one that opens `ScoreDialog`.
 - **Equal shelf price (`L2-001`).** `selectHero` finds a shelf price strictly below the best buy. The requirement also covers an equal one, so the comparison shall become less than or equal.

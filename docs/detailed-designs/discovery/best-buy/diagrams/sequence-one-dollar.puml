@@ -21,7 +21,7 @@ box "Frontend UI — sorso application" #E0F2FE
 end box
 box "Frontend domain — pure TypeScript" #ECFDF3
   participant "stillWater" as s
-  participant "bottlesPerDollar (not built)" as b
+  participant "bottlesPerDollar" as b
 end box
 h -> o : catalog
 o -> s : stillWater(listed)
@@ -31,7 +31,7 @@ alt no offer
 else one or more
   loop the first two offers at most
     o -> b : volume ÷ 500 ÷ price, exact
-    b --> o : Count to one decimal
+    b --> o : Exact count for display in tenths
   end
   o --> u : Counts, bottles, sources and difference (L2-062)
 end
