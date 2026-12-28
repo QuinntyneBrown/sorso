@@ -254,3 +254,30 @@ test('pasted markup stays literal in each calculator input', async ({ page }) =>
   }
   await expect(site.stickerMarkup).toHaveCount(0);
 });
+
+
+// Traces to: L2-010.5
+test('price, count and volume each update the sticker within 100 ms without submitting', async ({ page }) => {
+  const site = new Site(page);
+  // Fix the catalog date only. Keep the browser's monotonic clock live.
+  await page.clock.setFixedTime(new Date('2026-12-27T12:00:00-05:00'));
+  await page.goto('/#calculator');
+  await site.calculate('3.29', '24', '500');
+  await expect(site.truePrice).toHaveText('$0.27/L', { timeout: 1600 });
+  await site.watchStickerChanges();
+  const requests: string[] = [];
+  page.on('request', request => requests.push(request.url()));
+  for (const [field, value, price] of [
+    [site.stickerPrice, '6', '$0.50/L'],
+    [site.bottleCount, '12', '$1.00/L'],
+    [site.eachVolume, '250', '$2.00/L'],
+  ] as const) {
+    await field.fill(value);
+    await expect(site.truePrice).toHaveText(price);
+  }
+  const { samples, submissions } = await site.stickerMeasurements();
+  expect(samples.map(sample => sample.price)).toEqual(['$0.50/L', '$1.00/L', '$2.00/L']);
+  for (const sample of samples) expect(sample.elapsed, sample.price).toBeLessThanOrEqual(100);
+  expect(submissions).toBe(0);
+  expect(requests).toEqual([]);
+});

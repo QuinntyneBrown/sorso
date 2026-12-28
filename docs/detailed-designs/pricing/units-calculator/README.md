@@ -34,6 +34,7 @@ The unit applies to the whole interface and is kept on the device. Calculator en
 
 ### Rules
 
+- Measure the input event to the displayed litre amount with the browser’s monotonic clock and a DOM observer. Only the catalog date is fixed. No change needs a form submission or a request.
 - Exercise both limits and an out-of-range value on each side of every field in the browser. A pasted tag must stay in the input, produce only the field error and create neither a result nor a DOM element.
 - Describe each invalid field with only its own message. Include the accepted range and dot-decimal hint where a fraction is allowed. Drop the association on correction and withhold the total until all visible fields are valid.
 - Reset returns focus to the labelled price input and clears the price, count, mL, example selection, any field messages and any previous result. Reset is an empty form even though the first opening includes the comparison pack.

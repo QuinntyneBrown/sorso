@@ -679,6 +679,34 @@ export class Site {
   get stickerExamples() { return this.calculatorRegion.getByRole('group', { name: 'Try a real one' }).getByRole('button'); }
   get resetSticker() { return this.calculatorRegion.getByRole('button', { name: 'Reset calculator' }); }
   get stickerMarkup() { return this.page.locator('[data-sticker-probe]'); }
+  async watchStickerChanges() {
+    await this.calculatorRegion.evaluate(async region => {
+      await document.fonts.ready;
+      const price = region.querySelector('[data-testid="true-price"]')!;
+      const samples: { price: string; elapsed: number }[] = [];
+      let started: number | null = null;
+      let submissions = 0;
+      region.addEventListener('submit', () => submissions++, true);
+      region.addEventListener('input', () => { started = performance.now(); }, true);
+      const observer = new MutationObserver(() => {
+        if (started === null) return;
+        samples.push({ price: price.textContent!, elapsed: performance.now() - started });
+        started = null;
+      });
+      observer.observe(price, { childList: true, subtree: true, characterData: true });
+      Object.assign(region, { stickerMeasurements: () => {
+        observer.disconnect();
+        return { samples, submissions };
+      } });
+    });
+  }
+
+  async stickerMeasurements() {
+    return this.calculatorRegion.evaluate(region =>
+      (region as HTMLElement & { stickerMeasurements: () => {
+        samples: { price: string; elapsed: number }[]; submissions: number;
+      } }).stickerMeasurements());
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
