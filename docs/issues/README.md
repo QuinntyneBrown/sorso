@@ -91,7 +91,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 050 | Epic · [Acceptance tests for the best buy and leaderboard](050-acceptance-tests-for-the-best-buy-and.md) | J01 | 0.45 |  |
 | 051 | Epic · [Acceptance tests for radar, dossier and directions](051-acceptance-tests-for-radar-dossier-and-directions.md) | J09 | 0.5 |  |
 | 052 | Epic · [Acceptance tests for comparison, list and deal card](052-acceptance-tests-for-comparison-list-and-deal.md) | J12 | 0.2 |  |
-| 053 | [Acceptance tests for storage, loading, offline and unit](053-acceptance-tests-for-storage-loading-offline-and.md) | J19 | 2 |  |
+| 053 | Epic · [Acceptance tests for storage, loading, offline and unit](053-acceptance-tests-for-storage-loading-offline-and.md) | J19 | 0.675 |  |
 | 054 | Epic · [Acceptance tests for direct paths, security and privacy](054-acceptance-tests-for-direct-paths-security-and.md) | J22 | 0.575 |  |
 | 055 | Epic · [Test the browser assistant tools](055-test-the-browser-assistant-tools.md) | J18 | 0.5 |  |
 | 056 | [Cover the state matrix in both themes](056-cover-the-state-matrix-in-both-themes.md) | J20 | 3 |  |
@@ -252,3 +252,16 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 211 | [Check three comparison columns at phone width](211-check-three-comparison-columns-at-phone-width.md) | J12 | 0.05 |  |
 | 212 | [Verify ticket entry and the empty return link](212-verify-ticket-entry-and-the-empty-return-link.md) | J12 | 0.05 |  |
 | 213 | [Check a reopened deal card after sharing](213-check-a-reopened-deal-card-after-sharing.md) | J12 | 0.05 |  |
+| 214 | [Check keyboard unit selection and announcements](214-check-keyboard-unit-selection-and-announcements.md) | J19 | 0.05 |  |
+| 215 | [Carry the same unit through every shopping view](215-carry-the-same-unit-through-every-shopping-view.md) | J19 | 0.05 |  |
+| 216 | [Check tabular numerals on shopping facts](216-check-tabular-numerals-on-shopping-facts.md) | J19 | 0.05 |  |
+| 217 | [Block device storage on first load](217-block-device-storage-on-first-load.md) | J19 | 0.05 |  |
+| 218 | [Recover a ticket after a quota failure](218-recover-a-ticket-after-a-quota-failure.md) | J19 | 0.05 |  |
+| 219 | [Isolate a corrupted preference and repair it once](219-isolate-a-corrupted-preference-and-repair-it-once.md) | J19 | 0.05 |  |
+| 220 | [Keep valid stored IDs and apply both limits](220-keep-valid-stored-ids-and-apply-both-limits.md) | J19 | 0.05 |  |
+| 221 | [Check the busy state while the catalog is delayed](221-check-the-busy-state-while-the-catalog-is.md) | J19 | 0.05 |  |
+| 222 | [Calculate during a held load](222-calculate-during-a-held-load.md) | J19 | 0.05 |  |
+| 223 | [Exercise failed requests and inline retry](223-exercise-failed-requests-and-inline-retry.md) | J19 | 0.075 |  |
+| 224 | [Recover after reconnecting without a reload](224-recover-after-reconnecting-without-a-reload.md) | J19 | 0.05 |  |
+| 225 | [Contain and retry a failed section](225-contain-and-retry-a-failed-section.md) | J19 | 0.05 |  |
+| 226 | [Calculate after a failed load](226-calculate-after-a-failed-load.md) | J19 | 0.05 |  |

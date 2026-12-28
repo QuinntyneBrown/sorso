@@ -1,6 +1,6 @@
 # 053 — Acceptance tests for storage, loading, offline and unit
 
-**Status:** Open · **Type:** Slice · **Journey:** J19 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J19 · **Effort:** 0.675 days
 
 ## Goal
 
@@ -20,20 +20,25 @@ Blocked or corrupted storage, slow or failed loads, offline use and the unit con
 - [Unit prices and Truth Calculator](../detailed-designs/pricing/units-calculator/README.md)
 - [State verification and traceability](../detailed-designs/delivery/verification/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [214 — Check keyboard unit selection and announcements](214-check-keyboard-unit-selection-and-announcements.md)
+- [ ] [215 — Carry the same unit through every shopping view](215-carry-the-same-unit-through-every-shopping-view.md)
+- [ ] [216 — Check tabular numerals on shopping facts](216-check-tabular-numerals-on-shopping-facts.md)
+- [ ] [217 — Block device storage on first load](217-block-device-storage-on-first-load.md)
+- [ ] [218 — Recover a ticket after a quota failure](218-recover-a-ticket-after-a-quota-failure.md)
+- [ ] [219 — Isolate a corrupted preference and repair it once](219-isolate-a-corrupted-preference-and-repair-it-once.md)
+- [ ] [220 — Keep valid stored IDs and apply both limits](220-keep-valid-stored-ids-and-apply-both-limits.md)
+- [ ] [221 — Check the busy state while the catalog is delayed](221-check-the-busy-state-while-the-catalog-is.md)
+- [ ] [222 — Calculate during a held load](222-calculate-during-a-held-load.md)
+- [ ] [223 — Exercise failed requests and inline retry](223-exercise-failed-requests-and-inline-retry.md)
+- [ ] [224 — Recover after reconnecting without a reload](224-recover-after-reconnecting-without-a-reload.md)
+- [ ] [225 — Contain and retry a failed section](225-contain-and-retry-a-failed-section.md)
+- [ ] [226 — Calculate after a failed load](226-calculate-after-a-failed-load.md)
 
 ## Notes
 
 - Use routed catalog responses and a blocked `localStorage`. Only criteria not already traced.
-- Depends on 045.
+- These behaviours are independent of visual changes. Rerun after [045](045-remove-the-old-stylesheets.md).
