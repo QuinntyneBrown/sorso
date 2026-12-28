@@ -25,7 +25,10 @@ export class NoticeArea {
 
   /** Choices that will not outlast the visit (L2-040). */
   protected readonly unsaved = this.storage.unavailable;
-  protected readonly unsavedDismissed = signal(false);
+  protected readonly unsavedDismissed = linkedSignal({
+    source: this.unsaved,
+    computation: () => false,
+  });
 
   private readonly repository = inject(CatalogRepository);
   private readonly toasts = inject(ToastStore);

@@ -13,7 +13,9 @@ export class DeviceStorage {
   readonly reset: Codec<unknown>[] = [];
 
   private readonly blocked = signal(false);
-  /** Set once the browser has refused to read or keep something: choices then last only for this visit. */
+  private readonly unsaved = new Set<string>();
+  private warned = false;
+  /** Remains true until storage works and all failed edits have been saved. */
   readonly unavailable = this.blocked.asReadonly();
 
   private readonly watchers = new Map<string, () => void>();
@@ -31,7 +33,8 @@ export class DeviceStorage {
 
   /** A native confirmation can delay storage events. Read the latest value before acting on it. */
   refresh(codec: Codec<unknown>): void {
-    if (this.blocked()) return;
+    // Never overwrite a visit-only edit with an older stored copy.
+    if (this.unsaved.has(codec.key)) return;
     let raw: string | null;
     try {
       raw = this.window!.localStorage.getItem(codec.key);
@@ -59,8 +62,11 @@ export class DeviceStorage {
     this.memory.set(codec.key, value);
     try {
       this.window!.localStorage.setItem(codec.key, JSON.stringify({ v: VERSION, value }));
+      this.unsaved.delete(codec.key);
+      this.blocked.set(this.unsaved.size > 0);
       return true;
     } catch {
+      this.unsaved.add(codec.key);
       this.refused();
       return false;
     }
@@ -73,9 +79,10 @@ export class DeviceStorage {
 
   /** Said once, and without what was being stored (L2-059.3). */
   private refused(): void {
-    if (this.blocked()) return;
-    console.warn('sorso: choices cannot be saved on this device (storage is blocked or full)');
     this.blocked.set(true);
+    if (this.warned) return;
+    this.warned = true;
+    console.warn('sorso: choices cannot be saved on this device (storage is blocked or full)');
   }
 
   private load(codec: Codec<unknown>): void {

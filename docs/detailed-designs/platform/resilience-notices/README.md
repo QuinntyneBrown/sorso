@@ -35,6 +35,7 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 
 ### Rules
 
+- Track failed edits by key. A successful edit clears only its own failure. Keep other in-memory changes intact across reads and unrelated preference writes. Dismissal lasts until recovery, and a later failure gets a fresh notice with no second console warning.
 - Use compact vertical spacing only for multiple notices on phones. Keep the entire page heading between the last notice and the tabs at 360 × 640, including an expired deal with its own warning.
 - Give the shared notice area the number of excluded records. Never render their names, identifiers or prices. Show one dismissible warning for the loaded catalog, including a direct entry to a valid card.
 - Place the named Notices region before the header on every route. Explain the limits of loaded prices offline, show the last verification date when stale and state how long blocked device choices last. Only optional notices offer dismissal.
@@ -100,10 +101,6 @@ Reject the first ticket write with QuotaExceededError, restore the original stor
 Make access to localStorage throw before the theme script runs. The four device choices stay usable in memory. Count one non-sensitive console diagnostic, dismiss the one notice and continue navigating in the same tab.
 
 `journeys.spec.ts` covers a filter that matches nothing and the stale notice. `tabs.spec.ts` checks all four shared choices with two live pages. It checks the exact keys and values after filtering, calculating and asking a question. `recovery.spec.ts` covers failed loads, damaged storage, reconnecting, a failed section and calculations without the catalog. Toast timing is verified separately.
-
-### Not built
-
-- **Notice that ends (`L2-064`).** `unavailable` never returns to false. The design clears it after a write succeeds.
 
 ## Requirements
 

@@ -28,13 +28,13 @@ Notices and toasts look and read as designed, leave when they should and appear 
 - [x] [320 — Apply the lasting notice pattern](320-apply-the-lasting-notice-pattern.md)
 - [x] [321 — Show invalid record notices on direct routes](321-show-invalid-record-notices-on-direct-routes.md)
 - [x] [322 — Stack the notices on a phone](322-stack-the-notices-on-a-phone.md)
-- [ ] [323 — Clear unsaved status on a successful write](323-clear-unsaved-status-on-a-successful-write.md)
+- [x] [323 — Clear unsaved status on a successful write](323-clear-unsaved-status-on-a-successful-write.md)
 - [ ] [324 — Clear each resolved notice independently](324-clear-each-resolved-notice-independently.md)
 
 ## Notes
 
 - Take class names and layout from the [design system](../design-system/README.md) and the mocks; keep behaviour as it is (behaviour gaps have their own issues). Remove the old rules this view no longer uses.
-- The unsaved notice never clears after a successful write (L2-064.6).
+- After a storage failure, each failed key must save successfully before the notice clears (L2-064.6).
 - The invalid-record notice shows on the home page only (`home/home.html`); direct visits to other pages say nothing (L2-045.1).
 - Mock wording: "Added to your comparison.", "See list", "Prices shown are the last ones loaded."
 - Keep notice behaviour independent of [008](008-move-the-app-shell-to-the-design.md). Check the styled notices against the new header and tab bar.

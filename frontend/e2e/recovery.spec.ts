@@ -41,7 +41,7 @@ test('blocked storage keeps four choices in memory and warns just once', async (
   expect(warnings).toEqual([warning]);
 });
 
-// Traces to: L2-040.2, L2-040.3
+// Traces to: L2-040.2, L2-040.3, L2-064.6 (part)
 test('a quota refusal keeps the ticket and the next edit persists both offers', async ({ page, guard }) => {
   const site = new Site(page);
   guard.allow(storageProblem);
@@ -62,8 +62,13 @@ test('a quota refusal keeps the ticket and the next edit persists both offers', 
   await expect(site.saveBest).toHaveAccessibleName(/^Saved to/);
   await expect(site.listaLink).toHaveAccessibleName('La Mia Lista (1)');
   expect(await page.evaluate(() => localStorage.getItem('sorso.v1.lista'))).toBeNull();
+  // A successful preference change cannot persist a missing list entry.
+  await site.unit('24-pack').click();
+  await expect(site.unsavedNotice).toBeVisible();
+  await expect(site.listaLink).toHaveAccessibleName('La Mia Lista (1)');
   await site.moreForRank(1).press('Enter');
   await site.rowSave(metro).press('Enter');
+  await expect(site.unsavedNotice).toHaveCount(0, { timeout: 1600 });
   await expect(site.listaLink).toHaveAccessibleName('La Mia Lista (2)');
   await site.listaLink.click();
   await expect(site.ticketLines).toHaveCount(2);
@@ -394,3 +399,34 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   });
 }
+
+
+// Traces to: L2-064.6 (part), L2-040.1, L2-040.3
+test('a new storage refusal gets a fresh notice after a dismissed failure recovers', async ({ page, guard }) => {
+  guard.allow(storageProblem);
+  const site = new Site(page);
+  const warnings: string[] = [];
+  page.on('console', message => { if (message.type() === 'warning') warnings.push(message.text()); });
+  await site.open();
+  await expect(site.heroPrice).toBeVisible();
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    let count = 0;
+    Storage.prototype.setItem = function(key, value) {
+      if (key === 'sorso.v1.unit' && ++count % 2) throw new DOMException('Full', 'QuotaExceededError');
+      original.call(this, key, value);
+    };
+  });
+  await site.unit('24-pack').click();
+  await expect(site.unsavedNotice).toBeVisible();
+  await site.dismissUnsaved.click();
+  await site.unit('500 mL').click();
+  await expect(site.unsavedNotice).toHaveCount(0);
+  await site.unit('24-pack').click();
+  await expect(site.unsavedNotice).toBeVisible({ timeout: 1400 });
+  await site.unit('500 mL').click();
+  await expect(site.unsavedNotice).toHaveCount(0);
+  await page.reload();
+  await expect(site.heroPrice).toHaveText('$0.14');
+  expect(warnings).toEqual([warning]);
+});
