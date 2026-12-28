@@ -33,6 +33,7 @@ The tools are an addition. A browser without the interface, or one that refuses 
 
 ### Rules
 
+- Use the full branch name and its outside-Mississauga qualifier in each tool result and in the confirmation shown before a write. Do not alter offer IDs or distances.
 - The approved add reads the latest saved ticket before checking duplicates and the 30-offer limit. A storage event can still be queued while the native confirmation blocks the page. Keep the order and dates of every existing entry.
 - Each tool rejects an unknown argument name. `limit` is 1 to 10 and defaults to 5.
 - `currentOffers` reads `CLOCK` and `CatalogRepository` on every call. A tool therefore works after a retry, and no lapsed offer is returned.

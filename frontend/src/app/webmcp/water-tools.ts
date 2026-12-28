@@ -7,7 +7,7 @@ import { BRAND_CHOICES, KIND_CHOICES, LABEL_CHOICES, PACK_CHOICES } from '../dom
 import { kindOf } from '../domain/il-sorso';
 import { board, listOffers, type Ranked } from '../domain/leaderboard';
 import { isCatalogStale } from '../domain/offer-status';
-import { offerView } from '../offer-row/offer-view';
+import { offerView, placedName } from '../offer-row/offer-view';
 import { ShortlistStore } from '../shortlist/shortlist-store';
 import { CLOCK } from '../time/clock';
 
@@ -27,7 +27,7 @@ function describe(entry: Ranked) {
   const { offer, store, status } = entry;
   const view = offerView(entry, 'L');
   return {
-    offerId: offer.id, storeId: store.id, product: offer.productName, store: store.name, drivingKm: store.drivingKm,
+    offerId: offer.id, storeId: store.id, product: offer.productName, store: placedName(store, store.name), drivingKm: store.drivingKm,
     brand: BRAND_CHOICES[offer.brand], water: offer.water, volumeMl: offer.volumeMl,
     currency: 'CAD', advertised: view.advertised, prices: unitPrices(offer),
     condition: view.condition, caveat: view.caveat, badges: view.badges.map(badge => badge.text),

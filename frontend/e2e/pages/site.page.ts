@@ -560,6 +560,17 @@ export class Site {
   get excludedStores() { return this.page.getByTestId('radar-excluded'); }
   get regionalRow() { return this.radarRows.filter({ hasText: 'Metro' }); }
   offerStore = (id: string) => this.offerRow(id).getByRole('button', { name: /store dossier/ });
+  /** Exercise the published regional status in this page only, preserving all observed facts. */
+  async markRegional(id: string) {
+    await this.page.route('**/data/catalog.*.json', async route => {
+      const json = await (await route.fetch()).json();
+      const store = json.stores.find((s: { id: string }) => s.id === id);
+      store.status = 'regional_outside_mississauga';
+      store.inMississauga = false;
+      await route.fulfill({ json });
+    });
+  }
+
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

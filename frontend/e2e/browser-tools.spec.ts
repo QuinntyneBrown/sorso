@@ -248,3 +248,26 @@ for (const timing of ['before', 'during']) {
     });
   }
 }
+
+// Traces to: L2-005.4 (part), L2-060.2 (part), L2-060.3 (part), L2-060.6 (part)
+test('regional assistant results retain the location through approval', async ({ page }) => {
+  const site = new Site(page);
+  const tools = new BrowserTools(page);
+  const store = 'Metro (Iona Plaza / Mississauga Valley) (Outside Mississauga)';
+  await tools.install();
+  await site.markRegional('metro-iona');
+  await site.open();
+  await expect(site.count).toBeVisible();
+  const search = await tools.search({ brand: 'eska' });
+  expect(search.offers).toMatchObject([{ offerId: metro, store }]);
+  const comparison = await tools.compare([food, metro]);
+  expect(comparison.offers).toContainEqual(expect.objectContaining({ offerId: metro, store }));
+  const prompt = page.waitForEvent('dialog');
+  const request = tools.save(metro);
+  const dialog = await prompt;
+  const message = dialog.message();
+  await dialog.dismiss();
+  expect(message).toContain(store);
+  expect((await request).status).toBe('cancelled');
+  expect(await tools.saved()).toBeNull();
+});
