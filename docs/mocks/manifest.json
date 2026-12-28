@@ -182,6 +182,7 @@
       ],
       "states": [
         "default",
+        "reset",
         "result-more",
         "result-less",
         "result-same",

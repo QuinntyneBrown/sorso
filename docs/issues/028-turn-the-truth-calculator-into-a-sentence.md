@@ -24,7 +24,7 @@ A shopper types a price into a sentence and reads the answer, with what one doll
 - [x] [296 — Show all unit amounts and the case difference](296-show-all-unit-amounts-and-the-case-difference.md)
 - [x] [297 — Show the water level for a typed deal](297-show-the-water-level-for-a-typed-deal.md)
 - [x] [298 — Attach evidence to calculator presets](298-attach-evidence-to-calculator-presets.md)
-- [ ] [299 — Reset the calculator within the form](299-reset-the-calculator-within-the-form.md)
+- [x] [299 — Reset the calculator within the form](299-reset-the-calculator-within-the-form.md)
 - [ ] [300 — Connect calculator errors to the affected fields](300-connect-calculator-errors-to-the-affected-fields.md)
 - [ ] [301 — Check calculator limits and literal markup](301-check-calculator-limits-and-literal-markup.md)
 - [ ] [302 — Check price updates without submitting](302-check-price-updates-without-submitting.md)

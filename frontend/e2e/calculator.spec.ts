@@ -145,3 +145,30 @@ test('a preset owns its listing until a shopper edits the sticker', async ({ pag
     await expect(site.exampleSource).toHaveCount(0);
   }
 });
+
+
+// Traces to: L2-010.6, L2-011.2
+test('keyboard reset clears presets and invalid entries then focuses price', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#calculator');
+  await site.revealCalculator();
+  for (const key of ['Enter', 'Space']) {
+    if (key === 'Enter') {
+      await site.exampleButtons.click();
+      await expect(site.exampleSource).toBeVisible();
+    } else {
+      await site.calculate('bad', '0', '-1');
+      await expect(site.calculatorErrors).toHaveCount(3);
+    }
+    await site.resetSticker.press(key);
+    await expect(site.stickerPrice).toBeFocused({ timeout: 1500 });
+    for (const field of [site.stickerPrice, site.bottleCount, site.eachVolume]) {
+      await expect(field).toHaveValue('');
+      await expect(field).not.toHaveAttribute('aria-invalid', 'true');
+    }
+    for (const gone of [site.calculatorErrors, site.exampleSource, site.stickerTank, site.truePrice]) {
+      await expect(gone).toHaveCount(0);
+    }
+    await expect(site.stickerPrompt).toContainText('Enter a price');
+  }
+});

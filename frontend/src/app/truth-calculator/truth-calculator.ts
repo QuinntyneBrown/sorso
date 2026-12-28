@@ -121,5 +121,6 @@ export class TruthCalculator {
     this.fields().reset();
     this.selectedExample.set(null);
     this.model.set({ ...EMPTY });
+    this.focusPrice();
   }
 }
