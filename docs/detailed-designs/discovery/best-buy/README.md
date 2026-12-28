@@ -35,6 +35,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Rules
 
+- The usual case amount and selected unit equivalent come from the same unrounded median. Selecting cases leaves the per-litre equivalent beside the case price.
 - The winner’s score is computed with `scoreAll` over the unfiltered catalog. A button names its still-water group and opens `ScoreDialog` for the winner. Closing returns focus to that button.
 - Each shelf note opens its own store via `injectOpenDossier`. Dismissing the dossier restores focus to the button that opened it.
 - A shelf call link displays `Store.phone` as published. Its `tel:` URL uses those digits alone. Omit the action if the field has no digits.

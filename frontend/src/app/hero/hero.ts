@@ -72,6 +72,8 @@ export class Hero {
     const name = storeName(store).name;
     const verified = torontoDate(Date.parse(offer.verifiedAt));
     const unit = this.units.unit();
+    const usual = saving && convert(saving.median);
+    const equivalent = unit === 'case' ? 'L' : unit;
     const others = [...new Set(alsoAt.filter((e) => e.store.id !== hero.store.id).map((e) => e.store.chain))];
     return {
       id: offer.id,
@@ -83,7 +85,10 @@ export class Hero {
       store: placed(store),
       name,
       alsoAt: others.length ? together.format(others) : null,
-      saving: saving && { percent: saving.percent, median: `${convert(saving.median)[IN_UNIT[unit]]}${UNIT_NAMES[unit].slash}`, count },
+      saving: saving && usual && {
+        percent: saving.percent, count,
+        median: `${usual.perCase} for 24 × 500 mL (${usual[IN_UNIT[equivalent]]}${UNIT_NAMES[equivalent].slash})`,
+      },
       shelves: shelfPrices.map(({ offer, store }) => ({
         id: offer.id, storeId: store.id, store: storeName(store).name,
         phone: store.phone, digits: typeof store.phone === 'string' ? store.phone.replace(/\D/g, '') : '',

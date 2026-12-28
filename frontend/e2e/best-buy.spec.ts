@@ -84,3 +84,17 @@ test('the winning score opens its own breakdown and takes focus back', async ({ 
   await expect(site.heroScore).toBeFocused();
   await expect(site.dialog).toHaveCount(0);
 });
+
+// Traces to: L2-003.1, L2-035.3 (part)
+test('the usual case price and selected equivalent come from seven still prices', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.heroSaving).toHaveText(
+    '5.5% below the usual $3.48 for 24 × 500 mL ($0.29/L), the middle of 7 still water prices we found',
+    { timeout: 2000 },
+  );
+  await site.unit('500 mL').click();
+  await expect(site.heroSaving).toContainText('$3.48 for 24 × 500 mL ($0.15/500 mL)');
+  await site.unit('24-pack').click();
+  await expect(site.heroSaving).toContainText('$3.48 for 24 × 500 mL ($0.29/L)');
+});

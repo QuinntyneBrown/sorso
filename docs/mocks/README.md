@@ -75,6 +75,7 @@ L2 wins on behaviour and content; the design wins on wording. Each of these is a
 | 001, 029, 035. Show qualifying shelf prices with proof | Only the lower one is shown | Repeat the note for an equal observation and keep each catalog caveat |
 | 001, 044: with no best buy, other current offers stay and lapsed ones can be shown | Hides everything else | Follow L2 |
 | 002: the best buy links to its deal card | No link | Follow L2 |
+| 003. Include the usual price for 24 × 500 mL | Only the litre equivalent is shown | Show the case amount and the selected equivalent together |
 | 004: a countdown | End date only | Follow L2 |
 | 005: every store with no current price is listed | Costco only | Follow L2 |
 | 006: rows show the sticker price | Pack only | Follow L2 |
