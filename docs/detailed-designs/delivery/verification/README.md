@@ -31,6 +31,7 @@ Tests run against the production build, a controlled clock and the fixture catal
 
 ### Rules
 
+- Run one Playwright worker for every two available CPUs, with at least one worker and at most eight. Every worker uses an isolated browser context and the same read-only fixture. The push check still runs the entire suite.
 - `Site.open` installs the test clock before the page loads, at `2026-12-27T12:00:00-05:00` unless a test gives another time.
 - The fixture catalog is built into `test-results/fixture-catalog/` before the server starts. `serve.ts` answers every `data/catalog.<hash>.json` with it, and answers the `store/<id>` and `deal/<id>` addresses of its records, which the build writes only for the live catalog.
 - A change to the catalog schema also changes the fixture, or the browser tests do not start.
