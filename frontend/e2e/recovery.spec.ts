@@ -170,3 +170,23 @@ for (const width of [360, 1280]) {
     expect(await readShift()).toBeLessThanOrEqual(0.1);
   });
 }
+
+// Traces to: L2-043.4, L2-054.1
+test('a shopper can calculate a pack during loading and then read the prices', async ({ page }) => {
+  const site = new Site(page);
+  const release = await site.holdCatalog();
+  try {
+    await site.checkWhileLoading.press('Enter');
+    await expect(site.localPrice).toBeFocused();
+    await site.localPrice.fill('5.75');
+    await site.localPack.selectOption({ label: '12 × 355 mL cans' });
+    await expect(site.localResult).toHaveText('$1.35 per L');
+    await expect(site.heroPrice).toHaveCount(0);
+    expect(await site.privilegedControls()).toEqual([]);
+  } finally {
+    await release();
+  }
+  await expect(site.heroPrice).toHaveText('$0.27');
+  await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');
+  await expect(site.localResult).toHaveCount(0);
+});

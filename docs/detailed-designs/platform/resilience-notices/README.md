@@ -70,6 +70,8 @@ Stored text is untrusted. Only shapes that a codec accepts reach a store, and an
 
 ### Test strategy
 
+Open the local calculator with the keyboard while the host holds the request. Verify the input focus, selected volume, exact per-litre result, absence of a server form and the loaded board after release.
+
 Hold the catalog response on a narrow and a wide display. Count loading status regions, check the busy state and inspect placeholder animations before release. Observe layout shifts between the settled placeholders and the loaded list. The throttled five-run measurement is separate.
 
 Interleave duplicates and malformed entries with valid ones before both storage limits. The first valid occurrence wins. Compare the repaired storage and rendered lists across navigation and reload.

@@ -32,7 +32,7 @@ Blocked or corrupted storage, slow or failed loads, offline use and the unit con
 - [x] [219 — Isolate a corrupted preference and repair it once](219-isolate-a-corrupted-preference-and-repair-it-once.md)
 - [x] [220 — Keep valid stored IDs and apply both limits](220-keep-valid-stored-ids-and-apply-both-limits.md)
 - [x] [221 — Check the busy state while the catalog is delayed](221-check-the-busy-state-while-the-catalog-is.md)
-- [ ] [222 — Calculate during a held load](222-calculate-during-a-held-load.md)
+- [x] [222 — Calculate during a held load](222-calculate-during-a-held-load.md)
 - [ ] [223 — Exercise failed requests and inline retry](223-exercise-failed-requests-and-inline-retry.md)
 - [ ] [224 — Recover after reconnecting without a reload](224-recover-after-reconnecting-without-a-reload.md)
 - [ ] [225 — Contain and retry a failed section](225-contain-and-retry-a-failed-section.md)

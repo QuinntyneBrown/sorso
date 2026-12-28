@@ -430,6 +430,10 @@ export class Site {
     });
     return () => measurement.evaluate(read => read());
   }
+  get checkWhileLoading() { return this.page.getByRole('button', { name: 'Check a sticker price now' }); }
+  get localPrice() { return this.page.getByRole('textbox', { name: 'Sticker price $' }); }
+  get localPack() { return this.page.getByRole('combobox', { name: 'Pack', exact: true }); }
+  get localResult() { return this.page.getByTestId('sticker-sum'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
