@@ -1,6 +1,6 @@
 # 005 — Cover conversion, status and score rules with unit tests
 
-**Status:** Open · **Type:** Slice · **Journey:** J16 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J16 · **Effort:** 0.525 days
 
 ## Goal
 
@@ -23,18 +23,20 @@ The exact numbers and date boundaries in L2 are proven, so later changes cannot 
 - [Il Sorso score](../detailed-designs/pricing/il-sorso/README.md)
 - [Offer status and Toronto time](../detailed-designs/catalog/offer-status/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [348 — Test the opening and closing instants of a flyer](348-test-the-opening-and-closing-instants-of-a.md)
+- [ ] [349 — Check the shelf cutoff and a new observation](349-check-the-shelf-cutoff-and-a-new-observation.md)
+- [ ] [350 — Keep an older flyer through its last day](350-keep-an-older-flyer-through-its-last-day.md)
+- [ ] [351 — Compare one instant in four browser time zones](351-compare-one-instant-in-four-browser-time-zones.md)
+- [ ] [352 — Check every exact conversion and half-cent](352-check-every-exact-conversion-and-half-cent.md)
+- [ ] [353 — Check both sides of each calculator limit](353-check-both-sides-of-each-calculator-limit.md)
+- [ ] [354 — Test score cohorts and the tied cans](354-test-score-cohorts-and-the-tied-cans.md)
+- [ ] [355 — Test distance and freshness cutoffs](355-test-distance-and-freshness-cutoffs.md)
+- [ ] [356 — Check every score by offer on two dates](356-check-every-score-by-offer-on-two-dates.md)
+- [ ] [357 — Break tied scores by each specified key](357-break-tied-scores-by-each-specified-key.md)
 
 ## Notes
 

@@ -43,7 +43,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 002 | [Pin browser tests to a fixture catalog and guard every journey](002-pin-browser-tests-to-a-fixture-catalog.md) | J22 | 2 |  |
 | 003 | [Show each store's true lowest price on the radar list](003-show-each-stores-true-lowest-price-on.md) | J08 | 1 |  |
 | 004 | [Stop Ask sorso substituting another water, brand or store](004-stop-ask-sorso-substituting-another-water-brand.md) | J17 | 1.5 |  |
-| 005 | [Cover conversion, status and score rules with unit tests](005-cover-conversion-status-and-score-rules-with.md) | J16 | 2 |  |
+| 005 | Epic · [Cover conversion, status and score rules with unit tests](005-cover-conversion-status-and-score-rules-with.md) | J16 | 0.525 |  |
 | 006 | [Test the catalog tools and the browser record guard](006-test-the-catalog-tools-and-the-browser.md) | J21 | 2 |  |
 | 007 | [Audit production dependencies in npm test](007-audit-production-dependencies-in-npm-test.md) | J22 | 0.5 |  |
 | 008 | Epic · [Move the app shell to the design system](008-move-the-app-shell-to-the-design.md) | J20 | 0.7 |  |
@@ -386,3 +386,13 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 345 | [Set guide typography and references](345-set-guide-typography-and-references.md) | J14 | 0.075 |  |
 | 346 | [Apply the pack chart design](346-apply-the-pack-chart-design.md) | J14 | 0.075 |  |
 | 347 | [Keep the guide readable when prices fail](347-keep-the-guide-readable-when-prices-fail.md) | J14 | 0.05 |  |
+| 348 | [Test the opening and closing instants of a flyer](348-test-the-opening-and-closing-instants-of-a.md) | J16 | 0.05 |  |
+| 349 | [Check the shelf cutoff and a new observation](349-check-the-shelf-cutoff-and-a-new-observation.md) | J16 | 0.05 |  |
+| 350 | [Keep an older flyer through its last day](350-keep-an-older-flyer-through-its-last-day.md) | J16 | 0.05 |  |
+| 351 | [Compare one instant in four browser time zones](351-compare-one-instant-in-four-browser-time-zones.md) | J16 | 0.075 |  |
+| 352 | [Check every exact conversion and half-cent](352-check-every-exact-conversion-and-half-cent.md) | J04 | 0.05 |  |
+| 353 | [Check both sides of each calculator limit](353-check-both-sides-of-each-calculator-limit.md) | J06 | 0.05 |  |
+| 354 | [Test score cohorts and the tied cans](354-test-score-cohorts-and-the-tied-cans.md) | J07 | 0.05 |  |
+| 355 | [Test distance and freshness cutoffs](355-test-distance-and-freshness-cutoffs.md) | J07 | 0.05 |  |
+| 356 | [Check every score by offer on two dates](356-check-every-score-by-offer-on-two-dates.md) | J07 | 0.05 |  |
+| 357 | [Break tied scores by each specified key](357-break-tied-scores-by-each-specified-key.md) | J07 | 0.05 |  |
