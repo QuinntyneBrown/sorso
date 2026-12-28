@@ -348,6 +348,7 @@ export class Site {
     (anchors as HTMLAnchorElement[]).filter(link => link.origin !== location.origin).map(link => ({
       href: link.getAttribute('href')!, rel: [...link.relList].sort(), target: link.target,
     })));
+  get catalogMarkup() { return this.page.locator('[data-fixture-label]'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

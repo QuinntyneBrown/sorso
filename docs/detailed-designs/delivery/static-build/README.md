@@ -30,6 +30,7 @@ No accounts, forms, cookies or analytics exist, so there is nothing to sign in t
 
 ### Rules
 
+- Exercise untrusted text using harmless tagged fixture labels. The hero, board and deal card must preserve every character. The browser must create no elements from the label.
 - For each page type, compare outbound URLs with the exact published sources, guide references and mapping URLs built only from the fixed origin and verified store addresses. Web links open in a new tab with `noopener noreferrer`. Telephone actions use only the store number.
 - Check the secret scanner against a throwaway Git repository with a tracked file, an untracked file and ignored `dist/` content. Report paths and finding categories only. Keep the real scan in `npm test`.
 - Until the owner chooses a domain, fail the static check on a `CNAME` file at any depth, including the root of the site.

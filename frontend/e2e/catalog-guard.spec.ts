@@ -88,3 +88,19 @@ test('a catalog of another major version shows the load failure and no offer', a
   await expect(site.rankedRows).toHaveCount(0);
   await expect(site.unrankedRows).toHaveCount(0);
 });
+
+// Traces to: L2-056.1
+test('catalog markup appears literally in the winner, row and card', async ({ page }) => {
+  const site = new Site(page);
+  const label = '<strong data-fixture-label>Water & ice</strong>';
+  const id = 'foodbasics-selection-spring-24x500-329';
+  await serveChanged(page, catalog => { winner(catalog).productName = label; });
+  await site.open();
+  await expect(site.heroProduct).toHaveText(label);
+  await expect(site.offerRow(id)).toContainText(label);
+  await expect(site.catalogMarkup).toHaveCount(0);
+  await site.heroCard.press('Enter');
+  await expect(page).toHaveURL('/deal/' + id);
+  await expect(site.dealCard).toContainText(label);
+  await expect(site.catalogMarkup).toHaveCount(0);
+});
