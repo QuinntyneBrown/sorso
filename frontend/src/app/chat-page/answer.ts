@@ -43,6 +43,10 @@ function storeAnswer(store: Store, fact: Query['storeFact']): string {
     const hours = store.hours ? `${store.name} lists ${store.hours}.` : `${store.name}. Hours not published.`;
     return [hours, store.holidayNote, store.phone].filter(Boolean).join(' ');
   }
+  if (fact === 'distance') {
+    const { min, max } = store.driveMin;
+    return `${store.name} is ${kilometres(store.drivingKm)} by road from L5A 4E6. Estimated drive time is ${min}–${max} min.`;
+  }
   return store.name;
 }
 

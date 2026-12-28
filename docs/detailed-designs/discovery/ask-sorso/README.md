@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- For a distance question, give kilometres by road from L5A 4E6. Label the recorded low and high driving minutes an estimate. Keep the referenced branch and its check date even when the shopper asks without repeating its name.
 - Use the literal branch address or phone from the requested store. A phone follow-up uses that same branch. A new named chain replaces it. Show the existing check date, listing and details action for either fact.
 - Quote the stored schedule and holiday note as checked, even for “open now”. Give the branch, store check date, first available listing link and details action. A missing schedule reads “Hours not published”. A store answer does not claim live opening status.
 - Resolve a store fact from the shopper’s wording and a catalog branch. A local model can classify a store question but cannot choose a branch, supply a fact or trigger a write. A follow-up can refer to the last named store. A new, unknown name must never fall back to that store.
@@ -68,7 +69,6 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Not built
 
-- **Store facts (`L2-061`).** The design adds the intent `store`. The reply gives hours, address, phone or distance from `Store`, with the check date, and never states that a store is open now. Today a question about hours returns a price.
 - **Budgets and whole packs (`L2-061`).** The design adds `budgetCents` to `Query`. The total covers whole packs at the advertised price. Today an amount is scaled by the litre.
 - **Exclusions (`L2-061`).** The design adds `exclude`, a set of brands, packs and kinds. Today a question that rules out cans is read as a request for cans.
 - **End dates and typed deals (`L2-061`).** A question about when a price ends returns the window. A typed price and pack go to `calculate`, and the reply compares them with the best buy.

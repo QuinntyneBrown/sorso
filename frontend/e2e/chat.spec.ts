@@ -45,3 +45,23 @@ test('chat preserves the branch address and phone and switches only when asked',
   await expect(site.chatStoreDetails).toHaveAttribute('href', '/store/foodbasics-hurontario');
   await expect(site.chatPrices).toHaveCount(0);
 });
+
+// Traces to: L2-061.8 (part), L2-035.2 (part)
+test('chat gives road distance and a drive estimate for the previous branch', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await site.open('/chat');
+  await site.ask('What is the address of Metro?');
+  await expect(site.answer).toContainText('Mississauga Valley Blvd');
+  await site.ask('How far is it?');
+  const reply = site.answer.nth(1);
+  await expect(reply).toContainText('3.51 km by road from L5A 4E6', { timeout: 1800 });
+  await expect(reply).toContainText('Estimated drive time is 6–9 min');
+  await expect(reply).toContainText('Checked Dec 24, 2026');
+  await expect(site.chatStoreDetails).toHaveAttribute('href', '/store/metro-iona');
+  await site.ask('How long to drive to No Frills?');
+  await expect(site.answer.nth(2)).toContainText('4.17 km by road');
+  await expect(site.answer.nth(2)).toContainText('Estimated drive time is 7–10 min');
+  await expect(site.chatStoreDetails).toHaveAttribute('href', '/store/nofrills-vitos');
+  expect(await site.overflow()).toBeLessThanOrEqual(0);
+});
