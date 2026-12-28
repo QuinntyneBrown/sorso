@@ -29,7 +29,11 @@ const scripts = [...refs(/<script[^>]+src="([^"]+)"/g, html), ...refs(/<link[^>]
 
 // The home route also fetches these by itself, without a tap or a scroll (their `@defer` blocks in home.html).
 // The radar waits to come near the screen, so it is not part of the initial load.
-const DEFERRED = ['src/app/leaderboard/leaderboard.ts', 'src/app/truth-calculator/truth-calculator.ts'];
+const DEFERRED = [
+  'src/app/one-dollar-buys/one-dollar-buys.ts',
+  'src/app/leaderboard/leaderboard.ts',
+  'src/app/truth-calculator/truth-calculator.ts',
+];
 type Chunk = { entryPoint?: string; imports: { path: string; kind: string }[] };
 const chunks: Record<string, Chunk> = JSON.parse(readFileSync(path.resolve(dist, '../test-results/build-stats.json'), 'utf8')).outputs;
 const deferred = DEFERRED.map((entry) => {

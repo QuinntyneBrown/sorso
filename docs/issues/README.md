@@ -227,3 +227,5 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 186 | [Require explicit approval for an assistant save](186-require-explicit-approval-for-an-assistant-save.md) | J18 | 0.05 |  |
 | 187 | [Recheck expiry while approval is pending](187-recheck-expiry-while-approval-is-pending.md) | J18 | 0.05 |  |
 | 188 | [Refuse duplicate and over-limit assistant saves](188-refuse-duplicate-and-over-limit-assistant-saves.md) | J18 | 0.05 |  |
+| 189 | [Count the dollar comparison in the script budget](189-count-the-dollar-comparison-in-the-script-budget.md) | J22 | 0.05 |  |
+| 190 | [Keep offline preparation out of the initial transfer](190-keep-offline-preparation-out-of-the-initial-transfer.md) | J22 | 0.075 |  |
