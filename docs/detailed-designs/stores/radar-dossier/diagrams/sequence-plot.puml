@@ -21,7 +21,7 @@ box "Frontend UI — sorso application" #E0F2FE
 end box
 box "Frontend domain — pure TypeScript" #ECFDF3
   participant "geo.ts" as g
-  participant "board" as b
+  participant "leaderboard.ts" as b
 end box
 u -> h : Scroll near the radar
 h -> r : catalog
@@ -29,7 +29,7 @@ r -> g : project(anchor, coordinates) for each store
 g --> r : Bearing and straight-line distance (L2-019)
 r -> g : place, then spread
 g --> r : Marker positions
-r -> b : board(offers of the store)
-b --> r : Lowest price or none
+r -> b : lowestOffer(offers of the store)
+b --> r : Lowest current price, flyer or shelf, or none (L2-019)
 r --> u : Rings, markers and list by road distance (L2-023)
 @enduml

@@ -34,6 +34,8 @@ The radar uses no map service. A list beside it has the same stores and actions,
 
 - `project` gives the great-circle distance and the bearing. `radiusFor` uses a square-root scale, so the crowded centre receives more room.
 - `spread` moves markers apart until they no longer overlap. The same input always gives the same drawing, and a moved marker keeps a leader.
+- Each store shows the lowest price per litre current there, from `lowestOffer`, whether flyer or shelf. A flyer price wins a tie, and a price with no size shows only when the store has no other. A shelf price says so in the list and in the marker's name.
+- The panel above the map and the two rings mark the lowest still water on a flyer, and say "on a flyer", as a store's shelf price can be lower.
 - Stores are numbered by driving distance. The best buy has two rings, and a store with no price is a dashed diamond.
 - `dossierFor` separates `current`, `upcoming` and `lapsed` offers. A store without a price shows its `auditNote`.
 - While the dossier is open, a style rule on the page body stops the page behind it from scrolling.
@@ -54,11 +56,11 @@ The store id from the address is only compared with catalog ids. External links 
 
 ### Dependencies
 
-[Leaderboard](../../discovery/leaderboard-filters/README.md) supplies `board` and `offerView`, and [Il Sorso](../../pricing/il-sorso/README.md) supplies scores.
+[Leaderboard](../../discovery/leaderboard-filters/README.md) supplies `board`, `lowestOffer` and `offerView`, and [Il Sorso](../../pricing/il-sorso/README.md) supplies scores.
 
 ### Test strategy
 
-`journeys.spec.ts` opens the Costco dossier directly and checks its audit note.
+`journeys.spec.ts` checks each store's lowest price, shelf label, distance, drive estimate and directions link in the radar list, and opens the Costco dossier directly to check its audit note. `domain.spec.ts` covers ties, unsized and lapsed prices in `lowestOffer`.
 
 ### Not built
 

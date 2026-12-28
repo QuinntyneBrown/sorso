@@ -84,6 +84,40 @@ test('answers a question about cases', async ({ page }) => {
   await expect(site.answer).toContainText('72 × 500 mL come to about $17.97');
 });
 
+// Traces to: L2-019.4, L2-035.1 (part), L2-035.2 (part)
+test('lists the lowest current price of each store, and says when it is a shelf price', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#radar');
+  // In the order listed: closest by road first.
+  const stores: [name: string, price: string | null, km: string, drive: string, seen: 'flyer' | 'shelf' | 'none'][] = [
+    ['FreshCo', '$0.83', '1.50', '3–5', 'shelf'],
+    ['Food Basics & Pharmacy', '$0.27', '1.77', '4–6', 'flyer'],
+    ['Metro', '$0.50', '3.51', '6–9', 'flyer'],
+    ['Loblaws', '$0.33', '4.00', '8–11', 'shelf'],
+    ["Vito's No Frills", '$0.25', '4.17', '7–10', 'shelf'],
+    ['Real Canadian Superstore', '$0.27', '4.66', '7–11', 'shelf'],
+    ['Walmart Supercentre', '$0.29', '4.94', '8–12', 'shelf'],
+    ['Costco Wholesale', null, '6.11', '9–14', 'none'],
+  ];
+  await expect(site.radarRows).toHaveCount(stores.length);
+  for (const [i, [name, price, km, drive, seen]] of stores.entries()) {
+    const row = site.radarRows.nth(i);
+    await expect(row).toContainText(`${i + 1}. ${name}`);
+    await expect(row).toContainText(price ? `${price}per L` : 'No current price');
+    await expect(row).toContainText(`${km} km · ${drive} min drive (estimate)`);
+    await expect(row.getByRole('link', { name: /^Directions to / })).toBeVisible();
+    if (seen === 'shelf') await expect(row).toContainText('Shelf price, confirm in store');
+    else await expect(row).not.toContainText('Shelf price');
+  }
+  // The map says the same, and the flyer best buy does not claim to beat the shelf price below it.
+  await expect(site.radarPin("Vito's No Frills")).toHaveAccessibleName(/\$0\.25 per L, .*, shelf price/);
+  await expect(site.radarBest).toContainText('lowest still water on a flyer');
+  await site.unit('24-pack').click();
+  await expect(site.radarRows.nth(4)).toContainText('$2.98');
+  await expect(site.radarRows.nth(5)).toContainText('$3.29');
+  await expect(site.radarRows.nth(5)).toContainText('Shelf price, confirm in store');
+});
+
 const PAGES = ['/', '/guide', '/chat', '/compare', '/lista', '/deal/foodbasics-selection-spring-24x500-329', '/nowhere'];
 
 for (const theme of ['light', 'dark'] as const) {

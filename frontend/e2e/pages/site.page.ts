@@ -22,6 +22,9 @@ export class Site {
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
+  get radarRows() { return this.page.getByRole('list', { name: 'Stores, closest by road first' }).getByRole('listitem'); }
+  get radarBest() { return this.page.locator('#radar .banco'); }
+  radarPin = (store: string) => this.page.getByRole('button', { name: new RegExp(`^\\d+ ${store}, `) });
   unit = (name: string) => this.page.getByRole('radio', { name });
   chip = (name: RegExp) => this.page.getByRole('button', { name });
   get heading() { return this.page.getByRole('heading', { level: 1 }); }

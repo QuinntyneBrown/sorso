@@ -5,9 +5,9 @@
     <div class="banco">
       <div class="banco__head">
         <span class="banco__amount">{{ banco.amount }}</span>
-        <span class="banco__what"><strong>{{ banco.per }}, lowest still water</strong>Mississauga, checked {{ verified() }}</span>
+        <span class="banco__what"><strong>{{ banco.per }}, lowest still water on a flyer</strong>Mississauga, checked {{ verified() }}</span>
       </div>
-      <ul class="banco__stores" aria-label="Stores at the lowest still water price, closest first">
+      <ul class="banco__stores" aria-label="Stores at the lowest still water flyer price, closest first">
         @for (store of banco.stores; track store.id) {
           <li class="banco__row">
             <button class="banco__store" type="button" (click)="openDossier(store.id, $event)">
@@ -17,7 +17,7 @@
                 <span>{{ store.condition }}</span>
               }
             </button>
-            <a class="banco__go" [href]="store.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + store.name + ', lowest still water, in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Directions</a>
+            <a class="banco__go" [href]="store.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + store.name + ', lowest still water on a flyer, in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Directions</a>
           </li>
         }
       </ul>
@@ -65,7 +65,7 @@
       </svg>
       <ul class="radar__key" aria-label="Map key">
         <li><svg aria-hidden="true" viewBox="-12 -12 24 24"><circle r="10" fill="var(--color-ink)" /></svg>Current price</li>
-        <li><svg aria-hidden="true" viewBox="-12 -12 24 24"><circle r="10" fill="var(--color-pool)" stroke="var(--color-ink)" stroke-width="2" /><circle r="6" fill="none" stroke="var(--color-on-pool)" stroke-width="1.5" /></svg>Lowest still water, two rings</li>
+        <li><svg aria-hidden="true" viewBox="-12 -12 24 24"><circle r="10" fill="var(--color-pool)" stroke="var(--color-ink)" stroke-width="2" /><circle r="6" fill="none" stroke="var(--color-on-pool)" stroke-width="1.5" /></svg>Lowest still water on a flyer, two rings</li>
         <li><svg aria-hidden="true" viewBox="-12 -12 24 24"><path d="M0-11L11 0L0 11L-11 0Z" fill="none" stroke="var(--color-ink)" stroke-dasharray="4 2" stroke-width="2" /></svg>No current price</li>
         <li><svg aria-hidden="true" viewBox="-12 -12 24 24"><rect x="-9" y="-9" width="18" height="18" fill="none" stroke="var(--color-ink)" stroke-width="2.5" /></svg>Outside Mississauga</li>
       </ul>

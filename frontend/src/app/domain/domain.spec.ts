@@ -6,7 +6,7 @@ import { pricePerLitre, unitPrices } from './conversion.ts';
 import { activeFilters, applyFilters, NO_FILTERS } from './filters.ts';
 import { selectHero } from './hero.ts';
 import { scoreAll } from './il-sorso.ts';
-import { board, listOffers } from './leaderboard.ts';
+import { board, listOffers, lowestOffer } from './leaderboard.ts';
 import { shoppingQuery } from '../chat-page/query.ts';
 
 const NOON = Date.parse('2026-12-27T12:00:00-05:00');
@@ -54,6 +54,22 @@ describe('best buy of the week', () => {
     const later = Date.parse('2026-12-31T00:00:00-05:00');
     expect(selectHero(list([offer('cheap', 3.29)], later))).toBeNull();
     expect(selectHero(list([offer('cheap', 3.29)], later - 1))).not.toBeNull();
+  });
+});
+
+describe('lowest current price of a store', () => {
+  const shelf = (id: string, price: number) => offer(id, price, { window: null, verification: 'chain_shelf_price' });
+  // Traces to: L2-019.4 (part)
+  it('is the cheapest, flyer or shelf, and the flyer price when both are the same', () => {
+    expect(lowestOffer(list([offer('flyer', 3.29), shelf('shelf', 2.98)]))!.offer.id).toBe('shelf');
+    expect(lowestOffer(list([shelf('a-shelf', 3.29), offer('flyer', 3.29)]))!.offer.id).toBe('flyer');
+  });
+  // Traces to: L2-019.4 (part)
+  it('passes over a price with no size while another has one, and over a lapsed one', () => {
+    const unsized = offer('unsized', 1, { basis: 'unsized', volumeMl: null });
+    expect(lowestOffer(list([unsized, offer('sized', 3.29)]))!.offer.id).toBe('sized');
+    expect(lowestOffer(list([unsized]))!.offer.id).toBe('unsized');
+    expect(lowestOffer(list([offer('over', 1, { window: { from: '2026-12-01', to: '2026-12-02' } })]))).toBeUndefined();
   });
 });
 

@@ -26,12 +26,13 @@ const offerCents = (offer: Offer) => {
 const byDistance = (a: Listed, b: Listed) => a.store.drivingKm - b.store.drivingKm || a.offer.id.localeCompare(b.offer.id);
 
 /** Cheapest first; offers without a volume go last. */
-function byPrice(a: Listed, b: Listed) {
+function byCents(a: Listed, b: Listed) {
   const x = offerCents(a.offer);
   const y = offerCents(b.offer);
-  if (x !== y) return x === null ? 1 : y === null ? -1 : x < y ? -1 : 1;
-  return byDistance(a, b);
+  return x === y ? 0 : x === null ? 1 : y === null ? -1 : x < y ? -1 : 1;
 }
+
+const byPrice = (a: Listed, b: Listed) => byCents(a, b) || byDistance(a, b);
 
 /** Every offer with its store and its status at this instant. */
 export function listOffers(offers: Offer[], stores: Store[], now: number): Listed[] {
@@ -71,6 +72,12 @@ export function board(listed: Listed[]): Board {
   const upcoming = listed.filter((entry) => entry.status.kind === 'upcoming').sort(byPrice);
   return { ranked, unranked: current.filter((entry) => !rankable(entry)), lapsed, upcoming };
 }
+
+/** The lowest price current among these offers, flyer or shelf; the flyer price when both ask the same (L2-019.4). */
+export const lowestOffer = (listed: Listed[]): Listed | undefined =>
+  listed
+    .filter((entry) => isCurrent(entry.status))
+    .sort((a, b) => byCents(a, b) || Number(isShelfPrice(a.offer)) - Number(isShelfPrice(b.offer)) || byDistance(a, b))[0];
 
 /** Why an audited store has no price: what lapsed last, what starts next, or nothing at all. */
 export type Unpriced =

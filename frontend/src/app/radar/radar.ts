@@ -6,7 +6,7 @@ import { directionsUrls } from '../domain/directions';
 import { notesFor } from '../domain/dossier';
 import { place, project, radiusFor, spread } from '../domain/geo';
 import { selectHero } from '../domain/hero';
-import { board, listOffers } from '../domain/leaderboard';
+import { isShelfPrice, listOffers, lowestOffer } from '../domain/leaderboard';
 import { kilometres, offerView, shortDate, storeName } from '../offer-row/offer-view';
 import { TimeStore } from '../time/time-store';
 import { UnitStore } from '../units/unit-store';
@@ -68,8 +68,7 @@ export class Radar {
     return [...this.catalog().stores]
       .sort((a, b) => a.drivingKm - b.drivingKm || a.id.localeCompare(b.id))
       .map((store, index) => {
-        const { ranked, unranked } = board(this.listed().filter((entry) => entry.store.id === store.id));
-        const entry = ranked[0] ?? unranked[0];
+        const entry = lowestOffer(this.listed().filter((entry) => entry.store.id === store.id));
         const view = entry && offerView(entry, unit);
         const { km, at, truth } = this.positions().stores.get(store.id)!;
         const { name, branch } = storeName(store);
@@ -79,7 +78,8 @@ export class Radar {
           `${km.toFixed(1)} km straight-line`,
           price ?? 'no current price',
           view?.condition,
-          best.has(store.id) && 'lowest still water',
+          entry && isShelfPrice(entry.offer) && 'shelf price',
+          best.has(store.id) && 'lowest still water on a flyer',
           !store.inMississauga && 'outside Mississauga',
         ];
         return {
