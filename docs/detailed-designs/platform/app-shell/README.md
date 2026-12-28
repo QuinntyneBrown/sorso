@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- The store error view sets “Store not found · sorso” and focuses its own heading when rendered. The return link restores the prices title and focuses the radar heading.
 - `Header` navigation shows from 768px and `TabBar` below it. The hidden one is not exposed to assistive technology.
 - `routerLinkActive` sets `aria-current="page"`. The counts of `CompareStore` and `ShortlistStore` are part of the link text.
 - The theme is the stored choice, else `prefers-color-scheme`. `ThemeStore` follows later system changes only while no choice is stored.

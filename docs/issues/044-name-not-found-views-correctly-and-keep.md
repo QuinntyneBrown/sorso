@@ -18,7 +18,7 @@ The document title and focus match the view a shopper lands on.
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [227 — Name a missing store in the document title](227-name-a-missing-store-in-the-document-title.md)
+- [x] [227 — Name a missing store in the document title](227-name-a-missing-store-in-the-document-title.md)
 - [ ] [228 — Name a missing offer in the document title](228-name-a-missing-offer-in-the-document-title.md)
 - [ ] [229 — Focus the destination after leaving a dossier](229-focus-the-destination-after-leaving-a-dossier.md)
 

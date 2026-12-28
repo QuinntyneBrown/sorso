@@ -138,15 +138,18 @@ test('dossier navigation preserves expanded rows and their opener on Back', asyn
   expect(await site.rankedIds()).toEqual(before);
 });
 
-// Traces to: L2-020.5
+// Traces to: L2-020.5, L2-047.6 (part)
 test('dossier navigation takes an unknown store back to the focused store list', async ({ page, guard }) => {
   const site = new Site(page);
   guard.allow(/^console error: Failed to load resource: .*status of 404 .*\/store\/unknown\)$/);
   const response = await site.open('/store/unknown');
   expect(response?.status()).toBe(404);
   await expect(site.heading).toHaveText('Store not found');
+  await expect(page).toHaveTitle('Store not found · sorso', { timeout: 1600 });
+  await expect(site.heading).toBeFocused();
   await expect(site.allStoresFromMissing).toHaveAttribute('href', '/#radar');
   await site.allStoresFromMissing.press('Enter');
+  await expect(page).toHaveTitle('Best Buy of the Week · sorso');
   await expect(site.radarHeading).toBeFocused();
   await expect(site.pins).toHaveCount(nearby.length);
 });
