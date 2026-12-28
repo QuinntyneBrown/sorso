@@ -1,6 +1,6 @@
 # 035 — Complete sharing: shelf price, list, compare and copy
 
-**Status:** Open · **Type:** Slice · **Journey:** J13 · **Effort:** 1.5 days
+**Status:** Open · **Type:** Epic · **Journey:** J13 · **Effort:** 0.4 days
 
 ## Goal
 
@@ -15,22 +15,22 @@ A shared best buy names any lower shelf price, and the card can save, compare an
 
 - [La Mia Lista and deal card](../detailed-designs/decisions/lista-deal-card/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [128 — Add the shelf alternative to shared text](128-add-the-shelf-alternative-to-shared-text.md)
+- [ ] [129 — Name the shelf alternative on the card](129-name-the-shelf-alternative-on-the-card.md)
+- [ ] [130 — Save the offer from its deal card](130-save-the-offer-from-its-deal-card.md)
+- [ ] [131 — Compare the offer from its deal card](131-compare-the-offer-from-its-deal-card.md)
+- [ ] [132 — Offer a direct copy action on a card](132-offer-a-direct-copy-action-on-a-card.md)
+- [ ] [133 — Check native sharing and cancellation](133-check-native-sharing-and-cancellation.md)
+- [ ] [134 — Exercise both share fallbacks](134-exercise-both-share-fallbacks.md)
+- [ ] [135 — Exercise lapsed and unknown card links](135-exercise-lapsed-and-unknown-card-links.md)
 
 ## Notes
 
 - `buildShareData` has no lower shelf price (L2-027.6).
 - Missing from the templates, present in mocks: "Add to list", "Compare" and "Copy deal text".
 - Test each share outcome and the unknown card (L2-027).
-- Depends on 034.
+- Reuse these actions and the share payload in [034](034-restyle-the-deal-card-and-copy-dialog.md).

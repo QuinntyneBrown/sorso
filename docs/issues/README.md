@@ -71,9 +71,9 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 030 | Epic · [Add Undo and complete comparison suggestions](030-add-undo-and-complete-comparison-suggestions.md) | J11 | 0.425 |  |
 | 031 | Epic · [Give each kind of comparison its own verdict and show advertised prices](031-give-each-kind-of-comparison-its-own.md) | J11 | 0.475 |  |
 | 032 | [Restyle La Mia Lista](032-restyle-la-mia-lista.md) | J12 | 2 |  |
-| 033 | [Complete the ticket: a sum per kind and visible warnings](033-complete-the-ticket-a-sum-per-kind.md) | J12 | 1.5 |  |
+| 033 | Epic · [Complete the ticket: a sum per kind and visible warnings](033-complete-the-ticket-a-sum-per-kind.md) | J12 | 0.375 |  |
 | 034 | [Restyle the deal card and copy dialog](034-restyle-the-deal-card-and-copy-dialog.md) | J13 | 2 |  |
-| 035 | [Complete sharing: shelf price, list, compare and copy](035-complete-sharing-shelf-price-list-compare-and.md) | J13 | 1.5 |  |
+| 035 | Epic · [Complete sharing: shelf price, list, compare and copy](035-complete-sharing-shelf-price-list-compare-and.md) | J13 | 0.4 |  |
 | 036 | [Restyle the buyer's guide](036-restyle-the-buyers-guide.md) | J14 | 2 |  |
 | 037 | [Finish the guide: folding topics, all seven listed, dated claims](037-finish-the-guide-folding-topics-all-seven.md) | J14 | 2 |  |
 | 038 | [Restyle Ask sorso](038-restyle-ask-sorso.md) | J17 | 3 |  |
@@ -159,3 +159,18 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 118 | [Explain a missing size on Compare](118-explain-a-missing-size-on-compare.md) | J11 | 0.075 |  |
 | 119 | [Exclude lapsed and future columns from the verdict](119-exclude-lapsed-and-future-columns-from-the-verdict.md) | J11 | 0.05 |  |
 | 120 | [Check case differences and joint low prices](120-check-case-differences-and-joint-low-prices.md) | J11 | 0.05 |  |
+| 121 | [Compute a ticket saving separately for each kind](121-compute-a-ticket-saving-separately-for-each-kind.md) | J12 | 0.05 |  |
+| 122 | [Print the two savings on separate ticket stubs](122-print-the-two-savings-on-separate-ticket-stubs.md) | J12 | 0.05 |  |
+| 123 | [Make the lapsed ticket warning visible](123-make-the-lapsed-ticket-warning-visible.md) | J12 | 0.05 |  |
+| 124 | [Name the shelf alternative on the ticket](124-name-the-shelf-alternative-on-the-ticket.md) | J12 | 0.075 |  |
+| 125 | [Verify ticket order on reload and undo](125-verify-ticket-order-on-reload-and-undo.md) | J12 | 0.05 |  |
+| 126 | [Retain a removable missing ticket line](126-retain-a-removable-missing-ticket-line.md) | J12 | 0.05 |  |
+| 127 | [Enforce the thirty-offer ticket limit](127-enforce-the-thirty-offer-ticket-limit.md) | J12 | 0.05 |  |
+| 128 | [Add the shelf alternative to shared text](128-add-the-shelf-alternative-to-shared-text.md) | J13 | 0.05 |  |
+| 129 | [Name the shelf alternative on the card](129-name-the-shelf-alternative-on-the-card.md) | J13 | 0.05 |  |
+| 130 | [Save the offer from its deal card](130-save-the-offer-from-its-deal-card.md) | J13 | 0.05 |  |
+| 131 | [Compare the offer from its deal card](131-compare-the-offer-from-its-deal-card.md) | J13 | 0.05 |  |
+| 132 | [Offer a direct copy action on a card](132-offer-a-direct-copy-action-on-a-card.md) | J13 | 0.05 |  |
+| 133 | [Check native sharing and cancellation](133-check-native-sharing-and-cancellation.md) | J13 | 0.05 |  |
+| 134 | [Exercise both share fallbacks](134-exercise-both-share-fallbacks.md) | J13 | 0.05 |  |
+| 135 | [Exercise lapsed and unknown card links](135-exercise-lapsed-and-unknown-card-links.md) | J13 | 0.05 |  |

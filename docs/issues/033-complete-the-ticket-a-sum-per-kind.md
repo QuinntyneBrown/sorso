@@ -1,6 +1,6 @@
 # 033 — Complete the ticket: a sum per kind and visible warnings
 
-**Status:** Open · **Type:** Slice · **Journey:** J12 · **Effort:** 1.5 days
+**Status:** Open · **Type:** Epic · **Journey:** J12 · **Effort:** 0.375 days
 
 ## Goal
 
@@ -15,22 +15,21 @@ The ticket compares still with still and sparkling with sparkling, and visibly m
 
 - [La Mia Lista and deal card](../detailed-designs/decisions/lista-deal-card/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [121 — Compute a ticket saving separately for each kind](121-compute-a-ticket-saving-separately-for-each-kind.md)
+- [ ] [122 — Print the two savings on separate ticket stubs](122-print-the-two-savings-on-separate-ticket-stubs.md)
+- [ ] [123 — Make the lapsed ticket warning visible](123-make-the-lapsed-ticket-warning-visible.md)
+- [ ] [124 — Name the shelf alternative on the ticket](124-name-the-shelf-alternative-on-the-ticket.md)
+- [ ] [125 — Verify ticket order on reload and undo](125-verify-ticket-order-on-reload-and-undo.md)
+- [ ] [126 — Retain a removable missing ticket line](126-retain-a-removable-missing-ticket-line.md)
+- [ ] [127 — Enforce the thirty-offer ticket limit](127-enforce-the-thirty-offer-ticket-limit.md)
 
 ## Notes
 
 - One stub for each kind with two or more prices (L2-026.8); today all are compared together.
 - "Not a current price" is screen-reader only (L2-026.4).
 - Add the lower shelf price line from the mocks.
-- Depends on 032.
+- Add these behaviours to the current ticket and carry them into [032](032-restyle-la-mia-lista.md).
