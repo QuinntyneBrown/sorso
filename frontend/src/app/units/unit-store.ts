@@ -11,6 +11,10 @@ export class UnitStore {
   private readonly current = signal<Unit>(this.storage.read(unitCodec));
   readonly unit = this.current.asReadonly();
 
+  constructor() {
+    this.storage.watch(unitCodec, () => this.current.set(this.storage.read(unitCodec)));
+  }
+
   set(unit: Unit): void {
     this.current.set(unit);
     this.storage.write(unitCodec, unit);

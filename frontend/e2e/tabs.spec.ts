@@ -1,0 +1,15 @@
+import { expect, test } from './guard';
+import { Site } from './pages/site.page';
+
+// Traces to: L2-039.2 (part)
+test('changing the price unit updates another open tab', async ({ page, context }) => {
+  const first = new Site(page);
+  const second = new Site(await context.newPage());
+  await Promise.all([first.open(), second.open()]);
+  await expect(second.heroPrice).toHaveText('$0.27');
+  await first.unit('24-pack').click();
+  await expect(second.unit('24-pack')).toBeChecked();
+  await expect(second.heroPrice).toHaveText('$3.29');
+  await second.unit('500 mL').click();
+  await expect(first.heroPrice).toHaveText('$0.14');
+});
