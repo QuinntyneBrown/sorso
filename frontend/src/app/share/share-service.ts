@@ -21,6 +21,10 @@ export class ShareService {
         if ((error as DOMException).name === 'AbortError') return 'cancelled';
       }
     }
+    return this.copy(data);
+  }
+
+  async copy(data: ShareData): Promise<'copied' | 'manual'> {
     try {
       await this.navigator.clipboard.writeText(pasteable(data));
       return 'copied';

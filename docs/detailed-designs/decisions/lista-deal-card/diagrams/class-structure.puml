@@ -44,7 +44,7 @@ class ListaPage {
 class DealPage {
   #deal: Signal
   #manual: Signal<string>
-  #share(): Promise<void>
+  #send(event, action): Promise<void>
 }
 class SharedOffer {
   +product: string
@@ -62,6 +62,7 @@ class ShareData {
 }
 class ShareService {
   +share(data): Promise<ShareOutcome>
+  +copy(data): Promise<copied | manual>
 }
 ShortlistStore o-- ListaEntry
 ShortlistStore --> Removed : held

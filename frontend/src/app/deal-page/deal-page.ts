@@ -132,20 +132,27 @@ export class DealPage {
     return entry ? { entry, score: this.score() } : null;
   });
 
-  protected async share(): Promise<void> {
+  private manualTrigger: HTMLElement | null = null;
+
+  protected async send(event: Event, action: 'share' | 'copy'): Promise<void> {
+    const trigger = event.currentTarget as HTMLElement;
     const deal = this.deal();
     if (!deal) return;
     // The card's own address, with nothing carried over from how this visitor reached it.
     const url = new URL(`deal/${deal.id}`, this.document.baseURI).href;
     const data: ShareData = buildShareData(deal.share, url);
-    const outcome = await this.shares.share(data);
+    const outcome = await this.shares[action](data);
     if (outcome === 'copied') this.toasts.show({ text: 'Copied.', tone: 'good' });
-    if (outcome === 'manual') this.manual.set(pasteable(data));
+    if (outcome === 'manual') {
+      this.manualTrigger = trigger;
+      this.manual.set(pasteable(data));
+    }
   }
 
   protected closeManual(): void {
     this.manual.set('');
-    this.host.nativeElement.querySelector<HTMLElement>('[data-share]')?.focus();
+    this.manualTrigger?.focus();
+    this.manualTrigger = null;
   }
 
   protected closeScore(): void {

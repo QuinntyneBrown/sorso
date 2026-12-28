@@ -29,17 +29,17 @@ end box
 box "Browser platform" #FFF4E5
   participant "navigator" as n
 end box
-u -> p : Share
+u -> p : Share or Copy deal text
 p -> b : Offer facts, qualifying shelf observations and card address
 b --> p : Title, text, url (L2-027)
-p -> s : share(data)
-opt Web Share is available
+p -> s : share(data) or copy(data)
+opt Share requested and Web Share available
   s -> n : share(data)
   n --> s : Shared, cancelled or failed
 end
 alt shared or cancelled
   s --> p : shared or cancelled
-else absent or failed
+else direct copy, absent or failed
   s -> n : clipboard.writeText(text)
   alt written
     s --> p : copied
@@ -48,6 +48,7 @@ else absent or failed
     s --> p : manual
     p -> m : text
     m --> u : Dialog with the text selected (L2-027)
+    m --> p : Return focus to invoking control
   end
 end
 @enduml

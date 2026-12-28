@@ -89,3 +89,36 @@ test('comparison from each card preserves the order and enforces the shared limi
   await expect(site.comparisonProducts).toHaveCount(2);
   expect(await site.comparisonIds()).toEqual([food, metro]);
 });
+
+// Traces to: L2-027.10 (part)
+test('direct copy keeps the share text and URL without opening a share sheet', async ({ page }) => {
+  const site = new Site(page);
+  await site.captureShares();
+  await site.captureClipboard();
+  await site.open(`/deal/${food}?from=sample#saved`);
+  await expect(site.copyDeal).toBeVisible({ timeout: 1600 });
+  await site.copyDeal.press('Enter');
+  await expect(site.copiedNotice).toHaveCount(1);
+  expect(await site.sharedDeals()).toEqual([]);
+  await site.shareDeal.press('Enter');
+  const [shared] = await site.sharedDeals();
+  expect(await site.copiedDeals()).toEqual([`${shared.text} ${shared.url}`]);
+  expect(shared.url).toBe(new URL(`/deal/${food}`, page.url()).href);
+});
+
+// Traces to: L2-027.10 (part)
+test('direct copy selects the whole message if denied and restores focus on Escape', async ({ page }) => {
+  const site = new Site(page);
+  await site.captureShares();
+  await site.captureClipboard('denied');
+  await site.open(`/deal/${metro}`);
+  await expect(site.copyDeal).toBeVisible({ timeout: 1600 });
+  await site.copyDeal.press('Enter');
+  await expect(site.manualDealText).toBeFocused();
+  await expect(site.manualDealText).toHaveValue(/Eska Spring Water.*\/deal\/metro-eska/);
+  expect(await site.selectionMatchesDeal()).toBe(true);
+  await site.manualDealText.press('Escape');
+  await expect(site.copyDeal).toBeFocused();
+  expect(await site.sharedDeals()).toEqual([]);
+  await expect(site.copiedNotice).toHaveCount(0);
+});

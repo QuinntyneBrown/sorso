@@ -32,6 +32,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- “Copy deal text” calls `ShareService.copy` directly. It uses the same message and canonical card address as Share. A clipboard refusal opens the selected text, and closing the dialog returns focus to the invoking control.
 - Each card reuses `CompareButton`. Only the displayed id is toggled, and the comparison selection, three-offer refusal and Undo stay with `CompareStore`.
 - The card uses the shared `SaveButton` with the displayed id and a product and store label. Saved state and announcements come from `ShortlistStore`, including after a reload.
 - Use the same `shelfAlternatives` result for the card and its shared text. Never label a matching price as lower. A shelf card itself carries its caveat and confirmation advice.

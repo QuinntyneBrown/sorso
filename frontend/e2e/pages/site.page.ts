@@ -287,6 +287,26 @@ export class Site {
   get dealCard() { return this.page.getByRole('article'); }
   get saveDeal() { return this.dealCard.getByRole('button', { name: /^(Add|Saved) to (La Mia Lista|list)/ }); }
   get compareDeal() { return this.dealCard.getByRole('button', { name: /^Compar(e|ing)\b/ }); }
+  get copyDeal() { return this.dealCard.getByRole('button', { name: 'Copy deal text' }); }
+  get copiedNotice() { return this.page.getByRole('status').filter({ hasText: 'Copied.' }); }
+  get manualDealText() { return this.dialog.getByRole('textbox', { name: 'Deal text' }); }
+  async captureClipboard(outcome: 'copied' | 'denied' | 'absent' = 'copied') {
+    await this.page.addInitScript((outcome) => {
+      const copies: string[] = [];
+      Object.assign(window, { copies });
+      const clipboard = outcome === 'absent' ? undefined : {
+        writeText: async (text: string) => {
+          if (outcome === 'denied') throw new DOMException('Clipboard denied', 'NotAllowedError');
+          copies.push(text);
+        },
+      };
+      Object.defineProperty(navigator, 'clipboard', { value: clipboard, configurable: true });
+    }, outcome);
+  }
+  copiedDeals = () => this.page.evaluate(() => (window as Window & { copies?: string[] }).copies ?? []);
+  selectionMatchesDeal = () => this.manualDealText.evaluate((node: HTMLTextAreaElement) =>
+    node.selectionStart === 0 && node.selectionEnd === node.value.length && node.value.length > 0,
+  );
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
