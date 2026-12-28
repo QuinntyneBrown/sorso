@@ -34,6 +34,7 @@ The unit applies to the whole interface and is kept on the device. Calculator en
 
 ### Rules
 
+- Format the typed amount from its exact cents. Write the calculation, bottle and case amounts and compare the two cases in dollars and percent, including a zero difference. Keep the calculation visible on days without a local winner.
 - Begin with the standard 24 × 500 mL comparison and an empty price. Switching the basis keeps the numeric volume, relabels it and omits the count entirely from totals. Restore the last count on returning to individual sizes. Reset clears all entries.
 - Start the sentence with a labelled decimal price input. Offer the other volume basis as a button. The untouched calculator prompts for a price with no alert and no calculation.
 - Use the placed store name on a calculator example, its provenance and the source link. An example may come from a regional branch, but the comparison still uses the local winner.

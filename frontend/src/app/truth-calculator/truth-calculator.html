@@ -2,7 +2,7 @@
   <h2 class="heading-display" id="calc-title">Truth Calculator</h2>
   <p class="lede">Type any price you see on a shelf or a flyer. We turn it into the true price per litre.</p>
   <div class="calculator">
-    <form class="panel" aria-label="Shelf price" novalidate (submit)="$event.preventDefault()">
+    <form class="calculator__form" aria-label="Shelf price" novalidate (submit)="$event.preventDefault()">
       <div class="sentence">
         It costs $<input #price class="sentence__input" aria-label="Price ($)" placeholder="0.00" id="calc-price" inputmode="decimal" autocomplete="off" [formField]="fields.price"
           [attr.aria-invalid]="!!errors().price" [attr.aria-describedby]="errors().price ? 'calc-price-error' : null" />
@@ -37,41 +37,25 @@
       <button class="btn" type="button" (click)="reset()">Reset calculator</button>
     </form>
 
-    <div class="calc__answer" aria-live="polite">
+    <div class="calculator__out" aria-live="polite">
       @if (result(); as result) {
-        <div class="calc__result">
-          <p class="calc__label">True price</p>
-          <p class="calc__big" data-testid="true-price">{{ result.perLitre }}<wbr /><span class="calc__per">/L</span></p>
-          <div class="sum" role="group" aria-label="The maths">
-            <dl>
-              <div class="sum__line sum__line--key">
-                <dt>Per litre</dt>
-                <dd>{{ result.working }} <strong>= {{ result.perLitre }}</strong></dd>
-              </div>
-            </dl>
-            <dl class="sum__strip">
-              <div>
-                <dt>500 mL bottle</dt>
-                <dd><strong>{{ result.perBottle }}</strong><span>L ÷ 2</span></dd>
-              </div>
-              <div>
-                <dt>24 × 500 mL</dt>
-                <dd><strong>{{ result.perCase }}</strong><span>L × 12</span></dd>
-              </div>
-            </dl>
-          </div>
+        <div class="calculator__words">
+          <p class="heading-small"><span data-testid="true-price">{{ result.perLitre }}/L</span></p>
           @if (result.versus; as versus) {
-            <p class="calc__verdict" data-testid="versus-hero">
-              @if (versus.direction === 'the same') {
-                <strong>The same as</strong>
-              } @else {
-                <strong>{{ versus.delta }} ({{ versus.percent }}%) {{ versus.direction }} than</strong>
-              }
-              the Best Buy of the Week for 24 × 500 mL, which is {{ versus.shown }} at {{ versus.store }}.@if (versus.condition) { Condition: {{ versus.condition }}.}
+            <p class="lede" data-testid="versus-hero">
+              <strong>{{ versus.delta }} ({{ versus.percent }}%) {{ versus.direction === 'the same' ? 'difference, the same as' : versus.direction + ' than' }}</strong>
+              the Best Buy of the Week for 24 × 500 mL, which is {{ versus.shown }} at {{ versus.store }}.
+              @if (versus.condition) { Condition: {{ versus.condition }} }
             </p>
+          } @else {
+            <p class="lede">There is no current Best Buy to compare it with.</p>
           }
+          <p class="fine-print" role="group" aria-label="The maths">
+            {{ result.working }} = {{ result.perLitre }} per litre.
+            That is {{ result.perBottle }} for a 500 mL bottle and {{ result.perCase }} for 24 × 500 mL.
+          </p>
           @if (example(); as example) {
-            <p class="calc__from" data-testid="example-source">
+            <p class="fine-print" data-testid="example-source">
               {{ example.source }}
               @if (example.sourceUrl; as url) {
                 <a [href]="url" [attr.aria-label]="example.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
@@ -82,11 +66,7 @@
           }
         </div>
       } @else {
-        <div class="empty calc__waiting" data-testid="waiting">
-          <svg aria-hidden="true" class="icon" fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="28"><path d="M12 3v18"></path><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M7 21h10"></path></svg>
-          <h3>Your true price appears here</h3>
-          <p>{{ waiting() }}</p>
-        </div>
+        <p class="lede" data-testid="waiting">{{ waiting() }}</p>
       }
     </div>
   </div>

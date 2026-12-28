@@ -4,7 +4,7 @@ import { FormField, form } from '@angular/forms/signals';
 import { parseCalculatorField, type FieldKind } from '../domain/calculator-input';
 import { calculate, compareToHero, typedPerLitre, type CalcBasis } from '../domain/calculator';
 import type { Catalog } from '../domain/catalog.ts';
-import { pricePerLitre, unitPrices, type Rational } from '../domain/conversion';
+import { formatCad, pricePerLitre, unitPrices, type Rational } from '../domain/conversion';
 import { selectHero } from '../domain/hero';
 import { listOffers } from '../domain/leaderboard';
 import { storeName } from '../offer-row/offer-view';
@@ -65,8 +65,8 @@ export class TruthCalculator {
     const value = (name: Name) => (parsed[name] as { value: Rational } | null)?.value;
     const input = { cents: value('price')!, basis: this.basis(), ml: value('ml')!, count: value('count') };
     const hero = this.hero();
-    const { price, ml, count } = this.model();
-    const shown = `$${Number(price.trim().replace(/^\$/, '').trim()).toFixed(2)}`;
+    const { ml, count } = this.model();
+    const shown = formatCad(input.cents);
     return {
       ...calculate(input),
       working: this.basis() === 'bottles' ? `${shown} ÷ (${count.trim()} × ${ml.trim()} mL) × 1000` : `${shown} ÷ ${ml.trim()} mL × 1000`,

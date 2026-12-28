@@ -66,3 +66,34 @@ test('the price sentence switches from a bottle count to one total volume and ba
   await expect(site.eachVolume).toHaveValue('1000');
   await expect(site.truePrice).toHaveText('$0.03/L');
 });
+
+
+// Traces to: L2-010.1, L2-010.2, L2-010.3
+test('the written case difference states less, equal and more in dollars and percent', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#calculator');
+  await site.calculate('3.29', '24', '500');
+  await expect(site.stickerVerdict).toContainText('$0.00 (0.0%)', { timeout: 1500 });
+  await expect(site.stickerVerdict).toContainText('the same as');
+  await site.calculate('5.39', '40', '500');
+  await expect(site.stickerVerdict).toContainText('$0.06 (1.8%) less than');
+  await expect(site.stickerVerdict).toContainText('$3.29 at Food Basics & Pharmacy');
+  await expect(site.stickerMaths).toContainText('$0.13 for a 500 mL bottle');
+  await expect(site.stickerMaths).toContainText('$3.23 for 24 × 500 mL');
+  await site.stickerBasis.click();
+  await site.stickerPrice.fill('1.25');
+  await site.packVolume.fill('1000');
+  await expect(site.stickerVerdict).toContainText('$11.71 (355.9%) more than');
+  await expect(site.stickerMaths).toContainText('$15.00 for 24 × 500 mL');
+});
+
+// Traces to: L2-010.1 (part), L2-010.3 (part)
+test('a sticker calculation without a current winner omits the comparison', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#calculator', '2027-01-15T12:00:00-05:00');
+  await site.calculate('5.39', '40', '500');
+  await expect(site.truePrice).toHaveText('$0.27/L');
+  await expect(site.stickerMaths).toContainText('$3.23');
+  await expect(site.stickerVerdict).toHaveCount(0);
+  await expect(site.calculatorRegion).toContainText('There is no current Best Buy to compare it with.', { timeout: 1500 });
+});

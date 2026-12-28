@@ -21,7 +21,7 @@ A shopper types a price into a sentence and reads the answer, with what one doll
 
 - [x] [294 — Start the calculator sentence with the price](294-start-the-calculator-sentence-with-the-price.md)
 - [x] [295 — Switch between individual sizes and total volume](295-switch-between-individual-sizes-and-total-volume.md)
-- [ ] [296 — Show all unit amounts and the case difference](296-show-all-unit-amounts-and-the-case-difference.md)
+- [x] [296 — Show all unit amounts and the case difference](296-show-all-unit-amounts-and-the-case-difference.md)
 - [ ] [297 — Show the water level for a typed deal](297-show-the-water-level-for-a-typed-deal.md)
 - [ ] [298 — Attach evidence to calculator presets](298-attach-evidence-to-calculator-presets.md)
 - [ ] [299 — Reset the calculator within the form](299-reset-the-calculator-within-the-form.md)
