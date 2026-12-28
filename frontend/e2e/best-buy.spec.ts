@@ -234,3 +234,26 @@ test('the winning countdown changes from days to tonight', async ({ page }) => {
   await page.clock.fastForward(3 * 86_400_000);
   await expect(site.heroCountdown).toHaveText('Ends tonight · 12 h 0 min left', { timeout: 1500 });
 });
+
+// Traces to: L2-004.3, L2-004.4, L2-032.1 (part)
+test('the last minute of a flyer rolls into the new day without a reload', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/', '2026-12-30T23:59:30-05:00');
+  await expect(site.heroCountdown).toHaveText('Ends tonight · 1 min left');
+  await expect(site.heroSaving).toContainText('the usual $3.48');
+  await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');
+  const navigations: string[] = [];
+  page.on('framenavigated', (frame) => navigations.push(frame.url()));
+  await page.clock.pauseAt(new Date('2026-12-31T04:59:59Z'));
+  await expect(site.heroCountdown).toHaveText('Ends tonight · 1 min left');
+  await page.clock.runFor(2000);
+  await expect(site.title('No current still water deal')).toBeVisible({ timeout: 2000 });
+  await expect(site.heroPrice).toHaveCount(0);
+  await expect(site.heroSaving).toHaveCount(0);
+  await expect(site.count).toHaveText('6 offers: 2 ranked, 4 unranked');
+  await expect(site.rankedRows).toHaveCount(2);
+  expect(await site.rankedIds()).toEqual([
+    'metro-irresistible-sparkling-6x1l-549', 'metro-selection-sparkling-12x355-649',
+  ]);
+  expect(navigations).toEqual([]);
+});
