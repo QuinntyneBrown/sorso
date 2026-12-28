@@ -535,3 +535,14 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 494 | [Show and expand the short phone store list](494-show-and-expand-the-short-phone-store-list.md) | J08 | 0.075 |  |
 | 495 | [Check store expansion at the width boundary](495-check-store-expansion-at-the-width-boundary.md) | J08 | 0.05 |  |
 | 496 | [Keep scores stable across filters and units](496-keep-scores-stable-across-filters-and-units.md) | J07 | 0.05 |  |
+| 497 | [Check that score explanations describe value](497-check-that-score-explanations-describe-value.md) | J07 | 0.05 |  |
+| 498 | [Check all five unrated rows and explanations](498-check-all-five-unrated-rows-and-explanations.md) | J07 | 0.05 |  |
+| 499 | [Compare all scores across clocks and input orders](499-compare-all-scores-across-clocks-and-input-orders.md) | J07 | 0.05 |  |
+| 500 | [Check deal copying through both clipboard outcomes](500-check-deal-copying-through-both-clipboard-outcomes.md) | J13 | 0.05 |  |
+| 501 | [Recalculate savings and counts after a catalog change](501-recalculate-savings-and-counts-after-a-catalog-change.md) | J21 | 0.05 |  |
+| 502 | [Carry membership terms through shopping views](502-carry-membership-terms-through-shopping-views.md) | J21 | 0.075 |  |
+| 503 | [Follow a qualifying shelf price through every best buy](503-follow-a-qualifying-shelf-price-through-every-best-buy.md) | J21 | 0.075 |  |
+| 504 | [Keep an untrusted chat exchange private and read only](504-keep-an-untrusted-chat-exchange-private-and-read-only.md) | J17 | 0.05 |  |
+| 505 | [Keep missing store facts out of contact links](505-keep-missing-store-facts-out-of-contact-links.md) | J09 | 0.075 |  |
+| 506 | [Trace displayed store and offer facts to their records](506-trace-displayed-store-and-offer-facts-to-their-records.md) | J21 | 0.075 |  |
+| 507 | [Run shopping journeys from a plain static origin](507-run-shopping-journeys-from-a-plain-static-origin.md) | J22 | 0.05 |  |

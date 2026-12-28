@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { criteria, manualChecks, projectChecks, projectTraces, traces } from './check-traces.ts';
+import { coverage, criteria, manualChecks, projectChecks, projectTraces, traces } from './check-traces.ts';
 
 const spec = readFileSync(new URL('../../docs/specs/L2.md', import.meta.url), 'utf8');
 const sample = `## L2-001: Sample
@@ -87,4 +87,18 @@ test('a manual check needs a valid criterion, a reason and evidence before it ca
 test('the manual register names both explicit manual requirements', () => {
   const records = projectChecks(criteria(spec));
   for (const id of ['L2-050.1', 'L2-053.3']) assert.ok(records.some(record => record.id === id), id);
+});
+
+// Traces to: L2-058.2 (part)
+test('reports missing and partial criteria in requirement order with pending checks separate', () => {
+  const inventory = criteria(sample);
+  const a = { file: 'card.spec.ts', line: 7, id: 'L2-001.1', partial: true };
+  const b = { ...a, id: 'L2-001.2', partial: false };
+  const pending = manualChecks([{ id: a.id, status: 'pending', reason: 'Requires a recording.' }], inventory);
+  const first = coverage(inventory, [a], []);
+  assert.deepEqual(first.gaps, [a.id, b.id]);
+  assert.match(first.report, /L2-001\.1 \[partial\] First behaviour\nL2-001\.2 \[missing\] Second behaviour/);
+  assert.deepEqual(coverage(inventory, [b, a], []), coverage(inventory, [a, b], []));
+  assert.deepEqual(coverage(inventory, [a, b], pending).pending, [a.id]);
+  assert.deepEqual(coverage(inventory, [b, { ...a, partial: false }], []).gaps, []);
 });

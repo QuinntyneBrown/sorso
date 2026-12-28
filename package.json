@@ -12,6 +12,7 @@
     "catalog:links": "node tools/catalog/check-links.ts",
     "test": "npm run catalog:validate && npm run test:audit && npm run test:tools && npm run test:unit && npm run build && npm run test:static && npm run test:e2e && npm run test:budgets && npm run test:secrets",
     "test:audit": "npm audit --omit=dev --audit-level=high",
+    "traces": "node tools/build/check-traces.ts",
     "test:tools": "node --test \"tools/catalog/*.test.ts\"",
     "test:unit": "npm run catalog:build && npm run test --workspace frontend -- --watch=false",
     "test:e2e": "playwright test --config frontend/playwright.config.ts",

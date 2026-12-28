@@ -113,3 +113,28 @@ export function manualChecks(records: unknown, inventory: ReadonlyMap<string, st
 export function projectChecks(inventory: ReadonlyMap<string, string>): ManualCheck[] {
   return manualChecks(JSON.parse(readFileSync(path.join(root, 'docs/specs/manual-checks.json'), 'utf8')), inventory);
 }
+
+export function coverage(inventory: ReadonlyMap<string, string>, tests: Trace[], manual: ManualCheck[]) {
+  const full = new Set(tests.filter(test => !test.partial).map(test => test.id));
+  const partial = new Set(tests.filter(test => test.partial).map(test => test.id));
+  const records = new Map(manual.map(check => [check.id, check]));
+  const gaps: string[] = [];
+  const pending: string[] = [];
+  const lines: string[] = [];
+  for (const [id, description] of inventory) {
+    const record = records.get(id);
+    if (record?.status === 'pending') pending.push(id);
+    if (full.has(id) || record?.status === 'passed') continue;
+    if (!record) gaps.push(id);
+    const status = record ? 'manual pending' : partial.has(id) ? 'partial' : 'missing';
+    lines.push(id + ' [' + status + '] ' + description);
+  }
+  const summary = inventory.size + ' criteria, ' + gaps.length + ' missing or partial, ' + pending.length + ' manual pending';
+  return { gaps, pending, report: [summary, ...lines].join('\n') };
+}
+
+if (import.meta.main) {
+  const inventory = criteria(readFileSync(path.join(root, 'docs/specs/L2.md'), 'utf8'));
+  const result = coverage(inventory, projectTraces(inventory), projectChecks(inventory));
+  console.log(result.report);
+}

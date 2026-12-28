@@ -31,6 +31,7 @@ Tests run against the production build, a controlled clock and the fixture catal
 
 ### Rules
 
+- Run `npm run traces` to list missing, partial and pending criteria in L2 order. Count a partial test separately until the whole behaviour has a trace. Keep pending measurements visible even with a partial browser check.
 - Record manual checks in [the register](../../../specs/manual-checks.json) with a criterion id, reason and pending or passed status. A passed check must include evidence. Pending checks remain visible and give no passing result.
 - Use the syntax tree to find a trace immediately above a test, a test suite or a loop that runs cases. Preserve the file and test line, distinguish partial evidence, and reject unknown criteria. Comments on helpers or skipped tests give no credit.
 - Read the numbered lines below each L2 acceptance heading. Check numbering within each requirement, reject duplicate ids and compare the totals with the detailed design index.
