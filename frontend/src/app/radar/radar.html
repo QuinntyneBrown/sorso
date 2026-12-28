@@ -5,18 +5,28 @@
     <div class="banco">
       <div class="banco__head">
         <span class="banco__amount">{{ banco.amount }}</span>
-        <span class="banco__what"><strong>{{ banco.per }}, lowest still water on a flyer</strong>Mississauga, checked {{ verified() }}</span>
+        <span class="banco__what"><strong>{{ banco.per }}, lowest still water on a flyer</strong>Mississauga</span>
       </div>
       <ul class="banco__stores" aria-label="Stores at the lowest still water flyer price, closest first">
-        @for (store of banco.stores; track store.id) {
+        @for (store of banco.stores; track store.offerId) {
           <li class="banco__row">
-            <button class="banco__store" type="button" (click)="openDossier(store.id, $event)">
-              <strong>{{ store.number }}. {{ store.name }}</strong>
-              <span>{{ store.distance }} · {{ store.ends }}</span>
-              @if (store.condition) {
-                <span>{{ store.condition }}</span>
-              }
-            </button>
+            <div class="banco__listing">
+              <button class="banco__store" type="button" (click)="openDossier(store.id, $event)">
+                <strong>{{ store.number }}. {{ store.name }}</strong>
+                <span>{{ store.distance }} · {{ store.ends }}</span>
+                @if (store.condition) {
+                  <span>{{ store.condition }}</span>
+                }
+              </button>
+              <p class="banco__source">
+                {{ store.verified }} ·
+                @if (store.source; as url) {
+                  <a [href]="url" [attr.aria-label]="store.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+                } @else {
+                  No source link
+                }
+              </p>
+            </div>
             <a class="banco__go" [href]="store.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + store.name + ', lowest still water on a flyer, in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Directions</a>
           </li>
         }

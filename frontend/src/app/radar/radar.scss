@@ -19,3 +19,13 @@
   color: var(--color-fg-link);
   text-underline-offset: 3px;
 }
+
+.banco__listing { min-width: 0; overflow-wrap: anywhere; }
+.banco__source { font-size: var(--text-size-fine-print); }
+.banco__source a {
+  display: inline-block;
+  min-height: var(--target-min);
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

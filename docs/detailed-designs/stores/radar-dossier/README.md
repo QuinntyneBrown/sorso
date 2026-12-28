@@ -32,6 +32,7 @@ The radar uses no map service. A list beside it has the same stores and actions,
 
 ### Rules
 
+- The flyer panel draws its store links, dates, terms and validity from the winning and tied flyer records only. The general list can point to a separate, lower shelf price at the very same store.
 - Derive each row’s calendar date and source from the very same lowest offer as the displayed amount, including a shelf price. Format the verification instant in Toronto. Keep the source link outside the open-store button. A row with no price has neither a check date for a price nor a price link.
 - Native close restores the opener before the return through history finishes. If the shopper has already moved to another control on the page, preserve that new focus when removing the drawer.
 - If a damaged record has no phone number, keep the dossier usable. Replace the phone link with “Phone number not published.” Hours still carry the date checked.

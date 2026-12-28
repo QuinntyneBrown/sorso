@@ -99,7 +99,6 @@ export class Radar {
           per: view && (view.sized ? `${view.per}, ${brand(entry.offer)}` : 'as sold'),
           distance: kilometres(store.drivingKm),
           drive: `${store.driveMin.min}–${store.driveMin.max} min drive (estimate)`,
-          ends: view?.badges[0].text,
           condition: view?.condition ?? null,
           flag: view?.badges[0].text,
           verified: view?.verifiedOn,
@@ -113,9 +112,20 @@ export class Radar {
   protected readonly banco = computed(() => {
     const lowest = this.lowest();
     if (!lowest) return null;
-    const view = offerView(lowest.hero, this.units.unit());
-    const ids = new Set([lowest.hero, ...lowest.alsoAt].map((entry) => entry.store.id));
-    return { amount: view.amount, per: view.per, stores: this.stores().filter((store) => ids.has(store.id)) };
+    const unit = this.units.unit();
+    const stores = this.stores();
+    const flyers = [lowest.hero, ...lowest.alsoAt].map(entry => {
+      const store = stores.find(store => store.id === entry.store.id)!;
+      const view = offerView(entry, unit);
+      return {
+        number: store.number, name: store.name, id: store.id,
+        distance: store.distance, directions: store.directions,
+        offerId: entry.offer.id, ends: view.badges[0].text,
+        condition: view.condition, verified: view.verifiedOn,
+        amount: view.amount, per: view.per, source: view.sourceUrl, sourceLabel: view.sourceLabel,
+      };
+    });
+    return { amount: flyers[0].amount, per: flyers[0].per, stores: flyers };
   });
 
   /** Notes about stores that are on no marker. */

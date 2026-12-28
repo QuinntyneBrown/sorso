@@ -480,3 +480,32 @@ test('the lowest price at each radar store has its own Toronto date and listing'
   await expect(site.radarSource(7)).toHaveCount(0);
   await expect(site.radarRows.last()).toContainText('No current price');
 });
+
+// Traces to: L2-001.2 (part), L2-019.4, L2-029.1 (part)
+test('the radar flyer keeps its own terms and listing beside a cheaper chain observation', async ({ page }) => {
+  const site = new Site(page);
+  const winner = fixture.offers.find(o => o.id === 'foodbasics-selection-spring-24x500-329')!;
+  const shelf = fixture.offers.find(o => o.id === 'nofrills-shelf-spring-24x500-298')!;
+  const terms = 'Test only · Use the membership card at checkout';
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    // Combine two existing records at one test store without changing either price.
+    const observation = json.offers.find((o: { id: string }) => o.id === shelf.id);
+    observation.storeId = winner.storeId;
+    json.offers.find((o: { id: string }) => o.id === winner.id).memberCondition = terms;
+    await route.fulfill({ json });
+  });
+  await site.open('/#radar');
+  await expect(site.radarFlyerSource).toHaveAttribute('href', winner.sourceUrl!, { timeout: 1700 });
+  await expect(site.radarFlyerSource).toHaveAttribute('target', '_blank');
+  await expect(site.radarFlyerSource).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(site.radarBest).toContainText('Ends Dec 30');
+  await expect(site.radarBest).toContainText(terms);
+  await expect(site.radarBest).toContainText('Checked on Dec 27, 2026');
+  await expect(site.radarBest).not.toContainText('Shelf price');
+  await expect(site.radarSource(1)).toHaveAttribute('href', shelf.sourceUrl!);
+  await expect(site.radarRows.nth(1)).toContainText('Shelf price, confirm in store');
+  await expect(site.radarRows.nth(1)).toContainText('Checked on Dec 24, 2026');
+  await page.setViewportSize({ width: 360, height: 760 });
+  expect(await site.overflow()).toBe(0);
+});
