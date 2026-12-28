@@ -22,7 +22,7 @@ When nothing is current the list says so and offers the lapsed prices, instead o
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [103 — Name the last check when no offers are current](103-name-the-last-check-when-no-offers-are.md)
-- [ ] [104 — Show dated badges on lapsed offers](104-show-dated-badges-on-lapsed-offers.md)
+- [x] [104 — Show dated badges on lapsed offers](104-show-dated-badges-on-lapsed-offers.md)
 - [ ] [105 — Move an expired offer at Toronto midnight](105-move-an-expired-offer-at-toronto-midnight.md)
 - [ ] [106 — Separate upcoming prices from current offers](106-separate-upcoming-prices-from-current-offers.md)
 

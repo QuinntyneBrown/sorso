@@ -147,6 +147,10 @@ export class Site {
   get waterKind() { return this.page.getByRole('combobox', { name: 'Still or sparkling' }); }
   get noCurrent() { return this.page.getByRole('region', { name: 'No current offers' }); }
   get lapsedToggle() { return this.page.getByRole('button', { name: /^(Show|Hide) \d+ expired and stale offers$/ }); }
+  get lapsedBadges() { return this.lapsedList.locator('.badge--danger'); }
+  get lapsedIcons() { return this.lapsedBadges.locator('svg[aria-hidden="true"]'); }
+  get lapsedRanks() { return this.lapsedList.getByTestId('rank'); }
+  get lapsedScores() { return this.lapsedList.getByTestId('score'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

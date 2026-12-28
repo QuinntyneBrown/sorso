@@ -19,3 +19,20 @@ test('no current offers gives the last check and can reveal every old price', as
   await expect(site.lapsedList).toHaveCount(0);
   await expect(site.lapsedToggle).toBeFocused();
 });
+
+// Traces to: L2-030.1, L2-030.2, L2-030.3
+test('each of the ten lapsed prices has a dated warning and no score or rank', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/', '2026-12-31T12:00:00-05:00');
+  await expect(site.lapsedToggle).toHaveText('Show 10 expired and stale offers');
+  await expect(site.lapsedRows).toHaveCount(0);
+  await site.lapsedToggle.click();
+  await expect(site.lapsedRows).toHaveCount(10);
+  const labels = await site.lapsedBadges.allTextContents();
+  expect(labels.map((s) => s.trim()).sort()).toEqual([...Array(9).fill('Expired Dec 30'), 'Stale — checked Dec 23, 2026']);
+  await expect(site.lapsedIcons).toHaveCount(10);
+  await expect(site.lapsedRanks).toHaveText(Array(10).fill('Unranked'));
+  await expect(site.lapsedScores).toHaveCount(0);
+  await expect(site.offerRow('metro-eska-spring-24x500-599')).toContainText('Expired Dec 30');
+  await expect(site.offerRow('metro-irresistible-sparkling-6x1l-549')).toContainText('Ends Jan 6');
+});

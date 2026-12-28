@@ -30,6 +30,7 @@ The guide makes no promise about stock. A line about prices always has the date 
 
 ### Rules
 
+- A lapsed badge belongs to one offer even if the same store has a current flyer. Use the final flyer date on “Expired” and the check date on “Stale”. Pair each badge with the warning icon and keep the list unranked.
 - Every offer view has `verifiedOn`, a source link and a `ProofButton`. A missing source reads "No source link".
 - The proof shows the caveat of a shelf price and states when the pack size was not given.
 - `isCatalogStale` decides the persistent notice. The notice has no dismiss control, following decision D-04.
