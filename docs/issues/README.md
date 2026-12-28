@@ -236,25 +236,25 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 195 | [Exercise the saving boundaries in the browser](195-exercise-the-saving-boundaries-in-the-browser.md) | J01 | 0.05 |  |
 | 196 | [Check days left and the final night](196-check-days-left-and-the-final-night.md) | J01 | 0.05 |  |
 | 197 | [Roll through the last minute of a flyer](197-roll-through-the-last-minute-of-a-flyer.md) | J01 | 0.05 |  |
-| 198 | [Check the skipped rank and all expanded controls](198-check-the-skipped-rank-and-all-expanded-controls.md) | J01 | 0.05 |  |
-| 199 | [Verify multiple brands and a pack together](199-verify-multiple-brands-and-a-pack-together.md) | J01 | 0.05 |  |
-| 200 | [Check choices with no results and unnamed brands](200-check-choices-with-no-results-and-unnamed-brands.md) | J01 | 0.05 |  |
-| 201 | [Check the eight labelled radar pins](201-check-the-eight-labelled-radar-pins.md) | J09 | 0.05 |  |
-| 202 | [Check radar bearing and ring labels](202-check-radar-bearing-and-ring-labels.md) | J09 | 0.05 |  |
-| 203 | [Exercise small-screen store selection](203-exercise-small-screen-store-selection.md) | J09 | 0.075 |  |
+| 198 | [Check the skipped rank and all expanded controls](198-check-the-skipped-rank-and-all-expanded-controls.md) | J03 | 0.05 |  |
+| 199 | [Verify multiple brands and a pack together](199-verify-multiple-brands-and-a-pack-together.md) | J05 | 0.05 |  |
+| 200 | [Check choices with no results and unnamed brands](200-check-choices-with-no-results-and-unnamed-brands.md) | J05 | 0.05 |  |
+| 201 | [Check the eight labelled radar pins](201-check-the-eight-labelled-radar-pins.md) | J08 | 0.05 |  |
+| 202 | [Check radar bearing and ring labels](202-check-radar-bearing-and-ring-labels.md) | J08 | 0.05 |  |
+| 203 | [Exercise small-screen store selection](203-exercise-small-screen-store-selection.md) | J08 | 0.075 |  |
 | 204 | [Check dossier focus containment and dismissal](204-check-dossier-focus-containment-and-dismissal.md) | J09 | 0.05 |  |
 | 205 | [Verify direct store paths and Back](205-verify-direct-store-paths-and-back.md) | J09 | 0.05 |  |
 | 206 | [Check every store fact against the catalog](206-check-every-store-fact-against-the-catalog.md) | J09 | 0.075 |  |
 | 207 | [Separate current and dated dossier offers](207-separate-current-and-dated-dossier-offers.md) | J09 | 0.05 |  |
 | 208 | [Verify unavailable store facts without a guess](208-verify-unavailable-store-facts-without-a-guess.md) | J09 | 0.05 |  |
-| 209 | [Check both mapping links for every store](209-check-both-mapping-links-for-every-store.md) | J09 | 0.05 |  |
-| 210 | [Verify empty, single and complete comparison states](210-verify-empty-single-and-complete-comparison-states.md) | J12 | 0.05 |  |
-| 211 | [Check three comparison columns at phone width](211-check-three-comparison-columns-at-phone-width.md) | J12 | 0.05 |  |
+| 209 | [Check both mapping links for every store](209-check-both-mapping-links-for-every-store.md) | J10 | 0.05 |  |
+| 210 | [Verify empty, single and complete comparison states](210-verify-empty-single-and-complete-comparison-states.md) | J11 | 0.05 |  |
+| 211 | [Check three comparison columns at phone width](211-check-three-comparison-columns-at-phone-width.md) | J11 | 0.05 |  |
 | 212 | [Verify ticket entry and the empty return link](212-verify-ticket-entry-and-the-empty-return-link.md) | J12 | 0.05 |  |
-| 213 | [Check a reopened deal card after sharing](213-check-a-reopened-deal-card-after-sharing.md) | J12 | 0.05 |  |
-| 214 | [Check keyboard unit selection and announcements](214-check-keyboard-unit-selection-and-announcements.md) | J19 | 0.05 |  |
-| 215 | [Carry the same unit through every shopping view](215-carry-the-same-unit-through-every-shopping-view.md) | J19 | 0.05 |  |
-| 216 | [Check tabular numerals on shopping facts](216-check-tabular-numerals-on-shopping-facts.md) | J19 | 0.05 |  |
+| 213 | [Check a reopened deal card after sharing](213-check-a-reopened-deal-card-after-sharing.md) | J13 | 0.05 |  |
+| 214 | [Check keyboard unit selection and announcements](214-check-keyboard-unit-selection-and-announcements.md) | J04 | 0.05 |  |
+| 215 | [Carry the same unit through every shopping view](215-carry-the-same-unit-through-every-shopping-view.md) | J04 | 0.05 |  |
+| 216 | [Check tabular numerals on shopping facts](216-check-tabular-numerals-on-shopping-facts.md) | J04 | 0.05 |  |
 | 217 | [Block device storage on first load](217-block-device-storage-on-first-load.md) | J19 | 0.05 |  |
 | 218 | [Recover a ticket after a quota failure](218-recover-a-ticket-after-a-quota-failure.md) | J19 | 0.05 |  |
 | 219 | [Isolate a corrupted preference and repair it once](219-isolate-a-corrupted-preference-and-repair-it-once.md) | J19 | 0.05 |  |

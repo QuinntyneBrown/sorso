@@ -1,6 +1,6 @@
 # 199 — Verify multiple brands and a pack together
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 0.05 days
+**Status:** Open · **Type:** Slice · **Journey:** J05 · **Effort:** 0.05 days
 
 **Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
 

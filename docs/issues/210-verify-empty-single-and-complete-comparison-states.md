@@ -1,6 +1,6 @@
 # 210 — Verify empty, single and complete comparison states
 
-**Status:** Open · **Type:** Slice · **Journey:** J12 · **Effort:** 0.05 days
+**Status:** Open · **Type:** Slice · **Journey:** J11 · **Effort:** 0.05 days
 
 **Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
 

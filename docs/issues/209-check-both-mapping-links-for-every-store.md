@@ -1,6 +1,6 @@
 # 209 — Check both mapping links for every store
 
-**Status:** Open · **Type:** Slice · **Journey:** J09 · **Effort:** 0.05 days
+**Status:** Open · **Type:** Slice · **Journey:** J10 · **Effort:** 0.05 days
 
 **Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
 

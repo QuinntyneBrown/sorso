@@ -1,6 +1,6 @@
 # 213 — Check a reopened deal card after sharing
 
-**Status:** Open · **Type:** Slice · **Journey:** J12 · **Effort:** 0.05 days
+**Status:** Open · **Type:** Slice · **Journey:** J13 · **Effort:** 0.05 days
 
 **Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
 

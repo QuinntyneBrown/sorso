@@ -1,6 +1,6 @@
 # 215 — Carry the same unit through every shopping view
 
-**Status:** Open · **Type:** Slice · **Journey:** J19 · **Effort:** 0.05 days
+**Status:** Open · **Type:** Slice · **Journey:** J04 · **Effort:** 0.05 days
 
 **Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
 

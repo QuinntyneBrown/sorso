@@ -1,6 +1,6 @@
 # 201 — Check the eight labelled radar pins
 
-**Status:** Open · **Type:** Slice · **Journey:** J09 · **Effort:** 0.05 days
+**Status:** Open · **Type:** Slice · **Journey:** J08 · **Effort:** 0.05 days
 
 **Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
 

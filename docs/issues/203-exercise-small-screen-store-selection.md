@@ -1,6 +1,6 @@
 # 203 — Exercise small-screen store selection
 
-**Status:** Open · **Type:** Slice · **Journey:** J09 · **Effort:** 0.075 days
+**Status:** Open · **Type:** Slice · **Journey:** J08 · **Effort:** 0.075 days
 
 **Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
 
