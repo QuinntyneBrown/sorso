@@ -5,15 +5,18 @@
     <p>None of the current offers is {{ summary() }}.</p>
   </div>
   @if (ways().length) {
-    <p class="nomatch__lede">Give a little on one thing:</p>
+    <p class="nomatch__lede">Give a little</p>
     <ul class="nomatch__ways">
       @for (way of ways(); track way.key) {
         <li>
           <button class="nomatch__way" type="button" (click)="taken.emit(way.without)">
             <span class="nomatch__drop">{{ way.drop }}</span>
-            <span class="nomatch__price">{{ way.amount }}@if (way.unit) {<small>{{ way.unit }}</small>}</span>
+            <span class="nomatch__price">{{ way.amount }} <small>{{ way.unit }}</small></span>
             <span class="nomatch__what">{{ way.what }}</span>
           </button>
+          @if (way.source) {
+            <a class="link" [href]="way.source" [attr.aria-label]="way.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+          }
         </li>
       }
     </ul>

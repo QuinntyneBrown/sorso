@@ -1,7 +1,7 @@
 import { Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, linkedSignal, input, signal, viewChild } from '@angular/core';
 import { ActiveFilters } from '../active-filters/active-filters';
 import type { Catalog } from '../domain/catalog.ts';
-import { activeFilters, applyFilters, matches, NO_FILTERS, optionCounts, type Filters } from '../domain/filters';
+import { activeFilters, filterRecoveries, matches, NO_FILTERS, optionCounts, type Filters } from '../domain/filters';
 import { scoreAll } from '../domain/il-sorso';
 import { sortRanked, tiedUnder, type Sort } from '../domain/sort';
 import { FilterDock } from '../filter-dock/filter-dock';
@@ -189,26 +189,25 @@ export class Leaderboard {
 
   protected readonly leadId = computed(() => this.rows().ranked.find((row) => row.shown)?.offer.id);
 
-  /** Each filter whose removal alone brings offers back, with the lowest of them. */
-  protected readonly ways = computed(() => {
-    const unit = this.units.unit();
-    return this.active().flatMap((filter): Way[] => {
-      const { ranked, unranked } = board(applyFilters(this.listed(), filter.without));
-      const lowest = ranked[0] ?? unranked[0];
-      if (!lowest) return [];
-      const count = ranked.length + unranked.length;
-      const view = offerView(lowest, unit);
-      const offers = count === 1 ? '1 offer, at' : `${count} offers, lowest at`;
-      return [{
-        key: filter.key,
-        drop: filter.drop,
-        without: filter.without,
+  /** Offer one change first. When necessary, a single action can remove a pair. */
+  protected readonly ways = computed((): Way[] => {
+    const choices = filterRecoveries(this.listed(), this.filters(), this.catalog().stores, placedName);
+    return choices.map(({ key, removed, count, lowest, without }) => {
+      const view = this.views().get(lowest.offer.id)!;
+      const labels = removed.map(({ key, label }) => {
+        if (key === 'store') return `at ${label}`;
+        return key.startsWith('brand-') ? label : label[0].toLowerCase() + label.slice(1);
+      });
+      const names = labels.map((label) => `“${label}”`).join(' and ');
+      return {
+        key, without,
+        drop: `Drop ${names} to see ${count} ${count === 1 ? 'offer' : 'offers'}, from`,
         amount: view.amount,
-        unit: view.sized ? UNIT_NAMES[unit].slash : null,
-        what: [`${offers} ${view.store}, ${kilometres(lowest.store.drivingKm)}`, view.badges[0].text, !lowest.store.inMississauga && 'Outside Mississauga', view.condition]
-          .filter(Boolean)
-          .join(' · '),
-      }];
+        unit: view.sized ? view.per : 'as sold',
+        what: [view.store, kilometres(lowest.store.drivingKm), ...view.badges.map((badge) => badge.text),
+          view.condition, view.caveat, view.verified].filter(Boolean).join(' · '),
+        source: view.sourceUrl, sourceLabel: view.sourceLabel,
+      };
     });
   });
 

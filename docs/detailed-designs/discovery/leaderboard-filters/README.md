@@ -54,7 +54,7 @@ Rows are drawn two at a time after the best buy is painted. `complete` turns tru
 
 ### Failure handling
 
-`noMatches` turns true when filters leave no offer. `ways` lists each filter whose removal alone brings offers back, with their number and the lowest price. `Clear filters` restores all offers and moves focus to the results heading.
+`noMatches` turns true when filters leave no offer. `ways` offers single removals or, when none works, pairs. Each action states the choices, resulting count and lowest price in the selected unit. Taking one applies both changes together and focuses the results heading. `Clear filters` restores all offers and moves focus to the results heading.
 
 ### Dependencies
 
@@ -70,7 +70,6 @@ Rows are drawn two at a time after the best buy is painted. `complete` turns tru
 - **Short lists (`L2-006`).** With no filter on, the ranked list shows 5 offers and the unranked list shows 2. A control named with the full count reveals the rest. Every shelf price at or below the best buy stays visible.
 - **Separate score lists (`L2-017`).** Under `value`, the ranked list splits by `kindOf` into two labelled lists, each ranked from 1.
 - **Drive estimate (`L2-006`).** The expanded row shows the driving distance without the drive minutes. `offerView` gains the estimate from `Store.driveMin`.
-- **Pairs of filters (`L2-044`).** The domain computes pairs. The empty state still needs to offer these choices.
 
 ## Requirements
 

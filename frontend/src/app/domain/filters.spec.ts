@@ -11,7 +11,7 @@ const recover = (filters: Filters) => filterRecoveries(listed, filters, stores, 
 // Traces to: L2-044.4
 it('suggests single removals first and leaves the original sets intact', () => {
   const choices = recover(noMatch);
-  expect(choices.map((c) => [c.removed, c.count])).toEqual([
+  expect(choices.map((c) => [c.removed.map((item) => item.label), c.count])).toEqual([
     [['Eska'], 3], [['Cans'], 1],
   ]);
   expect(noMatch.brand.has('eska')).toBe(true);
@@ -21,7 +21,7 @@ it('suggests single removals first and leaves the original sets intact', () => {
 // Traces to: L2-044.4
 it('returns each successful pair once with the remaining filters and lowest price', () => {
   const choices = recover({ ...noMatch, maxKm: 2 });
-  expect(choices.map((c) => [c.removed, c.count, c.lowest.offer.id])).toEqual([
+  expect(choices.map((c) => [c.removed.map((item) => item.label), c.count, c.lowest.offer.id])).toEqual([
     [['Eska', 'Cans'], 4, 'foodbasics-selection-spring-24x500-329'],
     [['Eska', 'Within 2 km'], 3, 'nofrills-pc-sparkling-12x355-575'],
     [['Cans', 'Within 2 km'], 1, 'metro-eska-spring-24x500-599'],

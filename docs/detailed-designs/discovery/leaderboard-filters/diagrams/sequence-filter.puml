@@ -23,7 +23,7 @@ end box
 box "Frontend domain — pure TypeScript" #ECFDF3
   participant "filters.ts" as f
   participant "place" as p
-  participant "board" as b
+  participant "lowestOffer" as b
 end box
 u -> r : Choose a brand and a pack
 r -> l : filters
@@ -33,9 +33,11 @@ l -> p : place(ordered, keep, tied)
 p --> l : Rows with new ranks (L2-006)
 l --> u : Announced count of offers
 opt no row is shown
-  l -> f : applyFilters without each filter
-  l -> b : board(rest)
-  b --> l : Number of offers and the lowest
+  l -> f : filterRecoveries(listed, filters, stores, storeName)
+  f -> f : Try singles, then pairs only if needed
+  f -> b : lowestOffer(kept)
+  b --> f : Lowest current offer
+  f --> l : Changes, counts and lowest offers
   l -> n : summary and ways
   n --> u : Active filters and ways back
   u -> n : Take one way back

@@ -1,8 +1,8 @@
 import { Component, input, output } from '@angular/core';
 import type { Filters } from '../domain/filters';
 
-/** One filter that could be let go, and what that alone would bring back (L2-044.4). */
-export interface Way { key: string; drop: string; without: Filters; amount: string; unit: string | null; what: string }
+/** One or two filters that can be removed together to recover offers (L2-044.4). */
+export interface Way { key: string; drop: string; without: Filters; amount: string; unit: string; what: string; source: string | null; sourceLabel: string }
 
 /** The filters match nothing: say which they are, and offer the ways back (L2-044). */
 @Component({

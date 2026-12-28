@@ -41,21 +41,21 @@ export function matches({ offer, store }: Listed, filters: Filters): boolean {
 
 export const applyFilters = (listed: Listed[], filters: Filters) => listed.filter((entry) => matches(entry, filters));
 
-/** One choice that is on: what to call it, what taking it off leaves, and what to call taking it off. */
-export interface ActiveFilter { key: string; label: string; drop: string; without: Filters }
+/** A selected choice and the filters left after removing it. */
+export interface ActiveFilter { key: string; label: string; without: Filters }
 
 const without = <T>(set: ReadonlySet<T>, value: T) => new Set([...set].filter((other) => other !== value));
 
 /** Every choice that is on, in the order the controls are laid out. */
 export function activeFilters(filters: Filters, stores: Store[], storeName: (store: Store) => string): ActiveFilter[] {
   const active: ActiveFilter[] = [];
-  const add = (key: string, label: string, rest: Partial<Filters>, drop = `Let go of ${label}`) =>
-    active.push({ key, label, drop, without: { ...filters, ...rest } });
+  const add = (key: string, label: string, rest: Partial<Filters>) =>
+    active.push({ key, label, without: { ...filters, ...rest } });
   for (const value of filters.brand) add(`brand-${value}`, BRAND_CHOICES[value], { brand: without(filters.brand, value) });
   for (const value of filters.pack) add(`pack-${value}`, PACK_CHOICES[value], { pack: without(filters.pack, value) });
   if (filters.label) add('label', LABEL_CHOICES[filters.label], { label: null });
   if (filters.kind) add('kind', KIND_CHOICES[filters.kind], { kind: null });
-  if (filters.maxKm !== null) add('maxKm', `Within ${filters.maxKm} km`, { maxKm: null }, `Drive past ${filters.maxKm} km`);
+  if (filters.maxKm !== null) add('maxKm', `Within ${filters.maxKm} km`, { maxKm: null });
   const store = stores.find((other) => other.id === filters.store);
   if (store) add('store', storeName(store), { store: null });
   return active;
@@ -91,7 +91,7 @@ export function optionCounts(listed: Listed[]): Counts {
 /** A change that brings back at least one current offer, with the cheapest price it recovers. */
 export interface Recovery {
   key: string;
-  removed: string[];
+  removed: ActiveFilter[];
   without: Filters;
   count: number;
   lowest: Listed;
@@ -108,7 +108,7 @@ export function filterRecoveries(listed: Listed[], filters: Filters, stores: Sto
     const dropped = first ? [first, choice] : [choice];
     return [{
       key: dropped.map((item) => item.key).join('+'),
-      removed: dropped.map((item) => item.label),
+      removed: dropped,
       without: choice.without, count: kept.length, lowest,
     }];
   };

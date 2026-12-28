@@ -74,7 +74,6 @@ Stored text is untrusted. Only shapes that a codec accepts reach a store, and an
 
 - **Notice that ends (`L2-064`).** `unavailable` never returns to false. The design clears it after a write succeeds.
 - **Toast time (`L2-064`).** `LASTS_MS` is 8000. The requirement is 5 seconds.
-- **Pairs of filters (`L2-044`).** The [leaderboard](../../discovery/leaderboard-filters/README.md) design describes the change.
 - Tests shall cover each state above with a routed catalog response and a blocked `localStorage`.
 
 ## Requirements
