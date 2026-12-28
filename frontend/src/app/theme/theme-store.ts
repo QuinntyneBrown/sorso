@@ -17,6 +17,10 @@ export class ThemeStore {
   readonly theme = computed(() => this.chosen() ?? this.system());
 
   constructor() {
+    this.storage.watch(themeCodec, () => {
+      this.chosen.set(this.storage.read(themeCodec));
+      this.apply();
+    });
     const follow = (event: MediaQueryListEvent) => {
       this.system.set(event.matches ? 'dark' : 'light');
       this.apply();

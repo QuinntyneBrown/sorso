@@ -19,7 +19,7 @@ A choice made in one tab shows in the others without a reload.
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [067 — Sync the selected unit between tabs](067-sync-the-selected-unit-between-tabs.md)
-- [ ] [068 — Sync the theme between tabs](068-sync-the-theme-between-tabs.md)
+- [x] [068 — Sync the theme between tabs](068-sync-the-theme-between-tabs.md)
 - [ ] [069 — Sync comparison selections between tabs](069-sync-comparison-selections-between-tabs.md)
 - [ ] [070 — Verify that ticket changes reach another tab](070-verify-that-ticket-changes-reach-another-tab.md)
 - [ ] [071 — Limit saved choices to the four device keys](071-limit-saved-choices-to-the-four-device-keys.md)
