@@ -1,6 +1,6 @@
 # 008 — Move the app shell to the design system
 
-**Status:** Open · **Type:** Slice · **Journey:** J20 · **Effort:** 3 days
+**Status:** Open · **Type:** Epic · **Journey:** J20 · **Effort:** 0.7 days
 
 ## Goal
 
@@ -17,18 +17,21 @@ Header, navigation, unit switch, theme control, footer, skip link and base type 
 
 - [App shell, theming and accessibility](../detailed-designs/platform/app-shell/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [304 — Set the shared type and page width](304-set-the-shared-type-and-page-width.md)
+- [ ] [305 — Place the sorso home mark in the header](305-place-the-sorso-home-mark-in-the-header.md)
+- [ ] [306 — Mark the active header link](306-mark-the-active-header-link.md)
+- [ ] [307 — Place the five destinations in the phone bar](307-place-the-five-destinations-in-the-phone-bar.md)
+- [ ] [308 — Check navigation count changes](308-check-navigation-count-changes.md)
+- [ ] [309 — Restyle the unit switches](309-restyle-the-unit-switches.md)
+- [ ] [310 — Restyle the theme control](310-restyle-the-theme-control.md)
+- [ ] [311 — Check theme selection at first paint](311-check-theme-selection-at-first-paint.md)
+- [ ] [312 — Use the sorso footer](312-use-the-sorso-footer.md)
+- [ ] [313 — Check the build and data line](313-check-the-build-and-data-line.md)
+- [ ] [314 — Style the skip link](314-style-the-skip-link.md)
 
 ## Notes
 

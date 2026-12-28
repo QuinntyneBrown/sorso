@@ -1,6 +1,6 @@
 # 009 — Restyle notices and toasts and finish their behaviour
 
-**Status:** Open · **Type:** Slice · **Journey:** J19 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J19 · **Effort:** 0.55 days
 
 ## Goal
 
@@ -16,18 +16,20 @@ Notices and toasts look and read as designed, leave when they should and appear 
 
 - [Device state, notices and recovery](../detailed-designs/platform/resilience-notices/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [315 — Link an added offer to the right page](315-link-an-added-offer-to-the-right-page.md)
+- [ ] [316 — Clear routine confirmations after five seconds](316-clear-routine-confirmations-after-five-seconds.md)
+- [ ] [317 — Preserve a focused toast and Undo](317-preserve-a-focused-toast-and-undo.md)
+- [ ] [318 — Keep refusal messages until resolved](318-keep-refusal-messages-until-resolved.md)
+- [ ] [319 — Keep the toast clear of focused controls](319-keep-the-toast-clear-of-focused-controls.md)
+- [ ] [320 — Apply the lasting notice pattern](320-apply-the-lasting-notice-pattern.md)
+- [ ] [321 — Show invalid record notices on direct routes](321-show-invalid-record-notices-on-direct-routes.md)
+- [ ] [322 — Stack the notices on a phone](322-stack-the-notices-on-a-phone.md)
+- [ ] [323 — Clear unsaved status on a successful write](323-clear-unsaved-status-on-a-successful-write.md)
+- [ ] [324 — Clear each resolved notice independently](324-clear-each-resolved-notice-independently.md)
 
 ## Notes
 
@@ -36,4 +38,4 @@ See [the definition of done](../definition-of-done.md). Mark steps that don't ap
 - The unsaved notice never clears after a successful write (L2-064.6).
 - The invalid-record notice shows on the home page only (`home/home.html`); direct visits to other pages say nothing (L2-045.1).
 - Mock wording: "Added to your comparison.", "See list", "Prices shown are the last ones loaded."
-- Depends on 008.
+- Keep notice behaviour independent of [008](008-move-the-app-shell-to-the-design.md). Check the styled notices against the new header and tab bar.

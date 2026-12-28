@@ -46,8 +46,8 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 005 | [Cover conversion, status and score rules with unit tests](005-cover-conversion-status-and-score-rules-with.md) | J16 | 2 |  |
 | 006 | [Test the catalog tools and the browser record guard](006-test-the-catalog-tools-and-the-browser.md) | J21 | 2 |  |
 | 007 | [Audit production dependencies in npm test](007-audit-production-dependencies-in-npm-test.md) | J22 | 0.5 |  |
-| 008 | [Move the app shell to the design system](008-move-the-app-shell-to-the-design.md) | J20 | 3 |  |
-| 009 | [Restyle notices and toasts and finish their behaviour](009-restyle-notices-and-toasts-and-finish-their.md) | J19 | 2 |  |
+| 008 | Epic · [Move the app shell to the design system](008-move-the-app-shell-to-the-design.md) | J20 | 0.7 |  |
+| 009 | Epic · [Restyle notices and toasts and finish their behaviour](009-restyle-notices-and-toasts-and-finish-their.md) | J19 | 0.55 |  |
 | 010 | Epic · [Keep unit, theme and comparison in step across tabs](010-keep-unit-theme-and-comparison-in-step.md) | J19 | 0.3 |  |
 | 011 | Epic · [Restyle the best buy](011-restyle-the-best-buy.md) | J01 | 0.55 |  |
 | 012 | Epic · [Complete the best buy: shelf price actions, score and saving](012-complete-the-best-buy-shelf-price-actions.md) | J01 | 0.5 |  |
@@ -342,3 +342,24 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 301 | [Check calculator limits and literal markup](301-check-calculator-limits-and-literal-markup.md) | J06 | 0.05 |  |
 | 302 | [Check price updates without submitting](302-check-price-updates-without-submitting.md) | J06 | 0.05 |  |
 | 303 | [Keep the calculator sentence usable below 576px](303-keep-the-calculator-sentence-usable-below-576px.md) | J06 | 0.075 |  |
+| 304 | [Set the shared type and page width](304-set-the-shared-type-and-page-width.md) | J20 | 0.075 |  |
+| 305 | [Place the sorso home mark in the header](305-place-the-sorso-home-mark-in-the-header.md) | J20 | 0.075 |  |
+| 306 | [Mark the active header link](306-mark-the-active-header-link.md) | J20 | 0.075 |  |
+| 307 | [Place the five destinations in the phone bar](307-place-the-five-destinations-in-the-phone-bar.md) | J20 | 0.075 |  |
+| 308 | [Check navigation count changes](308-check-navigation-count-changes.md) | J20 | 0.05 |  |
+| 309 | [Restyle the unit switches](309-restyle-the-unit-switches.md) | J20 | 0.075 |  |
+| 310 | [Restyle the theme control](310-restyle-the-theme-control.md) | J20 | 0.05 |  |
+| 311 | [Check theme selection at first paint](311-check-theme-selection-at-first-paint.md) | J20 | 0.05 |  |
+| 312 | [Use the sorso footer](312-use-the-sorso-footer.md) | J20 | 0.075 |  |
+| 313 | [Check the build and data line](313-check-the-build-and-data-line.md) | J20 | 0.05 |  |
+| 314 | [Style the skip link](314-style-the-skip-link.md) | J20 | 0.05 |  |
+| 315 | [Link an added offer to the right page](315-link-an-added-offer-to-the-right-page.md) | J19 | 0.05 |  |
+| 316 | [Clear routine confirmations after five seconds](316-clear-routine-confirmations-after-five-seconds.md) | J19 | 0.05 |  |
+| 317 | [Preserve a focused toast and Undo](317-preserve-a-focused-toast-and-undo.md) | J19 | 0.05 |  |
+| 318 | [Keep refusal messages until resolved](318-keep-refusal-messages-until-resolved.md) | J19 | 0.05 |  |
+| 319 | [Keep the toast clear of focused controls](319-keep-the-toast-clear-of-focused-controls.md) | J19 | 0.075 |  |
+| 320 | [Apply the lasting notice pattern](320-apply-the-lasting-notice-pattern.md) | J19 | 0.075 |  |
+| 321 | [Show invalid record notices on direct routes](321-show-invalid-record-notices-on-direct-routes.md) | J19 | 0.05 |  |
+| 322 | [Stack the notices on a phone](322-stack-the-notices-on-a-phone.md) | J19 | 0.05 |  |
+| 323 | [Clear unsaved status on a successful write](323-clear-unsaved-status-on-a-successful-write.md) | J19 | 0.05 |  |
+| 324 | [Clear each resolved notice independently](324-clear-each-resolved-notice-independently.md) | J19 | 0.05 |  |
