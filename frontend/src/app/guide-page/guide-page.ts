@@ -165,5 +165,6 @@ export class GuidePage {
 
   protected retry(): void {
     void this.repository.reload();
+    this.host.nativeElement.querySelector<HTMLElement>('#view-title')?.focus();
   }
 }

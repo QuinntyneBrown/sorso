@@ -1,6 +1,6 @@
 # 037 — Finish the guide: folding topics, all seven listed, dated claims
 
-**Status:** Open · **Type:** Epic · **Journey:** J14 · **Effort:** 0.4 days
+**Status:** Completed · **Type:** Epic · **Journey:** J14 · **Effort:** 0.4 days
 
 ## Goal
 
@@ -25,12 +25,9 @@ All seven topics can be reached and folded on a phone, and every availability cl
 - [x] [139 — Date availability claims in the guide](139-date-availability-claims-in-the-guide.md)
 - [x] [140 — Link each pack example to its dated flyer](140-link-each-pack-example-to-its-dated-flyer.md)
 - [x] [141 — Check the named sources for guide advice](141-check-the-named-sources-for-guide-advice.md)
-- [ ] [142 — Keep guide text when prices fail](142-keep-guide-text-when-prices-fail.md)
+- [x] [142 — Keep guide text when prices fail](142-keep-guide-text-when-prices-fail.md)
 
 ## Notes
 
-- Folding topics below 768px (L2-028.1-2).
-- "Once it is home" and "How we check" are missing from the topic list and `TOPICS`.
-- `guide-page/guide.content.ts:52` hard-codes where store brands are sold, with no date (L2-028.4, L2-035).
-- The "on a flyer from ... at ..." line has no source link (L2-029.1).
-- Use the current guide and carry its links, sources and states through [036](036-restyle-the-buyers-guide.md).
+- The guide has seven links and phone controls. Catalog rows supply the dated price, product, source and any membership condition. Static guidance remains available during a failed load.
+- The visual updates continue in [036](036-restyle-the-buyers-guide.md).

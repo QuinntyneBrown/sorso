@@ -142,3 +142,28 @@ test('named guide sources sit in the paragraph with each water or storage claim'
   }
   await expect(site.guideBody('home')).not.toContainText('cheapest');
 });
+
+// Traces to: L2-028.2 (part), L2-028.6
+test('guide text and linked topics survive a failed catalog until Retry restores the examples', async ({ page, guard }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  const path = '**/data/catalog.*.json';
+  guard.allow(/^console error: Failed to load resource: .*status of 503 .*\/data\/catalog\.[\w-]+\.json\)$/);
+  guard.allow(/^console warning: sorso: the price catalog did not load \(HTTP 503\) /);
+  await page.route(path, route => route.fulfill({ status: 503 }));
+  await site.open('/guide#home');
+  await expect(site.guideRetry).toBeVisible();
+  await expect(site.topicButtons.nth(5)).toBeFocused();
+  await expect(site.guideBody('home')).toContainText('South Peel');
+  await expect(site.guidePacks).toHaveCount(0);
+  await expect(site.guideAvailability('spring')).toHaveCount(0);
+  await site.topicButtons.first().press('Enter');
+  await expect(site.guideBody('spring')).toContainText('underground sources');
+  await page.unroute(path);
+  await site.guideRetry.press('Enter');
+  await expect(site.guidePacks).toHaveCount(3);
+  await expect(site.guideRetry).toHaveCount(0);
+  await expect(site.guideBody('home')).toBeVisible();
+  await expect(site.guideAvailability('spring')).toContainText('6 offers listed.');
+  await expect(site.heading).toBeFocused();
+});
