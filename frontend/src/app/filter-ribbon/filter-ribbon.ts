@@ -3,7 +3,7 @@ import type { Brand, Pack } from '../domain/catalog.ts';
 import { BRAND_CHOICES, DISTANCES, KIND_CHOICES, LABEL_CHOICES, PACK_CHOICES, type Counts, type Filters, type LabelChoice } from '../domain/filters';
 import type { Kind } from '../domain/il-sorso';
 
-export interface StoreChoice { id: string; name: string }
+export interface StoreChoice { id: string; name: string; disabled: boolean }
 
 const entries = <K extends string>(record: Record<K, string>) => Object.entries(record).map(([key, label]) => ({ key: key as K, label: label as string }));
 

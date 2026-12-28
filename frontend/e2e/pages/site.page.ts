@@ -70,6 +70,9 @@ export class Site {
   get distanceOptions() { return this.distance.getByRole('option'); }
   get openFilters() { return this.page.getByRole('button', { name: /^Filters( |$)/ }); }
   get rowStores() { return this.page.locator('app-leaderboard').getByTestId('store').filter({ visible: true }); }
+  get storeFilter() { return this.page.getByRole('combobox', { name: 'Store', exact: true }); }
+  get storeChoices() { return this.storeFilter.getByRole('option'); }
+  get unpricedChoice() { return this.storeFilter.getByRole('option', { name: 'Costco Wholesale (0)' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

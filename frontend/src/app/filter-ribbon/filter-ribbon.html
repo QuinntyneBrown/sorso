@@ -57,7 +57,9 @@
     <select (change)="set('store', $event)">
       <option value="" [selected]="!filters().store">Every store</option>
       @for (store of stores(); track store.id) {
-        <option [value]="store.id" [selected]="filters().store === store.id">{{ store.name }}</option>
+        <option [value]="store.id" [selected]="filters().store === store.id" [disabled]="store.disabled">
+          {{ store.name }}{{ store.disabled ? ' (0)' : '' }}
+        </option>
       }
     </select>
   </label>

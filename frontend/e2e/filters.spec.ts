@@ -18,3 +18,19 @@ test('the distance control offers three radii and keeps only the four nearby off
   await expect(site.distanceOptions).toHaveText(choices);
   await expect(site.distance).toHaveValue('2');
 });
+
+// Traces to: L2-016.4
+test('a store with no price remains in the choices with a disabled zero', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.storeChoices).toHaveCount(9, { timeout: 2000 });
+  await expect(site.unpricedChoice).toBeDisabled();
+  await site.storeFilter.selectOption('foodbasics-hurontario');
+  await site.distance.selectOption('2');
+  await expect(site.storeFilter).toHaveValue('foodbasics-hurontario');
+  await expect(site.rowStores).toHaveCount(3);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await site.openFilters.click();
+  await expect(site.unpricedChoice).toBeDisabled();
+  await expect(site.storeFilter).toHaveValue('foodbasics-hurontario');
+});

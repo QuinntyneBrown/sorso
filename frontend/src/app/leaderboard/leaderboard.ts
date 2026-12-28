@@ -69,17 +69,16 @@ export class Leaderboard {
   private readonly current = computed(() => this.listed().filter((entry) => isCurrent(entry.status)));
   protected readonly counts = computed(() => optionCounts(this.current()));
 
-  private readonly chosenStore = computed(() => this.filters().store);
-
-  /** Every store with a current offer, nearest first; a second branch of a name is told apart by its own. */
+  /** Keep all stores in distance order. An unpriced store explains why it cannot be selected. */
   protected readonly stores = computed((): StoreChoice[] => {
     const priced = new Set(this.current().map((entry) => entry.store.id));
-    const chosen = this.chosenStore();
-    const stores = this.catalog().stores
-      .filter((store) => priced.has(store.id) || store.id === chosen)
+    const stores = [...this.catalog().stores]
       .sort((a, b) => a.drivingKm - b.drivingKm || a.id.localeCompare(b.id))
       .map((store) => ({ id: store.id, store, ...storeName(store) }));
-    return stores.map(({ id, store, name, branch }) => ({ id, name: placedName(store, stores.some((s) => s.id !== id && s.name === name) ? `${name}, ${branch}` : name) }));
+    return stores.map(({ id, store, name, branch }) => ({
+      id, disabled: !priced.has(id),
+      name: placedName(store, stores.some((s) => s.id !== id && s.name === name) ? `${name}, ${branch}` : name),
+    }));
   });
 
   protected readonly active = computed(() => activeFilters(this.filters(), this.catalog().stores, (store) => placedName(store)));

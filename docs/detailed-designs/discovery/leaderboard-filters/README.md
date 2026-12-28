@@ -37,6 +37,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- Store choices include every published store in order of driving distance. A store without a current offer stays in the list with a disabled zero count. Other filters leave the store selection intact.
 - The full filters and quick choices read the same `DISTANCES` list. D-02 allows 2, 5 or 10 km by road, or any distance.
 - `board` ranks by whole cents for 24 × 500 mL through `caseCents`. `isShelfPrice` offers and unsized offers go to `unranked`.
 - `Filters` holds sets for `brand` and `pack`, and one value each for `label`, `kind`, `maxKm` and `store`. Choices within a set combine with OR, and filters combine with AND.
