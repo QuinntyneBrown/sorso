@@ -501,6 +501,9 @@ export class Site {
   get heroActions() { return this.hero.locator('.depth__links'); }
   get heroEvidence() { return this.hero.getByRole('region', { name: 'About the best buy' }); }
   get seeWhy() { return this.hero.getByRole('link', { name: 'See why', exact: true }); }
+  get emptyBottle() { return this.hero.locator('.dry__art'); }
+  get currentFromDry() { return this.hero.getByRole('link', { name: 'See what is current' }); }
+  get stickerFromDry() { return this.hero.getByRole('button', { name: 'Check a sticker price', exact: true }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

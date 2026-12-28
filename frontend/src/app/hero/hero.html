@@ -144,38 +144,41 @@
       </div>
     </section>
   } @else if (lapsed(); as lapsed) {
-    <div class="lapsed">
-      <div class="lapsed__head">
-        <h1 id="view-title" tabindex="-1">No current still water deal</h1>
-        <p>No flyer price we hold for still water applies today. Last checked {{ lapsed.verified }}.</p>
-      </div>
-      @if (lapsed.last; as last) {
-        <div class="lapsed__last" data-testid="hero-lapsed">
-          <p class="lapsed__tag">{{ last.day }}'s lowest. Not today's price.</p>
-          <p class="lapsed__price"><s class="lapsed__figure">{{ last.price }}</s><span>{{ last.per }}</span></p>
-          <p class="lapsed__what">
-            <strong>{{ last.store }}</strong>{{ last.lapse }} · {{ last.what }} · Checked on {{ last.verifiedOn }} ·
-            @if (last.sourceUrl; as url) {
-              <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Source for the lapsed price at ' + last.name">Source</a>
-            } @else {
-              No source link
-            }
-            · <app-proof-button [offerId]="last.id" [subject]="last.product + ' at ' + last.name" />
-          </p>
-          @if (last.condition) {
-            <p class="lapsed__what">{{ last.condition }}</p>
+    <div class="dry">
+      <div class="dry__copy">
+        <h1 class="heading-display" id="view-title" tabindex="-1">No current still water deal</h1>
+        <p class="lede">No flyer price we hold for still water applies today. Last checked {{ lapsed.verified }}.</p>
+        @if (lapsed.last; as last) {
+          <div class="dry__last" data-testid="hero-lapsed">
+            <p><s class="figure dry__was">{{ last.price }}</s> {{ last.per }}</p>
+            <strong>{{ last.day }}'s lowest. Not today's price.</strong>
+            <p class="fine-print">
+              {{ last.product }}, {{ last.what }}, at {{ last.store }}. {{ last.lapse }}. Checked on {{ last.verifiedOn }}.
+              @if (last.condition) { {{ last.condition }} }
+              @if (last.sourceUrl; as url) {
+                <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Source for the lapsed price at ' + last.name">Source</a>
+              } @else { No source link }
+              · <app-proof-button [offerId]="last.id" [subject]="last.product + ' at ' + last.name" />
+            </p>
+          </div>
+        }
+        <div class="dry__acts">
+          <a class="button" href="/#leaderboard" (click)="$event.preventDefault(); comparePrices.emit()">See what is current</a>
+          @if (lapsed.last; as last) {
+            <a class="button button--line" [href]="last.directions" target="_blank" rel="noopener noreferrer"
+               [attr.aria-label]="'Ask in store at ' + last.name + ' in Google Maps'">Ask in store</a>
           }
         </div>
-      }
-      <div class="lapsed__acts">
-        @if (lapsed.last; as last) {
-          <a class="btn btn--primary" [href]="last.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Ask in store: ' + last.name + ', directions in Google Maps'"><svg aria-hidden="true" class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Ask in store: {{ last.name }}</a>
-        }
-        <div class="lapsed__more">
-          <button class="btn" type="button" (click)="checkSticker.emit()">Check a sticker price</button>
-          <button class="btn" type="button" (click)="revealLapsed.emit()">Show expired and stale offers</button>
+        <div class="actions">
+          <button class="action" type="button" (click)="checkSticker.emit()">Check a sticker price</button>
+          <button class="action" type="button" (click)="revealLapsed.emit()">Show expired and stale offers</button>
         </div>
       </div>
+      <svg class="dry__art" viewBox="0 0 640 420" aria-hidden="true">
+        <ellipse cx="330" cy="352" rx="286" ry="20" fill="var(--color-shallow-strong)"></ellipse>
+        <g transform="translate(34 338) rotate(-83) scale(0.96)"><image href="art/bottle-empty.webp" width="200" height="600"></image></g>
+        <path d="M606 336C613 347 619 353 619 360A13 12 0 0 1 593 360C593 353 599 347 606 336Z" fill="var(--color-water)"></path>
+      </svg>
     </div>
   }
 </section>

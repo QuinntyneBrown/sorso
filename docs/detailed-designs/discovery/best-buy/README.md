@@ -35,6 +35,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Rules
 
+- With no current flyer, keep the old amount crossed out in the selected unit, identify the pack and source, and never show it as today’s price. The empty bottle is decorative. Keep separate ways to reach the current offers, check a sticker, call up past prices and ask in store.
 - Below the price, announce a strictly lower shelf observation as a possibility. Link directly to a focusable explanation. Qualify every matching or cheaper shelf price and keep each source, proof, phone and store action with that observation. Show winner facts, savings, score and actions beside it on wide screens.
 - Put the primary directions link and a shortcut to the price list beside the price on wide screens. Keep each in reach on phones. Group save, compare, store, Apple Maps and the shareable deal below. A list shortcut focuses the leaderboard even if used twice.
 - Place the countdown immediately after the drive in the waterline text. Use a machine-readable end date and full words for the time remaining. On the last day say tonight with the date. Do not read the minute changes through a live region.

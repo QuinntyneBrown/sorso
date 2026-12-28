@@ -25,7 +25,7 @@ The best buy shows as the price at the waterline, with its facts and countdown, 
 - [x] [257 — Place the countdown on the waterline](257-place-the-countdown-on-the-waterline.md)
 - [x] [258 — Group the winner actions at the surface](258-group-the-winner-actions-at-the-surface.md)
 - [x] [259 — Group shelf evidence and facts below the surface](259-group-shelf-evidence-and-facts-below-the-surface.md)
-- [ ] [260 — Restyle the no-deal panel](260-restyle-the-no-deal-panel.md)
+- [x] [260 — Restyle the no-deal panel](260-restyle-the-no-deal-panel.md)
 - [ ] [261 — Verify the winner fits before scrolling](261-verify-the-winner-fits-before-scrolling.md)
 
 - [x] [511 — Ship the tilted bottle once](511-ship-the-tilted-bottle-once.md)

@@ -386,3 +386,28 @@ test('the lower shelf hint leads to the complete evidence and winner facts', asy
     expect(await site.overflow()).toBeLessThanOrEqual(0);
   }
 });
+
+// Traces to: L2-001.6, L2-050.2 (part), L2-047.5 (part)
+test('the dry waterline keeps a previous pack separate from current shopping', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await site.open('/', '2026-12-31T00:01:00-05:00');
+  await expect(site.emptyBottle).toHaveAttribute('aria-hidden', 'true', { timeout: 1300 });
+  await expect(site.priceScene).toHaveCount(0);
+  await expect(site.lastDeal).toContainText('Selection Spring Water, 24 × 500 mL');
+  await expect(site.lastDeal).toContainText('Expired Dec 30');
+  await site.unit('24-pack').click();
+  await expect(site.previousPrice).toHaveText('$3.29');
+  await expect(site.previousPrice).toHaveCSS('text-decoration-line', 'line-through');
+  await expect(site.lastDeal).toContainText("Not today's price.");
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.emulateMedia({ colorScheme: width === 360 ? 'dark' : 'light' });
+    await expect(site.emptyBottle).toBeVisible();
+    expect(await site.overflow()).toBeLessThanOrEqual(0);
+  }
+  await site.currentFromDry.press('Enter');
+  await expect(site.resultsHeading).toBeFocused();
+  await site.stickerFromDry.click();
+  await expect(site.stickerPrice).toBeVisible();
+});
