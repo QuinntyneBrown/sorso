@@ -1,6 +1,6 @@
 # 015 — Give every offer row all its facts in the chosen unit
 
-**Status:** Open · **Type:** Slice · **Journey:** J04 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J04 · **Effort:** 0.4 days
 
 ## Goal
 
@@ -16,18 +16,16 @@ On a phone and in the dossier, a row shows the advertised price, the drive estim
 - [Leaderboard, filters and sorting](../detailed-designs/discovery/leaderboard-filters/README.md)
 - [Unit prices and Truth Calculator](../detailed-designs/pricing/units-calculator/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [094 — Keep the advertised pack price visible on phones](094-keep-the-advertised-pack-price-visible-on-phones.md)
+- [ ] [095 — Give expanded rows their drive estimate](095-give-expanded-rows-their-drive-estimate.md)
+- [ ] [096 — Use the selected unit in every row label](096-use-the-selected-unit-in-every-row-label.md)
+- [ ] [097 — Explain shelf and range prices before expansion](097-explain-shelf-and-range-prices-before-expansion.md)
+- [ ] [098 — Check the unsized row as sold](098-check-the-unsized-row-as-sold.md)
+- [ ] [099 — Add the bottle equivalent to a sized row](099-add-the-bottle-equivalent-to-a-sized-row.md)
 
 ## Notes
 
@@ -36,4 +34,4 @@ See [the definition of done](../definition-of-done.md). Mark steps that don't ap
 - Expanded rows lack the drive minutes (L2-006.3).
 - Add the per-row "One dollar buys" water level from the leaderboard mock, with a text equivalent.
 - Check that shelf caveats and pack ranges may stay behind "More" (L2-006.4, L2-006.8).
-- Depends on 014, 013.
+- Carry these row facts into [014](014-restyle-the-leaderboard-and-the-unpriced-stores.md). Use the calculation from [072](072-calculate-bottles-per-dollar-exactly.md).

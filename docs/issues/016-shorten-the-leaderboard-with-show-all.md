@@ -1,6 +1,6 @@
 # 016 — Shorten the leaderboard with "Show all"
 
-**Status:** Open · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day
+**Status:** Open · **Type:** Epic · **Journey:** J03 · **Effort:** 0.2 days
 
 ## Goal
 
@@ -14,20 +14,15 @@ The list opens with 5 ranked and 2 unranked offers, and one control reveals the 
 
 - [Leaderboard, filters and sorting](../detailed-designs/discovery/leaderboard-filters/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [100 — Start with five ranked rows](100-start-with-five-ranked-rows.md)
+- [ ] [101 — Keep qualifying shelf prices in the short list](101-keep-qualifying-shelf-prices-in-the-short-list.md)
+- [ ] [102 — Check the list limits after a filter change](102-check-the-list-limits-after-a-filter-change.md)
 
 ## Notes
 
 - L2-006.6-7. Every shelf price at or below the best buy stays visible.
-- Depends on 014.
+- Apply the limits to the existing lists and retain them through [014](014-restyle-the-leaderboard-and-the-unpriced-stores.md).

@@ -1,6 +1,6 @@
 # 017 — Say so when the leaderboard has no current offer
 
-**Status:** Open · **Type:** Slice · **Journey:** J16 · **Effort:** 1 day
+**Status:** Open · **Type:** Epic · **Journey:** J16 · **Effort:** 0.275 days
 
 ## Goal
 
@@ -17,20 +17,16 @@ When nothing is current the list says so and offers the lapsed prices, instead o
 - [Leaderboard, filters and sorting](../detailed-designs/discovery/leaderboard-filters/README.md)
 - [Device state, notices and recovery](../detailed-designs/platform/resilience-notices/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [103 — Name the last check when no offers are current](103-name-the-last-check-when-no-offers-are.md)
+- [ ] [104 — Show dated badges on lapsed offers](104-show-dated-badges-on-lapsed-offers.md)
+- [ ] [105 — Move an expired offer at Toronto midnight](105-move-an-expired-offer-at-toronto-midnight.md)
+- [ ] [106 — Separate upcoming prices from current offers](106-separate-upcoming-prices-from-current-offers.md)
 
 ## Notes
 
 - Mocks: `pages/leaderboard/empty.html`, `empty-lapsed-shown.html`. Add browser tests for the lapsed control, badges and "Starting soon" (L2-030.1-3, L2-033.5-6, L2-044.3).
-- Depends on 014.
+- Use the existing lists and retain these states through [014](014-restyle-the-leaderboard-and-the-unpriced-stores.md).

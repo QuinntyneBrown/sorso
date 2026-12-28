@@ -53,9 +53,9 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 012 | Epic · [Complete the best buy: shelf price actions, score and saving](012-complete-the-best-buy-shelf-price-actions.md) | J01 | 0.5 |  |
 | 013 | Epic · [Add "One dollar buys"](013-add-one-dollar-buys.md) | J02 | 0.525 |  |
 | 014 | [Restyle the leaderboard and the unpriced stores](014-restyle-the-leaderboard-and-the-unpriced-stores.md) | J03 | 3 |  |
-| 015 | [Give every offer row all its facts in the chosen unit](015-give-every-offer-row-all-its-facts.md) | J04 | 2 |  |
-| 016 | [Shorten the leaderboard with "Show all"](016-shorten-the-leaderboard-with-show-all.md) | J03 | 1 |  |
-| 017 | [Say so when the leaderboard has no current offer](017-say-so-when-the-leaderboard-has-no.md) | J16 | 1 |  |
+| 015 | Epic · [Give every offer row all its facts in the chosen unit](015-give-every-offer-row-all-its-facts.md) | J04 | 0.4 |  |
+| 016 | Epic · [Shorten the leaderboard with "Show all"](016-shorten-the-leaderboard-with-show-all.md) | J03 | 0.2 |  |
+| 017 | Epic · [Say so when the leaderboard has no current offer](017-say-so-when-the-leaderboard-has-no.md) | J16 | 0.275 |  |
 | 018 | [Restyle the filters, chips and no-match state](018-restyle-the-filters-chips-and-no-match.md) | J05 | 2 |  |
 | 019 | [Add the filter sentence](019-add-the-filter-sentence.md) | J05 | 3 |  |
 | 020 | Epic · [Correct the distance and store filter choices](020-correct-the-distance-and-store-filter-choices.md) | J05 | 0.1 |  |
@@ -132,3 +132,16 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 091 | [Suppress savings without enough evidence](091-suppress-savings-without-enough-evidence.md) | J01 | 0.05 |  |
 | 092 | [Check best buy eligibility and tied stores](092-check-best-buy-eligibility-and-tied-stores.md) | J01 | 0.05 |  |
 | 093 | [Check membership terms beside the winning price](093-check-membership-terms-beside-the-winning-price.md) | J01 | 0.05 |  |
+| 094 | [Keep the advertised pack price visible on phones](094-keep-the-advertised-pack-price-visible-on-phones.md) | J04 | 0.075 |  |
+| 095 | [Give expanded rows their drive estimate](095-give-expanded-rows-their-drive-estimate.md) | J04 | 0.05 |  |
+| 096 | [Use the selected unit in every row label](096-use-the-selected-unit-in-every-row-label.md) | J04 | 0.05 |  |
+| 097 | [Explain shelf and range prices before expansion](097-explain-shelf-and-range-prices-before-expansion.md) | J04 | 0.075 |  |
+| 098 | [Check the unsized row as sold](098-check-the-unsized-row-as-sold.md) | J04 | 0.05 |  |
+| 099 | [Add the bottle equivalent to a sized row](099-add-the-bottle-equivalent-to-a-sized-row.md) | J04 | 0.1 |  |
+| 100 | [Start with five ranked rows](100-start-with-five-ranked-rows.md) | J03 | 0.075 |  |
+| 101 | [Keep qualifying shelf prices in the short list](101-keep-qualifying-shelf-prices-in-the-short-list.md) | J03 | 0.075 |  |
+| 102 | [Check the list limits after a filter change](102-check-the-list-limits-after-a-filter-change.md) | J03 | 0.05 |  |
+| 103 | [Name the last check when no offers are current](103-name-the-last-check-when-no-offers-are.md) | J16 | 0.075 |  |
+| 104 | [Show dated badges on lapsed offers](104-show-dated-badges-on-lapsed-offers.md) | J16 | 0.075 |  |
+| 105 | [Move an expired offer at Toronto midnight](105-move-an-expired-offer-at-toronto-midnight.md) | J16 | 0.05 |  |
+| 106 | [Separate upcoming prices from current offers](106-separate-upcoming-prices-from-current-offers.md) | J16 | 0.075 |  |
