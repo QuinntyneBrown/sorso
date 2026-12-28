@@ -21,4 +21,4 @@
 | J19 Recover from trouble | Continue after failed loads, lost connection, blocked storage or no matches. Keep choices in sync across tabs. | 4 | 92% |
 | J20 Shop on any screen | Use the new design by touch or keyboard, light or dark. | 14 | 45% |
 | J21 Refresh the prices | Check listings and shelf caveats, update the catalog, validate and rebuild it. | 4 | 95% |
-| J22 Publish the site | Build, test the published files and their security policy, measure and host the static site. | 7 | 66% |
+| J22 Publish the site | Build, test the published files and their security policy, measure and host the static site. | 7 | 67% |
