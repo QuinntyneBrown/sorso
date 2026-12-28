@@ -461,7 +461,6 @@ html { scroll-padding: var(--size-80) 0; }
 .radar__failed, .compare__prompt { margin-top: var(--space-4); }
 .compare__empty, .compare__more { margin-top: var(--space-6); }
 .lista__undo { max-width: var(--size-560); margin: 0 auto var(--space-3); }
-.app .dossier__address { font-weight: 700; }
 .app .dossier__facts { grid-template-columns: 1fr 1fr; }
 .app .dossier__route { font-size: var(--font-size-14); }
 .app .dossier__tip { margin-top: var(--space-2); }
@@ -555,7 +554,7 @@ html { scroll-padding: var(--size-80) 0; }
 .field__input[aria-invalid="true"]:hover { border-color: var(--color-danger); }
 
 .calc__big { overflow-wrap: anywhere; }
-.app .dossier__phone, .app .dossier__source { display: inline-flex; align-items: center; min-height: var(--space-6); }
+.app .dossier__source { display: inline-flex; align-items: center; min-height: var(--space-6); }
 /* Nothing loops past five seconds, which would need a pause control (L2-049.2). */
 .skel { animation-iteration-count: 3; }
 .weigh__dial { animation-iteration-count: 5; }

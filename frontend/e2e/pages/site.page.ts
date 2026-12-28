@@ -659,6 +659,7 @@ export class Site {
   get radarKey() { return this.page.locator('#radar summary'); }
   get radarNotes() { return this.page.locator('#radar .radar-notes__body'); }
   get dialogBody() { return this.dialog.locator('.dialog__body'); }
+  get hoursPhone() { return this.dossierSection('Regular hours').getByRole('link', { name: /[0-9]{3}[- ]?[0-9]{4}/ }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

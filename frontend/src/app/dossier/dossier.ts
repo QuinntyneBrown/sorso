@@ -65,7 +65,7 @@ export class Dossier {
       upcoming: offers(dossier.upcoming),
       lapsed: offers(dossier.lapsed),
       noPrice: unpriced && `${WHY[unpriced.reason]('date' in unpriced ? unpriced.date : '')}${store.auditNote}`,
-      tel: `tel:${store.phone.replace(/\D/g, '')}`,
+      tel: store.phone ? 'tel:' + store.phone.replace(/\D/g, '') : null,
       drive: `${range(store.driveMin)} (estimate)`,
       transit: `${range(store.transitMin)}${walk} (estimate)`,
       distance: kilometres(store.drivingKm),

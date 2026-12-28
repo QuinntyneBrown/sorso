@@ -323,7 +323,7 @@ test('missing phone and hours keep the store usable without a broken call action
   await site.open('/store/metro-iona');
   await expect(site.dossierTitle).toContainText('Metro', { timeout: 2000 });
   await expect(site.dossierPhone).toHaveCount(0);
-  await expect(site.dossierSection('Address')).toContainText('Phone number not published.');
+  await expect(site.dossierSection('Regular hours')).toContainText('Phone number not published.');
   await expect(site.dossierSection('Regular hours')).toContainText('Not published');
   await expect(site.dossierOffers()).toHaveCount(3);
   await page.goto('/chat');
@@ -639,5 +639,26 @@ test('the store sheet becomes a right drawer with reachable directions from 768 
     expect(await site.dialogOverflow()).toBe(0);
     await site.dialogBody.click({ position: { x: 4, y: 4 } });
     await expect(site.dialog).toBeVisible();
+  }
+});
+
+
+// Traces to: L2-021.1, L2-021.5, L2-035.2
+test('regular hours keep the checked holiday note and phone together in a store sheet', async ({ page }) => {
+  const site = new Site(page);
+  const store = nearby.find(store => store.id === 'metro-iona')!;
+  await site.open('/store/' + store.id);
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await site.waitForDialogPosition();
+    const hours = site.dossierSection('Regular hours');
+    await expect(site.hoursPhone).toHaveText(store.phone, { timeout: 1400 });
+    await expect(site.hoursPhone).toHaveAttribute('href', 'tel:' + store.phone.replace(/\D/g, ''));
+    await expect(hours).toContainText('As checked on ' + checked(store.verifiedDate) + '. ' + store.holidayNote);
+    await expect(hours).toHaveCSS('display', 'grid');
+    await expect(site.dossierSection('Address')).toContainText(store.address);
+    await site.hoursPhone.focus();
+    await expect(site.hoursPhone).toBeInViewport({ ratio: 1 });
+    expect(await site.dialogOverflow()).toBe(0);
   }
 });
