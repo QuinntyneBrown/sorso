@@ -1,6 +1,6 @@
 # 523 — Name shelf alternatives in the calculator
 
-**Status:** Open · **Type:** Slice · **Journey:** J06 · **Effort:** 0.075 days
+**Status:** Completed · **Type:** Slice · **Journey:** J06 · **Effort:** 0.075 days
 
 **Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
 
@@ -23,15 +23,19 @@ When the calculator quotes the winning flyer, pair it with each cheaper or match
 
 See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Reuse the existing shelf notes. Keep the flyer comparison unchanged and remove the notices when it is absent. Check L2-001.5 and L2-035.5.
+
+## Done
+
+At 360px the calculator retains both chain prices, dates, caveats and links beside the $3.29 flyer, including after a cheaper input. Reset and absent-winner states show neither observation.

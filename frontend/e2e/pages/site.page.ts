@@ -732,6 +732,7 @@ export class Site {
   get dismissToast() { return this.toast.getByRole('button', { name: 'Dismiss', exact: true }); }
   get refusal() { return this.toast.getByRole('alert'); }
   get dismissRefusal() { return this.refusal.getByRole('button', { name: 'Dismiss', exact: true }); }
+  get stickerShelves() { return this.calculatorRegion.getByTestId('shelf-alternative'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

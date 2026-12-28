@@ -34,6 +34,7 @@ The unit applies to the whole interface and is kept on the device. Calculator en
 
 ### Rules
 
+- When a sticker comparison presents the best buy, include the same dated shelf alternatives, caveats and source links as a saved best buy. Changing the typed price does not change which shelf observations qualify.
 - Place the result before the examples on a phone. Keep the sentence, validation messages, result and full-width drawing within the viewport and give each field at least 44px of height. Let the quantity fields grow with the typed digits.
 - Measure the input event to the displayed litre amount with the browser’s monotonic clock and a DOM observer. Only the catalog date is fixed. No change needs a form submission or a request.
 - Exercise both limits and an out-of-range value on each side of every field in the browser. A pasted tag must stay in the input, produce only the field error and create neither a result nor a DOM element.

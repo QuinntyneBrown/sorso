@@ -45,6 +45,9 @@
               the Best Buy of the Week for 24 × 500 mL, which is {{ versus.shown }} at {{ versus.store }}.
               @if (versus.condition) { Condition: {{ versus.condition }} }
             </p>
+            @if (versus.shelves.length) {
+              <app-shelf-notes [alternatives]="versus.shelves" />
+            }
           } @else {
             <p class="lede">There is no current Best Buy to compare it with.</p>
           }

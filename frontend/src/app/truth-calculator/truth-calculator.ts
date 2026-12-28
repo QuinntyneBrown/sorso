@@ -7,7 +7,8 @@ import { parseCalculatorField, type FieldKind } from '../domain/calculator-input
 import { calculate, compareToHero, typedPerLitre, type CalcBasis } from '../domain/calculator';
 import type { Catalog } from '../domain/catalog.ts';
 import { formatCad, pricePerLitre, unitPrices, type Rational } from '../domain/conversion';
-import { selectHero } from '../domain/hero';
+import { selectHero, shelfAlternatives } from '../domain/hero';
+import { ShelfNotes } from '../shelf-notes/shelf-notes';
 import { listOffers } from '../domain/leaderboard';
 import { storeName } from '../offer-row/offer-view';
 import { TimeStore } from '../time/time-store';
@@ -20,7 +21,7 @@ const KINDS: Record<Name, FieldKind> = { price: 'price', count: 'count', ml: 'vo
 /** Any shelf price, turned into true cost as it is typed. Nothing typed here is stored or sent. */
 @Component({
   selector: 'app-truth-calculator',
-  imports: [CalculatorTank, FormField, NgTemplateOutlet],
+  imports: [CalculatorTank, FormField, NgTemplateOutlet, ShelfNotes],
   templateUrl: './truth-calculator.html',
   styleUrl: './truth-calculator.scss',
 })
@@ -35,16 +36,16 @@ export class TruthCalculator {
 
   protected readonly presets = computed(() => calculatorPresets(this.catalog(), this.time.asOf()));
 
-  private readonly scale = computed(() => {
+  private readonly listed = computed(() => {
     const { offers, stores } = this.catalog();
-    return stickerScale(listOffers(offers, stores, this.time.asOf()));
+    return listOffers(offers, stores, this.time.asOf());
   });
 
+  private readonly scale = computed(() => stickerScale(this.listed()));
   private readonly hero = computed(() => {
-    const { offers, stores } = this.catalog();
-    const deal = selectHero(listOffers(offers, stores, this.time.asOf()))?.hero;
+    const deal = selectHero(this.listed())?.hero;
     if (!deal) return null;
-    return { perLitre: pricePerLitre(deal.offer)!, shown: unitPrices(deal.offer)!.perCase, store: storeName(deal.store).name, condition: deal.offer.memberCondition ?? null };
+    return { shelves: shelfAlternatives(this.listed(), [deal.offer.id]), perLitre: pricePerLitre(deal.offer)!, shown: unitPrices(deal.offer)!.perCase, store: storeName(deal.store).name, condition: deal.offer.memberCondition ?? null };
   });
 
   protected readonly basis = computed(() => this.model().basis as CalcBasis);
@@ -79,7 +80,7 @@ export class TruthCalculator {
       level: stickerWater(typedPerLitre(input), this.scale()),
       benchmark: hero && stickerWater(hero.perLitre, this.scale()),
       working: this.basis() === 'bottles' ? `${shown} ÷ (${count.trim()} × ${ml.trim()} mL) × 1000` : `${shown} ÷ ${ml.trim()} mL × 1000`,
-      versus: hero && { ...compareToHero(typedPerLitre(input), hero.perLitre), shown: hero.shown, store: hero.store, condition: hero.condition },
+      versus: hero && { ...compareToHero(typedPerLitre(input), hero.perLitre), shown: hero.shown, store: hero.store, shelves: hero.shelves, condition: hero.condition },
     };
   });
 

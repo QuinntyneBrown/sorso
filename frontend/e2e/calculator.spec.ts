@@ -96,6 +96,7 @@ test('a sticker calculation without a current winner omits the comparison', asyn
   await expect(site.truePrice).toHaveText('$0.27/L');
   await expect(site.stickerMaths).toContainText('$3.23');
   await expect(site.stickerVerdict).toHaveCount(0);
+  await expect(site.stickerShelves).toHaveCount(0);
   await expect(site.calculatorRegion).toContainText('There is no current Best Buy to compare it with.', { timeout: 1500 });
 });
 
@@ -315,3 +316,32 @@ for (const width of [360, 575]) {
     await check(3);
   });
 }
+
+
+// Traces to: L2-035.5 (part), L2-001.5, L2-010.3 (part)
+test('a sticker verdict names cheaper and tied chain listings without changing the winner', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await site.open('/#calculator');
+  await site.calculate('5.39', '40', '500');
+  await expect(site.stickerVerdict).toContainText('$0.06 (1.8%) less than');
+  await expect(site.stickerShelves).toHaveCount(2, { timeout: 1600 });
+  for (const [index, who, comparison, amount] of [
+    [0, 'No Frills', 'may be lower', '$2.98'],
+    [1, 'Real Canadian Superstore', 'may match it', '$3.29'],
+  ] as const) {
+    const note = site.stickerShelves.nth(index);
+    await expect(note).toContainText(who + ' ' + comparison + '.');
+    await expect(note).toContainText('Listed ' + amount + ' for 24 × 500 mL');
+    await expect(note).toContainText('Shelf price, confirm in store.');
+    await expect(note).toContainText('This store may charge a different price.');
+    await expect(note).toContainText('Checked on Dec 24, 2026');
+    await expect(site.shelfSource(index)).toHaveAccessibleName(new RegExp(who));
+    await expect(site.shelfSource(index)).toHaveAttribute('href', 'https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml');
+  }
+  await site.stickerPrice.fill('1.00');
+  await expect(site.stickerShelves).toHaveCount(2);
+  expect(await site.overflow()).toBe(0);
+  await site.resetSticker.press('Enter');
+  await expect(site.stickerShelves).toHaveCount(0);
+});
