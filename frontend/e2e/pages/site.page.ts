@@ -178,6 +178,9 @@ export class Site {
   get chatPrices() { return this.answer.locator('.chat__price'); }
   get radarAmount() { return this.radarBest.locator('.banco__amount'); }
   get radarUnit() { return this.radarBest.locator('.banco__what'); }
+  get comparisonProducts() { return this.page.locator('app-comparison-table [data-attribute="product"] [data-column]'); }
+  comparisonIds = () => this.comparisonProducts.evaluateAll((cells) => cells.map((cell) => cell.getAttribute('data-column')));
+  savedComparison = () => this.page.evaluate(() => JSON.parse(localStorage.getItem('sorso.v1.compare')!).value as string[]);
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

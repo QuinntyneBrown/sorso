@@ -6,7 +6,7 @@ import { ToastStore } from '../toasts/toast-store';
 
 export { COMPARE_LIMIT };
 
-const REFUSED = 'Compare up to 3 offers. Remove one first.';
+const REFUSED = 'You can compare three offers. Remove one first.';
 const ADDED = 'Added to compare.';
 
 /** The offers marked for comparison, in the order they were marked. Only ids are held (L2-024). */

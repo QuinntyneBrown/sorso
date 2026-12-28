@@ -28,7 +28,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 
 ### Rules
 
-- `COMPARE_LIMIT` is 3. `add` returns `added`, `present` or `full`, and a refusal shows a toast that stays.
+- `COMPARE_LIMIT` is 3. `add` returns `added`, `present` or `full`, and a refusal keeps the stored order and announces “You can compare three offers. Remove one first.” until dismissed or a place opens.
 - `buildComparison` marks every offer at the lowest whole-cent cost. A mark on a lapsed or unconfirmed price has that word beside it.
 - `call` considers only current flyer prices with a volume. Equal costs go to the nearer store.
 - `Not like for like` appears when the two offers differ in water or pack.
@@ -55,7 +55,6 @@ No selection shows "Nothing to compare yet". One selected offer asks for one mor
 - **Undo (`L2-024`).** `CompareStore` gains the pair `undoable` and `undo`, in the form that `ShortlistStore` already has. It holds the ids and positions of the last removal or clearing until the next change.
 - **Separate verdicts (`L2-025`).** `Verdict` receives one of four outcomes: a call, two kinds of water, a lower shelf price, or an unknown pack size. Mixed kinds name no winner. A lower shelf price tells the shopper to call that store first.
 - **Suggestions (`L2-024`).** The page proposes at most 3 offers, and all are flyer prices. The design proposes up to 5 and includes a shelf price below the best buy.
-- **Refusal text (`L2-024`).** The toast in `compare-store.ts` differs from the required wording. The design uses the wording of the requirement.
 
 ## Requirements
 
