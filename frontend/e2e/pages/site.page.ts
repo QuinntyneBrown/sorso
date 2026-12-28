@@ -89,6 +89,13 @@ export class Site {
   get shelfStores() { return this.shelfTip.getByRole('button', { name: /^About the store/ }); }
   get closeDialog() { return this.dialog.getByRole('button', { name: 'Close', exact: true }); }
   get offlineNotice() { return this.page.getByText('You are offline.', { exact: true }); }
+  get calculatorRegion() { return this.page.locator('#calculator'); }
+  get stickerPrice() { return this.page.getByLabel('Price ($)'); }
+  async revealCalculator() {
+    await this.calculatorRegion.scrollIntoViewIfNeeded();
+    await this.stickerPrice.waitFor({ state: 'visible' });
+  }
+  get radarRegion() { return this.page.locator('#radar'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
@@ -106,7 +113,8 @@ export class Site {
   get answer() { return this.page.getByRole('group', { name: 'sorso answer' }); }
 
   async calculate(price: string, count: string, ml: string) {
-    await this.page.getByLabel('Price ($)').fill(price);
+    await this.revealCalculator();
+    await this.stickerPrice.fill(price);
     await this.page.getByLabel('Bottles or cans in the pack').fill(count);
     await this.page.getByLabel('Size of each one (mL)').fill(ml);
   }

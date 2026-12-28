@@ -28,20 +28,21 @@ const refs = (pattern: RegExp, text: string) => [...text.matchAll(pattern)].map(
 const scripts = [...refs(/<script[^>]+src="([^"]+)"/g, html), ...refs(/<link[^>]+rel="modulepreload"[^>]+href="([^"]+)"/g, html)];
 
 // The home route also fetches these by itself, without a tap or a scroll (their `@defer` blocks in home.html).
-// The radar waits to come near the screen, so it is not part of the initial load.
+// The calculator and radar load on approach or on request. The browser also measures actual script requests.
 const DEFERRED = [
   'src/app/one-dollar-buys/one-dollar-buys.ts',
   'src/app/leaderboard/leaderboard.ts',
-  'src/app/truth-calculator/truth-calculator.ts',
 ];
 type Chunk = { entryPoint?: string; imports: { path: string; kind: string }[] };
 const chunks: Record<string, Chunk> = JSON.parse(readFileSync(path.resolve(dist, '../test-results/build-stats.json'), 'utf8')).outputs;
-const deferred = DEFERRED.map((entry) => {
+const chunkFor = (entry: string) => {
   const found = Object.keys(chunks).find((file) => chunks[file].entryPoint === entry);
   if (!found) throw new Error(`no chunk was built for ${entry}`);
   return found;
-});
-const reach = [...deferred];
+};
+const calculator = chunkFor('src/app/truth-calculator/truth-calculator.ts');
+console.log(`on request: truth-calculator (${calculator})`);
+const reach = DEFERRED.map(chunkFor);
 for (let i = 0; i < reach.length; i++) {
   for (const { path: file, kind } of chunks[reach[i]].imports) if (kind === 'import-statement' && !reach.includes(file)) reach.push(file);
 }

@@ -84,8 +84,10 @@
 }
 @if (summary(); as summary) {
   @boundary {
-    @defer (on idle; when calculatorWanted()) {
+    @defer (on viewport; when calculatorWanted()) {
       <app-truth-calculator #calculator [catalog]="summary.catalog" />
+    } @placeholder {
+      <div class="home__hold" id="calculator" aria-hidden="true"></div>
     }
   } @error (let error; reset = $reset) {
     <section class="container region" aria-label="Truth Calculator">

@@ -110,7 +110,7 @@ export class Home {
     this.lapsedWanted.set(true);
   }
 
-  /** The calculator is built when the browser is idle; a shopper who asks for it sooner gets it at once. */
+  /** Scrolling loads the calculator on approach. An explicit request also focuses its price field. */
   protected readonly calculatorWanted = signal(false);
 
   protected checkSticker(): void {

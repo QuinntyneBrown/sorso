@@ -14,7 +14,8 @@ test('the home budget counts immediate deferred scripts and names an exceeded li
   });
   expect(check.status).toBe(1);
   expect(check.stderr).toContain('JavaScript budget exceeded');
-  for (const bundle of ['leaderboard', 'one-dollar-buys', 'truth-calculator']) {
+  expect(check.stdout).toContain('on request: truth-calculator');
+  for (const bundle of ['leaderboard', 'one-dollar-buys']) {
     expect(check.stdout).toContain(bundle);
   }
 });
@@ -49,3 +50,24 @@ for (const width of [360, 1280]) {
     }
   });
 }
+
+// Traces to: L2-052.3 (part), L2-053.2, L2-010.1 (part)
+test('calculator code waits for its section and a direct link focuses the form', async ({ page }) => {
+  const site = new Site(page);
+  const stats = JSON.parse(readFileSync(path.join(__dirname, '../../test-results/build-stats.json'), 'utf8'));
+  const chunk = Object.keys(stats.outputs).find((key) =>
+    stats.outputs[key].entryPoint === 'src/app/truth-calculator/truth-calculator.ts');
+  expect(chunk).toBeTruthy();
+  const requests: string[] = [];
+  page.on('request', (request) => requests.push(new URL(request.url()).pathname));
+  await site.open();
+  await site.settle();
+  await expect(site.bottles).toHaveCount(8);
+  expect(requests).not.toContain('/' + chunk);
+  await site.calculate('5.39', '40', '500');
+  await expect(site.truePrice).toContainText('$0.27');
+  expect(requests).toContain('/' + chunk);
+  await page.goto('/#calculator');
+  await page.reload();
+  await expect(site.stickerPrice).toBeFocused();
+});

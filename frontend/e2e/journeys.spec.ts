@@ -158,6 +158,14 @@ for (const theme of ['light', 'dark'] as const) {
         await site.open(path);
         await expect(site.heading).toBeVisible();
         await site.settle();
+        if (path === '/') {
+          // Include the calculator and radar even though they load below the fold.
+          await site.radarRegion.scrollIntoViewIfNeeded();
+          await expect(site.radarRows.first()).toBeVisible();
+          await site.revealCalculator();
+          await site.heading.scrollIntoViewIfNeeded();
+          await site.settle();
+        }
         expect(await site.overflow()).toBeLessThanOrEqual(0);
         expect(await site.violations()).toEqual([]);
       });
