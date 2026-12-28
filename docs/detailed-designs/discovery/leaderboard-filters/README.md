@@ -38,6 +38,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- Distinguish no current offers from no matches by checking the entire current set first. Show the last check instead of a zero tally and keep the counted control for old offers. If some prices are still upcoming, avoid implying that all have expired.
 - Start the unfiltered unranked list with two offers and keep any further shelf observation at or below the best flyer in whole case cents. Show the full count only if the button can reveal more. Move focus to the first new store. Revealing one list leaves the other intact. Applying filters temporarily removes the limits. Clearing filters restores each list’s prior expansion.
 - With no filters, initially show five ranked offers in price or road-distance order. A button names the full count. Activating it reveals the rest and focuses the first new store control. Filtered results and score groups remain complete. Keep all ranks and counts based on the full matching set.
 - When price filters hide every original rank one, the first remaining ranked price sets the 85% reference. Cap all rows on the same scale at 97% of the available width. Derive each share from exact counts, never a rounded percentage. Other sort orders and a reset restore the common catalog scale.

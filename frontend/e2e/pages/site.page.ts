@@ -145,6 +145,8 @@ export class Site {
   get unrankedRows() { return this.page.getByRole('list', { name: 'Listed, not ranked' }).getByRole('listitem'); }
   unrankedStore = (index: number) => this.unrankedRows.nth(index).getByRole('button', { name: /store dossier/ });
   get waterKind() { return this.page.getByRole('combobox', { name: 'Still or sparkling' }); }
+  get noCurrent() { return this.page.getByRole('region', { name: 'No current offers' }); }
+  get lapsedToggle() { return this.page.getByRole('button', { name: /^(Show|Hide) \d+ expired and stale offers$/ }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

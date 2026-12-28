@@ -249,7 +249,9 @@ export class Leaderboard {
   protected readonly long = computed(() => this.rankedCount() > 100);
   protected readonly firstRows = 6;
 
-  protected readonly noMatches = computed(() => this.active().length > 0 && !this.shown().total);
+  protected readonly allLapsed = computed(() => !!this.listed().length && this.everything().lapsed.length === this.listed().length);
+  protected readonly noCurrent = computed(() => this.current().length === 0);
+  protected readonly noMatches = computed(() => !this.noCurrent() && this.active().length > 0 && !this.shown().total);
 
   /** Offer one change first. When necessary, a single action can remove a pair. */
   protected readonly ways = computed((): Way[] => {

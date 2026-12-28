@@ -55,7 +55,8 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 | Offline at first load | No connection | `LoadError` with the reason `offline` |
 | Offline later | Connection lost after loading | Content stays; notice in `NoticeArea` |
 | No match | Filters leave nothing | `NoMatches` |
-| No current offer | No flyer price applies | `Hero` in its `lapsed` view |
+| No current still flyer | No current still flyer applies | `Hero` in its `lapsed` view |
+| No current offers | The entire current set is empty before filtering | `Leaderboard` gives the catalog check date and the number of old offers available to reveal |
 | Section failed | Unexpected error in one section | `SectionError`; the rest works |
 
 ### Security

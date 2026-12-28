@@ -43,3 +43,5 @@
 }
 .button--line { background: transparent; color: var(--color-fg-default); box-shadow: inset 0 0 0 1.5px var(--color-border-strong); }
 .offer-rows__all { margin-top: 34px; }
+
+.no-matches { padding-block: var(--space-10); max-width: 46em; display: grid; gap: var(--space-7); justify-items: start; }

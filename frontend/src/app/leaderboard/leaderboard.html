@@ -2,7 +2,7 @@
   <div class="board__head">
     <h2 id="board-title" tabindex="-1" #heading>Water price leaderboard</h2>
     <p class="board__count" data-testid="board-count" aria-live="polite">
-      @if (!furnished()) {
+      @if (!furnished() || noCurrent()) {
       } @else if (noMatches()) {
         No offers match your filters
       } @else {
@@ -10,7 +10,9 @@
       }
     </p>
   </div>
-  <p class="lede">Under each price, the water shows what one dollar buys. The further it reaches, the better.</p>
+  @if (!noCurrent()) {
+    <p class="lede">Under each price, the water shows what one dollar buys. The further it reaches, the better.</p>
+  }
   <p class="visually-hidden" aria-live="polite">{{ sortSaid() }}</p>
   <div class="ribbon">
     <label class="ribbon__label">
@@ -30,7 +32,19 @@
   @if (furnished()) {
   <app-active-filters [active]="active()" (removed)="filters.set($event)" (cleared)="reset()" (emptied)="focusHeading()" />
   <div class="board__body region--tight">
-    @if (noMatches()) {
+    @if (noCurrent()) {
+      <section class="no-matches" aria-label="No current offers">
+        <h3 class="heading-title">No current offers</h3>
+        <p class="lede">
+          @if (allLapsed()) {
+            Every price we hold has ended or is too old to trust.
+          } @else {
+            No price we hold applies today.
+          }
+          Last checked {{ verified() }}.
+        </p>
+      </section>
+    } @else if (noMatches()) {
       <app-no-matches [summary]="summary()" [ways]="ways()" [verified]="verified()" (taken)="reset($event)" (cleared)="reset()" (changed)="changeFilters($event)" />
     }
     @for (group of rankedDrawn(); track group.heading) {
@@ -69,8 +83,8 @@
       }
     }
     @if (rows().lapsed.length) {
-      <button class="btn btn--quiet" type="button" [attr.data-state]="showLapsed() ? 'pressed' : null" (click)="showLapsed.set(!showLapsed())">
-        {{ showLapsed() ? 'Hide' : 'Show' }} expired and stale offers ({{ rows().lapsed.length }})
+      <button class="button button--line offer-rows__all" type="button" [attr.aria-expanded]="showLapsed()" (click)="showLapsed.set(!showLapsed())">
+        {{ showLapsed() ? 'Hide' : 'Show' }} {{ rows().lapsed.length }} expired and stale offers
       </button>
       @if (showLapsed()) {
         <ul class="ledger board__lapsed" tabindex="-1" aria-label="Expired and stale offers">
