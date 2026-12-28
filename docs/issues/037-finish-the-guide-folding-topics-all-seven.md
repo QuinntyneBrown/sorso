@@ -1,6 +1,6 @@
 # 037 — Finish the guide: folding topics, all seven listed, dated claims
 
-**Status:** Open · **Type:** Slice · **Journey:** J14 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J14 · **Effort:** 0.4 days
 
 ## Goal
 
@@ -15,18 +15,17 @@ All seven topics can be reached and folded on a phone, and every availability cl
 
 - [Guide, provenance and stale warnings](../detailed-designs/trust/guide-provenance/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [136 — Complete the guide topic list](136-complete-the-guide-topic-list.md)
+- [ ] [137 — Fold guide topics on phones](137-fold-guide-topics-on-phones.md)
+- [ ] [138 — Open and focus a linked guide topic](138-open-and-focus-a-linked-guide-topic.md)
+- [ ] [139 — Date availability claims in the guide](139-date-availability-claims-in-the-guide.md)
+- [ ] [140 — Link each pack example to its dated flyer](140-link-each-pack-example-to-its-dated-flyer.md)
+- [ ] [141 — Check the named sources for guide advice](141-check-the-named-sources-for-guide-advice.md)
+- [ ] [142 — Keep guide text when prices fail](142-keep-guide-text-when-prices-fail.md)
 
 ## Notes
 
@@ -34,4 +33,4 @@ See [the definition of done](../definition-of-done.md). Mark steps that don't ap
 - "Once it is home" and "How we check" are missing from the topic list and `TOPICS`.
 - `guide-page/guide.content.ts:52` hard-codes where store brands are sold, with no date (L2-028.4, L2-035).
 - The "on a flyer from ... at ..." line has no source link (L2-029.1).
-- Depends on 036.
+- Use the current guide and carry its links, sources and states through [036](036-restyle-the-buyers-guide.md).

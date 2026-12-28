@@ -75,7 +75,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 034 | [Restyle the deal card and copy dialog](034-restyle-the-deal-card-and-copy-dialog.md) | J13 | 2 |  |
 | 035 | Epic · [Complete sharing: shelf price, list, compare and copy](035-complete-sharing-shelf-price-list-compare-and.md) | J13 | 0.4 |  |
 | 036 | [Restyle the buyer's guide](036-restyle-the-buyers-guide.md) | J14 | 2 |  |
-| 037 | [Finish the guide: folding topics, all seven listed, dated claims](037-finish-the-guide-folding-topics-all-seven.md) | J14 | 2 |  |
+| 037 | Epic · [Finish the guide: folding topics, all seven listed, dated claims](037-finish-the-guide-folding-topics-all-seven.md) | J14 | 0.4 |  |
 | 038 | [Restyle Ask sorso](038-restyle-ask-sorso.md) | J17 | 3 |  |
 | 039 | [Answer questions about stores and end dates](039-answer-questions-about-stores-and-end-dates.md) | J17 | 2 |  |
 | 040 | [Understand budgets and exclusions](040-understand-budgets-and-exclusions.md) | J17 | 2 |  |
@@ -174,3 +174,10 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 133 | [Check native sharing and cancellation](133-check-native-sharing-and-cancellation.md) | J13 | 0.05 |  |
 | 134 | [Exercise both share fallbacks](134-exercise-both-share-fallbacks.md) | J13 | 0.05 |  |
 | 135 | [Exercise lapsed and unknown card links](135-exercise-lapsed-and-unknown-card-links.md) | J13 | 0.05 |  |
+| 136 | [Complete the guide topic list](136-complete-the-guide-topic-list.md) | J14 | 0.05 |  |
+| 137 | [Fold guide topics on phones](137-fold-guide-topics-on-phones.md) | J14 | 0.075 |  |
+| 138 | [Open and focus a linked guide topic](138-open-and-focus-a-linked-guide-topic.md) | J14 | 0.05 |  |
+| 139 | [Date availability claims in the guide](139-date-availability-claims-in-the-guide.md) | J14 | 0.075 |  |
+| 140 | [Link each pack example to its dated flyer](140-link-each-pack-example-to-its-dated-flyer.md) | J14 | 0.05 |  |
+| 141 | [Check the named sources for guide advice](141-check-the-named-sources-for-guide-advice.md) | J14 | 0.05 |  |
+| 142 | [Keep guide text when prices fail](142-keep-guide-text-when-prices-fail.md) | J14 | 0.05 |  |
