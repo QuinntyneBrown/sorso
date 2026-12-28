@@ -26,6 +26,8 @@ test('one dollar needs one current still flyer and only compares two', async ({ 
   await site.open();
   await expect(site.dollar).toContainText('7.3 at Food Basics & Pharmacy.');
   await expect(site.dollar).not.toContainText('more');
+  await expect(site.dollarNumber).toHaveText('7.3');
+  await expect(site.pendingBottles).toHaveCount(0);
   await expect(site.dollarSources).toHaveCount(1);
   await page.clock.fastForward(4 * 86_400_000);
   await expect(site.title('No current still water deal')).toBeVisible();
@@ -37,10 +39,32 @@ test('the last bottle is three tenths full and the groups have text equivalents'
   const site = new Site(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await site.open();
+  await expect(site.dollarNumber).toHaveText('7.3');
+  await expect(site.pendingBottles).toHaveCount(0);
   await expect(site.bottles).toHaveCount(8);
   await expect(site.bottleGroups).toHaveCount(2);
   await expect(site.bottleGroups.first()).toHaveAccessibleName('4.0 bottles');
   await expect(site.bottleGroups.last()).toHaveAccessibleName('3.3 bottles');
   await expect(site.bottleFill).toHaveAttribute('height', '180');
   await expect(site.bottleFill).toHaveAttribute('y', '420');
+});
+
+// Traces to: L2-062.5
+test('the count starts on entry and finishes immediately on a reduced motion request', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await site.open();
+  await expect(site.dollarNumber).toHaveText('4.0', { timeout: 2000 });
+  await expect(site.pendingBottles).toHaveCount(4);
+  await site.bottleRow.scrollIntoViewIfNeeded();
+  await expect(site.dollarNumber).toHaveText(/^[56]\.0$/);
+  await page.clock.pauseAt(new Date('2026-12-27T12:00:10-05:00'));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  // Allow the preference change to render, without advancing to another bottle drop.
+  await expect.poll(async () => {
+    await page.clock.runFor(16);
+    return site.dollarNumber.textContent();
+  }).toBe('7.3');
+  await expect(site.pendingBottles).toHaveCount(0);
+  await expect(site.bottles.last()).toHaveCSS('opacity', '1');
 });
