@@ -8,7 +8,7 @@ import { unheldNames, type Unheld } from './unheld';
 export type Exclusion = Brand | Pack | Kind | LabelChoice | 'spring' | 'purified';
 
 export interface Query {
-  intent: 'price' | 'closest' | 'compare' | 'guide' | 'end' | 'store' | 'scope';
+  intent: 'price' | 'closest' | 'compare' | 'guide' | 'end' | 'deal' | 'store' | 'scope';
   brand?: Brand;
   pack?: Pack;
   label?: LabelChoice;

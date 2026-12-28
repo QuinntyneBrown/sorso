@@ -1,6 +1,8 @@
 import type { Catalog, Store } from '../domain/catalog';
 import { CASE_ML, costOf, formatCad, pricePerLitre } from '../domain/conversion';
 import { BRAND_CHOICES } from '../domain/filters';
+import { selectHero } from '../domain/hero';
+import { judge, type dealIn } from './typed-deal';
 import { kindOf } from '../domain/il-sorso';
 import { board, listOffers, type Listed, type Ranked } from '../domain/leaderboard';
 import { isCatalogStale } from '../domain/offer-status';
@@ -23,6 +25,7 @@ export interface Turn {
   question: string;
   query: Query;
   result: Result;
+  sticker?: ReturnType<typeof dealIn>;
 }
 
 function offerCard(entry: Ranked, unit: Unit, ml: number) {
@@ -87,10 +90,13 @@ function matches(query: Query, { offer, store }: Listed): boolean {
 export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Unit) {
   if (!turns.length) return [];
   const catalogStale = isCatalogStale(catalog.metadata.verifiedDate, catalog.offers, time);
-  const { ranked, unranked } = board(listOffers(catalog.offers, catalog.stores, time));
+  const listed = listOffers(catalog.offers, catalog.stores, time);
+  const { ranked, unranked } = board(listed);
+  const best = catalogStale ? undefined : selectHero(listed)?.hero;
   const byId = new Map(ranked.map(entry => [entry.offer.id, entry]));
-  return turns.map(({ question, query, result }) => {
-    const entries = result.ids.map(id => byId.get(id)).filter((entry): entry is Ranked => !!entry);
+  return turns.map(({ question, query, result, sticker }) => {
+    const ids = sticker && typeof sticker !== 'string' && best ? [best.offer.id] : result.ids;
+    const entries = ids.map(id => byId.get(id)).filter((entry): entry is Ranked => !!entry);
     // A name we lack has no price to be stale or expired.
     const lacked = query.unheld;
     const branch = query.intent === 'store' ? catalog.stores.find(store => store.id === query.storeId) : undefined;
@@ -98,9 +104,9 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
       id: branch.id, checked: longDate(branch.verifiedDate), source: branch.sourceUrls.find(Boolean),
       text: storeAnswer(branch, query.storeFact),
     };
-    const shopping = !query.invalidBudget && query.intent !== 'store' && !lacked && query.intent !== 'guide' && query.intent !== 'scope';
+    const shopping = !sticker && !query.invalidBudget && query.intent !== 'store' && !lacked && query.intent !== 'guide' && query.intent !== 'scope';
     const stale = shopping && (catalogStale || result.stale);
-    const expired = entries.length !== result.ids.length;
+    const expired = entries.length !== ids.length;
     const cards = stale || expired ? [] : entries.map(e => offerCard(e, unit, CASE_ML));
     const found = query.topic === AT_HOME_ANSWER.id ? AT_HOME_ANSWER : TOPICS.find(item => item.id === query.topic);
     const topic = query.intent !== 'guide' || !found ? undefined
@@ -117,7 +123,8 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
       ? quantityAnswer(entries[0], query) : undefined;
     const spending = shopping && query.budgetCents && query.intent !== 'compare'
       ? budgetAnswer(entries[0], query.budgetCents) : undefined;
-    const reply = query.invalidBudget ? 'Give me one budget in dollars, with up to two decimal places.'
+    const reply = sticker ? judge(sticker, unit, best)
+      : query.invalidBudget ? 'Give me one budget in dollars, with up to two decimal places.'
       : shop ? shop.text
       : lacked ? notHeld(lacked)
       : stale ? 'These prices need checking. I can’t recommend a current price.'

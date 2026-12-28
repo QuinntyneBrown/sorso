@@ -25,6 +25,7 @@ class ChatPage {
 }
 class Turn {
   +question: string
+  +sticker?: CalcInput or clarification
   +query: Query
   +result: Result
 }

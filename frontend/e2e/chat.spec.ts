@@ -149,3 +149,26 @@ test('chat excludes packs and brands before choosing, comparing or finding no ma
   await expect(site.chatOffers).toContainText('Eska');
   await expect(site.chatOffers).not.toContainText('Selection');
 });
+
+// Traces to: L2-061.15, L2-010.1 (part), L2-010.3 (part)
+test('chat asks for a missing size and judges a typed pack in the selected unit', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  await site.ask('Is $4 for 24 bottles a good deal?');
+  await expect(site.answer).toContainText('How many millilitres', { timeout: 1800 });
+  await expect(site.answer).not.toContainText('500 mL');
+  await expect(site.chatOffers).toHaveCount(0);
+  await site.ask('500 mL');
+  await expect(site.answer.nth(1)).toContainText('Your price is $0.33 per L');
+  await expect(site.answer.nth(1)).toContainText('$0.71 (21.6%) more');
+  await expect(site.chatPriceSource).toHaveAttribute('href', /73528669/);
+  await site.ask('Is $5.39 for 40 × 500 mL a good deal?');
+  const reply = site.answer.nth(2);
+  await expect(reply).toContainText('Your price is $0.27 per L');
+  await expect(reply).toContainText('$0.06 (1.8%) less');
+  await site.unit('500 mL').press('Enter');
+  await expect(reply).toContainText('Your price is $0.13 per 500 mL');
+  await site.unit('24-pack').press('Enter');
+  await expect(reply).toContainText('Your price is $3.23 per 24 × 500 mL');
+  await expect(reply).toContainText('$0.06 (1.8%) less');
+});

@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- Route a typed pack directly to the calculator before model interpretation. Keep its inputs on the turn, outside the model and read tools. Ask for the missing value and accept a size reply. Compute the selected unit and the case-price verdict against the current best buy. Without a current reference only state the shopper’s own unit price.
 - Use the same decimal parser as the calculator for the stated price, pack count and volume. Keep exact millilitres for litre inputs. Missing or ambiguous details need a clarification. A budget without a quoted deal stays a spending limit.
 - Apply exclusions locally to every candidate before selecting the two offers, including comparison follow-ups. Say which terms were left out, including on an empty result. An explicit new positive choice can replace an earlier exclusion.
 - Read exclusions from the shopper’s words before positive terms. Preserve the other words, including “No Frills”. A negation can cover alternatives joined with “or”. A model’s optional exclusion list accepts catalog keys only and cannot add a restriction of its own.
@@ -76,7 +77,6 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Not built
 
-- **Typed deals (`L2-061`).** A typed price and pack go to `calculate`, and the reply compares them with the best buy.
 - **Lower shelf price (`L2-061`, `L2-035`).** An answer that presents the best buy also names `cheaperShelf` from `selectHero`.
 
 ## Requirements

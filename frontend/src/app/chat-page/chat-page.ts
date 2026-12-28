@@ -7,6 +7,7 @@ import { UNIT_NAMES } from '../units/unit-names';
 import { UnitStore } from '../units/unit-store';
 import { answers, type Turn } from './answer';
 import { WaterReader } from './water-reader';
+import { dealIn } from './typed-deal';
 import { shoppingQuery } from './query';
 import { LocalModel, type Mode } from './local-model';
 
@@ -74,7 +75,15 @@ export class ChatPage {
       if (this.pending()) this.question().nativeElement.form?.scrollIntoView({ block: 'nearest' });
     }, { injector: this.injector });
     try {
-      const previous = this.turns().at(-1)?.query;
+      const last = this.turns().at(-1);
+      const sizeReply = last?.sticker === 'size' && /^\d+(?:\.\d+)?\s*(?:ml|l|millilitres?|litres?)$/i.test(question);
+      const sticker = dealIn(sizeReply ? last.question + ' ' + question : question);
+      if (sticker) {
+        const result = { ids: [], total: 0, stale: false };
+        this.turns.update(turns => [...turns, { question, query: { intent: 'deal' }, sticker, result }]);
+        return;
+      }
+      const previous = last?.query;
       const plan = this.mode() === 'nano' ? await this.model.interpret(question, previous, signal) : undefined;
       step = 'search';
       const query = shoppingQuery(question, state.catalog.stores, previous, plan);

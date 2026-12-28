@@ -16,7 +16,7 @@
 | J14 Read the buyer's guide | Learn water kinds, pack sizes and how prices are checked. | 3 | 96% |
 | J15 Check the proof | See when and where any price was checked. | 2 | 100% |
 | J16 Spot old prices | Tell current offers from upcoming, expired and stale ones. | 3 | 100% |
-| J17 Ask sorso | Ask about water prices in plain words, privately on the device. | 9 | 70% |
+| J17 Ask sorso | Ask about water prices in plain words, privately on the device. | 9 | 72% |
 | J18 Use a browser assistant | Let an assistant search, compare and, with approval, save offers. | 3 | 90% |
 | J19 Recover from trouble | Continue after failed loads, lost connection, blocked storage or no matches. Keep choices in sync across tabs. | 4 | 92% |
 | J20 Shop on any screen | Use the new design by touch or keyboard, light or dark. | 14 | 45% |

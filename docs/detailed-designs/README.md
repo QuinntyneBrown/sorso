@@ -112,7 +112,7 @@ A Content Security Policy allows same-origin scripts, connections and fonts only
 |---|---|---|
 | Filter sentence | `L2-018` | [Water price leaderboard, filters and sorting](discovery/leaderboard-filters/README.md) |
 | Pairs of filters in the no-match state | `L2-044` | [Water price leaderboard, filters and sorting](discovery/leaderboard-filters/README.md) |
-| Chat answers about typed deals and the shelf price | `L2-061` | [Ask sorso](discovery/ask-sorso/README.md) |
+| Chat answers about the shelf price | `L2-061` | [Ask sorso](discovery/ask-sorso/README.md) |
 | Calculator as a sentence | `L2-010` | [Unit prices and Truth Calculator](pricing/units-calculator/README.md) |
 | Short store list below 768px | `L2-019` | [Store radar and store dossier](stores/radar-dossier/README.md) |
 | Look of the design system; two headings during loading and failure; forced colours; short windows | `L2-047`, `L2-048`, `L2-050` | [App shell, theming, accessibility and responsive layout](platform/app-shell/README.md) |
