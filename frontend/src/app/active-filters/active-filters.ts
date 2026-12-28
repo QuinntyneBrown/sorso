@@ -23,7 +23,7 @@ export class ActiveFilters {
   protected remove(filter: ActiveFilter, index: number): void {
     this.removed.emit(filter.without);
     afterNextRender(() => {
-      const chips = this.host.nativeElement.querySelectorAll<HTMLElement>('.chip');
+      const chips = this.host.nativeElement.querySelectorAll<HTMLElement>('.board__remove');
       const next = chips[Math.min(index, chips.length - 1)];
       if (next) next.focus();
       else this.emptied.emit();

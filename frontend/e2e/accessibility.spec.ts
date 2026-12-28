@@ -99,6 +99,7 @@ test('phone targets have room for a pointer including sources and dialog actions
   }
   await site.openFilters.click();
   await expect(site.closeDialog).toBeVisible();
+  await site.waitForDialogPosition();
   for (const action of [site.closeDialog, site.applyFilterSheet]) {
     const box = (await action.boundingBox())!;
     expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);

@@ -218,3 +218,33 @@ test('the full filters center from 768px and retain both selections and focus', 
     expect(await site.overflow()).toBe(0);
   }
 });
+
+// Traces to: L2-018.3, L2-018.4
+test('each filter removal keeps a keyboard path back to the results or the sheet', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await site.open();
+  await site.openFilters.press('Enter');
+  await site.filterCheck(/^Eska/).press('Space');
+  await site.filterCheck(/^Cans/).press('Space');
+  await expect(site.sheetRemovals).toHaveText(['Eska', 'Cans'], { timeout: 1400 });
+  await site.sheetRemovals.last().press('Enter');
+  await expect(site.sheetRemovals.first()).toBeFocused();
+  await site.sheetRemovals.first().press('Enter');
+  await expect(site.closeDialog).toBeFocused();
+  await site.filterCheck(/^Eska/).press('Space');
+  await site.filterCheck(/^Cans/).press('Space');
+  await site.applyFilterSheet.press('Enter');
+  await expect(site.removals.first()).toHaveAccessibleName('Remove filter: Eska');
+  await site.removals.first().press('Enter');
+  await expect(site.removals.first()).toHaveAccessibleName('Remove filter: Cans');
+  await expect(site.removals.first()).toBeFocused();
+  await expect(site.removals.first()).toHaveCSS('min-height', '44px');
+  await site.removals.first().press('Enter');
+  await expect(site.resultsHeading).toBeFocused();
+  await expect(site.count).toContainText('16 offers:');
+  await site.chip(/^Cans$/).press('Enter');
+  await site.clearActive.press('Enter');
+  await expect(site.resultsHeading).toBeFocused();
+  await expect(site.removals).toHaveCount(0);
+});

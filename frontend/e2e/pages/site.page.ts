@@ -585,6 +585,16 @@ export class Site {
   get filterCount() { return this.dialog.getByRole('status'); }
   get sheetSelects() { return this.dialog.getByRole('combobox'); }
   get resetSheet() { return this.dialog.getByRole('button', { name: 'Clear filters' }); }
+  get filtersInUse() { return this.page.getByRole('group', { name: 'Filters in use' }); }
+  get removals() { return this.filtersInUse.getByRole('button', { name: /^Remove filter: / }); }
+  get sheetRemovals() { return this.dialog.getByRole('group', { name: 'Filters in use' }).getByRole('button', { name: /^Remove filter: / }); }
+  get clearActive() { return this.filtersInUse.getByRole('button', { name: 'Clear filters' }); }
+  /** Wait for the entry slide before measuring fractional dialog coordinates. */
+  async waitForDialogPosition() {
+    await this.dialog.evaluate(async dialog => {
+      await Promise.all(dialog.getAnimations().map(animation => animation.finished));
+    });
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
