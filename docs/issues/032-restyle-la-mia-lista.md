@@ -1,6 +1,6 @@
 # 032 — Restyle La Mia Lista
 
-**Status:** Open · **Type:** Slice · **Journey:** J12 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J12 · **Effort:** 0.35 days
 
 ## Goal
 
@@ -15,18 +15,16 @@ The list shows as the designed store ticket.
 
 - [La Mia Lista and deal card](../detailed-designs/decisions/lista-deal-card/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [334 — Style the blank ticket](334-style-the-blank-ticket.md)
+- [ ] [335 — Style a current ticket line](335-style-a-current-ticket-line.md)
+- [ ] [336 — Style remove and undo on the ticket](336-style-remove-and-undo-on-the-ticket.md)
+- [ ] [337 — Style lapsed and missing ticket lines](337-style-lapsed-and-missing-ticket-lines.md)
+- [ ] [338 — Style the ticket saving](338-style-the-ticket-saving.md)
+- [ ] [339 — Fit a full ticket and its refusal](339-fit-a-full-ticket-and-its-refusal.md)
 
 ## Notes
 

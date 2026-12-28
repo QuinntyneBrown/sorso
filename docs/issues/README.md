@@ -67,14 +67,14 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 026 | [Show a short store list on phones](026-show-a-short-store-list-on-phones.md) | J08 | 1 | Yes |
 | 027 | Epic · [Restyle the store dossier](027-restyle-the-store-dossier.md) | J09 | 0.3 |  |
 | 028 | Epic · [Turn the Truth Calculator into a sentence in the new look](028-turn-the-truth-calculator-into-a-sentence.md) | J06 | 0.65 |  |
-| 029 | [Restyle the comparison page](029-restyle-the-comparison-page.md) | J11 | 2 |  |
+| 029 | Epic · [Restyle the comparison page](029-restyle-the-comparison-page.md) | J11 | 0.425 |  |
 | 030 | Epic · [Add Undo and complete comparison suggestions](030-add-undo-and-complete-comparison-suggestions.md) | J11 | 0.425 |  |
 | 031 | Epic · [Give each kind of comparison its own verdict and show advertised prices](031-give-each-kind-of-comparison-its-own.md) | J11 | 0.475 |  |
-| 032 | [Restyle La Mia Lista](032-restyle-la-mia-lista.md) | J12 | 2 |  |
+| 032 | Epic · [Restyle La Mia Lista](032-restyle-la-mia-lista.md) | J12 | 0.35 |  |
 | 033 | Epic · [Complete the ticket: a sum per kind and visible warnings](033-complete-the-ticket-a-sum-per-kind.md) | J12 | 0.375 |  |
-| 034 | [Restyle the deal card and copy dialog](034-restyle-the-deal-card-and-copy-dialog.md) | J13 | 2 |  |
+| 034 | Epic · [Restyle the deal card and copy dialog](034-restyle-the-deal-card-and-copy-dialog.md) | J13 | 0.225 |  |
 | 035 | Epic · [Complete sharing: shelf price, list, compare and copy](035-complete-sharing-shelf-price-list-compare-and.md) | J13 | 0.4 |  |
-| 036 | [Restyle the buyer's guide](036-restyle-the-buyers-guide.md) | J14 | 2 |  |
+| 036 | Epic · [Restyle the buyer's guide](036-restyle-the-buyers-guide.md) | J14 | 0.275 |  |
 | 037 | Epic · [Finish the guide: folding topics, all seven listed, dated claims](037-finish-the-guide-folding-topics-all-seven.md) | J14 | 0.4 |  |
 | 038 | [Restyle Ask sorso](038-restyle-ask-sorso.md) | J17 | 3 |  |
 | 039 | Epic · [Answer questions about stores and end dates](039-answer-questions-about-stores-and-end-dates.md) | J17 | 0.3 |  |
@@ -366,3 +366,23 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 325 | [Calculate the common water scale for the current board](325-calculate-the-common-water-scale-for-the-current.md) | J04 | 0.025 |  |
 | 326 | [Show the water and its bottle count on each priced row](326-show-the-water-and-its-bottle-count-on.md) | J04 | 0.05 |  |
 | 327 | [Rescale the water when filtering out the leader](327-rescale-the-water-when-filtering-out-the-leader.md) | J04 | 0.025 |  |
+| 328 | [Style the empty and one-offer comparison](328-style-the-empty-and-one-offer-comparison.md) | J11 | 0.05 |  |
+| 329 | [Style suggestions under the comparison](329-style-suggestions-under-the-comparison.md) | J11 | 0.075 |  |
+| 330 | [Line up two offer columns](330-line-up-two-offer-columns.md) | J11 | 0.075 |  |
+| 331 | [Highlight a comparison winner or tie](331-highlight-a-comparison-winner-or-tie.md) | J11 | 0.075 |  |
+| 332 | [Style comparisons without a flyer winner](332-style-comparisons-without-a-flyer-winner.md) | J11 | 0.075 |  |
+| 333 | [Align three offers on phones](333-align-three-offers-on-phones.md) | J11 | 0.075 |  |
+| 334 | [Style the blank ticket](334-style-the-blank-ticket.md) | J12 | 0.05 |  |
+| 335 | [Style a current ticket line](335-style-a-current-ticket-line.md) | J12 | 0.075 |  |
+| 336 | [Style remove and undo on the ticket](336-style-remove-and-undo-on-the-ticket.md) | J12 | 0.05 |  |
+| 337 | [Style lapsed and missing ticket lines](337-style-lapsed-and-missing-ticket-lines.md) | J12 | 0.075 |  |
+| 338 | [Style the ticket saving](338-style-the-ticket-saving.md) | J12 | 0.05 |  |
+| 339 | [Fit a full ticket and its refusal](339-fit-a-full-ticket-and-its-refusal.md) | J12 | 0.05 |  |
+| 340 | [Lay out the current flyer poster](340-lay-out-the-current-flyer-poster.md) | J13 | 0.075 |  |
+| 341 | [Show poster caveats and old prices](341-show-poster-caveats-and-old-prices.md) | J13 | 0.05 |  |
+| 342 | [Place share and copy actions on the poster](342-place-share-and-copy-actions-on-the-poster.md) | J13 | 0.05 |  |
+| 343 | [Style the manual copy dialog](343-style-the-manual-copy-dialog.md) | J13 | 0.05 |  |
+| 344 | [Lay out the guide contents](344-lay-out-the-guide-contents.md) | J14 | 0.075 |  |
+| 345 | [Set guide typography and references](345-set-guide-typography-and-references.md) | J14 | 0.075 |  |
+| 346 | [Apply the pack chart design](346-apply-the-pack-chart-design.md) | J14 | 0.075 |  |
+| 347 | [Keep the guide readable when prices fail](347-keep-the-guide-readable-when-prices-fail.md) | J14 | 0.05 |  |

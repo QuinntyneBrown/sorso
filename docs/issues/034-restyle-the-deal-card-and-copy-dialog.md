@@ -1,6 +1,6 @@
 # 034 — Restyle the deal card and copy dialog
 
-**Status:** Open · **Type:** Slice · **Journey:** J13 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J13 · **Effort:** 0.225 days
 
 ## Goal
 
@@ -15,18 +15,14 @@ The deal card shows as the designed poster.
 
 - [La Mia Lista and deal card](../detailed-designs/decisions/lista-deal-card/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [340 — Lay out the current flyer poster](340-lay-out-the-current-flyer-poster.md)
+- [ ] [341 — Show poster caveats and old prices](341-show-poster-caveats-and-old-prices.md)
+- [ ] [342 — Place share and copy actions on the poster](342-place-share-and-copy-actions-on-the-poster.md)
+- [ ] [343 — Style the manual copy dialog](343-style-the-manual-copy-dialog.md)
 
 ## Notes
 

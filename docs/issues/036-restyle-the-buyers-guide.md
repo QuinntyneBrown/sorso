@@ -1,6 +1,6 @@
 # 036 — Restyle the buyer's guide
 
-**Status:** Open · **Type:** Slice · **Journey:** J14 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J14 · **Effort:** 0.275 days
 
 ## Goal
 
@@ -15,18 +15,14 @@ The guide and pack chart take the new look.
 
 - [Guide, provenance and stale warnings](../detailed-designs/trust/guide-provenance/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [344 — Lay out the guide contents](344-lay-out-the-guide-contents.md)
+- [ ] [345 — Set guide typography and references](345-set-guide-typography-and-references.md)
+- [ ] [346 — Apply the pack chart design](346-apply-the-pack-chart-design.md)
+- [ ] [347 — Keep the guide readable when prices fail](347-keep-the-guide-readable-when-prices-fail.md)
 
 ## Notes
 

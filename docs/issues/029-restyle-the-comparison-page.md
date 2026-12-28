@@ -1,6 +1,6 @@
 # 029 — Restyle the comparison page
 
-**Status:** Open · **Type:** Slice · **Journey:** J11 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J11 · **Effort:** 0.425 days
 
 ## Goal
 
@@ -15,18 +15,16 @@ The comparison table, suggestions and empty states take the new look.
 
 - [Side-by-side comparison](../detailed-designs/decisions/comparison/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [328 — Style the empty and one-offer comparison](328-style-the-empty-and-one-offer-comparison.md)
+- [ ] [329 — Style suggestions under the comparison](329-style-suggestions-under-the-comparison.md)
+- [ ] [330 — Line up two offer columns](330-line-up-two-offer-columns.md)
+- [ ] [331 — Highlight a comparison winner or tie](331-highlight-a-comparison-winner-or-tie.md)
+- [ ] [332 — Style comparisons without a flyer winner](332-style-comparisons-without-a-flyer-winner.md)
+- [ ] [333 — Align three offers on phones](333-align-three-offers-on-phones.md)
 
 ## Notes
 
