@@ -81,6 +81,8 @@ test('a future flyer appears only under Starting soon and cannot change the medi
   await expect(site.upcomingToggle).toHaveAttribute('aria-expanded', 'true');
   await expect(site.upcomingHeading).toBeVisible();
   await expect(site.upcomingList).toContainText('Starts Dec 30');
+  await expect(site.rowFlags(future)).toHaveText('Starts Dec 30', { timeout: 1500 });
+  await expect(site.rowFlags(future)).toHaveCSS('border-top-style', 'dashed');
   await expect(site.offerRow(future)).toHaveCount(1);
   await expect(site.rowRank(future)).toHaveText('Unranked');
   await expect(site.rowScore(future)).toHaveCount(0);
@@ -159,4 +161,22 @@ test('an empty market triggers a warning before the check is a week old', async 
   await site.open('/', '2026-12-31T12:00:00-05:00');
   await expect(site.noCurrent).toBeVisible();
   await expect(site.staleBanner).toContainText('Dec 27, 2026');
+});
+
+// Traces to: L2-006.3 (part), L2-030.2
+test('expired and stale flags stay with the pack in their own labelled section', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/', '2026-12-31T12:00:00-05:00');
+  await site.lapsedToggle.press('Enter');
+  await expect(site.expiredHeading).toBeVisible({ timeout: 1300 });
+  await expect(site.lapsedToggle).toHaveAttribute('aria-controls', 'lapsed');
+  await expect(site.lapsedList).toHaveId('lapsed');
+  await expect(site.lapsedBadges).toHaveCount(10);
+  await expect(site.lapsedBadges.first()).toHaveCSS('border-top-style', 'solid');
+  await expect(site.rowFlags('metro-eska-spring-24x500-599')).toHaveText('Expired Dec 30');
+  await expect(site.rowAmount('metro-eska-spring-24x500-599')).toHaveCSS('text-decoration-line', 'line-through');
+  await site.lapsedToggle.press('Enter');
+  await expect(site.expiredHeading).toHaveCount(0);
+  await expect(site.lapsedToggle).not.toHaveAttribute('aria-controls');
+  await expect(site.lapsedToggle).toBeFocused();
 });

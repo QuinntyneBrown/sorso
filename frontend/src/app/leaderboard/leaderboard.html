@@ -91,11 +91,15 @@
       }
     }
     @if (rows().lapsed.length) {
-      <button class="button button--line offer-rows__all" type="button" [attr.aria-expanded]="showLapsed()" (click)="showLapsed.set(!showLapsed())">
+      <button class="button button--line offer-rows__all" type="button" [attr.aria-expanded]="showLapsed()" [attr.aria-controls]="showLapsed() ? 'lapsed' : null" (click)="showLapsed.set(!showLapsed())">
         {{ showLapsed() ? 'Hide' : 'Show' }} {{ rows().lapsed.length }} expired and stale offers
       </button>
       @if (showLapsed()) {
-        <ul class="offer-rows board__lapsed" tabindex="-1" aria-label="Expired and stale offers">
+        <div class="subheading">
+          <h3 class="heading-title">Expired or stale</h3>
+          <p class="fine-print">Kept for the record. Do not expect these prices.</p>
+        </div>
+        <ul id="lapsed" class="offer-rows board__lapsed" tabindex="-1" aria-label="Expired and stale offers">
           @for (row of rows().lapsed; track row.id) {
             <li app-offer-row [offer]="row" [lapsed]="true" (explain)="explain(row.id, $event)"><div class="offer-row__rank offer-row__rank--none" data-testid="rank"><span class="visually-hidden">Unranked</span></div></li>
           }

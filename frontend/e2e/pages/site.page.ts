@@ -160,7 +160,7 @@ export class Site {
   get waterKind() { return this.page.getByRole('combobox', { name: 'Still or sparkling' }); }
   get noCurrent() { return this.page.getByRole('region', { name: 'No current offers' }); }
   get lapsedToggle() { return this.page.getByRole('button', { name: /^(Show|Hide) \d+ expired and stale offers$/ }); }
-  get lapsedBadges() { return this.lapsedList.locator('.badge--danger'); }
+  get lapsedBadges() { return this.lapsedList.locator('.flag--lapsed'); }
   get lapsedIcons() { return this.lapsedBadges.locator('svg[aria-hidden="true"]'); }
   get lapsedRanks() { return this.lapsedList.getByTestId('rank'); }
   get lapsedScores() { return this.lapsedList.getByTestId('score'); }
@@ -550,6 +550,7 @@ export class Site {
   });
   rowFlags = (id: string) => this.offerRow(id).locator('.offer-row__notes .flag');
   get unrankedKey() { return this.page.getByTestId('unranked-key'); }
+  get expiredHeading() { return this.page.getByRole('heading', { name: 'Expired or stale' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

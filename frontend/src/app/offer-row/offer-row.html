@@ -12,6 +12,14 @@
       </span>
     }
     <div class="offer-row__notes">
+      @if (offer().dateFlag; as badge) {
+        <span class="flag" [class.flag--lapsed]="lapsed()">
+          @if (badge.icon) {
+            <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Zm0 7v5m0 3v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          }
+          {{ badge.text }}
+        </span>
+      }
       @if (offer().datedShelf) {
         <span class="flag">Shelf price, confirm in store. {{ offer().verified }}.</span>
       }
@@ -37,9 +45,6 @@
     <p class="offer-row__status">
       @for (badge of offer().rowBadges; track badge.text) {
         <span class="badge" [class]="'badge--' + badge.tone">
-          @if (badge.icon) {
-            <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Zm0 7v5m0 3v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          }
           {{ badge.text }}
         </span>
       }

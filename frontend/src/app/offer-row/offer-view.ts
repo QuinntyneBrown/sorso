@@ -82,7 +82,8 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
   const age = isCurrent(status) && status.ageDays > 7 ? `${status.ageDays} days ago` : null;
   const date = statusBadge(offer, status);
   const datedShelf = isShelfPrice(offer) && isCurrent(status);
-  const rowBadges: Badge[] = datedShelf ? [] : [date];
+  const dateFlag = isCurrent(status) ? null : date;
+  const rowBadges: Badge[] = datedShelf || dateFlag ? [] : [date];
   const badges: Badge[] = [date];
   if (offer.basis === 'unsized') badges.push({ tone: 'warn', text: 'Pack size not given' });
   if (!store.inMississauga) {
@@ -105,6 +106,7 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
     badges,
     rowBadges,
     datedShelf,
+    dateFlag,
     verified: age ? `Checked ${longDate(verified)} · ${age}` : `Checked ${shortDate(verified)}`,
     verifiedOn: [`Checked on ${longDate(verified)}`, age].filter(Boolean).join(' · '),
     sourceUrl: offer.sourceUrl,

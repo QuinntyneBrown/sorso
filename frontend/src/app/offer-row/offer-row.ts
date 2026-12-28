@@ -16,7 +16,7 @@ import { ProofButton } from '../proof-button/proof-button';
   host: {
     class: 'offer-row',
     '[class.offer-row--win]': 'lead()',
-    '[class.offer-row--stale]': 'lapsed()',
+    '[class.offer-row--lapsed]': 'lapsed()',
     '[attr.data-offer]': 'offer().id',
   },
 })
