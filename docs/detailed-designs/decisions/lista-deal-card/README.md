@@ -31,6 +31,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- Show “Not a current price” in the ticket body alongside an expired or stale price, with the dated validity badge. The line stays available for removal.
 - Show one saving per qualifying kind. Mark every joint low within its own group. When all prices are tied, say they cost the same. Changing the display unit leaves the 12 L difference intact.
 - `ticketSavings` takes the current ranked lines, splits them by `kindOf`, then subtracts the exact 12 L fractions within each group. At least two offers are needed for a stub. Keep equal prices with a zero difference, and keep the original ticket order.
 - `LISTA_LIMIT` is 30, following decision D-01. `add` returns `added`, `present` or `full`.

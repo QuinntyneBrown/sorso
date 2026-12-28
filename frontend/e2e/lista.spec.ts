@@ -41,3 +41,20 @@ test('a ticket tie reports zero and marks both equal flyers', async ({ page }) =
   await expect(site.ticketStubs).toContainText('$0.00');
   await expect(site.ticketLows).toHaveCount(2);
 });
+
+// Traces to: L2-026.4, L2-026.8 (part)
+test('lapsed ticket lines state the warning visibly beside the expired and stale dates', async ({ page }) => {
+  const site = new Site(page);
+  await site.openTicket([food, shelf], '2027-01-01T12:00:00-05:00');
+  await expect(site.ticketLines).toHaveCount(2);
+  await expect(site.ticketLines.first()).toContainText('Expired Dec 30');
+  await expect(site.ticketLines.last()).toContainText('Stale — checked Dec 24, 2026');
+  for (const index of [0, 1]) {
+    const warning = site.ticketWarning(index);
+    await expect(warning).toBeVisible();
+    const box = await warning.boundingBox();
+    expect(box?.height).toBeGreaterThan(10);
+    expect(box?.width).toBeGreaterThan(50);
+  }
+  await expect(site.ticketStubs).toHaveCount(0);
+});

@@ -47,7 +47,7 @@
                         <span aria-hidden="true">{{ offer.sized ? offer.per : 'as sold' }}</span>
                       </p>
                       @if (line.lapsed) {
-                        <span class="visually-hidden">Not a current price.</span>
+                        <strong>Not a current price.</strong>
                       }
                       @if (line.sum; as sum) {
                         <p class="ticket__sum" data-testid="ticket-sum" [class.ticket__sum--best]="line.lowestKind">

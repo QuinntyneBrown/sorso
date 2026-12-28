@@ -259,6 +259,8 @@ export class Site {
     }, ids);
     await this.open('/lista', now);
   }
+  get ticketLines() { return this.page.getByRole('list', { name: 'Saved offers' }).getByRole('listitem'); }
+  ticketWarning = (index: number) => this.ticketLines.nth(index).getByText('Not a current price.', { exact: true });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
