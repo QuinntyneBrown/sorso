@@ -30,6 +30,7 @@ The guide makes no promise about stock. A line about prices always has the date 
 
 ### Rules
 
+- For each topic, date the count using the earliest and latest Toronto check dates of the current matching offers. Name only the selected flyer product and store, with its source and any member condition. When there are no matches, omit the dates and product.
 - A valid fragment opens the requested topic, including on a failed price load. Focus its visible fold button below 768px or its heading on wider screens, even when only the fragment changes.
 - Below 768px each heading has a button controlling its topic body. Spring starts open. Keep expansion choices independent. From 768px show every body and the contents list, with plain headings.
 - Use one ordered set of seven destinations for navigation and deep links. Keep `home` for household advice and `check` for checking prices, as in the mocks. Allow the earlier `verify` fragment to reach the same checking section. The five product topics used by chat keep their existing ids.

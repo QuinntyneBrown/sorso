@@ -6,13 +6,18 @@ import { PackChart, type PackPrice } from '../pack-chart/pack-chart';
 import type { Pack } from '../domain/catalog.ts';
 import { IN_UNIT, pricePerLitre, unitPrices } from '../domain/conversion';
 import { isShelfPrice, listOffers, type Listed } from '../domain/leaderboard';
-import { isCurrent } from '../domain/offer-status';
+import { isCurrent, torontoDate } from '../domain/offer-status';
 import { Marble } from '../marble/marble';
-import { longDate, shortDate, storeName } from '../offer-row/offer-view';
+import { longDate, placedName, shortDate, storeName } from '../offer-row/offer-view';
 import { TimeStore } from '../time/time-store';
 import { UNIT_NAMES } from '../units/unit-names';
 import { UnitStore } from '../units/unit-store';
 import { AT_HOME, TOPICS, type Topic } from './guide.content';
+
+interface Availability {
+  text: string;
+  source?: { label: string; url: string };
+}
 
 const PACKS: { name: string; what: string; pack: Pack }[] = [
   { name: 'Small bottles', what: 'Sold by the case, mostly 500 mL', pack: 'small_bottles' },
@@ -87,19 +92,34 @@ export class GuidePage {
   });
 
   /** One dated line per topic: what applies today, never a promise about the counter. */
-  protected readonly availability = computed((): Record<string, string> => {
+  protected readonly availability = computed((): Record<string, Availability> => {
+    const lines: Record<string, Availability> = {};
     const data = this.data();
-    if (!data) return {};
-    return Object.fromEntries(TOPICS.flatMap((topic) => (topic.offers ? [[topic.id, `Checked ${data.verified}: ${this.describe(topic.offers, data.listed)}`]] : [])));
+    if (data) {
+      for (const { id, offers } of TOPICS) {
+        if (offers) lines[id] = this.describe(data.listed.filter((e) => offers(e.offer) && isCurrent(e.status)));
+      }
+    }
+    return lines;
   });
 
-  private describe(own: NonNullable<Topic['offers']>, listed: Listed[]): string {
-    const unit = this.units.unit();
-    const current = listed.filter((e) => own(e.offer) && isCurrent(e.status));
+  private describe(current: Listed[]): Availability {
+    if (!current.length) return { text: 'No current offer listed.' };
+    const dates = current.map(({ offer }) => torontoDate(Date.parse(offer.verifiedAt))).sort();
+    const first = dates[0];
+    const last = dates[dates.length - 1];
+    const span = first === last ? longDate(first) : `${longDate(first)} to ${longDate(last)}`;
+    const summary = `Checked ${span}. ${count(current.length, 'offer')} listed.`;
     const best = cheapest(current.filter((e) => pricePerLitre(e.offer) && !isShelfPrice(e.offer)));
-    if (!current.length) return 'we list no current price for this.';
-    const from = best ? `, on a flyer from ${unitPrices(best.offer)![IN_UNIT[unit]]} ${UNIT_NAMES[unit].per} at ${storeName(best.store).name}` : '';
-    return `${count(current.length, 'offer')} listed today${from}.`;
+    if (!best) return { text: `${summary} No comparable flyer price.` };
+    const unit = this.units.unit();
+    const { offer, store } = best;
+    const product = `${offer.productName} at ${placedName(store)}`;
+    const cost = `${unitPrices(offer)![IN_UNIT[unit]]} ${UNIT_NAMES[unit].per}`;
+    return {
+      text: `${summary} ${product} from ${cost} on a flyer.${offer.memberCondition ? ' ' + offer.memberCondition : ''}`,
+      source: offer.sourceUrl ? { label: `Source for ${product}`, url: offer.sourceUrl } : undefined,
+    };
   }
 
   constructor() {

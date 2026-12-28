@@ -317,6 +317,8 @@ export class Site {
   guideTopicIds = () => this.page.locator('app-guide-page article[id]').evaluateAll(items => items.map(item => item.id));
   get topicButtons() { return this.guideHeadings.getByRole('button'); }
   guideBody = (id: string) => this.page.locator(`app-guide-page #${id}-body`);
+  guideAvailability = (id: string) => this.guideBody(id).getByTestId('availability');
+  topicSource = (id: string) => this.guideAvailability(id).getByRole('link');
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

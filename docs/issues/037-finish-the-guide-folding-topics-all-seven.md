@@ -22,7 +22,7 @@ All seven topics can be reached and folded on a phone, and every availability cl
 - [x] [136 — Complete the guide topic list](136-complete-the-guide-topic-list.md)
 - [x] [137 — Fold guide topics on phones](137-fold-guide-topics-on-phones.md)
 - [x] [138 — Open and focus a linked guide topic](138-open-and-focus-a-linked-guide-topic.md)
-- [ ] [139 — Date availability claims in the guide](139-date-availability-claims-in-the-guide.md)
+- [x] [139 — Date availability claims in the guide](139-date-availability-claims-in-the-guide.md)
 - [ ] [140 — Link each pack example to its dated flyer](140-link-each-pack-example-to-its-dated-flyer.md)
 - [ ] [141 — Check the named sources for guide advice](141-check-the-named-sources-for-guide-advice.md)
 - [ ] [142 — Keep guide text when prices fail](142-keep-guide-text-when-prices-fail.md)

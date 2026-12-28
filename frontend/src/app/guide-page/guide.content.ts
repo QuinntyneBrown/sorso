@@ -26,7 +26,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'spring',
     heading: 'Spring water',
-    intro: 'The everyday case. Most store brands and Eska are spring water, and the price gap between them is wide.',
+    intro: 'Compare the litre price of two cases, then check where each spring is located.',
     check: 'Does the label say spring water, and where is it from?',
     facts: [{ text: 'Spring and mineral water come from an underground source that is not part of a community supply. Mineral water has more dissolved mineral salts.', source: BOTTLED }],
     offers: ({ water }) => water === 'spring',
@@ -34,7 +34,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'purified',
     heading: 'Purified water',
-    intro: 'Aquafina is a familiar name. Compare it with the store-brand spring water beside it before you pick it up.',
+    intro: 'Compare the unit price with spring water and check how each bottle was treated.',
     check: 'Which treatment does the label name?',
     facts: [{ text: 'Bottled water that is not spring or mineral water can come from any source, and its label must state how it was treated.', source: BOTTLED }],
     offers: ({ water }) => water === 'purified',
@@ -42,21 +42,21 @@ export const TOPICS: Topic[] = [
   {
     id: 'sparkling',
     heading: 'Sparkling water',
-    intro: 'Cans and one-litre bottles. A 12-pack of cans holds 4.26 L, about a third of a 24-bottle case, so compare by the litre.',
+    intro: 'Can packs and large bottles can hold very different amounts. Compare their prices by the litre.',
     check: 'How many cans, and how big is each one?',
     offers: ({ water }) => water === 'sparkling',
   },
   {
     id: 'store-brands',
     heading: 'Store brands',
-    intro: 'Selection and Irresistible are sold at Metro and Food Basics; PC Blue Menu at No Frills and Superstore. This is usually where the low price is.',
+    intro: 'Look for the store’s own label. Compare it with a national brand of the same kind of water.',
     check: 'Is the store brand beside the national one, and what does each cost per litre?',
     offers: ({ label }) => label === 'store',
   },
   {
     id: 'sizes',
     heading: 'Read the pack size',
-    intro: '24, 28 and 40 bottles all look like “a case”. So do 330 mL and 500 mL bottles. The litre price is the only fair one.',
+    intro: 'Multiply the number of bottles by the size on the label. Compare the price for the same number of litres.',
     check: 'How many bottles, and how many millilitres in each?',
   },
 ];

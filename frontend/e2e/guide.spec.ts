@@ -66,3 +66,26 @@ test('a linked guide topic opens and takes focus at both widths', async ({ page 
   await page.setViewportSize({ width: 360, height: 800 });
   await expect(site.guideBody('home')).toBeVisible();
 });
+
+// Traces to: L2-028.4, L2-035.2 (part), L2-035.3 (part)
+test('guide availability uses only the checks for the current offers in each topic', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/guide');
+  const spring = site.guideAvailability('spring');
+  await expect(spring).toContainText('Checked Dec 23, 2026 to Dec 27, 2026. 6 offers listed.', { timeout: 1800 });
+  await expect(spring).toContainText('Selection Spring Water at Food Basics & Pharmacy');
+  await expect(site.guideAvailability('purified')).toHaveText('Checked Dec 24, 2026. 1 offer listed. No comparable flyer price.');
+  await expect(site.guideAvailability('store-brands')).toContainText('Checked Dec 27, 2026. 7 offers listed.');
+  await expect(site.topicSource('store-brands')).toHaveAttribute('href', /selection-spring-water-offer-73528669/);
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    json.offers = json.offers.filter((o: { label: string }) => o.label !== 'store');
+    await route.fulfill({ json });
+  });
+  await page.reload();
+  await expect(site.guideAvailability('store-brands')).toHaveText('No current offer listed.');
+  await expect(site.guideBody('store-brands')).not.toContainText(/Selection|Irresistible|PC Blue Menu/);
+  await expect(site.topicSource('store-brands')).toHaveCount(0);
+  await expect(spring).toContainText('5 offers listed.');
+  await expect(spring).toContainText('Eska');
+});
