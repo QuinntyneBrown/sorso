@@ -1,5 +1,6 @@
 import { expect, test } from './guard';
 import { Site } from './pages/site.page';
+import fixture from './fixtures/catalog.source.json';
 
 // Traces to: L2-006.2 (part), L2-006.9 (part)
 test('collapsed phone rows show the actual pack beside each unit amount', async ({ page }) => {
@@ -198,7 +199,7 @@ test('ranked grid separates store, evidence, amount and disclosure at tablet and
   await expect(site.firstGrid).toHaveCSS('display', 'grid', { timeout: 1200 });
   await expect(site.priceRanks.first()).toHaveText('Rank 1');
   await expect(site.rankedStore(0)).toContainText('Food Basics & Pharmacy');
-  await expect(site.firstPack).toContainText('Selection, $3.29 for 24 × 500 mL');
+  await expect(site.firstPack).toContainText('Selection Spring Water, $3.29 for 24 × 500 mL');
   await expect(site.firstEvidence).toContainText('Ends Dec 30');
   await expect(site.firstEvidence).toContainText('Checked Dec 27');
   await expect(site.firstSource).toHaveAttribute('href', /^https:\/\//);
@@ -215,5 +216,39 @@ test('ranked grid separates store, evidence, amount and disclosure at tablet and
     }
     expect(right).toBeLessThanOrEqual(width);
     expect(await site.overflow()).toBe(0);
+  }
+});
+
+// Traces to: L2-006.2, L2-006.9
+test('every collapsed phone offer keeps its product, pack and proof in a single list', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await site.showAllRanked.click();
+  await site.showAllUnranked.click();
+  for (const width of [360, 576]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.evaluate(() => document.fonts.ready);
+    const rows = await site.offerSummaries();
+    expect(rows).toHaveLength(fixture.offers.length);
+    let bottom = 0;
+    for (const row of rows) {
+      const offer = fixture.offers.find(item => item.id === row.id)!;
+      expect(row.top).toBeGreaterThanOrEqual(bottom);
+      bottom = row.bottom;
+      expect(row.pack).toContain(offer.productName);
+      expect(row.pack).toContain(`$${offer.price.toFixed(2)} for ${offer.advertisedUnit}`);
+      expect(row.rank).toMatch(/^(Rank \d+|Unranked)$/);
+      expect(row.store).toBeTruthy();
+      expect(row.price).toMatch(/\$\d+\.\d\d\s*(?:per L|as sold)/);
+      const end = offer.window && new Date(offer.window.to).toLocaleDateString('en-CA', {
+        timeZone: 'UTC', month: 'short', day: 'numeric',
+      });
+      expect(row.side).toContain(end ? 'Ends ' + end : 'Shelf price, confirm in store');
+      expect(row.side).toContain('Checked Dec');
+      expect(row.source).toBe(offer.sourceUrl);
+      expect(row.proof).toBe(true);
+    }
+    expect(await site.overflow()).toBe(0);
+    await expect(site.rowDetails).toHaveCount(0);
   }
 });

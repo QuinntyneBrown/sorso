@@ -92,7 +92,7 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
     store: name,
     branch,
     product: offer.productName,
-    what: `${brand}, ${pack}, ${WATER_NAMES[offer.water].toLowerCase()} · ${kilometres(store.drivingKm)}`,
+    what: `${offer.productName}, ${pack} · ${kilometres(store.drivingKm)}`,
     facts: [...new Set([brand, label, WATER_NAMES[offer.water], volume && (volume.min === volume.max ? litres(volume.min) : null)])].filter(Boolean).join(' · '),
     badges,
     verified: age ? `Checked ${longDate(verified)} · ${age}` : `Checked ${shortDate(verified)}`,

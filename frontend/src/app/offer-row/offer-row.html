@@ -11,18 +11,20 @@
         @if (label.includes('Il Sorso')) { Top <span lang="it">Il Sorso</span> score } @else { {{ label }} }
       </span>
     }
-    @if (offer().notRated) {
-      <p class="offer-row__status"><span class="badge" data-testid="not-rated">Not rated: {{ offer().notRated }}</span></p>
-    }
-    @if (offer().condition) {
-      <p class="offer-row__status">{{ offer().condition }}</p>
-    }
-    @if (offer().packRange || offer().caveat) {
-      <div class="offer-row__note">
-        @if (offer().packRange) { <p>{{ offer().packRange }}</p> }
-        @if (offer().caveat) { <p>{{ offer().caveat }}</p> }
-      </div>
-    }
+    <div class="offer-row__notes">
+      @if (offer().notRated) {
+        <p class="offer-row__status"><span class="badge" data-testid="not-rated">Not rated: {{ offer().notRated }}</span></p>
+      }
+      @if (offer().condition) {
+        <p class="offer-row__status">{{ offer().condition }}</p>
+      }
+      @if (offer().packRange || offer().caveat) {
+        <div class="offer-row__note">
+          @if (offer().packRange) { <p>{{ offer().packRange }}</p> }
+          @if (offer().caveat) { <p>{{ offer().caveat }}</p> }
+        </div>
+      }
+    </div>
   </div>
   <div class="offer-row__side" data-testid="side">
     @if (offer().branch) { <span class="offer-row__branch">{{ offer().branch }}</span> }

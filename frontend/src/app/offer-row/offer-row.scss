@@ -45,13 +45,19 @@
   .offer-row__main { grid-template-columns: 46px minmax(0, 1fr) minmax(0, 210px) 120px 26px; gap: 0 14px; }
 }
 @media (width < 768px) {
-  .offer-row__main { grid-template-columns: 30px minmax(0, 1fr) auto; gap: var(--space-2); align-items: start; }
-  .offer-row__name { font-size: var(--font-size-body); }
-  .offer-row__pack { font-size: var(--font-size-fine); }
-  .offer-row__side { grid-area: 2 / 2 / 3 / 4; font-size: var(--font-size-sm); }
-  .offer-row__price { grid-area: 1 / 3; max-width: 7rem; }
+  .offer-row__main {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: var(--space-0-5) var(--space-2);
+    padding: 18px 0 var(--space-3);
+  }
+  .offer-row__what { display: contents; }
+  .offer-row__name { grid-area: 1 / 2; font-size: var(--font-size-body); }
+  .offer-row__pack { grid-area: 2 / 2; font-size: var(--font-size-fine); }
+  .offer-row__notes { grid-area: 3 / 2 / 4 / 4; }
+  .offer-row__side { grid-area: 4 / 2 / 5 / 4; font-size: var(--font-size-sm); padding-right: var(--space-10); }
+  .offer-row__price { grid-area: 1 / 3 / 3 / 4; max-width: 7rem; }
   .offer-row__amount { font-size: 32px; }
-  .offer-row__toggle { grid-area: 2 / 3; align-self: end; justify-self: end; width: 36px; }
+  .offer-row__toggle { grid-area: 4 / 3; align-self: end; justify-self: end; width: 36px; }
   .offer-row__track { height: 12px; }
   :host(.offer-row--win) .offer-row__track { height: 18px; }
 }

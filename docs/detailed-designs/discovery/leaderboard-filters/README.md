@@ -38,6 +38,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- Under 768px keep one full-width offer per line. Set the amount beside the store, give the product its full published name and allow the pack, caveats and dated source to wrap under it. Reserve room beside the evidence for a separate disclosure target.
 - Use five tracks for rank, store and pack, source and status, amount and disclosure at tablet and desktop sizes. The first ranked result keeps a round marker and a deeper channel. Only the store opens its dossier. Keep the source, proof, score and disclosure as independent targets.
 - Introduce the leaderboard with the display heading and the water-level key. The status beside the controls announces all matches by rank and current unit. Count the stores by city across the published catalog, independently of the filters.
 - Announce the new sort order in English, with the name Il Sorso in an Italian span. Keep the region empty on arrival.

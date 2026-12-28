@@ -529,6 +529,17 @@ export class Site {
   get firstPack() { return this.rankedRows.first().locator('.offer-row__pack'); }
   get firstSource() { return this.rankedRows.first().getByRole('link', { name: /^Source/ }); }
   get firstProof() { return this.rankedRows.first().getByRole('button', { name: /^Proof/ }); }
+  offerSummaries = () => this.visibleOffers.evaluateAll(rows => rows.map(row => {
+    const { top, bottom } = row.getBoundingClientRect();
+    const read = (selector: string) => row.querySelector<HTMLElement>(selector)?.innerText.replace(/\s+/g, ' ').trim();
+    return {
+      id: row.getAttribute('data-offer'), top: top + scrollY, bottom: bottom + scrollY,
+      store: read('[data-testid="store"]'), pack: read('.offer-row__pack'), rank: read('[data-testid="rank"]'),
+      price: read('[data-testid="price"]'), side: read('.offer-row__side'),
+      source: row.querySelector<HTMLAnchorElement>('.offer-row__side a')?.href,
+      proof: row.querySelector('app-proof-button button')?.checkVisibility(),
+    };
+  }));
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
