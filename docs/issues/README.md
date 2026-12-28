@@ -88,9 +88,9 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 047 | [Prove the layout from 320px to 1440px](047-prove-the-layout-from-320px-to-1440px.md) | J20 | 2 |  |
 | 048 | [Prove every journey by keyboard with announcements](048-prove-every-journey-by-keyboard-with-announcements.md) | J20 | 2 |  |
 | 049 | [Record the originality and licence review](049-record-the-originality-and-licence-review.md) | J22 | 0.5 | Yes |
-| 050 | [Acceptance tests for the best buy and leaderboard](050-acceptance-tests-for-the-best-buy-and.md) | J01 | 2 |  |
-| 051 | [Acceptance tests for radar, dossier and directions](051-acceptance-tests-for-radar-dossier-and-directions.md) | J09 | 2 |  |
-| 052 | [Acceptance tests for comparison, list and deal card](052-acceptance-tests-for-comparison-list-and-deal.md) | J12 | 2 |  |
+| 050 | Epic · [Acceptance tests for the best buy and leaderboard](050-acceptance-tests-for-the-best-buy-and.md) | J01 | 0.45 |  |
+| 051 | Epic · [Acceptance tests for radar, dossier and directions](051-acceptance-tests-for-radar-dossier-and-directions.md) | J09 | 0.5 |  |
+| 052 | Epic · [Acceptance tests for comparison, list and deal card](052-acceptance-tests-for-comparison-list-and-deal.md) | J12 | 0.2 |  |
 | 053 | [Acceptance tests for storage, loading, offline and unit](053-acceptance-tests-for-storage-loading-offline-and.md) | J19 | 2 |  |
 | 054 | Epic · [Acceptance tests for direct paths, security and privacy](054-acceptance-tests-for-direct-paths-security-and.md) | J22 | 0.575 |  |
 | 055 | Epic · [Test the browser assistant tools](055-test-the-browser-assistant-tools.md) | J18 | 0.5 |  |
@@ -230,3 +230,25 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 189 | [Count the dollar comparison in the script budget](189-count-the-dollar-comparison-in-the-script-budget.md) | J22 | 0.05 |  |
 | 190 | [Keep offline preparation out of the initial transfer](190-keep-offline-preparation-out-of-the-initial-transfer.md) | J22 | 0.075 |  |
 | 191 | [Load the calculator when it is needed](191-load-the-calculator-when-it-is-needed.md) | J22 | 0.075 |  |
+| 192 | [Check every part of the lapsed best buy](192-check-every-part-of-the-lapsed-best-buy.md) | J01 | 0.05 |  |
+| 193 | [Check the complete winning flyer in all units](193-check-the-complete-winning-flyer-in-all-units.md) | J01 | 0.05 |  |
+| 194 | [Check every winner action and direction target](194-check-every-winner-action-and-direction-target.md) | J01 | 0.05 |  |
+| 195 | [Exercise the saving boundaries in the browser](195-exercise-the-saving-boundaries-in-the-browser.md) | J01 | 0.05 |  |
+| 196 | [Check days left and the final night](196-check-days-left-and-the-final-night.md) | J01 | 0.05 |  |
+| 197 | [Roll through the last minute of a flyer](197-roll-through-the-last-minute-of-a-flyer.md) | J01 | 0.05 |  |
+| 198 | [Check the skipped rank and all expanded controls](198-check-the-skipped-rank-and-all-expanded-controls.md) | J01 | 0.05 |  |
+| 199 | [Verify multiple brands and a pack together](199-verify-multiple-brands-and-a-pack-together.md) | J01 | 0.05 |  |
+| 200 | [Check choices with no results and unnamed brands](200-check-choices-with-no-results-and-unnamed-brands.md) | J01 | 0.05 |  |
+| 201 | [Check the eight labelled radar pins](201-check-the-eight-labelled-radar-pins.md) | J09 | 0.05 |  |
+| 202 | [Check radar bearing and ring labels](202-check-radar-bearing-and-ring-labels.md) | J09 | 0.05 |  |
+| 203 | [Exercise small-screen store selection](203-exercise-small-screen-store-selection.md) | J09 | 0.075 |  |
+| 204 | [Check dossier focus containment and dismissal](204-check-dossier-focus-containment-and-dismissal.md) | J09 | 0.05 |  |
+| 205 | [Verify direct store paths and Back](205-verify-direct-store-paths-and-back.md) | J09 | 0.05 |  |
+| 206 | [Check every store fact against the catalog](206-check-every-store-fact-against-the-catalog.md) | J09 | 0.075 |  |
+| 207 | [Separate current and dated dossier offers](207-separate-current-and-dated-dossier-offers.md) | J09 | 0.05 |  |
+| 208 | [Verify unavailable store facts without a guess](208-verify-unavailable-store-facts-without-a-guess.md) | J09 | 0.05 |  |
+| 209 | [Check both mapping links for every store](209-check-both-mapping-links-for-every-store.md) | J09 | 0.05 |  |
+| 210 | [Verify empty, single and complete comparison states](210-verify-empty-single-and-complete-comparison-states.md) | J12 | 0.05 |  |
+| 211 | [Check three comparison columns at phone width](211-check-three-comparison-columns-at-phone-width.md) | J12 | 0.05 |  |
+| 212 | [Verify ticket entry and the empty return link](212-verify-ticket-entry-and-the-empty-return-link.md) | J12 | 0.05 |  |
+| 213 | [Check a reopened deal card after sharing](213-check-a-reopened-deal-card-after-sharing.md) | J12 | 0.05 |  |

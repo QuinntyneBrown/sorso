@@ -1,6 +1,6 @@
 # 052 — Acceptance tests for comparison, list and deal card
 
-**Status:** Open · **Type:** Slice · **Journey:** J12 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J12 · **Effort:** 0.2 days
 
 ## Goal
 
@@ -19,20 +19,16 @@ Limits, restore, undo, lapsed and unlisted offers are proven.
 - [La Mia Lista and deal card](../detailed-designs/decisions/lista-deal-card/README.md)
 - [State verification and traceability](../detailed-designs/delivery/verification/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [210 — Verify empty, single and complete comparison states](210-verify-empty-single-and-complete-comparison-states.md)
+- [ ] [211 — Check three comparison columns at phone width](211-check-three-comparison-columns-at-phone-width.md)
+- [ ] [212 — Verify ticket entry and the empty return link](212-verify-ticket-entry-and-the-empty-return-link.md)
+- [ ] [213 — Check a reopened deal card after sharing](213-check-a-reopened-deal-card-after-sharing.md)
 
 ## Notes
 
 - Only criteria not already traced by earlier issues.
-- Depends on 045.
+- Check the working views now and rerun after [045](045-remove-the-old-stylesheets.md). Check column alignment after [029](029-restyle-the-comparison-page.md).

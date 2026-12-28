@@ -1,6 +1,6 @@
 # 050 — Acceptance tests for the best buy and leaderboard
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J01 · **Effort:** 0.45 days
 
 ## Goal
 
@@ -21,20 +21,21 @@ Selection, content, saving, countdown, ranking rows and filter counts are each p
 - [Leaderboard, filters and sorting](../detailed-designs/discovery/leaderboard-filters/README.md)
 - [State verification and traceability](../detailed-designs/delivery/verification/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [192 — Check every part of the lapsed best buy](192-check-every-part-of-the-lapsed-best-buy.md)
+- [ ] [193 — Check the complete winning flyer in all units](193-check-the-complete-winning-flyer-in-all-units.md)
+- [ ] [194 — Check every winner action and direction target](194-check-every-winner-action-and-direction-target.md)
+- [ ] [195 — Exercise the saving boundaries in the browser](195-exercise-the-saving-boundaries-in-the-browser.md)
+- [ ] [196 — Check days left and the final night](196-check-days-left-and-the-final-night.md)
+- [ ] [197 — Roll through the last minute of a flyer](197-roll-through-the-last-minute-of-a-flyer.md)
+- [ ] [198 — Check the skipped rank and all expanded controls](198-check-the-skipped-rank-and-all-expanded-controls.md)
+- [ ] [199 — Verify multiple brands and a pack together](199-verify-multiple-brands-and-a-pack-together.md)
+- [ ] [200 — Check choices with no results and unnamed brands](200-check-choices-with-no-results-and-unnamed-brands.md)
 
 ## Notes
 
 - Only criteria not already traced by earlier issues.
-- Depends on 045.
+- Add checks beside the behaviour as it lands and rerun after [045](045-remove-the-old-stylesheets.md). Keep the full winner-action check after [012](012-complete-the-best-buy-shelf-price-actions.md) and the complete ranked-list check after [016](016-shorten-the-leaderboard-with-show-all.md).

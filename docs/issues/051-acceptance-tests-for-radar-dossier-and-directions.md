@@ -1,6 +1,6 @@
 # 051 — Acceptance tests for radar, dossier and directions
 
-**Status:** Open · **Type:** Slice · **Journey:** J09 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J09 · **Effort:** 0.5 days
 
 ## Goal
 
@@ -19,20 +19,21 @@ Markers, focus return, browser Back, unknown store, dossier facts and map links 
 - [Store radar and store dossier](../detailed-designs/stores/radar-dossier/README.md)
 - [State verification and traceability](../detailed-designs/delivery/verification/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [201 — Check the eight labelled radar pins](201-check-the-eight-labelled-radar-pins.md)
+- [ ] [202 — Check radar bearing and ring labels](202-check-radar-bearing-and-ring-labels.md)
+- [ ] [203 — Exercise small-screen store selection](203-exercise-small-screen-store-selection.md)
+- [ ] [204 — Check dossier focus containment and dismissal](204-check-dossier-focus-containment-and-dismissal.md)
+- [ ] [205 — Verify direct store paths and Back](205-verify-direct-store-paths-and-back.md)
+- [ ] [206 — Check every store fact against the catalog](206-check-every-store-fact-against-the-catalog.md)
+- [ ] [207 — Separate current and dated dossier offers](207-separate-current-and-dated-dossier-offers.md)
+- [ ] [208 — Verify unavailable store facts without a guess](208-verify-unavailable-store-facts-without-a-guess.md)
+- [ ] [209 — Check both mapping links for every store](209-check-both-mapping-links-for-every-store.md)
 
 ## Notes
 
 - Only criteria not already traced by earlier issues (L2-019 to L2-023).
-- Depends on 045, 026.
+- Exercise the current views, then recheck after [045](045-remove-the-old-stylesheets.md). The final short-list interaction follows [026](026-show-a-short-store-list-on-phones.md).
