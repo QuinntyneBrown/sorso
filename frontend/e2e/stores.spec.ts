@@ -181,3 +181,49 @@ for (const store of nearby) {
       .toEqual(store.sourceUrls);
   });
 }
+
+for (const store of nearby) {
+  // Traces to: L2-021.2
+  test('dossier offer groups show all current prices for ' + store.id, async ({ page }) => {
+    const site = new Site(page);
+    await site.open('/store/' + store.id);
+    await expect(site.dialog).toHaveAccessibleName(nameOf(store));
+    const offers = fixture.offers.filter(offer => offer.storeId === store.id);
+    await expect(site.dossierOffers()).toHaveCount(offers.length);
+    await expect(site.dossierSection('Starting soon')).toHaveCount(0);
+    await expect(site.dossierSection('Expired or stale')).toHaveCount(0);
+    for (const offer of offers) {
+      const row = site.dossierOffer(offer.id);
+      await expect(row).toContainText(offer.productName);
+      await expect(row).toContainText('$' + offer.price.toFixed(2) + ' for ' + offer.advertisedUnit);
+      await expect(row).toContainText('Checked on ' + checked(offer.verifiedAt.slice(0, 10)));
+      const status = offer.window ? 'Ends ' + checked(offer.window.to).split(',')[0] : 'Shelf price, confirm in store';
+      await expect(row).toContainText(status);
+      await expect(site.dossierOfferSource(offer.id)).toHaveAttribute('href', offer.sourceUrl);
+    }
+  });
+}
+
+// Traces to: L2-021.2
+test('dossier offer groups move a flyer from upcoming to current to expired', async ({ page }) => {
+  const site = new Site(page);
+  // Use a one-day fixture window after the recorded check. A slow clock cannot predate verification.
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    const flyer = json.offers.find((offer: { id: string }) => offer.id === 'metro-eska-spring-24x500-599');
+    flyer.window.from = flyer.window.to;
+    await route.fulfill({ json });
+  });
+  await site.open('/store/metro-iona');
+  await expect(site.dossierOffers('Starting soon')).toHaveCount(1);
+  await expect(site.dossierOffers('Starting soon')).toContainText('Eska Spring Water');
+  await expect(site.dossierOffers()).toHaveCount(2);
+  await page.clock.fastForward(3 * 86_400_000);
+  await expect(site.dossierOffers()).toHaveCount(3);
+  await expect(site.dossierSection('Starting soon')).toHaveCount(0);
+  await page.clock.fastForward(86_400_000);
+  await expect(site.dossierOffers('Expired or stale')).toHaveCount(1);
+  await expect(site.dossierOffers('Expired or stale')).toContainText('Eska Spring Water');
+  await expect(site.dossierOffers('Expired or stale')).toContainText('Expired Dec 30');
+  await expect(site.dossierOffers()).toHaveCount(2);
+});
