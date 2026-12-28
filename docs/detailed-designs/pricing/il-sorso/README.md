@@ -55,6 +55,8 @@ An offer that is expired, stale, upcoming, a shelf price or unsized has no score
 
 ### Test strategy
 
+With equal totals, arrange for each successive key to disagree with the preceding one. Repeat each sort from both initial orders and include a price difference below the displayed cent.
+
 Verify all nine scores by offer id in both catalog orders, the two later still scores and one fixture example of each exclusion.
 
 Check both sides of the 20 km and seven-day cutoffs, the worked 1.77 km example and the exact fraction remaining on day six.
@@ -63,9 +65,7 @@ Check each cohort against the fixture, including half credit for the two tied ca
 
 `domain.spec.ts` covers separate cohorts and one worked score. `dated-offers.spec.ts` compares both still scores on Dec 30 across four browser time zones.
 
-### Not built
-
-Unit tests shall cover each tie-break of `L2-015`. Separate score lists belong to the [leaderboard](../../discovery/leaderboard-filters/README.md) design.
+Separate score lists belong to the [leaderboard](../../discovery/leaderboard-filters/README.md) design.
 
 ## Requirements
 

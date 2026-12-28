@@ -1,8 +1,8 @@
 import fixture from '../../../e2e/fixtures/catalog.source.json';
 import type { Offer, Store } from './catalog.ts';
 import { wholeCents, type Rational } from './conversion.ts';
-import { distanceComponent, freshnessComponent, notRatedReason, scoreAll } from './il-sorso.ts';
-import { listOffers } from './leaderboard.ts';
+import { compareByValue, distanceComponent, freshnessComponent, notRatedReason, scoreAll } from './il-sorso.ts';
+import { listOffers, offerCents, type Listed } from './leaderboard.ts';
 
 const listedOn = (day: string) =>
   listOffers(fixture.offers as Offer[], fixture.stores as Store[], Date.parse(day + 'T12:00:00-05:00'));
@@ -116,4 +116,31 @@ it('omits every ineligible offer and identifies why it was excluded', () => {
     expect(notRatedReason(rows.find(row => row.offer.id === id)!)).toBe(reason);
     expect(scoreAll(rows).has(id)).toBe(false);
   }
+});
+
+
+// Traces to: L2-015.1, L2-015.2
+it('breaks a tied score by exact price, distance, verification instant and then id', () => {
+  const near = listed.find(row => row.offer.id === 'nofrills-pc-sparkling-12x355-575')!;
+  const far = listed.find(row => row.offer.id === 'rcss-pc-sparkling-12x355-575')!;
+  const score = scores.get(near.offer.id)!;
+  const compare = compareByValue(new Map([[near.offer.id, score], [far.offer.id, score]]));
+  const winner = (first: Listed, second: Listed) => {
+    for (const initial of [[first, second], [second, first]]) {
+      expect(initial.sort(compare).sort(compare)).toEqual([first, second]);
+    }
+  };
+
+  // Perturb one volume by a millilitre to give the nearer can a worse exact price at the same cent.
+  const ml = near.offer.volumeMl!.min - 1;
+  const dearer = { ...near, offer: { ...near.offer, volumeMl: { min: ml, max: ml } } };
+  expect(offerCents(dearer.offer)).toBe(offerCents(far.offer));
+  winner(far, dearer);
+
+  const earlier = new Date(Date.parse(near.offer.verifiedAt) - 1000).toISOString();
+  const older = { ...near, offer: { ...near.offer, verifiedAt: earlier } };
+  winner(older, far);
+  const sameDrive = { ...far, store: near.store };
+  winner(sameDrive, older);
+  winner(near, sameDrive);
 });

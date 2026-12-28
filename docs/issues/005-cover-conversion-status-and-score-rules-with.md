@@ -1,6 +1,6 @@
 # 005 — Cover conversion, status and score rules with unit tests
 
-**Status:** Open · **Type:** Epic · **Journey:** J16 · **Effort:** 0.525 days
+**Status:** Completed · **Type:** Epic · **Journey:** J16 · **Effort:** 0.525 days
 
 ## Goal
 
@@ -36,7 +36,7 @@ The exact numbers and date boundaries in L2 are proven, so later changes cannot 
 - [x] [354 — Test score cohorts and the tied cans](354-test-score-cohorts-and-the-tied-cans.md)
 - [x] [355 — Test distance and freshness cutoffs](355-test-distance-and-freshness-cutoffs.md)
 - [x] [356 — Check every score by offer on two dates](356-check-every-score-by-offer-on-two-dates.md)
-- [ ] [357 — Break tied scores by each specified key](357-break-tied-scores-by-each-specified-key.md)
+- [x] [357 — Break tied scores by each specified key](357-break-tied-scores-by-each-specified-key.md)
 
 ## Notes
 
