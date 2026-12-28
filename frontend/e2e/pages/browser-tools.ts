@@ -6,6 +6,14 @@ interface Tool {
   execute(input: unknown, client: { signal: AbortSignal }): Promise<unknown> | unknown;
 }
 
+interface ToolResponse {
+  status: string;
+  message?: string;
+  total?: number;
+  offers?: { offerId: string; drivingKm: number }[];
+  cheapestIds?: string[];
+}
+
 interface Registry {
   tools: Tool[];
   calls: string[];
@@ -47,6 +55,17 @@ export class BrowserTools {
     }, mode);
   }
 
+  invoke(name: string, input: unknown): Promise<ToolResponse> {
+    return this.page.evaluate(async ({ name, input }) => {
+      const registry = window.sorsoRegistry;
+      const tool = registry.tools.find(item => item.name === name);
+      if (!tool) throw new Error(`Unregistered tool ${name}`);
+      registry.calls.push(name);
+      return await tool.execute(input, { signal: new AbortController().signal }) as ToolResponse;
+    }, { name, input });
+  }
+
+  search = (input: unknown) => this.invoke('search_water_offers', input);
   calls = () => this.page.evaluate(() => window.sorsoRegistry.calls);
   saved = () => this.page.evaluate(() => localStorage.getItem('sorso.v1.lista'));
 }

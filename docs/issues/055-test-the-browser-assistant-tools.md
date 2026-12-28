@@ -19,7 +19,7 @@ Discovery, search, compare and approved save are proven with a stub assistant in
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [180 — Exercise discovery of the three water tools](180-exercise-discovery-of-the-three-water-tools.md)
-- [ ] [181 — Verify assistant search filters and ordering](181-verify-assistant-search-filters-and-ordering.md)
+- [x] [181 — Verify assistant search filters and ordering](181-verify-assistant-search-filters-and-ordering.md)
 - [ ] [182 — Verify the evidence on assistant results](182-verify-the-evidence-on-assistant-results.md)
 - [ ] [183 — Check assistant comparisons including ties](183-check-assistant-comparisons-including-ties.md)
 - [ ] [184 — Reject malformed assistant arguments](184-reject-malformed-assistant-arguments.md)

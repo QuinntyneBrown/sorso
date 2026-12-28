@@ -54,6 +54,8 @@ Arguments are untrusted. Each field is checked for type and closed value before 
 
 ### Test strategy
 
+Compare the returned ids with every ranked row after expanding the leaderboard. Apply each filter, combine store with kind, page through the results and check a drive-first order.
+
 `browser-tools.spec.ts` uses an in-page registry to inspect the tools Angular registers and exercise their actual handlers. Start with all three tools, no support or one rejected registration. Each scenario must retain the ordinary best price.
 
 ## Requirements
