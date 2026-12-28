@@ -35,7 +35,7 @@ The exact numbers and date boundaries in L2 are proven, so later changes cannot 
 - [x] [353 — Check both sides of each calculator limit](353-check-both-sides-of-each-calculator-limit.md)
 - [x] [354 — Test score cohorts and the tied cans](354-test-score-cohorts-and-the-tied-cans.md)
 - [x] [355 — Test distance and freshness cutoffs](355-test-distance-and-freshness-cutoffs.md)
-- [ ] [356 — Check every score by offer on two dates](356-check-every-score-by-offer-on-two-dates.md)
+- [x] [356 — Check every score by offer on two dates](356-check-every-score-by-offer-on-two-dates.md)
 - [ ] [357 — Break tied scores by each specified key](357-break-tied-scores-by-each-specified-key.md)
 
 ## Notes

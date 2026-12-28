@@ -55,6 +55,8 @@ An offer that is expired, stale, upcoming, a shelf price or unsized has no score
 
 ### Test strategy
 
+Verify all nine scores by offer id in both catalog orders, the two later still scores and one fixture example of each exclusion.
+
 Check both sides of the 20 km and seven-day cutoffs, the worked 1.77 km example and the exact fraction remaining on day six.
 
 Check each cohort against the fixture, including half credit for the two tied cans and a neutral price component for a singleton. Compare the Dec 31 results with and without the expired records.
@@ -63,7 +65,7 @@ Check each cohort against the fixture, including half credit for the two tied ca
 
 ### Not built
 
-Unit tests shall cover the nine fixture scores of `L2-014` and each tie-break of `L2-015`. Separate score lists belong to the [leaderboard](../../discovery/leaderboard-filters/README.md) design.
+Unit tests shall cover each tie-break of `L2-015`. Separate score lists belong to the [leaderboard](../../discovery/leaderboard-filters/README.md) design.
 
 ## Requirements
 

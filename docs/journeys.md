@@ -6,7 +6,7 @@
 | J04 Switch units | Show prices per litre, 500 mL bottle or 24-pack. | 2 | 99% |
 | J05 Filter and sort | Narrow by brand, pack, kind, distance or store, then reorder. | 5 | 86% |
 | J06 Check a sticker price | Type a shelf price and compare it with the best buy. | 3 | 87% |
-| J07 Understand a score | See how price, distance and freshness make an Il Sorso score. | 3 | 96% |
+| J07 Understand a score | See how price, distance and freshness make an Il Sorso score. | 3 | 97% |
 | J08 Find nearby stores | See stores around L5A 4E6 on the radar and list. | 4 | 95% |
 | J09 Open store details | Read offers, hours, address, phone, aisle note and travel times. | 4 | 99% |
 | J10 Get directions | Open a route from L5A 4E6 to the store. | 1 | 100% |
