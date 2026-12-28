@@ -241,3 +241,31 @@ test('an unknown pack size cannot produce an equivalent price or a recommendatio
   await site.unit('500 mL').press('Space');
   await expect(site.comparedFact('unit', unsized)).toHaveText('Not published');
 });
+
+const metroFizz = 'metro-irresistible-sparkling-6x1l-549';
+for (const [state, date, first, other, label] of [
+  ['expired', '2026-12-31', fizz, metroFizz, 'Expired Dec 30'],
+  ['upcoming', '2026-12-27', fizz, metroFizz, 'Upcoming · Starts Dec 30'],
+  ['stale', '2027-01-01', lower, equal, 'Stale — checked Dec 24, 2026'],
+]) {
+  // Traces to: L2-025.7
+  test(`the ${state} price stays visible without winning`, async ({ page }) => {
+    const site = new Site(page);
+    if (state === 'upcoming') {
+      // Reuse the fixture end date so the start falls after the recorded check.
+      await page.route('**/data/catalog.*.json', async (route) => {
+        const json = await (await route.fetch()).json();
+        const flyer = json.offers.find((offer: { id: string }) => offer.id === first);
+        flyer.window.from = flyer.window.to;
+        await route.fulfill({ json });
+      });
+    }
+    await site.openComparison([first, other], `${date}T12:00:00-05:00`);
+    await expect(site.comparedFact('product', first)).toContainText(label, { timeout: 1700 });
+    await expect(site.comparedFact('validity', first)).toHaveText(label);
+    await expect(site.comparedFact('case', first)).toContainText(`Lowest, ${state}`);
+    await expect(site.verdict).toContainText('Not a fair race.', { timeout: 1500 });
+    await expect(site.verdict).toContainText(label);
+    await expect(site.verdict).not.toContainText(/Take the|Call .* first/);
+  });
+}

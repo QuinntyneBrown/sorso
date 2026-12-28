@@ -47,6 +47,9 @@ alt still and sparkling
 else missing size prevents comparison
   c --> p : Unsized offers
   p -> v : Name the missing sizes
+else expired, stale or upcoming price prevents comparison
+  c --> p : dated
+  p -> v : Show the store and status
 else shelf observation at the current low
   c --> p : Shelf and optional flyer
   p -> v : Call the store first, give any saving conditionally

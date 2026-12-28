@@ -28,6 +28,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 
 ### Rules
 
+- For fewer than two current prices, use the affected stores and their validity labels to explain why there is no winner. Only current prices can receive recommendation styling. A future price says “Upcoming” and shows its start date.
 - Where a listing has no size, spell out why there is no water level and use “Not published” in both price rows. If fewer than two comparable sizes are available, explain the missing pack size in the verdict.
 - When a current shelf price is lowest or tied for lowest among comparable current offers, name the store to call first. Show any saving against the lowest flyer for 12 L conditionally, even if two flyers were selected.
 - If any two columns mix still and sparkling water, explain that the drinks differ before considering a recommendation. Keep the lowest price in text, without styling it as the one to buy.
@@ -60,11 +61,7 @@ No selection shows "Nothing to compare yet". One selected offer asks for one mor
 
 ### Test strategy
 
-`domain.spec.ts` covers `call`. `journeys.spec.ts` covers the pair of `L2-025` and its difference.
-
-### Not built
-
-- **Separate verdicts (`L2-025`).** `Verdict` receives one of four outcomes: a call, two kinds of water, a lower shelf price, or an unknown pack size. Mixed kinds name no winner. A lower shelf price tells the shopper to call that store first.
+`domain.spec.ts` covers the case difference. `comparison.spec.ts` exercises mixed kinds, missing sizes, shelf checks and date boundaries, alongside the standard pair in `journeys.spec.ts`.
 
 ## Requirements
 

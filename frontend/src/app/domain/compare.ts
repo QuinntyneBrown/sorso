@@ -28,7 +28,7 @@ export function buildComparison(entries: Listed[]): Comparison {
 }
 
 export type Decision =
-  | { kind: 'mixed' | 'none' }
+  | { kind: 'mixed' | 'dated' | 'none' }
   | { kind: 'unsized'; missing: Listed[] }
   | { kind: 'shelf'; shelf: Listed; flyer?: Listed }
   | { kind: 'take'; winner: Listed; next: Listed; cents: bigint; less: bigint };
@@ -41,6 +41,7 @@ export function call(entries: Listed[]): Decision {
   const current = entries
     .filter((entry) => isCurrent(entry.status) && casePrice(entry) !== null)
     .sort((a, b) => Number(casePrice(a)! - casePrice(b)!) || a.store.drivingKm - b.store.drivingKm || a.offer.id.localeCompare(b.offer.id));
+  if (current.length < 2 && entries.some(({ status }) => !isCurrent(status))) return { kind: 'dated' };
   const [winner, next] = current.filter(({ offer }) => !isShelfPrice(offer));
   const shelf = current.find(({ offer }) => isShelfPrice(offer));
   if (shelf && (!winner || casePrice(shelf)! <= casePrice(winner)!)) {

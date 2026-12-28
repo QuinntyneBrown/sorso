@@ -97,7 +97,8 @@ export class ComparePage {
       const cheapest = cheapestIds.has(offer.id);
       // A lowest price that does not apply, or is not confirmed, says so beside the mark.
       const doubt = !isCurrent(status) ? status.kind : view.notRated && offer.verification === 'chain_shelf_price' ? 'unconfirmed' : null;
-      const [validity, ...warnings] = view.badges;
+      const [badge, ...warnings] = view.badges;
+      const validity = status.kind === 'upcoming' ? { ...badge, text: `Upcoming · ${badge.text}` } : badge;
       return {
         id: offer.id,
         heading: shared(view.store) && view.branch ? `${view.store}, ${view.branch}` : view.store,
@@ -137,6 +138,10 @@ export class ComparePage {
     if (called.kind === 'unsized') {
       const why = called.missing.map(({ store, offer }) => `${placedName(store)} gives no size for ${offer.productName}.`).join(' ');
       return { kind: 'explain', title: 'We need a pack size.', why };
+    }
+    if (called.kind === 'dated') {
+      const why = this.columns().flatMap(({ heading, status }) => status ? [`${heading} — ${status.text}.`] : []).join(' ');
+      return { kind: 'explain', title: 'Not a fair race.', why: `${why} Only current prices can win.` };
     }
     if (called.kind === 'shelf') {
       const { shelf, flyer } = called;
