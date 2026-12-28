@@ -219,3 +219,23 @@ test('an unknown deal card links to the current leaderboard and cannot be shared
   await expect(page).toHaveURL(/\/#leaderboard$/);
   await expect(site.rankedRows.first()).toBeVisible();
 });
+
+// Traces to: L2-027.1 (part), L2-027.5 (part)
+test('reopening the shared URL shows the same offer with its new expiry status', async ({ page }) => {
+  const site = new Site(page);
+  await site.captureShares();
+  await site.open(`/deal/${food}?visitor=private#list`);
+  await expect(site.dealWarning).toHaveCount(0);
+  await site.shareDeal.press('Enter');
+  const [{ url, text }] = await site.sharedDeals();
+  expect(url).toBe(new URL(`/deal/${food}`, page.url()).href);
+  expect(text).toContain('Valid Dec 24, 2026 to Dec 30, 2026');
+  expect(text).not.toContain('private');
+  await page.goto('/');
+  await page.clock.fastForward(4 * 86_400_000);
+  await page.goto(url!);
+  await expect(site.dealCard).toContainText('Selection Spring Water');
+  await expect(site.dealWarning).toContainText('This deal has expired.');
+  await expect(site.dealWarning).toContainText('Dec 30, 2026');
+  await expect(site.shelfAlternatives).toHaveCount(0);
+});
