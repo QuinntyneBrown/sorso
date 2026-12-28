@@ -174,3 +174,39 @@ test('assistant tools follow loading, failure and retry in one document', async 
   expect((await tools.compare([food, metro])).cheapestIds).toEqual([food]);
   expect(await tools.saved()).toBeNull();
 });
+
+// Traces to: L2-060.6 (part)
+test('assistant saves only after the shopper approves the named offer and conditions', async ({ page }) => {
+  const site = new Site(page);
+  const tools = new BrowserTools(page);
+  const condition = 'Test only · Use the membership card at checkout';
+  await tools.install();
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    json.offers.find((o: { id: string }) => o.id === food).memberCondition = condition;
+    await route.fulfill({ json });
+  });
+  await site.open();
+  await expect(site.heroPrice).toBeVisible();
+  for (const approve of [false, true]) {
+    expect(await tools.saved()).toBeNull();
+    const prompt = page.waitForEvent('dialog');
+    let settled = false;
+    const request = tools.save(food).then(answer => { settled = true; return answer; });
+    const dialog = await prompt;
+    try {
+      expect(settled).toBe(false);
+      expect(dialog.type()).toBe('confirm');
+      for (const fact of ['Add to La Mia Lista?', 'Selection Spring Water', 'Food Basics & Pharmacy',
+        '$3.29 for 24 × 500 mL', condition, 'Checked on Dec 27, 2026', 'Ends Dec 30']) {
+        expect(dialog.message()).toContain(fact);
+      }
+    } finally {
+      if (approve) await dialog.accept();
+      else await dialog.dismiss();
+    }
+    expect((await request).status).toBe(approve ? 'added' : 'cancelled');
+    if (!approve) expect(await tools.saved()).toBeNull();
+  }
+  expect((await site.savedTicket()).map(item => item.id)).toEqual([food]);
+});

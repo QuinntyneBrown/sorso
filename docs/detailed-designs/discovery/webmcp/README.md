@@ -54,6 +54,8 @@ Arguments are untrusted. Each field is checked for type and closed value before 
 
 ### Test strategy
 
+Hold the native confirmation dialog until its wording and pending state have been inspected. Dismiss one request and approve the next. Check the persisted ticket after each action.
+
 Hold the catalog request so that all three tools can run during loading and again after an HTTP failure. Reuse the same registry when Retry succeeds.
 
 Malformed arguments and unavailable identifiers must have different failure statuses. Neither path may ask for approval, change the shopping list or modify any choice.
