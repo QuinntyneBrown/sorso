@@ -13,8 +13,35 @@ export interface SharedOffer {
   /** In dates, not "tonight": the message may be read on another day. */
   validity: string;
   verifiedOn: string;
+  sourceUrl: string | null;
+  caveat: string | null;
+  shelves: ShelfFact[];
 }
 
-export function buildShareData({ product, store, price, validity, verifiedOn }: SharedOffer, url: string): ShareData {
-  return { title: `${product} at ${store}`, text: `${product} at ${store}: ${price}. ${validity}. Checked on ${verifiedOn}.`, url };
+interface ShelfFact {
+  store: string;
+  matches: boolean;
+  advertised: string;
+  condition: string | null;
+  caveat: string | null;
+  verifiedOn: string;
+  sourceUrl: string | null;
+}
+
+export function buildShareData(offer: SharedOffer, url: string): ShareData {
+  const title = `${offer.product} at ${offer.store}`;
+  const text = [
+    `${title}: ${offer.price}. ${offer.validity}. Checked on ${offer.verifiedOn}.`,
+    offer.caveat,
+    offer.sourceUrl,
+    ...offer.shelves.flatMap(shelf => [
+      `${shelf.store} ${shelf.matches ? 'may match it' : 'may be lower'}. ${shelf.advertised}.`,
+      shelf.condition,
+      'Shelf price, confirm in store.',
+      shelf.caveat,
+      `${shelf.verifiedOn}.`,
+      shelf.sourceUrl,
+    ]),
+  ].filter(Boolean).join(' ');
+  return { title, text, url };
 }

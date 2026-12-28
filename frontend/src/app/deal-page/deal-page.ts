@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import type { Offer } from '../domain/catalog.ts';
 import { formatCad, unitPrices } from '../domain/conversion';
+import { shelfAlternatives } from '../domain/hero';
 import { scoreAll } from '../domain/il-sorso';
 import { isShelfPrice, listOffers, type Listed } from '../domain/leaderboard';
 import { torontoDate } from '../domain/offer-status';
@@ -76,6 +77,11 @@ export class DealPage {
     return entry && scoreAll(this.listed()).get(entry.offer.id);
   });
 
+  protected readonly alternatives = computed(() => {
+    const entry = this.entry();
+    return entry ? shelfAlternatives(this.listed(), [entry.offer.id]) : [];
+  });
+
   protected readonly deal = computed(() => {
     const entry = this.entry();
     if (!entry) return null;
@@ -105,6 +111,11 @@ export class DealPage {
         price: (view.sized ? `${view.amount}${UNIT_NAMES[this.units.unit()].slash}` : `${view.amount} as sold`) + (view.condition ? ` (${view.condition})` : ''),
         validity: validity(entry),
         verifiedOn: verified,
+        sourceUrl: view.sourceUrl,
+        caveat: view.caveat,
+        shelves: this.alternatives().map(({ entry, matches }) => ({
+          ...offerView(entry, 'case'), matches,
+        })),
       },
     };
   });

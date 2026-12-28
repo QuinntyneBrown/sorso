@@ -115,7 +115,6 @@ A Content Security Policy allows same-origin scripts, connections and fonts only
 | Chat answers about stores, budgets, exclusions, end dates, typed deals and the shelf price | `L2-061` | [Ask sorso](discovery/ask-sorso/README.md) |
 | Calculator as a sentence | `L2-010` | [Unit prices and Truth Calculator](pricing/units-calculator/README.md) |
 | Short store list below 768px | `L2-019` | [Store radar and store dossier](stores/radar-dossier/README.md) |
-| Lower shelf price in shared text | `L2-027`, `L2-035` | [La Mia Lista and deal card](decisions/lista-deal-card/README.md) |
 | Folding topics and two topics outside the list | `L2-028` | [Buyer's guide, provenance and stale warnings](trust/guide-provenance/README.md) |
 | Look of the design system; two headings during loading and failure; forced colours; short windows | `L2-047`, `L2-048`, `L2-050` | [App shell, theming, accessibility and responsive layout](platform/app-shell/README.md) |
 | Unit, theme and comparison across tabs; unsaved notice that ends; toast time | `L2-039`, `L2-064` | [Device state, notices and recovery](platform/resilience-notices/README.md) |

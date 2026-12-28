@@ -32,6 +32,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- The share text carries the primary source and all lower and equal shelf observations for a current best buy. Include each store, its advertised pack and amount, any condition, the check date and source. Require confirmation in store and never include the shopper’s saved list or query string.
 - The blank ticket explains how to save an offer and links directly to the leaderboard. One save has one polite announcement. Repeated activation keeps the original saved entry.
 - Missing ids count toward the 30-offer limit. Refusing a new id leaves the saved order, timestamps and unsaved button state intact.
 - Do not prune a saved id when the refreshed catalog lacks it. Keep the original position but omit its price, source and contribution to savings until the shopper removes it.
@@ -62,11 +63,6 @@ The offer id from the address is only compared with catalog ids. Shared text hol
 ### Dependencies
 
 [Device state](../../platform/resilience-notices/README.md) stores the list, and [provenance](../../trust/guide-provenance/README.md) opens the proof of each offer. [Static build](../../delivery/static-build/README.md) writes a page for each deal address.
-
-### Not built
-
-- **Lower shelf price when sharing (`L2-027`, `L2-035`).** `buildShareData` has no field for it. The design adds `cheaperShelf` to `SharedOffer` when the shared offer is the best buy.
-- The repository holds no test for this feature beyond accessibility scans of both pages. Tests shall cover the limit, undo, a missing offer, each `ShareOutcome` and an unknown card.
 
 ## Requirements
 

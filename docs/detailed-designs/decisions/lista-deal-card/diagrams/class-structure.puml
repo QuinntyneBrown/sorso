@@ -52,6 +52,8 @@ class SharedOffer {
   +price: string
   +validity: string
   +verifiedOn: string
+  +sourceUrl: string | null
+  +shelves: ShelfFact[]
 }
 class ShareData {
   +title: string

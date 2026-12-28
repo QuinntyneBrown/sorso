@@ -272,6 +272,18 @@ export class Site {
   get browseFromTicket() { return this.emptyTicket.getByRole('link', { name: 'Browse the leaderboard' }); }
   get addedToTicket() { return this.page.getByRole('status').filter({ hasText: 'Added to La Mia Lista.' }); }
   get alreadyOnTicket() { return this.page.getByRole('status').filter({ hasText: 'Already on La Mia Lista.' }); }
+  get shareDeal() { return this.page.locator('[data-share]'); }
+  async captureShares(outcome: 'shared' | 'cancelled' | 'failed' = 'shared') {
+    await this.page.addInitScript((outcome) => {
+      const shares: ShareData[] = [];
+      Object.assign(window, { shares });
+      Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: ShareData) => {
+        shares.push(data);
+        if (outcome !== 'shared') throw new DOMException('Share sheet closed', outcome === 'cancelled' ? 'AbortError' : 'DataError');
+      } });
+    }, outcome);
+  }
+  sharedDeals = () => this.page.evaluate(() => (window as Window & { shares?: ShareData[] }).shares ?? []);
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

@@ -30,7 +30,7 @@ box "Browser platform" #FFF4E5
   participant "navigator" as n
 end box
 u -> p : Share
-p -> b : Offer facts and card address
+p -> b : Offer facts, qualifying shelf observations and card address
 b --> p : Title, text, url (L2-027)
 p -> s : share(data)
 opt Web Share is available
