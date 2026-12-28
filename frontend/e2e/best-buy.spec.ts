@@ -180,7 +180,7 @@ test('the complete winning flyer keeps its facts in each headline unit', async (
   await expect(site.heroStore).toHaveText('Food Basics & Pharmacy, Hurontario & Dundas');
   await expect(site.heroProduct).toHaveText('Selection Spring Water');
   await expect(site.heroDrive).toHaveText('4–6 min drive (estimate)');
-  await expect(site.heroCountdown).toContainText('ends Dec 30');
+  await expect(site.heroCountdown).toContainText('Ends Dec 30');
   await expect(site.heroSource).toBeVisible();
   await expect(site.heroSource).toHaveAccessibleName(
     'Checked on Dec 27, 2026: source for Selection Spring Water at Food Basics & Pharmacy', { timeout: 1800 });
@@ -248,22 +248,24 @@ test('no usual amount survives a smaller sample or a zero saving', async ({ page
 test('the winning countdown changes from days to tonight', async ({ page }) => {
   const site = new Site(page);
   await site.open();
-  await expect(site.heroCountdown).toHaveText('3 d 12 h left · ends Dec 30');
+  await expect(site.heroWords).toContainText('Ends Dec 30, 3 days 12 hours left.', { timeout: 1300 });
+  await expect(site.heroCountdown).toHaveText('Ends Dec 30, 3 days 12 hours left.');
+  await expect(site.heroCountdown).toHaveAttribute('datetime', '2026-12-30');
   await page.clock.fastForward(3 * 86_400_000);
-  await expect(site.heroCountdown).toHaveText('Ends tonight · 12 h 0 min left', { timeout: 1500 });
+  await expect(site.heroCountdown).toHaveText('Ends tonight (Dec 30), 12 hours 0 minutes left.', { timeout: 1500 });
 });
 
 // Traces to: L2-004.3, L2-004.4, L2-032.1 (part)
 test('the last minute of a flyer rolls into the new day without a reload', async ({ page }) => {
   const site = new Site(page);
   await site.open('/', '2026-12-30T23:59:30-05:00');
-  await expect(site.heroCountdown).toHaveText('Ends tonight · 1 min left');
+  await expect(site.heroCountdown).toHaveText('Ends tonight (Dec 30), 1 minute left.');
   await expect(site.heroSaving).toContainText('the usual $3.48');
   await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');
   const navigations: string[] = [];
   page.on('framenavigated', (frame) => navigations.push(frame.url()));
   await page.clock.pauseAt(new Date('2026-12-31T04:59:59Z'));
-  await expect(site.heroCountdown).toHaveText('Ends tonight · 1 min left');
+  await expect(site.heroCountdown).toHaveText('Ends tonight (Dec 30), 1 minute left.');
   await page.clock.runFor(2000);
   await expect(site.title('No current still water deal')).toBeVisible({ timeout: 2000 });
   await expect(site.heroPrice).toHaveCount(0);

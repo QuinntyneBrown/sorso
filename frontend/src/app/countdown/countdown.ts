@@ -3,6 +3,8 @@ import { remaining } from '../domain/countdown';
 import { shortDate } from '../offer-row/offer-view';
 import { TimeStore } from '../time/time-store';
 
+const duration = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'}`;
+
 /** What the hero's price has left. The only part of the page that changes as the minutes pass (L2-053.3). */
 @Component({
   selector: 'app-countdown',
@@ -25,9 +27,10 @@ export class Countdown {
     const end = this.end();
     if (!end) return `Shelf price · checked ${this.verified()}`;
     const { days, hours, minutes, total } = remaining(this.expiresAt(), Math.max(this.time.now(), this.checkedAt()));
-    if (!this.lastDay()) return `${days} d ${hours} h left · ends ${shortDate(end)}`;
+    if (!this.lastDay()) return `Ends ${shortDate(end)}, ${duration(days, 'day')} ${duration(hours, 'hour')} left.`;
     // On the day the clocks go back the last day is longer than 24 hours, so hours are counted whole.
     const whole = Math.floor(total / 60);
-    return `Ends tonight · ${whole ? `${whole} h ` : ''}${minutes} min left`;
+    const left = whole ? duration(whole, 'hour') + ' ' : '';
+    return `Ends tonight (${shortDate(end)}), ${left}${duration(minutes, 'minute')} left.`;
   });
 }

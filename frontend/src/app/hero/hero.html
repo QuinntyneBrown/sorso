@@ -24,6 +24,7 @@
             <span class="hero__line">
               <span data-testid="hero-product">{{ deal.product }}</span>.
               <span data-testid="hero-drive">{{ deal.drive }}</span>.
+              <app-countdown [end]="deal.end" [expiresAt]="deal.expiresAt" [lastDay]="deal.lastDay" [checkedAt]="deal.checkedAt" [verified]="deal.verified" />
             </span>
             @if (deal.alsoAt) {
               <span class="hero__line" data-testid="hero-also-at">Also at this price: {{ deal.alsoAt }}</span>
@@ -45,7 +46,6 @@
             <li class="badge">{{ badge }}</li>
           }
         </ul>
-        <app-countdown [end]="deal.end" [expiresAt]="deal.expiresAt" [lastDay]="deal.lastDay" [checkedAt]="deal.checkedAt" [verified]="deal.verified" />
         <div class="slab__go">
           <a class="slab__dir" [href]="deal.directions.google" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Get directions to ' + deal.name + ' in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="17"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Get directions</a>
           <p>

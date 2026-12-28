@@ -120,7 +120,7 @@ for (const timezoneId of ['America/Toronto', 'Asia/Tokyo', 'UTC', 'America/Vanco
       await page.clock.setFixedTime(new Date('2026-12-31T04:59:30Z'));
       await page.goto('/');
       await expect(site.heroStore).toContainText('Food Basics', { timeout: 1700 });
-      await expect(site.heroCountdown).toHaveText('Ends tonight · 1 min left');
+      await expect(site.heroCountdown).toHaveText('Ends tonight (Dec 30), 1 minute left.');
       await expect(site.heroSaving).toContainText('5.5% below the usual $3.48');
       await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');
       await expect(site.offerRow('foodbasics-selection-spring-24x500-329')).toContainText('Ends tonight');
