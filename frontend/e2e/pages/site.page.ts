@@ -27,6 +27,9 @@ export class Site {
   get documentRoot() { return this.page.locator('html'); }
   get policy() { return this.page.locator('head meta[http-equiv="Content-Security-Policy" i]'); }
   get dollar() { return this.page.getByRole('region', { name: 'One dollar buys' }); }
+  get bottleGroups() { return this.dollar.getByRole('img'); }
+  get bottles() { return this.dollar.locator('.dollar__bottle'); }
+  get bottleFill() { return this.bottles.last().locator('clipPath rect'); }
   get dollarSources() { return this.dollar.getByRole('link', { name: /^Source for/ }); }
   get hero() { return this.page.getByTestId('hero'); }
   get shelfTip() { return this.page.getByTestId('hero-shelf'); }

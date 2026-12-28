@@ -9,6 +9,26 @@
           <span class="dollar__say">bottles.</span>
         </span>
       </h2>
+      @if (deal.all) {
+        <div class="dollar__row" [style.--all]="deal.all" [style.--most]="deal.most">
+          @for (line of deal.captions; track line.offer.id; let group = $index) {
+            <div class="dollar__set" [style.--count]="line.fills.length" role="img" [attr.aria-label]="line.figure + ' bottles'">
+              @for (fill of line.fills; track $index) {
+                <svg aria-hidden="true" class="dollar__bottle" viewBox="19 0 200 600" preserveAspectRatio="xMinYMax">
+                  @if (fill < 10) {
+                    <clipPath [attr.id]="'dollar-fill-' + group">
+                      <rect [attr.y]="600 - 60 * fill" width="200" [attr.height]="60 * fill" />
+                    </clipPath>
+                    <image href="art/bottle.webp" width="200" height="600" opacity="0.2" />
+                  }
+                  <image href="art/bottle.webp" width="200" height="600"
+                    [attr.clip-path]="fill < 10 ? 'url(#dollar-fill-' + group + ')' : null" />
+                </svg>
+              }
+            </div>
+          }
+        </div>
+      }
       <div class="dollar__who">
         @for (line of deal.captions; track line.offer.id) {
           <p>

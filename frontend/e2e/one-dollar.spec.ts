@@ -31,3 +31,16 @@ test('one dollar needs one current still flyer and only compares two', async ({ 
   await expect(site.title('No current still water deal')).toBeVisible();
   await expect(site.dollar).toHaveCount(0);
 });
+
+// Traces to: L2-062.2, L2-047.5 (part)
+test('the last bottle is three tenths full and the groups have text equivalents', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await site.open();
+  await expect(site.bottles).toHaveCount(8);
+  await expect(site.bottleGroups).toHaveCount(2);
+  await expect(site.bottleGroups.first()).toHaveAccessibleName('4.0 bottles');
+  await expect(site.bottleGroups.last()).toHaveAccessibleName('3.3 bottles');
+  await expect(site.bottleFill).toHaveAttribute('height', '180');
+  await expect(site.bottleFill).toHaveAttribute('y', '420');
+});

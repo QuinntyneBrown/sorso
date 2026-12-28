@@ -38,6 +38,7 @@ When no flyer price applies, the section states that there is no current deal an
 - `order` compares whole cents for 24 × 500 mL, then driving distance, store id and offer id. The input order of the catalog has no effect.
 - `saving` is `null` with fewer than 3 prices in the median, or when the percentage prints as `0.0`.
 - `OneDollarBuys` reads the catalog and `TimeStore.asOf`. `dollarComparison` takes the first two entries of `stillWater` and subtracts the exact counts before rounding. A single flyer has no comparison. An empty selection renders no section.
+- Each bottle group names its count. An SVG clip keeps the last bottle full to the displayed fraction over a faint outline. A single flyer uses one group.
 - The other stores at the same whole-cent price appear in `alsoAt`.
 
 ### Data and state
@@ -58,7 +59,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Not built
 
-- **One dollar buys (`L2-062`).** The bottle illustration and its counting motion remain.
+- **One dollar buys (`L2-062`).** The bottle count still needs its entrance motion.
 - **Shelf price actions (`L2-002`).** The shelf note is text only. The design adds a telephone link built from `Store.phone` and a control that opens the dossier through `injectOpenDossier`.
 - **Score control (`L2-002`).** The best buy has no control for its score. The design adds one that opens `ScoreDialog`.
 - **Equal shelf price (`L2-001`).** `selectHero` finds a shelf price strictly below the best buy. The requirement also covers an equal one, so the comparison shall become less than or equal.

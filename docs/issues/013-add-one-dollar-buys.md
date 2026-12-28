@@ -21,7 +21,7 @@ A shopper sees how many 500 mL bottles one dollar buys at the two cheapest still
 - [x] [072 — Calculate bottles per dollar exactly](072-calculate-bottles-per-dollar-exactly.md)
 - [x] [073 — Select the two still flyers for one dollar](073-select-the-two-still-flyers-for-one-dollar.md)
 - [x] [074 — Show both bottle counts with their sources](074-show-both-bottle-counts-with-their-sources.md)
-- [ ] [075 — Draw the last bottle to its fractional level](075-draw-the-last-bottle-to-its-fractional-level.md)
+- [x] [075 — Draw the last bottle to its fractional level](075-draw-the-last-bottle-to-its-fractional-level.md)
 - [ ] [076 — Respect reduced motion when the bottles appear](076-respect-reduced-motion-when-the-bottles-appear.md)
 - [ ] [077 — Check bottle captions at every breakpoint](077-check-bottle-captions-at-every-breakpoint.md)
 
