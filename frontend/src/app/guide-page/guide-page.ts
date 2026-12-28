@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, ElementRef, Injector, afterNextRender, computed, effect, inject, untracked } from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import { PackChart, type PackPrice } from '../pack-chart/pack-chart';
@@ -47,6 +47,16 @@ export class GuidePage {
     { id: 'home', heading: 'Once it is home', facts: AT_HOME },
     { id: 'check', heading: 'How we check' },
   ];
+
+  protected readonly expanded = signal(new Set(['spring']));
+
+  protected toggle(id: string): void {
+    this.expanded.update((previous) => {
+      const open = new Set(previous);
+      if (!open.delete(id)) open.add(id);
+      return open;
+    });
+  }
 
   protected readonly state = this.repository.state;
   private readonly data = computed(() => {

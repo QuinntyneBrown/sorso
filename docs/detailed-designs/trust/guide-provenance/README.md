@@ -30,6 +30,7 @@ The guide makes no promise about stock. A line about prices always has the date 
 
 ### Rules
 
+- Below 768px each heading has a button controlling its topic body. Spring starts open. Keep expansion choices independent. From 768px show every body and the contents list, with plain headings.
 - Use one ordered set of seven destinations for navigation and deep links. Keep `home` for household advice and `check` for checking prices, as in the mocks. Allow the earlier `verify` fragment to reach the same checking section. The five product topics used by chat keep their existing ids.
 - The eighth Toronto day after the check triggers the warning on every route, even when a flyer is still running. If no offer remains current, show it immediately regardless of age.
 - A lapsed badge belongs to one offer even if the same store has a current flyer. Use the final flyer date on “Expired” and the check date on “Stale”. Pair each badge with the warning icon and keep the list unranked.
@@ -56,9 +57,7 @@ When the catalog fails to load, the guide text still renders and a retry is offe
 
 `journeys.spec.ts` covers the notice at `2027-01-05`, its absence at `2026-12-31`, and an accessibility scan of the guide.
 
-### Not built
-
-- **Folding topics (`L2-028`).** Below 768px each topic becomes a folding heading, and a topic link unfolds its topic. The design uses the `details` element, as `UnpricedStores` does.
+`guide.spec.ts` checks the contents order, keyboard operation, expansion state and the 768px switch.
 
 ## Requirements
 

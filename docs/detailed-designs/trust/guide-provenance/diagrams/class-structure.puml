@@ -31,6 +31,8 @@ class GuidePage {
   #contents: id and heading[]
   #packs: Signal<PackPrice[]>
   #availability: Signal
+  #expanded: Signal<Set<string>>
+  #toggle(id): void
   #follow(id, event): void
   -reveal(id): void
 }

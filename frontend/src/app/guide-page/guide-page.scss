@@ -11,3 +11,44 @@ h2 {
 .guidepage__lede {
   max-width: 50ch;
 }
+
+.topic__fold {
+  display: none;
+}
+
+@media (width < 768px) {
+  .guide__nav,
+  .topic__name,
+  .topic:not(.topic--open) .topic__body {
+    display: none;
+  }
+
+  .topic {
+    padding-block: 0;
+  }
+
+  .topic__fold {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    width: 100%;
+    min-height: var(--size-76);
+    padding: var(--space-3) 0;
+    text-align: left;
+    font-variation-settings: inherit;
+
+    svg {
+      flex: none;
+      transition: transform var(--duration-base) var(--ease-standard);
+    }
+
+    &[aria-expanded='true'] svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  .topic__body {
+    padding-block: var(--space-2) var(--space-12);
+  }
+}
