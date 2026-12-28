@@ -30,6 +30,7 @@ No accounts, forms, cookies or analytics exist, so there is nothing to sign in t
 
 ### Rules
 
+- Run `npm audit --omit=dev --audit-level=high` in `npm test`. A high or critical production finding or a failed registry check stops the command. The browser app makes no registry requests.
 - Compare each workspace’s runtime declarations with the root lockfile. Require exact versions and integrity for every external production entry, including transitive dependencies. Check the installed versions in a clean `npm ci` checkout.
 - Reject non-HTTPS store and offer sources at build time. For an already loaded damaged file, keep the usable facts and check date. Drop invalid anchors, including links on chat offer cards.
 - Invalid store and offer IDs show a recoverable not-found view and never change saved choices. Reject malformed IDs before applying storage limits. Discard unknown comparison IDs after loading. A formerly valid saved offer retains a removable “No longer listed” place on the ticket.
@@ -80,7 +81,6 @@ A missing chunk, an exceeded budget or a found secret ends the command with exit
 
 - **Load and interaction times (`L2-052`, `L2-053`).** No command measures paint, layout shift, blocking time or interaction delay. The tool for this measurement is `<TO SUPPLY>`.
 - **200-offer catalog (`L2-053`).** No large test catalog exists. `serve.ts` accepts `--catalog`, so a generated catalog can replace the published one in a test.
-- **Dependency audit (`L2-054`).** The lockfile pins versions, but `npm test` runs no audit. The design adds `npm audit` for production dependencies at the high level.
 - **Hosting.** The host and the domain are `<TO SUPPLY>`. No requirement names either.
 
 ## Requirements

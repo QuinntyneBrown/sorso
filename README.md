@@ -27,7 +27,7 @@ npm run build
 npm run serve      # http://127.0.0.1:4173
 ```
 
-`npx playwright install chromium`, then `npm test`, runs the catalog checks, catalog tool tests, unit tests, build, browser journeys, size budgets and secret scan. Set `CHROMIUM_PATH` to use a browser you already have. The browser tests read a fixed copy of the 2026-12-27 prices (`frontend/e2e/fixtures/`), so a price refresh does not change their results, and any console message, off-site request, cookie or policy violation fails them.
+`npx playwright install chromium`, then `npm test`, runs the catalog checks, production dependency audit, tool tests, unit tests, build, static checks, browser journeys, size budgets and secret scan. The audit needs registry access. High or critical production findings fail the run. Set `CHROMIUM_PATH` to use a browser you already have. The browser tests read a fixed copy of the 2026-12-27 prices (`frontend/e2e/fixtures/`), so a price refresh does not change their results, and any console message, off-site request, cookie or policy violation fails them.
 
 ## The prices
 

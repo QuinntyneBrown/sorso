@@ -20,7 +20,7 @@ Tests run against the production build, a controlled clock and the fixture catal
 
 | Building block | Location | Role |
 |---|---|---|
-| `npm test` | `package.json` | Catalog, unit, build, browser, budget and secret checks in order |
+| `npm test` | `package.json` | Catalog, production audit, tool and unit tests, build, static checks, browser journeys, budgets and secret scan |
 | Unit tests | `frontend/src/app/domain/domain.spec.ts` | Domain functions and `shoppingQuery` |
 | Browser tests | `frontend/e2e/journeys.spec.ts` | Journeys, accessibility scans and width checks |
 | Test tool tests | `frontend/e2e/guard.spec.ts`, `fixture.spec.ts` | Each breach the guard reports, and the served fixture catalog |

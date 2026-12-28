@@ -29,9 +29,11 @@ box "Repository files" #FFF4E5
 end box
 u -> n : Start (L2-058)
 n -> v : Schema, records and scores
+n -> n : test:audit (production), then test:tools
 n -> x : Domain functions
 n -> b : Catalog, application, direct paths
 b -> dbo : Static files
+n -> n : test:static (files, lock, scanner)
 n -> e : Journeys and scans
 e -> dbo : Through serve.ts
 n -> n : test:budgets, then test:secrets

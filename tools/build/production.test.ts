@@ -26,3 +26,10 @@ test('production dependencies match the workspace manifests and locked installat
     assert.equal(read(file + '/package.json').version, entry.version, file);
   }
 });
+
+// Traces to: L2-054.3
+test('npm test stops on high or critical production findings', () => {
+  const { scripts } = read('package.json');
+  assert.equal(scripts['test:audit'], 'npm audit --omit=dev --audit-level=high');
+  assert.ok(scripts.test.split(' && ').includes('npm run test:audit'));
+});
