@@ -204,3 +204,17 @@ describe('without a network', () => {
     assert.ok(readFileSync(file).equals(before));
   });
 });
+
+// Traces to: L2-009.4
+test('catalog rejects nonpositive pack prices and volumes', () => {
+  for (const bad of [0, -1]) {
+    for (const field of ['price', 'volumeMl']) {
+      const catalog = fixture();
+      const offer = catalog.offers[0];
+      if (field === 'price') offer.price = bad;
+      else offer.volumeMl = { min: bad, max: bad };
+      const errors = check(catalog).filter(problem => problem.record === offer.id);
+      assert.ok(errors.some(problem => problem.field.startsWith(field)), field + ' ' + bad);
+    }
+  }
+});

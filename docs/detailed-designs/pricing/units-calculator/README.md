@@ -69,6 +69,8 @@ The calculator reads the best buy through `selectHero` from the [best buy](../..
 
 ### Test strategy
 
+Use literal inputs at and beyond the inclusive price, count and volume limits. Match the field name and range in each error. Validate zero and negative values independently against a copy of the source catalog.
+
 Use fixed CAD strings for each of the five conversion examples and the half-cent case. Neither the expected bottle price nor the expected case price is calculated from the displayed per-litre price.
 
 `domain.spec.ts` covers conversion, the range rule and the calculator. `journeys.spec.ts` covers switching, reload and an invalid price.
@@ -76,7 +78,6 @@ Use fixed CAD strings for each of the five conversion examples and the half-cent
 ### Not built
 
 - **Sentence form (`L2-010`).** The calculator is a labelled form. The requirement describes a sentence of a price, then a count and size or one total volume. The design keeps the fields and `parseCalculatorField`, and changes only the template.
-- Unit tests shall cover both sides of each limit in `L2-011`.
 
 ## Requirements
 

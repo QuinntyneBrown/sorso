@@ -32,7 +32,7 @@ The exact numbers and date boundaries in L2 are proven, so later changes cannot 
 - [x] [350 — Keep an older flyer through its last day](350-keep-an-older-flyer-through-its-last-day.md)
 - [x] [351 — Compare one instant in four browser time zones](351-compare-one-instant-in-four-browser-time-zones.md)
 - [x] [352 — Check every exact conversion and half-cent](352-check-every-exact-conversion-and-half-cent.md)
-- [ ] [353 — Check both sides of each calculator limit](353-check-both-sides-of-each-calculator-limit.md)
+- [x] [353 — Check both sides of each calculator limit](353-check-both-sides-of-each-calculator-limit.md)
 - [ ] [354 — Test score cohorts and the tied cans](354-test-score-cohorts-and-the-tied-cans.md)
 - [ ] [355 — Test distance and freshness cutoffs](355-test-distance-and-freshness-cutoffs.md)
 - [ ] [356 — Check every score by offer on two dates](356-check-every-score-by-offer-on-two-dates.md)
