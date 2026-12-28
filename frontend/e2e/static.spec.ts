@@ -49,3 +49,18 @@ for (const offer of fixed.offers) {
     await expect(site.dealSource(offer.productName + ' at ' + store.name.split(' (')[0])).toHaveAttribute('href', offer.sourceUrl);
   });
 }
+
+// Traces to: L2-037.2
+test('an unknown static path returns 404 and links back to the prices', async ({ page, guard }) => {
+  const site = new Site(page);
+  guard.allow(/^console error: Failed to load resource: .*status of 404 .*\/missing-page\)$/);
+  const response = await site.open('/missing-page');
+  expect(response?.status()).toBe(404);
+  expect(await response?.text()).toBe(readFileSync(path.join(__dirname, '../../dist/404.html'), 'utf8'));
+  await expect(page).toHaveURL('/missing-page');
+  await expect(site.heading).toHaveText('Page not found');
+  await expect(site.pricesFromMissingPage).toHaveAttribute('href', '/');
+  await site.pricesFromMissingPage.press('Enter');
+  await expect(page).toHaveURL('/');
+  await expect(site.heroPrice).toHaveText('$0.27');
+});

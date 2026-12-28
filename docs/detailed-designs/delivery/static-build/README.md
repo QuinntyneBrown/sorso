@@ -30,6 +30,7 @@ No accounts, forms, cookies or analytics exist, so there is nothing to sign in t
 
 ### Rules
 
+- A missing page responds with HTTP 404 and the built `404.html`. Keep that address while the router renders “Page not found”. The recovery link must reach the live prices view.
 - Compare every published direct page with the built shell, using the live catalog. The fixture server uses the same page writer in a temporary directory. Each browser test opens a fresh URL and checks the HTTP status and the matching heading, store address or offer and source.
 - Resolve the shell references, manifest icons, CSS URLs, bundled image and font paths and the two computed pack illustrations under `dist/`. A missing or empty asset fails the static check with its path. Require a hashed catalog preload and local fonts.
 - After the build, `npm run test:static` checks the local browser entry and rejects server directories, Node entry files and server manifests anywhere under `dist/`. Check `npm ci` and `npm run build` in a fresh clone as well.
