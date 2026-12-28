@@ -504,6 +504,24 @@ export class Site {
   get emptyBottle() { return this.hero.locator('.dry__art'); }
   get currentFromDry() { return this.hero.getByRole('link', { name: 'See what is current' }); }
   get stickerFromDry() { return this.hero.getByRole('button', { name: 'Check a sticker price', exact: true }); }
+  async watchWaterline() {
+    await this.page.addInitScript(() => {
+      let changes = 0;
+      new MutationObserver(records => {
+        for (const record of records) {
+          if (record.target instanceof Element && record.target.matches('.hero__crest')) changes++;
+        }
+      }).observe(document, { subtree: true, attributes: true, attributeFilter: ['d'] });
+      Object.assign(window, { crestChanges: () => changes });
+    });
+  }
+
+  surfaceChanges = () => this.page.evaluate(() => (window as Window & { crestChanges(): number }).crestChanges());
+
+  async touchSurface() {
+    const box = (await this.surfaceLine.boundingBox())!;
+    await this.page.mouse.click(box.x + box.width * 0.55, box.y + box.height / 2);
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

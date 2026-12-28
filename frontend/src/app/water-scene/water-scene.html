@@ -1,5 +1,5 @@
 @let frame = scene();
-<svg class="hero__scene" [attr.viewBox]="frame.viewBox" focusable="false">
+<svg class="hero__scene" (pointermove)="disturb($event)" (pointerdown)="disturb($event)" [attr.viewBox]="frame.viewBox" focusable="false">
   <defs>
     <clipPath id="hero-air"><path [attr.d]="frame.air" /></clipPath>
     <clipPath id="hero-sea"><path [attr.d]="frame.water" /></clipPath>

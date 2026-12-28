@@ -37,9 +37,9 @@ const rest = Array.from({ length: points }, (_, i) =>
   9 * Math.sin(i / points * Math.PI * 3.1 + 0.5) + 3.5 * Math.sin(i / points * Math.PI * 8 + 2));
 
 /** Quadratic segments meet at the midpoint between adjacent heights. */
-export function surface(width: number, level: number): string {
+export function surface(width: number, level: number, offset?: (fraction: number) => number): string {
   const step = width / (points - 1);
-  const y = (index: number) => level + rest[index];
+  const y = (index: number) => level + rest[index] + (offset?.(index / (points - 1)) ?? 0);
   let line = `M0 ${y(0).toFixed(1)}`;
   for (let i = 1; i < points - 1; i++) {
     line += `Q${(step * i).toFixed(1)} ${y(i).toFixed(1)} `;

@@ -411,3 +411,33 @@ test('the dry waterline keeps a previous pack separate from current shopping', a
   await site.stickerFromDry.click();
   await expect(site.stickerPrice).toBeVisible();
 });
+
+// Traces to: L2-049.1, L2-049.2 (part)
+test('the water rises once, responds briefly and stops immediately for reduced motion', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await site.watchWaterline();
+  await site.open();
+  await expect(site.heroPrice).toBeVisible();
+  await page.clock.pauseAt(new Date('2026-12-27T12:00:05-05:00'));
+  await page.clock.runFor(32);
+  expect(await site.surfaceChanges()).toBeGreaterThan(1);
+  const resting = await site.surfaceLine.getAttribute('d');
+  await site.touchSurface();
+  await page.clock.runFor(96);
+  expect(await site.surfaceLine.getAttribute('d')).not.toBe(resting);
+  await page.clock.fastForward(2100);
+  await page.clock.runFor(32);
+  expect(await site.surfaceLine.getAttribute('d')).toBe(resting);
+  await site.touchSurface();
+  await page.clock.runFor(96);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(async () => {
+    await page.clock.runFor(32);
+    return site.surfaceLine.getAttribute('d');
+  }).toBe(resting);
+  await site.touchSurface();
+  await page.clock.runFor(96);
+  expect(await site.surfaceLine.getAttribute('d')).toBe(resting);
+  await expect(site.heroPrice).toHaveText('$0.27');
+});

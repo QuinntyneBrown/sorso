@@ -30,7 +30,7 @@ The best buy shows as the price at the waterline, with its facts and countdown, 
 
 - [x] [511 — Ship the tilted bottle once](511-ship-the-tilted-bottle-once.md)
 - [x] [512 — Fit the price to the waterline](512-fit-the-price-to-the-waterline.md)
-- [ ] [513 — Let the water settle after one rise](513-let-the-water-settle-after-one-rise.md)
+- [x] [513 — Let the water settle after one rise](513-let-the-water-settle-after-one-rise.md)
 
 ## Notes
 
