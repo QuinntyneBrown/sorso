@@ -33,6 +33,7 @@ The radar uses no map service. A list beside it has the same stores and actions,
 
 ### Rules
 
+- Keep the aisle note beside the store’s own verification date and sources. Group the road distance, drive and transit ranges, walk alternative and route with the address. Render the flyer cycle in its own labelled section.
 - Give the address a Getting there heading. Keep the store’s checked date, holiday note and phone together under Regular hours. A missing number has no phone link.
 - Use the native modal as a full-width bottom sheet up to 767px and a 640px right drawer above that. Scroll the facts between the heading and directions when space permits. Only a click outside the panel dismisses it via the backdrop.
 - Use a native disclosure below the map and list. Count omitted stores in the summary. Keep the road and straight-line distinction above the map and repeat it with the pin key and dated audit notes.

@@ -662,3 +662,23 @@ test('regular hours keep the checked holiday note and phone together in a store 
     expect(await site.dialogOverflow()).toBe(0);
   }
 });
+
+
+// Traces to: L2-021.1, L2-023.1, L2-023.2
+test('travel facts share the address and aisle guidance includes its sources', async ({ page }) => {
+  const site = new Site(page);
+  const store = nearby.find(store => store.walkNote)!;
+  await site.open('/store/' + store.id);
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await site.waitForDialogPosition();
+    await expect(site.travelFacts).toHaveCount(4, { timeout: 1400 });
+    await expect(site.travelFacts.nth(1)).toContainText(store.walkNote!);
+    await expect(site.travelFacts.nth(3)).toContainText(store.transitRoute);
+    await expect(site.dossierFact('drive')).toHaveCSS('text-align', 'right');
+    await expect(site.dossierSection('In the water aisle')).toContainText(checked(store.verifiedDate));
+    expect(await site.aisleSources.evaluateAll(links => links.map(link => link.getAttribute('href'))))
+      .toEqual(store.sourceUrls);
+    expect(await site.dialogOverflow()).toBe(0);
+  }
+});

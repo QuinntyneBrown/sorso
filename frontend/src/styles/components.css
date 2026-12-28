@@ -444,9 +444,9 @@ html { scroll-padding: var(--size-80) 0; }
   .calc { grid-template-columns: 1fr 1fr; align-items: start; }
 }
 /* Elements the canvas expressed as helper classes or inline styles. */
-.radar__intro, .calc__intro, .calc__note, .calc__hint, .field__note, .dialog__note, .radar__area, .radar__meta, .radar__note, .radar__checked, .dossier__tip,
+.radar__intro, .calc__intro, .calc__note, .calc__hint, .field__note, .dialog__note, .radar__area, .radar__meta, .radar__note, .radar__checked,
 .deal__intro, .deal__note, .dealcard__intro, .dealcard__note, .ticket__note, .versus__note, .container__intro { color: var(--color-muted); }
-.calc__note, .calc__hint, .field__note, .dialog__note, .radar__area, .radar__meta, .radar__note, .radar__checked, .dossier__tip,
+.calc__note, .calc__hint, .field__note, .dialog__note, .radar__area, .radar__meta, .radar__note, .radar__checked,
 .deal__note, .dealcard__note, .ticket__note, .versus__note { font-size: var(--font-size-13_5); }
 .calc__hint { font-weight: 400; }
 /* Small but not muted: the map key and the exclusion note. */
@@ -461,9 +461,6 @@ html { scroll-padding: var(--size-80) 0; }
 .radar__failed, .compare__prompt { margin-top: var(--space-4); }
 .compare__empty, .compare__more { margin-top: var(--space-6); }
 .lista__undo { max-width: var(--size-560); margin: 0 auto var(--space-3); }
-.app .dossier__facts { grid-template-columns: 1fr 1fr; }
-.app .dossier__route { font-size: var(--font-size-14); }
-.app .dossier__tip { margin-top: var(--space-2); }
 .app .manual-copy__text { padding: var(--space-3); }
 .radar__disc { aspect-ratio: 1; border-radius: 50%; width: 100%; max-width: var(--size-560); }
 .icon--inline { display: inline; vertical-align: calc(-1 * var(--size-2)); }
@@ -554,7 +551,6 @@ html { scroll-padding: var(--size-80) 0; }
 .field__input[aria-invalid="true"]:hover { border-color: var(--color-danger); }
 
 .calc__big { overflow-wrap: anywhere; }
-.app .dossier__source { display: inline-flex; align-items: center; min-height: var(--space-6); }
 /* Nothing loops past five seconds, which would need a pause control (L2-049.2). */
 .skel { animation-iteration-count: 3; }
 .weigh__dial { animation-iteration-count: 5; }

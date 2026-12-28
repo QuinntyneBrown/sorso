@@ -35,28 +35,38 @@
         </div>
       }
     </section>
+    <section class="dialog__sect" aria-labelledby="dossier-counter">
+      <h3 class="heading-small" id="dossier-counter">In the water aisle</h3>
+      <p>{{ view().store.tips }}</p>
+      <p class="fine-print">
+        Store details checked on {{ view().verified }}.
+        @for (url of view().sources; track url) {
+          <a class="link dossier__source" [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Store source ' + ($index + 1) + ' for ' + view().name">Store source{{ view().sources.length > 1 ? ' ' + ($index + 1) : '' }}</a>
+        }
+      </p>
+    </section>
     <section class="dialog__sect" aria-label="Address">
       <h3 class="heading-small">Getting there</h3>
       <p>{{ view().store.address }}</p>
+      <dl class="facts facts--tight">
+        <div class="facts__row" data-testid="fact-drive">
+          <dt class="facts__name">Drive</dt>
+          <dd class="facts__value">{{ view().drive }}</dd>
+        </div>
+        <div class="facts__row" data-testid="fact-transit">
+          <dt class="facts__name">Transit</dt>
+          <dd class="facts__value">{{ view().transit }}</dd>
+        </div>
+        <div class="facts__row" data-testid="fact-road-distance">
+          <dt class="facts__name">Road distance</dt>
+          <dd class="facts__value">{{ view().distance }}</dd>
+        </div>
+        <div class="facts__row" data-testid="fact-route">
+          <dt class="facts__name">Route</dt>
+          <dd class="facts__value">{{ view().store.transitRoute }}</dd>
+        </div>
+      </dl>
     </section>
-    <dl class="facts dossier__facts">
-      <div data-testid="fact-drive">
-        <dt>Drive</dt>
-        <dd>{{ view().drive }}</dd>
-      </div>
-      <div data-testid="fact-transit">
-        <dt>Transit</dt>
-        <dd>{{ view().transit }}</dd>
-      </div>
-      <div data-testid="fact-road-distance">
-        <dt>Road distance</dt>
-        <dd>{{ view().distance }}</dd>
-      </div>
-      <div data-testid="fact-route">
-        <dt>Route</dt>
-        <dd class="dossier__route">{{ view().store.transitRoute }}</dd>
-      </div>
-    </dl>
     <section class="dialog__sect" aria-labelledby="dossier-hours">
       <h3 class="heading-small" id="dossier-hours">Regular hours</h3>
       <p>{{ view().store.hours ?? 'Not published — call the store' }}</p>
@@ -69,12 +79,8 @@
         }
       </p>
     </section>
-    <section aria-labelledby="dossier-counter">
-      <h3 id="dossier-counter">In the water aisle</h3>
-      <p class="dialog__note dossier__tip">Note from {{ view().verified }}: {{ view().store.tips }}</p>
-    </section>
-    <section aria-labelledby="dossier-cycle">
-      <h3 id="dossier-cycle">Flyer cycle</h3>
+    <section class="dialog__sect" aria-labelledby="dossier-cycle">
+      <h3 class="heading-small" id="dossier-cycle">Flyer cycle</h3>
       <p>{{ view().store.flyerCycle }}</p>
     </section>
     @if (view().upcoming.length) {
@@ -97,12 +103,6 @@
         </ul>
       </section>
     }
-    <p class="dialog__note">
-      Store details checked on {{ view().verified }}.
-      @for (url of view().sources; track url) {
-        <a class="dossier__source" [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Store source ' + ($index + 1) + ' for ' + view().name">Store source{{ view().sources.length > 1 ? ' ' + ($index + 1) : '' }}</a>
-      }
-    </p>
   </div>
   <div class="dialog__foot">
     <app-directions [name]="view().name" [address]="view().store.address" />
