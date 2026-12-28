@@ -625,6 +625,8 @@ export class Site {
     return options;
   }
   get sheetDistance() { return this.dialog.getByRole('combobox', { name: 'Max driving distance' }); }
+  get scoreWeights() { return this.dialog.getByTestId('score-weight'); }
+  get scoreValues() { return this.dialog.getByTestId('score-value'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

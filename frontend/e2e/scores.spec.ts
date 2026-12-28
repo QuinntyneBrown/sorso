@@ -89,3 +89,24 @@ for (const timezoneId of ['America/Toronto', 'Asia/Tokyo']) {
     });
   });
 }
+
+// Traces to: L2-015.3
+test('the offer score names its own water group and explains all three components', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  for (const [id, product, group, total, values] of [
+    [still, 'Selection Spring Water', 'still waters', '98', ['100', '91.2', '100']],
+    [sparkling, 'Irresistible Sparkling Spring Water', 'sparkling waters', '98', ['100', '91.2', '100']],
+    ['metro-eska-spring-24x500-599', 'Eska Spring Water', 'still waters', '36', ['0', '82.5', '100']],
+  ] as const) {
+    await site.rowExplain(id).press('Enter');
+    await expect(site.dialog).toContainText('Still and sparkling water are scored apart.', { timeout: 1200 });
+    await expect(site.dialog).toContainText(product);
+    await expect(site.dialog).toContainText(group);
+    await expect(site.scoreTotal).toHaveText(total + ' / 100');
+    await expect(site.scoreWeights).toHaveText(['60%', '25%', '15%']);
+    await expect(site.scoreValues).toHaveText([...values]);
+    await site.closeDialog.press('Enter');
+    await expect(site.rowExplain(id)).toBeFocused();
+  }
+});

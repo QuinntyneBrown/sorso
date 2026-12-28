@@ -28,6 +28,7 @@ Still and sparkling water are scored apart, so a score of one kind says nothing 
 
 ### Rules
 
+- State in each score breakdown that still and sparkling water are scored apart. Identify the water, store and cohort. Pair each weight with the corresponding component for this offer, rounded once to one decimal with trailing zero omitted.
 | Component | Formula |
 |---|---|
 | `P` | `100 × (h + e ÷ 2) ÷ (n − 1)`; 50 when `n = 1` |
