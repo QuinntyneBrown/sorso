@@ -5,12 +5,31 @@
     </div>
     <app-water-scene [price]="deal.price" [describedBy]="deal.condition ? 'hero-terms' : null" />
     <div class="hero__under sea">
-      <div class="container">
-        <p class="hero__per" data-testid="hero-unit">{{ deal.per }}</p>
-        @if (deal.condition) {
-          <span class="flag flag--on-water" id="hero-terms" data-testid="hero-terms">{{ deal.condition }}</span>
-        }
-        <p class="hero__store" data-testid="hero-store">{{ deal.store }}</p>
+      <div class="container hero__row">
+        <div class="hero__words">
+          <p class="hero__per" data-testid="hero-unit">{{ deal.per }}</p>
+          @if (deal.condition) {
+            <span class="flag flag--on-water" id="hero-terms" data-testid="hero-terms">{{ deal.condition }}</span>
+          }
+          <p class="hero__store">
+            @if (deal.bottles; as count) {
+              {{ count }} {{ count === 1 ? 'bottle' : 'bottles' }} for {{ deal.packPrice }}.
+              <span class="hero__store-part">That’s {{ deal.bottle }}.</span>
+            } @else {
+              {{ deal.advertised }}.
+            }
+          </p>
+          <p class="hero__what">
+            <strong class="hero__shop" data-testid="hero-store">{{ deal.store }}</strong>
+            <span class="hero__line">
+              <span data-testid="hero-product">{{ deal.product }}</span>.
+              <span data-testid="hero-drive">{{ deal.drive }}</span>.
+            </span>
+            @if (deal.alsoAt) {
+              <span class="hero__line" data-testid="hero-also-at">Also at this price: {{ deal.alsoAt }}</span>
+            }
+          </p>
+        </div>
       </div>
     </div>
     <div class="container hero__grid" data-testid="hero-grid">
@@ -21,10 +40,6 @@
         @if (deal.saving; as saving) {
           <p class="slab__saving" data-testid="hero-saving"><strong>{{ saving.percent }}% below</strong> the usual {{ saving.median }}, the middle of {{ saving.count }} still water prices we found</p>
         }
-        <p class="slab__ties">
-          <span data-testid="hero-drive">{{ deal.drive }}</span>@if (deal.alsoAt) {<span>. </span><span data-testid="hero-also-at">Also at this price: {{ deal.alsoAt }}</span>}
-        </p>
-        <p class="slab__what" data-testid="hero-product">{{ deal.product }}</p>
         <ul class="slab__badges" data-testid="hero-badges">
           @for (badge of deal.badges; track badge) {
             <li class="badge">{{ badge }}</li>

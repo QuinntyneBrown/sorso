@@ -54,3 +54,12 @@
   .hero .hero__title { font-size: 25px; }
   .hero__store { font-size: var(--font-size-xl); }
 }
+
+.hero__store-part { display: inline-block; }
+.hero__what { padding-top: var(--space-3); font-size: var(--font-size-lg); max-width: 40em; }
+.hero__shop, .hero__line { display: block; text-wrap: balance; }
+.hero__shop { font-weight: 600; }
+.hero__line { color: var(--color-foam-muted); }
+@media (max-width: 767px) {
+  .hero__what { padding-top: var(--space-2); font-size: var(--font-size-md); line-height: 1.45; }
+}

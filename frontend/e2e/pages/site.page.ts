@@ -495,6 +495,8 @@ export class Site {
   get priceReflection() { return this.priceScene.locator('.hero__digits--sea'); }
   get surfaceLine() { return this.priceScene.locator('.hero__crest'); }
   get sceneBottles() { return this.priceScene.locator('image'); }
+  get heroWords() { return this.hero.locator('.hero__words'); }
+  get heroPack() { return this.heroWords.locator('.hero__store'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

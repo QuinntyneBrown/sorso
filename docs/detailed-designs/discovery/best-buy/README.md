@@ -35,6 +35,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Rules
 
+- Keep the store and its branch, product, labelled drive estimate, tied stores and any membership condition beside the waterline. Say how many 500 mL bottles the pack contains only when its advertised unit and exact volume agree. Otherwise use the original listing.
 - Render the exact selected price once for assistive technology. Clip a decorative copy below the same crest, using the foam contrast pair. Size the scene with the viewport and let the unit, condition and store follow it in normal flow so longer wording has room.
 - Measure the surface in CSS pixels. Use the same smooth path for the two clips and the crest. Refract the submerged copy about the waterline. Below 768px the bottle floats above the figures, except in a short landscape window where the unit moves beside the price.
 - Copy just `bottle-tilted.webp` from the mock art into the built art directory. The two sides of the waterline reuse this same local asset. Count one copy in the initial transfer budget.

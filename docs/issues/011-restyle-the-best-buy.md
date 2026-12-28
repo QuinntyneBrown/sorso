@@ -21,7 +21,7 @@ The best buy shows as the price at the waterline, with its facts and countdown, 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [255 — Set the winner price at the waterline](255-set-the-winner-price-at-the-waterline.md)
-- [ ] [256 — Place the winning store and condition at the price](256-place-the-winning-store-and-condition-at-the.md)
+- [x] [256 — Place the winning store and condition at the price](256-place-the-winning-store-and-condition-at-the.md)
 - [ ] [257 — Place the countdown on the waterline](257-place-the-countdown-on-the-waterline.md)
 - [ ] [258 — Group the winner actions at the surface](258-group-the-winner-actions-at-the-surface.md)
 - [ ] [259 — Group shelf evidence and facts below the surface](259-group-shelf-evidence-and-facts-below-the-surface.md)

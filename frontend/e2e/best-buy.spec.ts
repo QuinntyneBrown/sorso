@@ -325,3 +325,20 @@ test('the waterline price and its reflection track each live unit', async ({ pag
     }
   }
 });
+
+// Traces to: L2-002.1, L2-002.7 (part)
+test('the winning pack stays with the shop, drive and product under the price', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.heroPack).toHaveText('24 bottles for $3.29. That’s $0.14 each.', { timeout: 1400 });
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: width === 360 ? 640 : 720 });
+    await site.unit(width === 360 ? '24-pack' : '500 mL').click();
+    await expect(site.heroPack).toHaveText('24 bottles for $3.29. That’s $0.14 each.');
+    await expect(site.heroWords).toContainText('Food Basics & Pharmacy, Hurontario & Dundas');
+    await expect(site.heroWords).toContainText('Selection Spring Water');
+    await expect(site.heroWords).toContainText('4–6 min drive (estimate)');
+    await expect(site.heroStore).toBeInViewport({ ratio: 1 });
+    expect(await site.overflow()).toBeLessThanOrEqual(0);
+  }
+});

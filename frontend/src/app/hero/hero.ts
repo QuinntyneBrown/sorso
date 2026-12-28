@@ -74,6 +74,10 @@ export class Hero {
     const verified = torontoDate(Date.parse(offer.verifiedAt));
     const unit = this.units.unit();
     const usual = saving && convert(saving.median);
+    const quantity = offer.pack === 'small_bottles' && /^([1-9]\d*) × 500 mL$/.exec(offer.advertisedUnit);
+    const count500 = quantity ? Number(quantity[1]) : 0;
+    const bottles = count500 && offer.volumeMl?.min === count500 * 500 && offer.volumeMl.max === count500 * 500
+      ? count500 : null;
     const equivalent = unit === 'case' ? 'L' : unit;
     const others = [...new Set(alsoAt.filter((e) => e.store.id !== hero.store.id).map((e) => e.store.chain))];
     return {
@@ -98,6 +102,8 @@ export class Hero {
         verified: shortDate(torontoDate(Date.parse(offer.verifiedAt))),
         sourceUrl: offer.sourceUrl, subject: `${offer.productName} at ${storeName(store).name}`,
       })),
+      packPrice: dollars(offer.price),
+      bottles,
       product: offer.productName,
       badges: badges(offer),
       drive: `${store.driveMin.min}–${store.driveMin.max} min drive (estimate)`,
