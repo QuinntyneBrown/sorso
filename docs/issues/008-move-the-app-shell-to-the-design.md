@@ -22,7 +22,7 @@ Header, navigation, unit switch, theme control, footer, skip link and base type 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [304 — Set the shared type and page width](304-set-the-shared-type-and-page-width.md)
-- [ ] [305 — Place the sorso home mark in the header](305-place-the-sorso-home-mark-in-the-header.md)
+- [x] [305 — Place the sorso home mark in the header](305-place-the-sorso-home-mark-in-the-header.md)
 - [ ] [306 — Mark the active header link](306-mark-the-active-header-link.md)
 - [ ] [307 — Place the five destinations in the phone bar](307-place-the-five-destinations-in-the-phone-bar.md)
 - [ ] [308 — Check navigation count changes](308-check-navigation-count-changes.md)

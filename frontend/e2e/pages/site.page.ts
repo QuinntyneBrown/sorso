@@ -443,6 +443,10 @@ export class Site {
   dossierDeal = (id: string) => this.dossierOffer(id).getByRole('link', { name: /^Deal card/ });
   get pageContainer() { return this.page.getByRole('main').locator('.container').first(); }
   get canvas() { return this.page.locator('body'); }
+  get header() { return this.page.getByRole('banner'); }
+  get headerBar() { return this.header.locator('.header__in'); }
+  get homeLink() { return this.header.getByRole('link', { name: 'sorso home' }); }
+  get wordmark() { return this.homeLink.locator('svg'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

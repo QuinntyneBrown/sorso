@@ -21,3 +21,27 @@ test('base text and page width follow the design tokens in both themes', async (
   await expect(site.canvas).toHaveCSS('background-color', 'rgb(6, 26, 36)');
   await expect(site.canvas).toHaveCSS('color', 'rgb(234, 246, 251)');
 });
+
+
+// Traces to: L2-063.1 (part), L2-050.3 (part)
+test('the sorso home mark fits the header and stays usable after scrolling', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/guide');
+  await expect(site.homeLink).toHaveAttribute('href', '/');
+  await expect(site.wordmark).toHaveAttribute('viewBox', '0 0 220 70', { timeout: 1400 });
+  for (const [width, height, bar] of [[360, 31, 72], [768, 33, 92], [1280, 48, 92]]) {
+    await page.setViewportSize({ width, height: 720 });
+    await expect(site.wordmark).toHaveCSS('height', height + 'px');
+    await expect(site.headerBar).toHaveCSS('height', bar + 'px');
+    await expect(site.homeLink).toBeInViewport({ ratio: 1 });
+    expect(await site.overflow(), 'header at ' + width).toBeLessThanOrEqual(0);
+  }
+  await page.evaluate(() => scrollTo(0, 400));
+  await expect(site.headerBar).toHaveCSS('height', '68px');
+  await expect(site.homeLink).toBeInViewport({ ratio: 1 });
+  await site.themeToggle.click();
+  await expect(site.wordmark).toHaveCSS('color', 'rgb(234, 246, 251)');
+  await site.homeLink.press('Enter');
+  await expect(page).toHaveURL('/');
+  await expect(site.heroPrice).toBeVisible();
+});

@@ -54,14 +54,9 @@ html { scroll-padding: var(--size-80) 0; }
 .badge--good { background: var(--color-good-bg); color: var(--color-good); border-color: transparent; }
 .badge--warn { background: var(--color-warn-bg); color: var(--color-warn); border-color: transparent; }
 .badge--danger { background: var(--color-danger-bg); color: var(--color-danger); border-color: transparent; }
-.header { z-index: var(--z-sticky); background: var(--color-ground); border-bottom: var(--border-1) solid var(--color-line); position: sticky; top: 0; }
-.header__in { justify-content: space-between; align-items: center; gap: var(--space-3); height: var(--size-68); display: flex; }
-.header__logo { cursor: pointer; background: 0 0; border: 0; flex: 0 0 auto; width: var(--size-158); padding: 0; display: block; }
-.header__logo svg { width: 100%; height: auto; display: block; }
 .header__nav { gap: var(--space-1); display: none; }
 .header__link { padding: var(--space-2) var(--space-3); cursor: pointer; background: 0 0; border-width: 0 0 var(--border-3); border-style: none none solid; border-color: currentcolor currentcolor transparent; border-image: none; min-height: var(--size-44); font-weight: 650; }
 .header__link[aria-current="page"] { border-color: var(--color-acqua); }
-.header__tools { align-items: center; gap: var(--space-2); display: flex; }
 .header__unit { display: inline-flex; }
 .tabbar { z-index: var(--z-sticky); background: var(--color-surface); border-top: var(--border-1) solid var(--color-line); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); display: grid; position: sticky; bottom: 0; }
 .tabbar__link { min-height: var(--size-56); padding: var(--space-2) 0; cursor: pointer; background: 0 0; border: 0; flex-direction: column; align-items: center; gap: var(--size-2); font-size: var(--font-size-12); font-weight: 650; display: flex; }
@@ -305,7 +300,6 @@ html { scroll-padding: var(--size-80) 0; }
   .weigh { min-height: var(--size-644); }
 }
 @media (width >= 576px) {
-  .header__logo { width: var(--size-180); }
   .facts { grid-template-columns: repeat(3, 1fr); }
 }
 @media (width >= 768px) {
@@ -328,14 +322,10 @@ html { scroll-padding: var(--size-80) 0; }
   .app * { scroll-behavior: auto !important; transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
 }
 @media (width <= 767px) {
-  .app .header__in { gap: var(--space-2); padding-inline: var(--space-3); }
-  .app .header__logo { width: var(--size-112); }
-  .app .header__tools { gap: var(--space-2); }
   .app .header__unit { padding: var(--size-2); }
   .app .header__unit .seg__opt { min-width: var(--size-44); min-height: var(--size-38); padding: 0 var(--space-1); font-size: var(--font-size-13); }
 }
 @media (width <= 359px) {
-  .app .header__logo { width: var(--size-84); }
   .app .header__unit .seg__opt { min-width: var(--size-40); font-size: var(--font-size-12); }
 }
 .slab__go { display: none; }
@@ -394,10 +384,9 @@ html { scroll-padding: var(--size-80) 0; }
 :where(.app) a.ledger__more { color: var(--color-acqua-text); }
 .ledger__more[data-expanded="true"] > svg { transform: rotate(180deg); }
 /* Published logo and artwork come as one file per theme. */
-.header__mark { width: 100%; height: auto; }
-.header__mark--dark, .slab__ice-bed--dark, .slab__bottle--dark, .closed__art--dark, .packs__art--dark, .header__moon { display: none; }
-[data-theme="dark"][data-theme] :is(.header__mark--light, .slab__ice-bed--light, .slab__bottle--light, .closed__art--light, .packs__art--light, .header__sun) { display: none; }
-[data-theme="dark"][data-theme] :is(.header__mark--dark, .slab__ice-bed--dark, .slab__bottle--dark, .closed__art--dark, .packs__art--dark, .header__moon) { display: block; }
+.slab__ice-bed--dark, .slab__bottle--dark, .closed__art--dark, .packs__art--dark, .header__moon { display: none; }
+[data-theme="dark"][data-theme] :is(.slab__ice-bed--light, .slab__bottle--light, .closed__art--light, .packs__art--light, .header__sun) { display: none; }
+[data-theme="dark"][data-theme] :is(.slab__ice-bed--dark, .slab__bottle--dark, .closed__art--dark, .packs__art--dark, .header__moon) { display: block; }
 .scrim .dialog { overflow: hidden; }
 [data-chrome="off"] .mock-note--corner { display: none; }
 .skel--w64 { width: 64%; }
