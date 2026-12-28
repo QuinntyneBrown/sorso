@@ -534,3 +534,4 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 493 | [Set the initial phone store count](493-set-the-initial-phone-store-count.md) | J08 | 0.05 | Yes |
 | 494 | [Show and expand the short phone store list](494-show-and-expand-the-short-phone-store-list.md) | J08 | 0.075 |  |
 | 495 | [Check store expansion at the width boundary](495-check-store-expansion-at-the-width-boundary.md) | J08 | 0.05 |  |
+| 496 | [Keep scores stable across filters and units](496-keep-scores-stable-across-filters-and-units.md) | J07 | 0.05 |  |

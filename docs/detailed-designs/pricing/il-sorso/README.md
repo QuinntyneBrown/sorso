@@ -55,6 +55,8 @@ An offer that is expired, stale, upcoming, a shelf price or unsized has no score
 
 ### Test strategy
 
+Compare both groups before and after switching units on the leaderboard. Filter to cans and check the three surviving scores again under a third unit.
+
 With equal totals, arrange for each successive key to disagree with the preceding one. Repeat each sort from both initial orders and include a price difference below the displayed cent.
 
 Verify all nine scores by offer id in both catalog orders, the two later still scores and one fixture example of each exclusion.

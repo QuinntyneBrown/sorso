@@ -44,12 +44,16 @@ test('drive order starts at Food Basics and keeps unranked prices after filtered
   }
 });
 
-// Traces to: L2-017.3, L2-017.4
+// Traces to: L2-012.4, L2-017.3, L2-017.4
 test('score order ranks still and sparkling separately and hides an empty group', async ({ page }) => {
   const site = new Site(page);
   await site.open();
   await site.sortBy.selectOption('value');
   await expect(site.scoreList('Still')).toBeVisible({ timeout: 2000 });
+  await expect(site.scores('Still')).toHaveText(['98', '36']);
+  await expect(site.scores('Sparkling')).toHaveText(['98', '86', '74', '60', '59', '46', '34']);
+  await site.unit('24-pack').click();
+  await expect(site.unit('24-pack')).toBeChecked();
   await expect(site.scores('Still')).toHaveText(['98', '36']);
   await expect(site.scores('Sparkling')).toHaveText(['98', '86', '74', '60', '59', '46', '34']);
   for (const kind of ['Still', 'Sparkling'] as const) {
@@ -58,6 +62,9 @@ test('score order ranks still and sparkling separately and hides an empty group'
   await site.chip(/^Cans/).click();
   await expect(site.scoreList('Still')).toHaveCount(0);
   await expect(site.ranks('Sparkling')).toHaveText(['Rank 1', 'Rank 2', 'Rank 3']);
+  await expect(site.scores('Sparkling')).toHaveText(['60', '59', '46']);
+  await site.unit('500 mL').click();
+  await expect(site.unit('500 mL')).toBeChecked();
   await expect(site.scores('Sparkling')).toHaveText(['60', '59', '46']);
   await site.sortBy.selectOption('price');
   await expect(site.scoreList('Sparkling')).toHaveCount(0);
