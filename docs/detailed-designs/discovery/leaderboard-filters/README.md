@@ -38,6 +38,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- For a store without a current price, keep its dossier link in driving order and use the check date and source of the same observation that supplied the reason. For equal dates prefer an available source, then select the first in ordinary price order. Use the store check only when no observation exists. Keep any historical audit text behind a disclosure so it cannot be read as the current price.
 - Place the dated flag next to the pack for any inactive price. Lapsed offers have a solid warning border, icon, past date and struck price. Upcoming offers show a dashed start date. Give each group its own heading and associate its disclosure with its list.
 - Lead the unranked list with a plain explanation of chain prices and missing sizes. Keep a dated flag beside each current shelf pack. Separately flag missing pack sizes even if a dated flyer also carries a warning. Preserve the source and score explanation.
 - Pair the advertised pack, bottles per dollar and estimated drive in a definition list. Keep verification, source, selected amount and membership terms with the expanded offer. Each action refers to that offer. Restore focus to the exact control that opened a score or store dialog.

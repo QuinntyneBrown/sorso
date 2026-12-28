@@ -354,3 +354,31 @@ test('a dossier restores its opener on dismissal and focuses the card on navigat
   await expect(site.heading).toContainText('Food Basics');
   await expect(site.heading).toBeFocused({ timeout: 1500 });
 });
+
+// Traces to: L2-005.2, L2-005.3
+test('unpriced stores use the check dates and sources for the reasons shown', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/', '2026-12-31T12:00:00-05:00');
+  await expect(site.unpricedRows).toHaveCount(3);
+  await expect(site.unpricedButtons).toHaveText([
+    /Food Basics & Pharmacy/, /Walmart Supercentre/, /Costco Wholesale/,
+  ]);
+  await expect(site.unpricedRows.nth(0)).toContainText('Last flyer expired Dec 30. Checked Dec 27, 2026.', { timeout: 1300 });
+  await expect(site.unpricedRows.nth(1)).toContainText('Last price is stale. Checked Dec 23, 2026.');
+  await expect(site.unpricedRows.nth(2)).toContainText('No price found. Checked Dec 24, 2026.');
+  expect(await site.unpricedList.innerText()).not.toContain('$');
+  await expect(site.auditNote).toBeHidden();
+  await site.auditSummary.press('Enter');
+  const store = fixture.stores.find(s => s.id === 'costco-dundas-e')!;
+  await expect(site.auditNote).toHaveText(store.auditNote);
+  const flyer = fixture.offers.find(o => o.id === 'foodbasics-selection-spring-24x500-329')!;
+  const shelf = fixture.offers.find(o => o.id === 'walmart-shelf-water-24x500-348')!;
+  for (const [index, source] of [flyer.sourceUrl, shelf.sourceUrl, store.sourceUrls[0]].entries()) {
+    await expect(site.unpricedSources.nth(index)).toHaveAttribute('href', source);
+    await site.unpricedButtons.nth(index).press('Enter');
+    await expect(site.dialog).toHaveAccessibleName([/Food Basics/, /Walmart/, /Costco/][index]);
+    await page.keyboard.press('Escape');
+    await expect(site.dossierHost).toHaveCount(0);
+    await expect(site.unpricedButtons.nth(index)).toBeFocused();
+  }
+});

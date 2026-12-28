@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { torontoDate } from '../domain/offer-status';
 import { injectOpenDossier } from '../core/open-dossier';
 import type { Unpriced } from '../domain/leaderboard';
 import { longDate, shortDate, storeName } from '../offer-row/offer-view';
@@ -6,7 +7,7 @@ import { longDate, shortDate, storeName } from '../offer-row/offer-view';
 const REASON: Record<Unpriced['reason'], (date: string) => string> = {
   none: () => 'No price found',
   expired: (date) => `Last flyer expired ${shortDate(date)}`,
-  stale: (date) => `Last price is stale, checked ${shortDate(date)}`,
+  stale: () => 'Last price is stale',
   upcoming: (date) => `No current price, next flyer starts ${shortDate(date)}`,
 };
 
@@ -27,7 +28,8 @@ export class UnpricedStores {
       name: storeName(entry.store).name,
       outside: !entry.store.inMississauga,
       reason: REASON[entry.reason]('date' in entry ? entry.date : ''),
-      checked: longDate(entry.store.verifiedDate),
+      checked: longDate(entry.reason === 'none' ? entry.store.verifiedDate : torontoDate(Date.parse(entry.offer.verifiedAt))),
+      source: entry.reason === 'none' ? entry.store.sourceUrls.find(Boolean) : entry.offer.sourceUrl,
       note: entry.reason === 'none' ? entry.store.auditNote : null,
     })),
   );

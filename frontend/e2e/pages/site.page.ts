@@ -551,6 +551,12 @@ export class Site {
   rowFlags = (id: string) => this.offerRow(id).locator('.offer-row__notes .flag');
   get unrankedKey() { return this.page.getByTestId('unranked-key'); }
   get expiredHeading() { return this.page.getByRole('heading', { name: 'Expired or stale' }); }
+  get unpricedList() { return this.page.getByRole('list', { name: 'Checked, no current price' }); }
+  get unpricedRows() { return this.unpricedList.getByRole('listitem'); }
+  get unpricedButtons() { return this.unpricedRows.getByRole('button', { name: /store dossier/ }); }
+  get unpricedSources() { return this.unpricedRows.getByRole('link', { name: /^Source for/ }); }
+  get auditSummary() { return this.unpricedList.locator('summary'); }
+  get auditNote() { return this.unpricedList.getByTestId('audit-note'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

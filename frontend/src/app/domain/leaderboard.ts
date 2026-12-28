@@ -82,7 +82,7 @@ export const lowestOffer = (listed: Listed[]): Listed | undefined =>
 /** Why an audited store has no price: what lapsed last, what starts next, or nothing at all. */
 export type Unpriced =
   | { store: Store; reason: 'none' }
-  | { store: Store; reason: 'expired' | 'stale' | 'upcoming'; date: string };
+  | { store: Store; reason: 'expired' | 'stale' | 'upcoming'; date: string; offer: Offer };
 
 /** Every audited store with no current offer, nearest first. A store is never here and on the board. */
 export function unpricedStores(listed: Listed[], stores: Store[]): Unpriced[] {
@@ -91,14 +91,18 @@ export function unpricedStores(listed: Listed[], stores: Store[]): Unpriced[] {
     .filter((store) => !priced.has(store.id))
     .sort((a, b) => a.drivingKm - b.drivingKm || a.id.localeCompare(b.id))
     .map((store): Unpriced => {
-      const own = listed.filter((entry) => entry.store.id === store.id);
-      const latest = (dates: string[]) => dates.sort().at(-1);
-      const expired = latest(own.filter((e) => e.status.kind === 'expired').map((e) => e.offer.window!.to));
-      if (expired) return { store, reason: 'expired', date: expired };
-      const stale = latest(own.filter((e) => e.status.kind === 'stale').map((e) => torontoDate(Date.parse(e.offer.verifiedAt))));
-      if (stale) return { store, reason: 'stale', date: stale };
-      const next = own.filter((e) => e.status.kind === 'upcoming').map((e) => e.offer.window!.from).sort()[0];
-      return next ? { store, reason: 'upcoming', date: next } : { store, reason: 'none' };
+      // The compiled catalog can change order. On tied dates prefer a sourced listing,
+      // then use the board's price and ID order to choose a single reference.
+      const own = listed.filter(entry => entry.store.id === store.id)
+        .sort((a, b) => Number(!a.offer.sourceUrl) - Number(!b.offer.sourceUrl) || byPrice(a, b));
+      const dated = (kind: 'expired' | 'stale' | 'upcoming', dateOf: (offer: Offer) => string) =>
+        own.filter(e => e.status.kind === kind)
+          .map(({ offer }) => ({ store, offer, reason: kind, date: dateOf(offer) }))
+          .sort((a, b) => kind === 'upcoming' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date))[0];
+      return dated('expired', offer => offer.window!.to)
+        ?? dated('stale', offer => torontoDate(Date.parse(offer.verifiedAt)))
+        ?? dated('upcoming', offer => offer.window!.from)
+        ?? { store, reason: 'none' };
     });
 }
 

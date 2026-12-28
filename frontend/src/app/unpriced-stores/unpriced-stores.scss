@@ -1,10 +1,7 @@
-/* The list styles come from the design system. */
-:host {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.board__minor {
-  font-size: var(--font-size-21);
-}
+:host { display: grid; gap: 14px; margin-top: clamp(var(--space-10), 5vw, var(--space-18)); max-width: 44em; }
+.heading-small { font: 600 var(--text-size-small-heading)/1.2 var(--font-family-display); letter-spacing: -0.01em; }
+.link { color: var(--color-fg-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; background: none; border: 0; padding: var(--space-1) 0; font: inherit; }
+.link { display: inline-block; min-height: 24px; font-weight: 650; text-align: left; cursor: pointer; }
+.unpriced { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; overflow-wrap: anywhere; }
+.unpriced__note { color: var(--color-fg-muted); font-size: var(--text-size-fine-print); }
+.unpriced__summary { cursor: pointer; min-height: var(--space-8); }

@@ -19,8 +19,8 @@ a { color: inherit; }
 :where(.app) :where(button, input, select, textarea) { font: inherit; color: inherit; }
 .app :focus-visible { outline: var(--border-3) solid var(--color-focus); outline-offset: var(--size-3); }
 .app :is(.nomatch__price, .score-card__total, .score-card__value, .closed__figure) { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; font-variation-settings: "opsz" 6; }
-:is(.unpriced__reason, .board__count, .dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source) { color: var(--color-muted); }
-:is(.unpriced__reason, .dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source, .score-card__formula) { font-size: var(--font-size-13_5); }
+:is(.board__count, .dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source) { color: var(--color-muted); }
+:is(.dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source, .score-card__formula) { font-size: var(--font-size-13_5); }
 .visually-hidden { clip-path: inset(50%); white-space: nowrap; width: var(--size-1); height: var(--size-1); position: absolute; overflow: hidden; }
 .container { width: 100%; max-width: calc(var(--layout-page-max) + 2 * var(--layout-page-gutter)); margin-inline: auto; padding-inline: var(--layout-page-gutter); }
 html { scroll-padding: var(--size-80) 0; }
@@ -78,8 +78,6 @@ html { scroll-padding: var(--size-80) 0; }
 .score { align-items: center; gap: var(--space-2); border: var(--border-1_5) solid var(--color-line-strong); cursor: pointer; background: 0 0; border-radius: var(--radius-full); min-height: var(--size-36); padding: var(--size-2) var(--space-3) var(--size-2) var(--space-1); font-size: var(--font-size-13); font-weight: 650; display: inline-flex; }
 .score__num { background: conic-gradient(var(--color-acqua) calc(var(--v) * 1%), var(--color-line) 0); isolation: isolate; border-radius: 50%; place-items: center; width: var(--size-28); height: var(--size-28); font-size: var(--font-size-12); font-weight: 800; display: grid; position: relative; }
 .score__num::before { content: ""; background: var(--color-surface); z-index: -1; border-radius: 50%; position: absolute; inset: var(--size-3); }
-.unpriced { gap: var(--space-2); margin: 0; padding: 0; list-style: none; display: grid; }
-.unpriced li { justify-content: space-between; gap: var(--space-2); padding: var(--space-3) 0; border-bottom: var(--border-1) solid var(--color-line); flex-wrap: wrap; display: flex; }
 .dock { z-index: calc(var(--z-sticky) - 5); margin: var(--space-4) calc(-1 * var(--space-4)) 0; padding: var(--space-2) var(--space-4); gap: var(--space-2); background: var(--color-surface); border-top: var(--border-1) solid var(--color-line); border-radius: var(--radius-md) var(--radius-md) 0 0; flex-direction: column; display: flex; position: sticky; bottom: var(--size-56); box-shadow: var(--color-dock-shadow) 0 calc(-1 * var(--space-2)) var(--space-6); }
 .dock__quick { gap: var(--space-2); scrollbar-width: none; margin-inline: calc(-1 * var(--space-4)); padding: var(--size-3) var(--size-56) var(--size-3) var(--space-4); display: flex; overflow-x: auto; mask-image: linear-gradient(90deg, var(--color-mask) calc(100% - var(--size-56)), transparent); }
 .dock__chip { flex: 0 0 auto; min-height: var(--size-40); }
@@ -233,9 +231,9 @@ html { scroll-padding: var(--size-80) 0; }
 .filters__legend { font-weight: 700; margin-bottom: var(--space-2); }
 .filters__summary { font-weight: 700; }
 .chip__count { font-weight: 400; }
-.board__count, .unpriced__reason, .dialog__sub,
+.board__count, .dialog__sub,
 .score-card__weight, .score-card__why, .score-card__formula, .ticketfacts__source { color: var(--color-muted); }
-.unpriced__reason, .dialog__sub, .score-card__weight, .score-card__why,
+.dialog__sub, .score-card__weight, .score-card__why,
 .score-card__formula, .ticketfacts__source { font-size: var(--font-size-13_5); }
 .app .dialog__title { font-size: var(--font-size-26); }
 .app .score-card__total { font-size: var(--font-size-72); font-weight: 800; line-height: 1; }
@@ -245,8 +243,6 @@ html { scroll-padding: var(--size-80) 0; }
 .score-card__bar, .score-card__fill { height: var(--space-2); border-radius: var(--radius-full); background: var(--color-line); }
 .score-card__fill { width: calc(var(--v) * 1%); background: var(--color-acqua); }
 .app .region--tight { padding-top: var(--space-4); }
-.app .board__spaced { margin-top: var(--space-4); }
-.app .board__spaced--wide { margin-top: var(--space-6); }
 .icon { flex: 0 0 auto; }
 .icon--inline { display: inline; vertical-align: -0.125em; }
 .app a.btn--link, .btn--link { min-height: var(--space-6); padding: 0; border: 0; text-decoration: underline; color: var(--color-acqua-text); font-weight: 400; }
@@ -270,7 +266,6 @@ html { scroll-padding: var(--size-80) 0; }
 .skel--h132 { height: var(--size-132); }
 .skel--h48 { height: var(--space-12); }
 .app .board__spaced-top { padding-top: var(--space-3); }
-.app h2.board__minor { font-size: var(--font-size-21); }
 
 /* Shots C and D: radar, dossier, Truth Calculator, comparator, La Mia Lista and deal card. */
 .calc__try, .dealcard__actions, .compare__suggestions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
@@ -682,9 +677,6 @@ html { scroll-padding: var(--size-80) 0; }
   .app .ticket--proof { padding-bottom: var(--space-3); }
 }
 
-/* The audit note an unpriced store carries (L2-005.2), folded so the list keeps its shape. */
-.unpriced__note { flex-basis: 100%; font-size: var(--font-size-13); color: var(--color-muted); overflow-wrap: anywhere; }
-.unpriced__summary { cursor: pointer; min-height: var(--space-8); }
 
 /* ================= Design-system additions ================= */
 /* Component tokens: each aliases a semantic token. Override these to re-theme one component. */
