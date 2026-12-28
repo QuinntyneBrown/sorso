@@ -154,6 +154,8 @@ export class Site {
   get upcomingToggle() { return this.page.getByRole('button', { name: /^(Show|Hide) \d+ offers? starting soon$/ }); }
   get upcomingList() { return this.page.getByRole('list', { name: 'Starting soon' }); }
   get upcomingHeading() { return this.page.getByRole('heading', { name: 'Starting soon' }); }
+  get staleBanner() { return this.page.getByRole('status').filter({ has: this.staleNotice }); }
+  get staleButtons() { return this.staleBanner.getByRole('button'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

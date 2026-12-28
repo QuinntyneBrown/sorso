@@ -396,3 +396,4 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 355 | [Test distance and freshness cutoffs](355-test-distance-and-freshness-cutoffs.md) | J07 | 0.05 |  |
 | 356 | [Check every score by offer on two dates](356-check-every-score-by-offer-on-two-dates.md) | J07 | 0.05 |  |
 | 357 | [Break tied scores by each specified key](357-break-tied-scores-by-each-specified-key.md) | J07 | 0.05 |  |
+| 358 | [Check the persistent price warning on every route](358-check-the-persistent-price-warning-on-every-route.md) | J16 | 0.05 |  |

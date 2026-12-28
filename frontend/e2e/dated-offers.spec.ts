@@ -129,3 +129,34 @@ for (const timezoneId of ['America/Toronto', 'Asia/Tokyo', 'UTC', 'America/Vanco
     });
   });
 }
+
+// Traces to: L2-030.4
+test('the price warning persists without a dismiss action on every direct route', async ({ page, guard }) => {
+  const site = new Site(page);
+  await site.open('/', '2026-12-31T12:00:00-05:00');
+  await expect(site.count).toContainText('6 offers');
+  await expect(site.staleBanner).toHaveCount(0);
+  await page.clock.fastForward(4 * 86_400_000);
+  guard.allow(/^console error: .*status of 404.*\/nowhere\)$/);
+  for (const path of ['/', '/guide', '/chat', '/compare', '/lista', '/deal/foodbasics-selection-spring-24x500-329', '/nowhere']) {
+    await page.goto(path);
+    await expect(site.staleBanner, path).toBeVisible({ timeout: 2000 });
+    await expect(site.staleBanner).toContainText('Data was last checked on Dec 27, 2026. Confirm any price in store before you go.');
+    await expect(site.staleButtons).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(site.staleBanner).toBeVisible();
+  }
+});
+
+// Traces to: L2-030.4
+test('an empty market triggers a warning before the check is a week old', async ({ page }) => {
+  const site = new Site(page);
+  await page.route('**/data/catalog.*.json', async (route) => {
+    const json = await (await route.fetch()).json();
+    json.offers = json.offers.filter((o: { window: { to: string } | null }) => o.window?.to === '2026-12-30');
+    await route.fulfill({ json });
+  });
+  await site.open('/', '2026-12-31T12:00:00-05:00');
+  await expect(site.noCurrent).toBeVisible();
+  await expect(site.staleBanner).toContainText('Dec 27, 2026');
+});
