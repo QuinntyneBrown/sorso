@@ -38,6 +38,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- When price filters hide every original rank one, the first remaining ranked price sets the 85% reference. Cap all rows on the same scale at 97% of the available width. Derive each share from exact counts, never a rounded percentage. Other sort orders and a reset restore the common catalog scale.
 - `Leaderboard` computes the current levels once per catalog or date. `OfferRow` renders a labelled water channel below the facts and repeats the 500 mL equivalent as text in expanded details. Unknown sizes and inactive prices have no channel. Reduced motion shows the final width immediately.
 - Current sized rows share a water scale independent of rank. The largest exact count of 500 mL bottles per dollar fills 94% of its channel, even when that price is a shelf observation. Round the ratio to a whole percentage only after division. Round the count separately from the same fraction.
 - An unsized row keeps the advertised amount and “as sold” in all three unit modes. The missing size stays visible. It gets no converted amount, rank or numeric score.

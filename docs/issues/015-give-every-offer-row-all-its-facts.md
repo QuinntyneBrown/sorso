@@ -1,6 +1,6 @@
 # 015 — Give every offer row all its facts in the chosen unit
 
-**Status:** Open · **Type:** Epic · **Journey:** J04 · **Effort:** 0.4 days
+**Status:** Completed · **Type:** Epic · **Journey:** J04 · **Effort:** 0.4 days
 
 ## Goal
 
@@ -25,7 +25,7 @@ On a phone and in the dossier, a row shows the advertised price, the drive estim
 - [x] [096 — Use the selected unit in every row label](096-use-the-selected-unit-in-every-row-label.md)
 - [x] [097 — Explain shelf and range prices before expansion](097-explain-shelf-and-range-prices-before-expansion.md)
 - [x] [098 — Check the unsized row as sold](098-check-the-unsized-row-as-sold.md)
-- [ ] [099 — Add the bottle equivalent to a sized row](099-add-the-bottle-equivalent-to-a-sized-row.md)
+- [x] [099 — Add the bottle equivalent to a sized row](099-add-the-bottle-equivalent-to-a-sized-row.md)
 
 ## Notes
 

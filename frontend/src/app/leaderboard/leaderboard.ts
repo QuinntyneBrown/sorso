@@ -88,7 +88,17 @@ export class Leaderboard {
 
   /** Scored over every offer, so nothing the shopper chooses can move a score (L2-012). */
   private readonly scores = computed(() => scoreAll(this.listed()));
-  protected readonly levels = computed(() => waterLevels(this.current()));
+
+  private readonly fullLevels = computed(() => waterLevels(this.current()));
+  protected readonly levels = computed(() => {
+    const all = this.fullLevels();
+    if (this.sort() !== 'price' || !this.active().length) return all;
+    const keep = (entry: Listed) => matches(entry, this.filters());
+    const first = this.everything().ranked.find(keep);
+    if (!first || first.rank === 1) return all;
+    // Keep hidden rows intact so clearing a filter does not recreate their channels.
+    return new Map([...all, ...waterLevels(this.current().filter(keep), first.offer.id)]);
+  });
 
   /** Sorted once; a filter only takes offers out of it. */
   private readonly everything = computed(() => board(this.listed()));

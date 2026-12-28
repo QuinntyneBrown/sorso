@@ -114,3 +114,26 @@ test('water levels show the same bottle counts as the expanded row', async ({ pa
   await expect(site.offerRow('nofrills-perrier-699')).toBeVisible();
   await expect(site.waterTrack('nofrills-perrier-699')).toHaveCount(0);
 });
+
+// Traces to: L2-006.11
+test('filtering out the cheapest flyer rescales every channel without changing its count', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await site.open();
+  const metro = 'metro-eska-spring-24x500-599';
+  const shelf = 'nofrills-shelf-spring-24x500-298';
+  await site.storeFilter.selectOption('metro-iona');
+  await expect(site.waterTrack(metro)).toBeVisible();
+  expect(await site.waterPercent(metro)).toBe(85);
+  await expect(site.waterTrack(metro)).toHaveAccessibleName(/4\.0 bottles/);
+  await site.sortBy.selectOption('drive');
+  expect(await site.waterPercent(metro)).toBe(47);
+  await site.sortBy.selectOption('price');
+  await site.storeFilter.selectOption('nofrills-vitos');
+  await expect(site.waterTrack(shelf)).toBeVisible();
+  expect(await site.waterPercent(shelf)).toBe(97);
+  expect(await site.waterPercent('nofrills-pc-sparkling-12x355-575')).toBe(18);
+  await site.storeFilter.selectOption('');
+  expect(await site.waterPercent(shelf)).toBe(94);
+  await expect(site.waterTrack(shelf)).toHaveAccessibleName(/8\.1 bottles/);
+});

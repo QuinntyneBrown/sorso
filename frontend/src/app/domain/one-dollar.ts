@@ -29,7 +29,7 @@ export function dollarComparison(listed: Listed[]) {
 export interface WaterLevel { tenths: number; fill: number }
 
 /** Row levels include current shelf observations. Ranking and the two-flyer comparison do not. */
-export function waterLevels(listed: Listed[]): Map<string, WaterLevel> {
+export function waterLevels(listed: Listed[], leaderId?: string): Map<string, WaterLevel> {
   const counts = new Map<string, Rational>();
   let most: Rational | undefined;
   for (const { offer, status } of listed) {
@@ -41,9 +41,12 @@ export function waterLevels(listed: Listed[]): Map<string, WaterLevel> {
   }
   const levels = new Map<string, WaterLevel>();
   if (!most) return levels;
+  const leader = leaderId && counts.get(leaderId);
   for (const [id, count] of counts) {
-    const fill = wholeCents({ num: 94n * count.num * most.den, den: count.den * most.num });
-    levels.set(id, { tenths: bottleTenths(count), fill: Number(fill) });
+    const at = (width: bigint, reference: Rational) =>
+      Number(wholeCents({ num: width * count.num * reference.den, den: count.den * reference.num }));
+    const fill = leader ? Math.min(at(85n, leader), at(97n, most)) : at(94n, most);
+    levels.set(id, { tenths: bottleTenths(count), fill });
   }
   return levels;
 }
