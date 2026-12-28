@@ -281,3 +281,31 @@ test('offline start retries once on return and keeps prices through another disc
   await expect(site.offlineNotice).toHaveCount(0);
   expect(calls).toBe(2);
 });
+
+// Traces to: L2-046.5
+test('a deferred radar failure leaves prices usable and retries just the map', async ({ page, guard }) => {
+  guard.allow(/^console error: ERROR Error: Test only: radar bearing unavailable\s+at Math\.atan2 /);
+  const site = new Site(page);
+  let calls = 0;
+  await page.route(catalogRequest, route => { calls++; return route.continue(); });
+  await page.addInitScript(() => {
+    const original = Math.atan2;
+    Math.atan2 = () => {
+      Math.atan2 = original;
+      throw new Error('Test only: radar bearing unavailable');
+    };
+  });
+  await site.open('/#radar');
+  const original = await page.evaluateHandle(() => document);
+  await expect(site.failedSection).toContainText('Store radar could not be shown.');
+  await expect(site.failedSection).toContainText('The rest of the page works.');
+  await expect(site.pins).toHaveCount(0);
+  await site.unit('24-pack').click();
+  await expect(site.heroPrice).toHaveText('$3.29');
+  await site.retrySection.click();
+  await expect(site.pins).toHaveCount(8);
+  await expect(site.failedSection).toHaveCount(0);
+  await expect(site.radarAmount).toHaveText('$3.29');
+  expect(await original.evaluate(previous => previous === document)).toBe(true);
+  expect(calls).toBe(1);
+});

@@ -70,6 +70,8 @@ Stored text is untrusted. Only shapes that a codec accepts reach a store, and an
 
 ### Test strategy
 
+Force a single bearing calculation to fail inside the deferred radar in a test tab. Check the error boundary and its reset separately from a missing JavaScript download. Keep the selected price unit, document and loaded catalog during recovery.
+
 Deliver the static shell, fail its first catalog request while offline, then dispatch a return to online and count subsequent catalog requests. Verify the same document, preloaded scripts and valid price state during the next disconnection.
 
 Block one catalog request at a time. Each failure gets one application warning without response contents. Release a handled timeout, retry and check for a second request in the original document. A retry must also return focus to the loaded view.
