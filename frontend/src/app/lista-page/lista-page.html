@@ -50,12 +50,12 @@
                         <span class="visually-hidden">Not a current price.</span>
                       }
                       @if (line.sum; as sum) {
-                        <p class="ticket__sum" data-testid="ticket-sum" [class.ticket__sum--best]="line.cheapest">
+                        <p class="ticket__sum" data-testid="ticket-sum" [class.ticket__sum--best]="line.lowestKind">
                           {{ sum.perLitre }}/L × 12 L =
                           <strong>{{ sum.inCase }} for 24 × 500 mL</strong>
-                          @if (line.cheapest) {
+                          @if (line.lowestKind) {
                             <span class="ticket__flag">
-                              <svg aria-hidden="true" class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Lowest on your ticket
+                              <svg aria-hidden="true" class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Lowest {{ line.lowestKind }} flyer price
                             </span>
                           }
                         </p>
@@ -104,11 +104,20 @@
                 }
               }
             </ol>
-            @if (stub(); as stub) {
+            @for (stub of stubs(); track stub.kind) {
               <div class="ticket__stub" data-testid="ticket-stub">
-                <p class="ticket__stub-label">24 × 500 mL, cheapest to dearest on your ticket</p>
-                <p class="ticket__stub-sum">{{ stub.high }} − {{ stub.low }} = <strong>{{ stub.less }}</strong></p>
-                <p>less for 24 × 500 mL at {{ stub.cheapStore }} than at {{ stub.dearStore }}.@if (stub.packsDiffer) { The packs differ.}@if (stub.condition) { Condition at {{ stub.cheapStore }}: {{ stub.condition }}.}</p>
+                <p class="ticket__stub-sum"><strong>{{ stub.less }}</strong></p>
+                <p>
+                  @if (stub.tied) {
+                    Same price for 24 × 500 mL of {{ stub.kind }} water.
+                  } @else {
+                    less for 24 × 500 mL of {{ stub.kind }} water at {{ stub.cheapStore }}
+                    @if (stub.products) { across {{ stub.products }}. } @else { than at {{ stub.dearStore }}. }
+                  }
+                  @if (stub.packsDiffer) { The packs differ. }
+                  @if (stub.condition) { Condition at {{ stub.cheapStore }}: {{ stub.condition }}. }
+                </p>
+                <p>{{ stub.high }} and {{ stub.low }}, the highest and lowest flyer prices for {{ stub.kind }} water on your ticket.</p>
               </div>
             }
             <p class="ticket__bye"><span lang="it">Grazie, a presto.</span> Confirm prices in store.</p>

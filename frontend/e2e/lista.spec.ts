@@ -1,0 +1,43 @@
+import { expect, test } from './guard';
+import { Site } from './pages/site.page';
+
+const food = 'foodbasics-selection-spring-24x500-329';
+const metro = 'metro-eska-spring-24x500-599';
+const fizz = 'foodbasics-irresistible-sparkling-6x1l-444';
+const metroFizz = 'metro-irresistible-sparkling-6x1l-549';
+const shelf = 'nofrills-shelf-spring-24x500-298';
+const unsized = 'nofrills-perrier-699';
+
+// Traces to: L2-026.8
+test('ticket savings separate still and sparkling at 360px', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await site.openTicket([metro, shelf, food, metroFizz, fizz, unsized]);
+  await expect(site.ticketStubs).toHaveCount(2, { timeout: 1700 });
+  for (const [i, kind, amount] of [[0, 'still', '$2.70'], [1, 'sparkling', '$2.10']] as const) {
+    await expect(site.ticketStubs.nth(i)).toContainText(`24 × 500 mL of ${kind} water`);
+    await expect(site.ticketStubs.nth(i)).toContainText(amount);
+  }
+  await expect(site.ticketLows).toHaveCount(2);
+  await site.unit('24-pack').press('Space');
+  await expect(site.ticketStubs.first()).toContainText('$2.70');
+  expect(await site.overflow()).toBeLessThanOrEqual(0);
+});
+
+// Traces to: L2-026.8 (part)
+test('a ticket with one of each kind has no saving from shelves or missing sizes', async ({ page }) => {
+  const site = new Site(page);
+  await site.openTicket([food, fizz, shelf, unsized]);
+  await expect(site.ticketStore).toHaveCount(4);
+  await expect(site.ticketStubs).toHaveCount(0, { timeout: 1500 });
+  await expect(site.ticketLows).toHaveCount(0);
+});
+
+// Traces to: L2-026.8 (part)
+test('a ticket tie reports zero and marks both equal flyers', async ({ page }) => {
+  const site = new Site(page);
+  await site.openTicket(['nofrills-pc-sparkling-12x355-575', 'rcss-pc-sparkling-12x355-575']);
+  await expect(site.ticketStubs).toContainText('Same price for 24 × 500 mL of sparkling water', { timeout: 1700 });
+  await expect(site.ticketStubs).toContainText('$0.00');
+  await expect(site.ticketLows).toHaveCount(2);
+});

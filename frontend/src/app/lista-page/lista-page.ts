@@ -2,9 +2,9 @@ import { Component, ElementRef, Injector, afterNextRender, computed, inject, sig
 import { RouterLink } from '@angular/router';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import { LISTA_LIMIT } from '../core/codecs';
-import { casePrice } from '../domain/compare';
+import { ticketSavings } from '../domain/ticket-savings';
 import { formatCad, unitPrices } from '../domain/conversion';
-import { isShelfPrice, listOffers } from '../domain/leaderboard';
+import { listOffers } from '../domain/leaderboard';
 import { isCurrent } from '../domain/offer-status';
 import { LoadError } from '../load-error/load-error';
 import { LoadingSkeleton } from '../loading-skeleton/loading-skeleton';
@@ -14,8 +14,6 @@ import { TimeStore } from '../time/time-store';
 import { UnitStore } from '../units/unit-store';
 import { ProofButton } from '../proof-button/proof-button';
 import { CompareButton } from '../compare-button/compare-button';
-
-const dollars = (cents: bigint) => formatCad({ num: cents, den: 1n });
 
 /** La Mia Lista as a shopping ticket (L2-026). */
 @Component({
@@ -50,14 +48,7 @@ export class ListaPage {
     const listed = this.listed();
     const unit = this.units.unit();
     const saved = this.store.entries().map(({ id }) => ({ id, entry: listed.get(id) }));
-    // Only prices that apply today and are not in doubt are set against each other.
-    const costs = saved.flatMap(({ entry }) => {
-      const cents = entry && isCurrent(entry.status) && !isShelfPrice(entry.offer) ? casePrice(entry) : null;
-      return entry && cents !== null ? [{ entry, cents }] : [];
-    });
-    costs.sort((a, b) => Number(a.cents - b.cents));
-    const low = costs.length > 1 ? costs[0] : null;
-    const high = low && costs[costs.length - 1];
+    const savings = ticketSavings(saved.flatMap(({ entry }) => entry ?? []));
     const lines = saved.map(({ id, entry }) => {
       if (!entry) return { id, offer: null };
       const units = unitPrices(entry.offer);
@@ -66,25 +57,31 @@ export class ListaPage {
         offer: offerView(entry, unit),
         lapsed: !isCurrent(entry.status),
         sum: units && { perLitre: units.perLitre, inCase: units.perCase },
-        cheapest: !!low && costs.some((cost) => cost.entry === entry && cost.cents === low.cents),
+        lowestKind: savings.find(saving => saving.lowestIds.has(id))?.kind,
       };
     });
-    const stub = low && high && high.cents > low.cents
-      ? {
-          high: dollars(high.cents),
-          low: dollars(low.cents),
-          less: dollars(high.cents - low.cents),
-          cheapStore: placedName(low.entry.store),
-          dearStore: placedName(high.entry.store),
-          condition: low.entry.offer.memberCondition ?? null,
-          packsDiffer: low.entry.offer.pack !== high.entry.offer.pack || low.entry.offer.water !== high.entry.offer.water,
-        }
-      : null;
-    return { lines, stub };
+    const stubs = savings.map(({ kind, high, low, less }) => {
+      const a = low.entry;
+      const b = high.entry;
+      const sameStore = a.store.id === b.store.id;
+      return {
+        kind,
+        high: formatCad(high.price),
+        low: formatCad(low.price),
+        less: formatCad(less),
+        tied: less.num === 0n,
+        cheapStore: placedName(a.store),
+        dearStore: placedName(b.store),
+        products: sameStore ? `${a.offer.productName} and ${b.offer.productName}` : null,
+        condition: a.offer.memberCondition,
+        packsDiffer: a.offer.pack !== b.offer.pack || a.offer.water !== b.offer.water,
+      };
+    });
+    return { lines, stubs };
   });
 
   protected readonly lines = computed(() => this.ticket().lines);
-  protected readonly stub = computed(() => this.ticket().stub);
+  protected readonly stubs = computed(() => this.ticket().stubs);
 
   /** The last removal, while it can still be undone. */
   private readonly removedName = signal('');

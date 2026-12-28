@@ -37,7 +37,7 @@ class TicketSaving {
 }
 class ListaPage {
   #lines: Signal
-  #stub: Signal
+  #stubs: Signal
   #remove(id, name): void
   #undo(): void
 }
@@ -64,6 +64,7 @@ class ShareService {
 ShortlistStore o-- ListaEntry
 ShortlistStore --> Removed : held
 ListaPage --> ShortlistStore
+ListaPage ..> TicketSaving : ticketSavings
 DealPage ..> SharedOffer
 SharedOffer ..> ShareData : buildShareData
 DealPage --> ShareService

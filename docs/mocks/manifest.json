@@ -254,6 +254,7 @@
         "empty",
         "removed",
         "lapsed",
+        "both-kinds",
         "unlisted",
         "loading",
         "error"

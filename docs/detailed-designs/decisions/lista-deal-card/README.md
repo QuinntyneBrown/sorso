@@ -31,6 +31,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- Show one saving per qualifying kind. Mark every joint low within its own group. When all prices are tied, say they cost the same. Changing the display unit leaves the 12 L difference intact.
 - `ticketSavings` takes the current ranked lines, splits them by `kindOf`, then subtracts the exact 12 L fractions within each group. At least two offers are needed for a stub. Keep equal prices with a zero difference, and keep the original ticket order.
 - `LISTA_LIMIT` is 30, following decision D-01. `add` returns `added`, `present` or `full`.
 - `remove` keeps the entry and its position in `held`. `undo` puts it back, and any other change ends that chance.
@@ -57,7 +58,6 @@ The offer id from the address is only compared with catalog ids. Shared text hol
 
 ### Not built
 
-- **Stub for one kind (`L2-026`).** `ListaPage` compares all current flyer prices together and only notes that packs differ. The design groups costs by `kindOf` and writes one stub for each kind that has two or more prices.
 - **Lower shelf price when sharing (`L2-027`, `L2-035`).** `buildShareData` has no field for it. The design adds `cheaperShelf` to `SharedOffer` when the shared offer is the best buy.
 - The repository holds no test for this feature beyond accessibility scans of both pages. Tests shall cover the limit, undo, a missing offer, each `ShareOutcome` and an unknown card.
 

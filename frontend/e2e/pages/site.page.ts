@@ -249,6 +249,16 @@ export class Site {
       });
     }, keys);
   }
+  get ticketStubs() { return this.page.getByTestId('ticket-stub'); }
+  get ticketLows() { return this.page.locator('.ticket__flag'); }
+  async openTicket(ids: string[], now?: string) {
+    await this.page.addInitScript((selection) => {
+      if (localStorage.getItem('sorso.v1.lista') !== null) return;
+      const value = selection.map(id => ({ id, addedAt: '2026-12-27T17:00:00.000Z' }));
+      localStorage.setItem('sorso.v1.lista', JSON.stringify({ v: 1, value }));
+    }, ids);
+    await this.open('/lista', now);
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
