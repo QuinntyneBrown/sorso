@@ -56,3 +56,36 @@ test('an unrated row explains shelf, unsized, upcoming, stale and expired prices
   await unrated(site, 'walmart-shelf-water-24x500-348', 'the price is stale');
   await unrated(site, still, 'the flyer has expired');
 });
+
+for (const timezoneId of ['America/Toronto', 'Asia/Tokyo']) {
+  test.describe(timezoneId, () => {
+    test.use({ timezoneId });
+    // Traces to: L2-014.4
+    test('all nine scores survive changing device zone and record order', async ({ page }) => {
+      const site = new Site(page);
+      const expected = {
+        [still]: '98', [sparkling]: '98',
+        'metro-eska-spring-24x500-599': '36',
+        'metro-irresistible-sparkling-6x1l-549': '86',
+        'rcss-pc-sparkling-1l-125': '74',
+        'nofrills-pc-sparkling-12x355-575': '60',
+        'rcss-pc-sparkling-12x355-575': '59',
+        'metro-selection-sparkling-12x355-649': '46',
+        'rcss-perrier-750': '34',
+      };
+      await page.clock.setFixedTime(new Date('2026-12-27T17:00:00Z'));
+      for (const reverse of [false, true]) {
+        if (reverse) await page.route('**/data/catalog.*.json', async route => {
+          const json = await (await route.fetch()).json();
+          json.offers.reverse();
+          json.stores.reverse();
+          await route.fulfill({ json });
+        });
+        await page.goto('/');
+        await site.showAllRanked.click();
+        await expect(site.rankedRows).toHaveCount(9);
+        for (const [id, score] of Object.entries(expected)) await expect(site.rowScore(id), id).toHaveText(score);
+      }
+    });
+  });
+}
