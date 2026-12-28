@@ -109,3 +109,31 @@ for (const [problem, key, broken, fallback, reason] of [
     expect(await page.evaluate(() => ({ ...localStorage }))).toEqual(repaired);
   });
 }
+
+// Traces to: L2-041.3
+test('list repair filters and deduplicates before the three and thirty entry limits', async ({ page }) => {
+  const site = new Site(page);
+  const extras = Array.from({ length: 30 }, (_, i) => 'retired-' + i);
+  const ids = [metro, food, 'foodbasics-irresistible-sparkling-6x1l-444', 'metro-irresistible-sparkling-6x1l-549', ...extras];
+  const lines = ids.map(id => ({ id, addedAt: '2026-12-27T17:00:00.000Z' }));
+  const compare = [null, 'bad id', metro, metro, 3, food, ...ids.slice(2)];
+  const ticket = [
+    null, { id: food, addedAt: 'bad' }, { ...lines[0], id: 'bad id' }, lines[0],
+    { id: metro, addedAt: '2026-12-27T17:00:01.000Z' }, ...lines.slice(1),
+  ];
+  await page.addInitScript(({ compare, ticket }) => {
+    if (localStorage.length) return;
+    localStorage.setItem('sorso.v1.compare', compare);
+    localStorage.setItem('sorso.v1.lista', ticket);
+  }, { compare: wrap(compare), ticket: wrap(ticket) });
+  await site.open('/compare');
+  await expect(site.comparisonProducts).toHaveCount(3);
+  expect(await site.savedComparison()).toEqual(ids.slice(0, 3));
+  await site.listaLink.click();
+  await expect(site.ticketLines).toHaveCount(30);
+  expect(await site.savedTicket()).toEqual(lines.slice(0, 30));
+  await page.reload();
+  await expect(site.ticketLines).toHaveCount(30);
+  expect(await site.ticketIds()).toEqual(ids.slice(0, 30));
+  expect(await site.savedComparison()).toEqual(ids.slice(0, 3));
+});

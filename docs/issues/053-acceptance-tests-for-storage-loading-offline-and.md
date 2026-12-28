@@ -30,7 +30,7 @@ Blocked or corrupted storage, slow or failed loads, offline use and the unit con
 - [x] [217 — Block device storage on first load](217-block-device-storage-on-first-load.md)
 - [x] [218 — Recover a ticket after a quota failure](218-recover-a-ticket-after-a-quota-failure.md)
 - [x] [219 — Isolate a corrupted preference and repair it once](219-isolate-a-corrupted-preference-and-repair-it-once.md)
-- [ ] [220 — Keep valid stored IDs and apply both limits](220-keep-valid-stored-ids-and-apply-both-limits.md)
+- [x] [220 — Keep valid stored IDs and apply both limits](220-keep-valid-stored-ids-and-apply-both-limits.md)
 - [ ] [221 — Check the busy state while the catalog is delayed](221-check-the-busy-state-while-the-catalog-is.md)
 - [ ] [222 — Calculate during a held load](222-calculate-during-a-held-load.md)
 - [ ] [223 — Exercise failed requests and inline retry](223-exercise-failed-requests-and-inline-retry.md)

@@ -70,6 +70,8 @@ Stored text is untrusted. Only shapes that a codec accepts reach a store, and an
 
 ### Test strategy
 
+Interleave duplicates and malformed entries with valid ones before both storage limits. The first valid occurrence wins. Compare the repaired storage and rendered lists across navigation and reload.
+
 Seed one unusable stored value alongside three valid values. Compare the full serialized data after repair. Check the named notice, reload with the repaired version and verify that the same notice does not recur.
 
 Reject the first ticket write with QuotaExceededError, restore the original storage method immediately and verify the next edit writes the entire in-memory ticket. Check the order again after a reload.
