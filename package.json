@@ -6,6 +6,7 @@
   "scripts": {
     "build": "npm run catalog:build && npm run build --workspace frontend && node tools/build/postbuild.ts",
     "serve": "node tools/build/serve.ts",
+    "issues": "node tools/issues-viewer/server.mjs",
     "catalog:build": "node tools/catalog/build.ts",
     "catalog:validate": "node tools/catalog/validate.ts",
     "catalog:links": "node tools/catalog/check-links.ts",

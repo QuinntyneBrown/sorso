@@ -10,3 +10,7 @@ A static site showing bottled water prices near L5A 4E6, Mississauga. See [READM
 - Prices are exact fractions, rounded once at display (`domain/conversion.ts`).
 - WCAG 2.2 AA in light and dark, from 360px up. Locators belong in `frontend/e2e/pages/`, not in specs.
 - Run `npm test` before pushing.
+
+## Issue tracking
+
+Issues live in [docs/issues/](docs/issues/README.md) as numbered Markdown files, created from [TEMPLATE.md](docs/issues/TEMPLATE.md). Browse them with `npm run issues`. Don't use GitHub Issues.
