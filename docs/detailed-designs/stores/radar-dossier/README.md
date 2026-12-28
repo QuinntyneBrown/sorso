@@ -33,6 +33,7 @@ The radar uses no map service. A list beside it has the same stores and actions,
 
 ### Rules
 
+- Use a native disclosure below the map and list. Count omitted stores in the summary. Keep the road and straight-line distinction above the map and repeat it with the pin key and dated audit notes.
 - Present the map and numbered list on a deep water background. Each list button opens the store and carries its number and name. Show the amount with its unit and status or an explicit absence, plus the catalog road distance and drive estimate. Make Directions and Source separate keyboard targets.
 - Pointing to a store in either view marks its numbered pin and underlines the same store name. The focused store takes priority. The halo never intercepts a touch. Returning from a dossier restores the original pin or list control.
 - Keep the measured bearing and square-root distance scale. Draw the two labelled rings with the water crest and shadow tokens and use a droplet at the postal code. Current locations use filled circles, the winning flyer uses a yellow double circle, and a dashed diamond marks an unpriced store. Preserve the square for regional locations.

@@ -656,6 +656,8 @@ export class Site {
   radarStoreName = (i: number) => this.radarStore(i).locator('.store-list__name');
   get storeFigures() { return this.radarRows.locator('.store-list__amount'); }
   radarDirections = (i: number) => this.radarRows.nth(i).getByRole('link', { name: /^Directions to / });
+  get radarKey() { return this.page.locator('#radar summary'); }
+  get radarNotes() { return this.page.locator('#radar .radar-notes__body'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

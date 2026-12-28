@@ -395,6 +395,7 @@ test('unmeasured chains stay audit notes without pins, stores or offers', async 
   await expect(site.visibleOffers).toHaveCount(16);
   const options = await site.storeChoiceNames();
   expect(options).toHaveLength(9);
+  await site.radarKey.press('Enter');
   for (const note of fixture.notes) {
     expect(options.join(' ')).not.toContain(note.storeName);
     await expect(site.excludedStores).toContainText(note.storeName + '. ' + note.text);
@@ -558,12 +559,14 @@ test.describe('touch radar', () => {
   test('a tap on a crowded pin reaches the same store as its list button', async ({ page }) => {
     const site = new Site(page);
     await site.open('/#radar');
-    for (const control of [site.pins.first(), site.radarStore(0)]) {
-      await control.tap();
-      await expect(site.dialog).toHaveAccessibleName(nameOf(nearby[0]));
-      await site.closeDialog.tap();
-      await expect(control).toBeFocused();
-      await expect(site.pinHalo(0)).toHaveCSS('stroke', 'rgb(255, 255, 255)');
+    for (const i of [0, 1]) {
+      for (const control of [site.pins.nth(i), site.radarStore(i)]) {
+        await control.tap();
+        await expect(site.dialog).toHaveAccessibleName(nameOf(nearby[i]));
+        await site.closeDialog.tap();
+        await expect(control).toBeFocused();
+        await expect(site.pinHalo(i)).toHaveCSS('stroke', 'rgb(255, 255, 255)');
+      }
     }
   });
 });
@@ -591,4 +594,26 @@ test('each store row pairs the road estimate and directions with the live unit a
   await expect(site.storeFigures.nth(1)).toHaveText('$0.14');
   await expect(site.radarRows.nth(1)).toContainText('per 500 mL');
   await expect(site.radarRows.last()).toContainText('No current price');
+});
+
+
+// Traces to: L2-023.3, L2-007.2
+test('the radar key explains distances and excluded stores from the keyboard', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#radar');
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(site.radarKey).toBeVisible({ timeout: 1800 });
+    await expect(site.radarKey).toHaveText('How to read this, and 2 stores left off');
+    await expect(site.radarNotes).toBeHidden();
+    await site.radarKey.press('Enter');
+    await expect(site.radarNotes).toBeVisible();
+    await expect(site.radarNotes).toContainText('Rings show straight-line distance from L5A 4E6. List distances are by road.');
+    await expect(site.radarNotes).toContainText('line back to its true position');
+    await expect(site.excludedStores).toBeVisible();
+    expect(await site.overflow()).toBe(0);
+    await site.radarKey.press('Space');
+    await expect(site.radarKey).toBeFocused();
+    await expect(site.excludedStores).toBeHidden();
+  }
 });

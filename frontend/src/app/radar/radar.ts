@@ -135,6 +135,12 @@ export class Radar {
   });
 
   /** Notes about stores that are on no marker. */
+  protected readonly readingKey = computed(() => {
+    const count = new Set(this.excluded().map(note => note.storeName)).size;
+    if (!count) return 'How to read this';
+    return 'How to read this, and ' + count + (count === 1 ? ' store' : ' stores') + ' left off';
+  });
+
   protected readonly excluded = computed(() => {
     const { stores, notes } = this.catalog();
     const attached = new Set(stores.flatMap((store) => notesFor(store, notes).map((note) => note.id)));

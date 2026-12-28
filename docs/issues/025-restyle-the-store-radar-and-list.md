@@ -1,6 +1,6 @@
 # 025 — Restyle the store radar and list
 
-**Status:** Open · **Type:** Epic · **Journey:** J08 · **Effort:** 0.375 days
+**Status:** Completed · **Type:** Epic · **Journey:** J08 · **Effort:** 0.375 days
 
 ## Goal
 
@@ -23,7 +23,7 @@ The radar and store list take the new look, with a source link for each store.
 - [x] [286 — Apply the radar rings and bearing layout](286-apply-the-radar-rings-and-bearing-layout.md)
 - [x] [287 — Style pin selection and focus](287-style-pin-selection-and-focus.md)
 - [x] [288 — Apply the nearby store row design](288-apply-the-nearby-store-row-design.md)
-- [ ] [289 — Explain radar rings and road distances](289-explain-radar-rings-and-road-distances.md)
+- [x] [289 — Explain radar rings and road distances](289-explain-radar-rings-and-road-distances.md)
 
 ## Notes
 
