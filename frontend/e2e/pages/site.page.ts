@@ -724,6 +724,9 @@ export class Site {
       };
     });
   }
+  get confirmation() { return this.toast.getByRole('status'); }
+  get confirmationLink() { return this.confirmation.getByRole('link'); }
+  get dismissToast() { return this.toast.getByRole('button', { name: 'Dismiss', exact: true }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

@@ -20,7 +20,7 @@ Notices and toasts look and read as designed, leave when they should and appear 
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [315 — Link an added offer to the right page](315-link-an-added-offer-to-the-right-page.md)
+- [x] [315 — Link an added offer to the right page](315-link-an-added-offer-to-the-right-page.md)
 - [ ] [316 — Clear routine confirmations after five seconds](316-clear-routine-confirmations-after-five-seconds.md)
 - [ ] [317 — Preserve a focused toast and Undo](317-preserve-a-focused-toast-and-undo.md)
 - [ ] [318 — Keep refusal messages until resolved](318-keep-refusal-messages-until-resolved.md)

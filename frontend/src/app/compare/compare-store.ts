@@ -7,7 +7,7 @@ import { ToastStore } from '../toasts/toast-store';
 export { COMPARE_LIMIT };
 
 const REFUSED = 'You can compare three offers. Remove one first.';
-const ADDED = 'Added to compare.';
+const ADDED = 'Added to your comparison.';
 const REMOVED = 'Removed from your comparison.';
 const CLEARED = 'Comparison cleared.';
 

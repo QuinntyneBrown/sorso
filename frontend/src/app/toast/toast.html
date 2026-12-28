@@ -13,9 +13,9 @@
     <button class="action" type="button" (click)="undo(); dismissed.emit()">Undo</button>
   }
   @if (toast().link; as link) {
-    <a class="btn btn--sm" [routerLink]="link.path" (click)="dismissed.emit()">{{ link.label }}</a>
+    <a class="action" [routerLink]="link.path" (click)="dismissed.emit()">{{ link.label }}</a>
   }
-  <button class="btn btn--sm btn--icon" type="button" aria-label="Dismiss notice" (click)="dismissed.emit()">
+  <button class="btn btn--sm btn--icon" type="button" aria-label="Dismiss" (click)="dismissed.emit()">
     <svg aria-hidden="true" class="icon" width="16" height="16" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
   </button>
 </div>

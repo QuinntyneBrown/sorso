@@ -49,7 +49,7 @@ export class ShortlistStore {
       return 'full';
     }
     this.save([...this.list(), { id, addedAt: new Date(this.time.now()).toISOString() }]);
-    this.toasts.show({ text: ADDED, tone: 'good', link: { label: 'View', path: '/lista' } });
+    this.toasts.show({ text: ADDED, tone: 'good', link: { label: 'See list', path: '/lista' } });
     return 'added';
   }
 

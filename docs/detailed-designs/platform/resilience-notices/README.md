@@ -35,6 +35,7 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 
 ### Rules
 
+- Announce additions as a status. Use “See list” for /lista and “Compare” for /compare, with an explicit dismiss button. Following the link dismisses that confirmation.
 - Before adding to the ticket, refresh its validated contents from the device. Read the current value on a storage event too, so an older queued event cannot undo a newer save. Leave visit-only choices intact when storage is unavailable.
 - A stored value is written as `{ v: 1, value }`. A wrong version, type or value resets that key alone.
 - `compareCodec` and `listaCodec` keep valid entries, drop duplicates and apply their limits. The repaired value is written back, so its notice appears once.
