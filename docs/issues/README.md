@@ -45,7 +45,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 004 | [Stop Ask sorso substituting another water, brand or store](004-stop-ask-sorso-substituting-another-water-brand.md) | J17 | 1.5 |  |
 | 005 | Epic · [Cover conversion, status and score rules with unit tests](005-cover-conversion-status-and-score-rules-with.md) | J16 | 0.525 |  |
 | 006 | [Test the catalog tools and the browser record guard](006-test-the-catalog-tools-and-the-browser.md) | J21 | 2 |  |
-| 007 | [Audit production dependencies in npm test](007-audit-production-dependencies-in-npm-test.md) | J22 | 0.5 |  |
+| 007 | Epic · [Audit production dependencies in npm test](007-audit-production-dependencies-in-npm-test.md) | J22 | 0.175 |  |
 | 008 | Epic · [Move the app shell to the design system](008-move-the-app-shell-to-the-design.md) | J20 | 0.7 |  |
 | 009 | Epic · [Restyle notices and toasts and finish their behaviour](009-restyle-notices-and-toasts-and-finish-their.md) | J19 | 0.55 |  |
 | 010 | Epic · [Keep unit, theme and comparison in step across tabs](010-keep-unit-theme-and-comparison-in-step.md) | J19 | 0.3 |  |
@@ -64,7 +64,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 023 | Epic · [Restyle the score dialog and say the kinds are scored apart](023-restyle-the-score-dialog-and-say-the.md) | J07 | 0.175 |  |
 | 024 | Epic · [Restyle the proof dialog](024-restyle-the-proof-dialog.md) | J15 | 0.175 |  |
 | 025 | Epic · [Restyle the store radar and list](025-restyle-the-store-radar-and-list.md) | J08 | 0.375 |  |
-| 026 | [Show a short store list on phones](026-show-a-short-store-list-on-phones.md) | J08 | 1 | Yes |
+| 026 | Epic · [Show a short store list on phones](026-show-a-short-store-list-on-phones.md) | J08 | 0.175 | Yes |
 | 027 | Epic · [Restyle the store dossier](027-restyle-the-store-dossier.md) | J09 | 0.3 |  |
 | 028 | Epic · [Turn the Truth Calculator into a sentence in the new look](028-turn-the-truth-calculator-into-a-sentence.md) | J06 | 0.65 |  |
 | 029 | Epic · [Restyle the comparison page](029-restyle-the-comparison-page.md) | J11 | 0.425 |  |
@@ -528,3 +528,9 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 487 | [Validate the proposed catalog without publishing](487-validate-the-proposed-catalog-without-publishing.md) | J21 | 0.075 |  |
 | 488 | [Produce a reviewable price change report](488-produce-a-reviewable-price-change-report.md) | J21 | 0.05 |  |
 | 489 | [Verify a dry run leaves published prices alone](489-verify-a-dry-run-leaves-published-prices-alone.md) | J21 | 0.05 |  |
+| 490 | [Check the production dependency lock](490-check-the-production-dependency-lock.md) | J22 | 0.05 |  |
+| 491 | [Run the production dependency audit](491-run-the-production-dependency-audit.md) | J22 | 0.05 |  |
+| 492 | [Exclude privileged routes and server forms](492-exclude-privileged-routes-and-server-forms.md) | J22 | 0.075 |  |
+| 493 | [Set the initial phone store count](493-set-the-initial-phone-store-count.md) | J08 | 0.05 | Yes |
+| 494 | [Show and expand the short phone store list](494-show-and-expand-the-short-phone-store-list.md) | J08 | 0.075 |  |
+| 495 | [Check store expansion at the width boundary](495-check-store-expansion-at-the-width-boundary.md) | J08 | 0.05 |  |

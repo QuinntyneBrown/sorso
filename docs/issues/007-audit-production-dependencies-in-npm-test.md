@@ -1,6 +1,6 @@
 # 007 — Audit production dependencies in npm test
 
-**Status:** Open · **Type:** Slice · **Journey:** J22 · **Effort:** 0.5 days
+**Status:** Open · **Type:** Epic · **Journey:** J22 · **Effort:** 0.175 days
 
 ## Goal
 
@@ -14,18 +14,13 @@
 
 - [Static build, performance, security](../detailed-designs/delivery/static-build/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [490 — Check the production dependency lock](490-check-the-production-dependency-lock.md)
+- [ ] [491 — Run the production dependency audit](491-run-the-production-dependency-audit.md)
+- [ ] [492 — Exclude privileged routes and server forms](492-exclude-privileged-routes-and-server-forms.md)
 
 ## Notes
 
