@@ -156,6 +156,10 @@ export class Site {
   get upcomingHeading() { return this.page.getByRole('heading', { name: 'Starting soon' }); }
   get staleBanner() { return this.page.getByRole('status').filter({ has: this.staleNotice }); }
   get staleButtons() { return this.staleBanner.getByRole('button'); }
+  rowSave = (id: string) => this.offerRow(id).getByRole('button', { name: /^(Add|Saved) to La Mia Lista/ });
+  rowCompare = (id: string) => this.offerRow(id).getByRole('button', { name: /^Compare/ });
+  rowDeal = (id: string) => this.offerRow(id).getByRole('link', { name: /^Deal card/ });
+  rowExplain = (id: string) => this.offerRow(id).getByRole('button', { name: /how this is scored/i });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

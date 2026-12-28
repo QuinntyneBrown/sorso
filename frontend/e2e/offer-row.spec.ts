@@ -137,3 +137,39 @@ test('filtering out the cheapest flyer rescales every channel without changing i
   expect(await site.waterPercent(shelf)).toBe(94);
   await expect(site.waterTrack(shelf)).toHaveAccessibleName(/8\.1 bottles/);
 });
+
+// Traces to: L2-006.1, L2-006.3
+test('the two sixth places keep their own actions when expanded on a phone', async ({ page }) => {
+  const site = new Site(page);
+  const first = 'nofrills-pc-sparkling-12x355-575';
+  const second = 'rcss-pc-sparkling-12x355-575';
+  await page.setViewportSize({ width: 360, height: 740 });
+  await site.open();
+  await site.showAllRanked.press('Enter');
+  await expect(site.rankedRows).toHaveCount(9);
+  expect((await site.rankedIds()).slice(5, 7)).toEqual([first, second]);
+  await expect(site.rowRank(first)).toHaveText('Rank 6');
+  await expect(site.rowRank(second)).toHaveText('Rank 6');
+  await expect(site.priceRanks.nth(7)).toHaveText('Rank 8');
+  await site.moreForRank(5).press('Enter');
+  await expect(site.rowDetails).toContainText('Drive (estimate) 7–10 min, 4.17 km');
+  await expect(site.offerRow(first)).toContainText('We use only the days both agree on.');
+  await expect(site.rowDeal(first)).toHaveAttribute('href', '/deal/' + first, { timeout: 1600 });
+  await site.rowExplain(first).press('Enter');
+  await expect(site.scoreTotal).toHaveText('60 / 100');
+  await page.keyboard.press('Escape');
+  await expect(site.rowExplain(first)).toBeFocused();
+  await site.rankedStore(5).press('Enter');
+  await expect(site.dialog).toContainText('No Frills');
+  await page.keyboard.press('Escape');
+  await expect(site.rankedStore(5)).toBeFocused();
+  await site.rowSave(first).press('Enter');
+  await site.rowCompare(first).press('Enter');
+  await expect(site.rowSave(first)).toHaveAccessibleName(/^Saved to/);
+  await expect(site.rowCompare(first)).toHaveAttribute('aria-pressed', 'true');
+  await site.moreForRank(6).press('Enter');
+  await expect(site.rowSave(second)).toHaveAccessibleName(/^Add to/);
+  await expect(site.rowCompare(second)).toHaveAttribute('aria-pressed', 'false');
+  await site.rowDeal(first).press('Enter');
+  await expect(page).toHaveURL('/deal/' + first);
+});
