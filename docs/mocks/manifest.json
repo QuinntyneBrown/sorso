@@ -340,6 +340,7 @@
         "sparkling",
         "nothing-found",
         "store-hours",
+        "missing-contact",
         "guide-answer",
         "judged",
         "excluded",
@@ -451,6 +452,7 @@
         "superstore",
         "walmart",
         "no-price",
+        "missing-contact",
         "lapsed",
         "unit-case"
       ],

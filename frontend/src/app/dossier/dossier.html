@@ -38,7 +38,11 @@
       </section>
       <section aria-label="Address">
         <p class="dossier__address">{{ view().store.address }}</p>
-        <p><a class="dossier__phone" [href]="view().tel">{{ view().store.phone }}</a></p>
+        @if (view().store.phone) {
+          <p><a class="dossier__phone" [href]="view().tel">{{ view().store.phone }}</a></p>
+        } @else {
+          <p>Phone number not published.</p>
+        }
       </section>
       <dl class="facts dossier__facts">
         <div data-testid="fact-drive">

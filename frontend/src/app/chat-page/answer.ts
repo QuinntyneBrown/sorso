@@ -44,7 +44,7 @@ function offerCard(entry: Ranked, unit: Unit, ml: number) {
 
 function storeAnswer(store: Store, fact: Query['storeFact']): string {
   if (fact === 'address') return `${store.name} is at ${store.address}.`;
-  if (fact === 'phone') return `Call ${store.name} at ${store.phone}.`;
+  if (fact === 'phone') return store.phone ? `Call ${store.name} at ${store.phone}.` : `${store.name}. Phone number not published.`;
   if (fact === 'hours') {
     const hours = store.hours ? `${store.name} lists ${store.hours}.` : `${store.name}. Hours not published.`;
     return [hours, store.holidayNote, store.phone].filter(Boolean).join(' ');

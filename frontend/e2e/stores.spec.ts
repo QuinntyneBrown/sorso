@@ -292,3 +292,27 @@ for (const store of nearby) {
     expect(await guard.problems()).toEqual([]);
   });
 }
+
+
+// Traces to: L2-035.1, L2-021.1 (part), L2-021.4, L2-061.8 (part)
+test('missing phone and hours keep the store usable without a broken call action', async ({ page }) => {
+  const site = new Site(page);
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    const store = json.stores.find((row: { id: string }) => row.id === 'metro-iona');
+    delete store.phone;
+    store.hours = null;
+    await route.fulfill({ json });
+  });
+  await site.open('/store/metro-iona');
+  await expect(site.dossierTitle).toContainText('Metro', { timeout: 2000 });
+  await expect(site.dossierPhone).toHaveCount(0);
+  await expect(site.dossierSection('Address')).toContainText('Phone number not published.');
+  await expect(site.dossierSection('Regular hours')).toContainText('Not published');
+  await expect(site.dossierOffers()).toHaveCount(3);
+  await page.goto('/chat');
+  await site.ask('Phone for Metro?');
+  await expect(site.answer).toContainText('Phone number not published.');
+  await expect(site.answer).not.toContainText(/undefined|null|Call .* at \./);
+  await expect(site.chatStoreDetails).toHaveAttribute('href', '/store/metro-iona');
+});

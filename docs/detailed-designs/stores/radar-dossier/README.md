@@ -32,6 +32,7 @@ The radar uses no map service. A list beside it has the same stores and actions,
 
 ### Rules
 
+- If a damaged record has no phone number, keep the dossier usable. Replace the phone link with “Phone number not published.” Hours still carry the date checked.
 - A restored fragment such as `#radar` or `#leaderboard` must not take keyboard focus from the opener after a dossier closes. Home ignores fragment focus requests while the outgoing dossier is still mounted. Direct links and the recovery link from an unknown store still focus their destination.
 - `project` gives the great-circle distance and the bearing. `radiusFor` uses a square-root scale, so the crowded centre receives more room.
 - `spread` moves markers apart until they no longer overlap. The same input always gives the same drawing, and a moved marker keeps a leader.

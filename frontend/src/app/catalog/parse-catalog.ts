@@ -54,7 +54,12 @@ export function parseCatalog(json: unknown): Parsed {
 
   const kept: Store[] = stores
     .filter((store) => passes(store, STORE))
-    .map((store: Store) => ({ ...store, sourceUrls: store.sourceUrls.map(safeUrl) }));
+    .map((store: Store) => ({
+      ...store,
+      phone: typeof store.phone === 'string' && /\d/.test(store.phone) ? store.phone : '',
+      hours: typeof store.hours === 'string' && store.hours.trim() ? store.hours : null,
+      sourceUrls: store.sourceUrls.map(safeUrl),
+    }));
   const storeIds = new Set(kept.map((store) => store.id));
   const accepted: Offer[] = [];
   const rejected: string[] = [];
