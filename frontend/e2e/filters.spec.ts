@@ -61,3 +61,30 @@ test('the shortest way back removes only the filters named and focuses the resul
   await expect(site.resultsHeading).toBeFocused();
   await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');
 });
+
+// Traces to: L2-016.1, L2-016.3
+test('two brands combine before the pack narrows the visible prices', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await site.waterKind.selectOption('still');
+  await expect(site.count).toHaveText('7 offers: 2 ranked, 5 unranked');
+  await expect(site.visibleOffers).toHaveCount(7);
+  await site.waterKind.selectOption('any');
+  await site.chip(/^Cans/).click();
+  await expect(site.count).toHaveText('3 offers: 3 ranked, 0 unranked', { timeout: 1500 });
+  await site.chip(/^Cans/).click();
+  await site.chip(/^Selection/).click();
+  await site.chip(/^PC Blue Menu/).click();
+  await expect(site.visibleOffers).toHaveCount(5);
+  await site.chip(/^Cans/).click();
+  await expect(site.visibleOffers).toHaveCount(3);
+  expect(await site.visibleIds()).toEqual([
+    'nofrills-pc-sparkling-12x355-575',
+    'rcss-pc-sparkling-12x355-575',
+    'metro-selection-sparkling-12x355-649',
+  ]);
+  await site.chip(/^Cans/).click();
+  await site.chip(/^1 L bottles/).click();
+  await expect(site.visibleOffers).toHaveCount(1);
+  expect(await site.visibleIds()).toEqual(['rcss-pc-sparkling-1l-125']);
+});

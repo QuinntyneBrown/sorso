@@ -32,7 +32,7 @@ Selection, content, saving, countdown, ranking rows and filter counts are each p
 - [x] [196 — Check days left and the final night](196-check-days-left-and-the-final-night.md)
 - [x] [197 — Roll through the last minute of a flyer](197-roll-through-the-last-minute-of-a-flyer.md)
 - [x] [198 — Check the skipped rank and all expanded controls](198-check-the-skipped-rank-and-all-expanded-controls.md)
-- [ ] [199 — Verify multiple brands and a pack together](199-verify-multiple-brands-and-a-pack-together.md)
+- [x] [199 — Verify multiple brands and a pack together](199-verify-multiple-brands-and-a-pack-together.md)
 - [ ] [200 — Check choices with no results and unnamed brands](200-check-choices-with-no-results-and-unnamed-brands.md)
 
 ## Notes
