@@ -35,6 +35,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Rules
 
+- Measure the surface in CSS pixels. Use the same smooth path for the two clips and the crest. Refract the submerged copy about the waterline. Below 768px the bottle floats above the figures, except in a short landscape window where the unit moves beside the price.
 - Copy just `bottle-tilted.webp` from the mock art into the built art directory. The two sides of the waterline reuse this same local asset. Count one copy in the initial transfer budget.
 - At Toronto midnight the next time-store tick updates the eligible set. The winner, median and leaderboard follow that same change in the open document. A last partial minute rounds up.
 - Before the last Toronto day, show days, hours and the end date. On that day use “Ends tonight” and the remaining hours and minutes. A whole hour includes zero minutes.
