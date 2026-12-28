@@ -143,3 +143,22 @@ test('only a retired comparison disappears after a catalog refresh', async ({ pa
   expect(await site.comparisonIds()).toEqual([food, fizz]);
   await expect(site.droppedComparison).toHaveCount(0);
 });
+
+// Traces to: L2-025.1 (part), L2-035.2 (part)
+test('comparison columns retain the advertised pack, trip and dated source', async ({ page }) => {
+  const site = new Site(page);
+  await site.compareFirstThree();
+  await expect(site.comparedFact('pack', food)).toHaveText('Advertised $3.29 for 24 × 500 mL', { timeout: 1500 });
+  await expect(site.comparedFact('pack', metro)).toHaveText('Advertised $5.99 for 24 × 500 mL');
+  await expect(site.comparedFact('pack', fizz)).toHaveText('Advertised $4.44 for 6 × 1 L');
+  await site.unit('500 mL').click();
+  await expect(site.comparedFact('unit', food)).toHaveText('$0.14');
+  await expect(site.comparedFact('pack', food)).toHaveText('Advertised $3.29 for 24 × 500 mL');
+  await expect(site.comparedFact('km', food)).toHaveText('1.77 km');
+  await expect(site.comparedFact('drive', food)).toHaveText('4–6 min (estimate)');
+  await expect(site.comparedFact('drive', metro)).toHaveText('6–9 min (estimate)');
+  await expect(site.comparedFact('validity', food)).toHaveText('Ends Dec 30');
+  await expect(site.comparedFact('proof', food)).toContainText('Checked on Dec 27, 2026');
+  await expect(site.comparedSource(food)).toHaveAttribute('href', 'https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/');
+  await expect(site.comparedSource(metro)).toHaveAttribute('href', 'https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/');
+});

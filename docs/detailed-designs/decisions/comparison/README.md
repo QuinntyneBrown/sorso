@@ -28,6 +28,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 
 ### Rules
 
+- The pack row uses the amount and pack as advertised, with “Listed” on a shelf observation. Unit changes update the selected comparison price only. The estimate, distance and dated source remain attached to their own offer.
 - When a catalog loads, persist the surviving comparison ids in the same order. Report the number removed on this visit. Reloading the repaired selection must not repeat the warning.
 - Describe the add button with the price as sold, pack, check date, source and the shelf caveat from that listing. The chosen unit applies only to the comparison figure.
 - For fewer than three selections, lead with the still flyer winner and its lower or equal shelf observations, then other ranked flyers in price order. Exclude selected and non-current ids before limiting the list to five. A suggestion carries its own dated source and any qualification.

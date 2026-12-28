@@ -204,6 +204,8 @@ export class Site {
   suggestionItem = (id: string) => this.page.getByRole('listitem').filter({ has: this.suggestion(id) });
   suggestionSource = (id: string) => this.suggestionItem(id).getByRole('link', { name: /^Source for/ });
   get droppedComparison() { return this.page.getByRole('status').filter({ hasText: 'removed from your comparison' }); }
+  comparedFact = (key: string, id: string) => this.page.locator(`app-comparison-table [data-attribute="${key}"] [data-column="${id}"]`);
+  comparedSource = (id: string) => this.comparedFact('proof', id).getByRole('link', { name: /^Source for/ });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

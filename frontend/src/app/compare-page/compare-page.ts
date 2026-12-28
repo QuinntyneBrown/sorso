@@ -107,7 +107,7 @@ export class ComparePage {
         unit: inChosen === null ? null : { amount: cents(inChosen), more: inChosen > leastUnit ? `${cents(inChosen - leastUnit)} more` : null },
         brand: BRAND_CHOICES[offer.brand],
         water: WATER_NAMES[offer.water],
-        pack: offer.pack === 'unstated' ? 'Size not given' : offer.advertisedUnit,
+        pack: view.advertised,
         label: LABELS[offer.label],
         score: view.score === null ? `Not rated: ${view.notRated}` : String(view.score),
         km: kilometres(store.drivingKm),
