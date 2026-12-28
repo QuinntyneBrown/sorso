@@ -16,6 +16,9 @@ export class Site {
   }
 
   title = (name: string) => this.page.getByRole('heading', { level: 1, name });
+  get compareBest() { return this.hero.getByRole('button', { name: /^Compare/ }); }
+  get compareLink() { return this.page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /^Compare/ }); }
+  get toast() { return this.page.locator('app-toast'); }
   get themeToggle() { return this.page.getByRole('button', { name: /^Theme:/ }); }
   get documentRoot() { return this.page.locator('html'); }
   get policy() { return this.page.locator('head meta[http-equiv="Content-Security-Policy" i]'); }

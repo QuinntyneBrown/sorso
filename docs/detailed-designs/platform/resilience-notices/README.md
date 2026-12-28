@@ -38,6 +38,7 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 - A stored value is written as `{ v: 1, value }`. A wrong version, type or value resets that key alone.
 - `compareCodec` and `listaCodec` keep valid entries, drop duplicates and apply their limits. The repaired value is written back, so its notice appears once.
 - `ThemeStore` reads the changed choice in the storage listener and reapplies it to the document. A cleared choice follows the system.
+- `CompareStore` accepts the decoded selection from another tab, then removes unavailable ids when the catalog is ready. The receiving tab does not announce a local add.
 - `UnitStore` listens for changes to `unitCodec` through `DeviceStorage.watch`. A change in another tab updates the local signal without a second write.
 - When a read or write throws, the value stays in memory and `unavailable` turns true.
 - A catalog request ends after 10 seconds. An offline failure is tried again once when the connection returns.
@@ -71,7 +72,6 @@ Stored text is untrusted. Only shapes that a codec accepts reach a store, and an
 
 ### Not built
 
-- **Other tabs (`L2-039`).** `CompareStore` still lacks the storage listener.
 - **Notice that ends (`L2-064`).** `unavailable` never returns to false. The design clears it after a write succeeds.
 - **Toast time (`L2-064`).** `LASTS_MS` is 8000. The requirement is 5 seconds.
 - **Pairs of filters (`L2-044`).** The [leaderboard](../../discovery/leaderboard-filters/README.md) design describes the change.

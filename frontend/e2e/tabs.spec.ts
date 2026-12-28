@@ -26,3 +26,19 @@ test('another tab follows a theme choice and its removal', async ({ page, contex
   await page.evaluate(() => localStorage.removeItem('sorso.v1.theme'));
   await expect(second.documentRoot).toHaveAttribute('data-theme', 'light');
 });
+
+// Traces to: L2-039.2 (part)
+test('comparison selections follow changes in another tab without a second toast', async ({ page, context }) => {
+  const first = new Site(page);
+  const second = new Site(await context.newPage());
+  await Promise.all([first.open(), second.open()]);
+  await expect(second.compareBest).toHaveAttribute('aria-pressed', 'false');
+  await first.compareBest.click();
+  await expect(second.compareBest).toHaveAttribute('aria-pressed', 'true');
+  await expect(second.compareLink).toHaveAccessibleName('Compare (1)');
+  await expect(second.toast).toHaveCount(0);
+  await second.compareBest.click();
+  await expect(first.compareBest).toHaveAttribute('aria-pressed', 'false');
+  await expect(first.compareLink).toHaveAccessibleName('Compare');
+  await expect(first.toast).toHaveCount(0);
+});

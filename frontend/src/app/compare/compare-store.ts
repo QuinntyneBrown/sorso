@@ -23,12 +23,16 @@ export class CompareStore {
   readonly dropped = signal(0);
 
   constructor() {
+    this.storage.watch(compareCodec, () => {
+      this.toasts.dismiss(REFUSED);
+      this.toasts.dismiss(ADDED);
+      this.selected.set(this.storage.read(compareCodec));
+      this.prune();
+    });
     // Ids are only judged against a catalog that loaded: a failed load keeps the selection.
     effect(() => {
       const state = this.catalog.state();
-      if (state.kind !== 'ready') return;
-      const listed = new Set(state.catalog.offers.map((offer) => offer.id));
-      untracked(() => this.prune(listed));
+      if (state.kind === 'ready') untracked(() => this.prune());
     });
   }
 
@@ -60,7 +64,10 @@ export class CompareStore {
     this.save([]);
   }
 
-  private prune(listed: Set<string>): void {
+  private prune(): void {
+    const state = this.catalog.state();
+    if (state.kind !== 'ready') return;
+    const listed = new Set(state.catalog.offers.map((offer) => offer.id));
     const all = this.selected();
     const known = all.filter((id) => listed.has(id));
     const kept = known.slice(0, COMPARE_LIMIT);
