@@ -181,6 +181,19 @@ export class Site {
   get comparisonProducts() { return this.page.locator('app-comparison-table [data-attribute="product"] [data-column]'); }
   comparisonIds = () => this.comparisonProducts.evaluateAll((cells) => cells.map((cell) => cell.getAttribute('data-column')));
   savedComparison = () => this.page.evaluate(() => JSON.parse(localStorage.getItem('sorso.v1.compare')!).value as string[]);
+  removeCompared = (id: string) => this.page.locator(`[data-remove="${id}"]`);
+  get undoComparison() { return this.toast.getByRole('button', { name: 'Undo' }); }
+  async compareFirstThree() {
+    await this.open();
+    await this.rankedRows.nth(2).waitFor();
+    const ids = (await this.rankedIds()).slice(0, 3);
+    for (const [index, id] of ids.entries()) {
+      await this.moreForRank(index).press('Enter');
+      await this.rowCompare(id!).press('Enter');
+    }
+    await this.page.goto('/compare');
+    await this.comparisonProducts.nth(2).waitFor();
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

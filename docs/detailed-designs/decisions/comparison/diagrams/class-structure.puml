@@ -18,12 +18,12 @@ class CompareStore {
   +has(id): boolean
   +toggle(id): void
   +add(id): 'added' | 'full' | 'present'
-  +remove(id): void
+  +remove(id, restored?): void
   +clear(): void
 }
-class "CompareStore additions" as ca <<Not built>> {
-  +undoable: Signal
-  +undo(): void
+class Toast {
+  +text: string
+  +undo?: () => void
 }
 class ComparePage {
   #columns: Signal<Column[]>
@@ -52,7 +52,7 @@ class Call {
   +price: string
   +why: string
 }
-CompareStore <.. ca : extends
+CompareStore ..> Toast : offer Undo
 ComparePage --> CompareStore
 ComparePage o-- Column
 ComparePage ..> Comparison : buildComparison

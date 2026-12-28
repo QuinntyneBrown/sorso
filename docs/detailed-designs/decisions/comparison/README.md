@@ -28,6 +28,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 
 ### Rules
 
+- After removal the next available control takes focus. A single Undo toast holds the previous ordered ids in memory until dismissed or the selection changes. Restoring the ids focuses the restored column if the comparison is still open.
 - `COMPARE_LIMIT` is 3. `add` returns `added`, `present` or `full`, and a refusal keeps the stored order and announces “You can compare three offers. Remove one first.” until dismissed or a place opens.
 - `buildComparison` marks every offer at the lowest whole-cent cost. A mark on a lapsed or unconfirmed price has that word beside it.
 - `call` considers only current flyer prices with a volume. Equal costs go to the nearer store.
@@ -52,7 +53,7 @@ No selection shows "Nothing to compare yet". One selected offer asks for one mor
 
 ### Not built
 
-- **Undo (`L2-024`).** `CompareStore` gains the pair `undoable` and `undo`, in the form that `ShortlistStore` already has. It holds the ids and positions of the last removal or clearing until the next change.
+- **Clear comparison (`L2-024`).** Clearing all columns still needs the same Undo action as a single removal.
 - **Separate verdicts (`L2-025`).** `Verdict` receives one of four outcomes: a call, two kinds of water, a lower shelf price, or an unknown pack size. Mixed kinds name no winner. A lower shelf price tells the shopper to call that store first.
 - **Suggestions (`L2-024`).** The page proposes at most 3 offers, and all are flyer prices. The design proposes up to 5 and includes a shelf price below the best buy.
 
@@ -97,8 +98,8 @@ The store enforces the limit, and the page names a call only between current fly
 
 ![Sequence diagram: select and compare](diagrams/sequence-compare.png)
 
-### Behaviour — remove and undo (undo not built)
+### Behaviour — remove and undo
 
-The removal is held in the store, and undo returns each offer to its earlier place.
+The removal toast remembers the ordered selection. Undo returns each offer to its previous place.
 
-![Sequence diagram: remove and undo (undo not built)](diagrams/sequence-remove.png)
+![Sequence diagram: remove and undo](diagrams/sequence-remove.png)

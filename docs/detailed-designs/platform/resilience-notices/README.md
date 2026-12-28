@@ -43,7 +43,7 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 - When a read or write throws, the value stays in memory and `unavailable` turns true.
 - A catalog request ends after 10 seconds. An offline failure is tried again once when the connection returns.
 - A failure writes one console message without any stored content.
-- A `good` toast leaves by itself unless it holds focus. A `warn` toast is an alert and stays until dismissed.
+- A `good` toast leaves by itself unless it holds focus or offers Undo. A `warn` toast is an alert and stays until dismissed.
 - A modal dialog hosts its own `Toasts`. `ToastStore.outlet` selects the last one, so no message hides behind a dialog.
 
 ### States

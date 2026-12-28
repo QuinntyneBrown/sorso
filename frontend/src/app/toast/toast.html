@@ -9,6 +9,9 @@
       @if (part === 'La Mia Lista') {<span lang="it">{{ part }}</span>} @else {<ng-container>{{ part }}</ng-container>}
     }
   </div>
+  @if (toast().undo; as undo) {
+    <button class="action" type="button" (click)="undo(); dismissed.emit()">Undo</button>
+  }
   @if (toast().link; as link) {
     <a class="btn btn--sm" [routerLink]="link.path" (click)="dismissed.emit()">{{ link.label }}</a>
   }

@@ -1,5 +1,5 @@
 @startuml
-title UML sequence behaviour — Remove and undo (undo not built)
+title UML sequence behaviour — Remove and undo
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam roundcorner 12
@@ -17,20 +17,23 @@ skinparam package {
 actor "Shopper" as u
 box "Frontend UI — sorso application" #E0F2FE
   participant "ComparePage" as p
+  participant "Toast" as t
 end box
 box "Frontend services — signal stores" #D1FADF
   participant "CompareStore" as s
   participant "DeviceStorage" as d
 end box
 u -> p : Remove one offer
-p -> s : remove(id)
+p -> s : remove(id, restored)
 s -> d : write(compareCodec, ids)
-p --> u : Change announced, focus on the next control (L2-024)
-p --> u : Undo offered (not built)
+s -> t : show removal with Undo
+p --> u : Focus on the next control (L2-024)
+t --> u : Removal announced once
 opt Undo before the next change
-  u -> p : Undo (not built)
-  p -> s : undo() (not built)
+  u -> t : Undo
+  t -> s : restore previous ids
   s -> d : write(compareCodec, ids)
-  p --> u : Offer returns in its place
+  s --> p : restored()
+  p --> u : Focus on the restored column
 end
 @enduml

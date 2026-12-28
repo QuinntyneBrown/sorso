@@ -5,6 +5,7 @@ export interface Toast {
   /** A refusal (`warn`) is assertive and stays until dismissed; a confirmation leaves by itself. */
   tone: 'good' | 'warn';
   link?: { label: string; path: string };
+  undo?: () => void;
 }
 
 /** At most this many at once. */

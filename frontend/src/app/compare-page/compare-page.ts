@@ -175,10 +175,12 @@ export class ComparePage {
 
   protected remove(id: string): void {
     const at = this.store.ids().indexOf(id);
-    const name = this.columns().find((column) => column.id === id)?.heading;
-    this.store.remove(id);
-    const left = this.store.count();
-    this.announcement.set(`${name} removed. ${left} ${left === 1 ? 'offer' : 'offers'} compared.`);
+    this.announcement.set('');
+    this.store.remove(id, () => {
+      if (!this.host.nativeElement.isConnected) return;
+      this.announcement.set('Offer restored.');
+      this.focus(() => this.all('[data-remove]')[at]);
+    });
     // To the control that now sits where the last one did, or the one before it, or the way back.
     this.focus(() => {
       const removes = this.all('[data-remove]');

@@ -22,3 +22,19 @@ test('a fourth comparison is refused without disturbing the chosen three', async
   await expect(site.comparisonProducts).toHaveCount(3);
   expect(await site.comparisonIds()).toEqual(ids);
 });
+
+// Traces to: L2-024.4 (part), L2-064.2 (part)
+test('removing the middle comparison keeps focus and Undo restores its place', async ({ page }) => {
+  const site = new Site(page);
+  await site.compareFirstThree();
+  await site.removeCompared(metro).press('Enter');
+  await expect(site.removeCompared(fizz)).toBeFocused();
+  expect(await site.comparisonIds()).toEqual([food, fizz]);
+  await expect(site.undoComparison).toBeVisible({ timeout: 1600 });
+  await page.clock.fastForward(10_000);
+  await site.undoComparison.press('Enter');
+  await expect(site.removeCompared(metro)).toBeFocused();
+  expect(await site.comparisonIds()).toEqual([food, metro, fizz]);
+  expect(await site.savedComparison()).toEqual([food, metro, fizz]);
+  await expect(site.undoComparison).toHaveCount(0);
+});

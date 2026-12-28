@@ -8,6 +8,7 @@ export { COMPARE_LIMIT };
 
 const REFUSED = 'You can compare three offers. Remove one first.';
 const ADDED = 'Added to compare.';
+const REMOVED = 'Removed from your comparison.';
 
 /** The offers marked for comparison, in the order they were marked. Only ids are held (L2-024). */
 @Injectable({ providedIn: 'root' })
@@ -26,6 +27,7 @@ export class CompareStore {
     this.storage.watch(compareCodec, () => {
       this.toasts.dismiss(REFUSED);
       this.toasts.dismiss(ADDED);
+      this.toasts.dismiss(REMOVED);
       this.selected.set(this.storage.read(compareCodec));
       this.prune();
     });
@@ -56,8 +58,21 @@ export class CompareStore {
     return 'added';
   }
 
-  remove(id: string): void {
-    this.save(this.ids().filter((other) => other !== id));
+  remove(id: string, restored?: () => void): void {
+    const before = this.ids();
+    if (!before.includes(id)) return;
+    const remaining = before.filter((other) => other !== id);
+    this.save(remaining);
+    this.toasts.show({
+      text: REMOVED,
+      tone: 'good',
+      undo: () => {
+        // A later selection in this tab or another must win over the old snapshot.
+        if (this.selected() !== remaining) return;
+        this.save(before);
+        restored?.();
+      },
+    });
   }
 
   clear(): void {
@@ -77,7 +92,7 @@ export class CompareStore {
   }
 
   private save(ids: string[]): void {
-    // Neither message is true any more once the selection has changed.
+    this.toasts.dismiss(REMOVED);
     this.toasts.dismiss(REFUSED);
     if (ids.length < this.count()) this.toasts.dismiss(ADDED);
     this.selected.set(ids);

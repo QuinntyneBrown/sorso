@@ -28,7 +28,7 @@ export class Toast {
   }
 
   private wait(): void {
-    if (this.toast().tone !== 'good') return;
+    if (this.toast().tone !== 'good' || this.toast().undo) return;
     this.timer = setTimeout(() => {
       // Not taken from under someone who is on it.
       if (this.host.nativeElement.contains(document.activeElement)) this.wait();
