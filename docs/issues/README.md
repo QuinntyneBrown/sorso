@@ -552,3 +552,8 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 511 | [Ship the tilted bottle once](511-ship-the-tilted-bottle-once.md) | J01 | 0.05 |  |
 | 512 | [Fit the price to the waterline](512-fit-the-price-to-the-waterline.md) | J01 | 0.05 |  |
 | 513 | [Let the water settle after one rise](513-let-the-water-settle-after-one-rise.md) | J01 | 0.05 |  |
+| 514 | [Label regional prices in browser tools](514-qualify-regional-browser-tool-results.md) | J18 | 0.05 |  |
+| 515 | [Label regional branches in chat replies](515-qualify-regional-chat-answers.md) | J17 | 0.05 |  |
+| 516 | [Label regional calculator examples](516-qualify-regional-calculator-examples.md) | J06 | 0.05 |  |
+| 517 | [Check regional names in saved and shared deals](517-check-regional-saved-and-shared-deals.md) | J13 | 0.05 |  |
+| 518 | [Check regional comparison names](518-check-regional-comparison-names.md) | J11 | 0.05 |  |
