@@ -45,7 +45,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 - `buildComparison` marks every offer at the lowest whole-cent cost with “Lowest”, including all ties. The difference uses 12 L regardless of the selected display unit. A mark on a lapsed or unconfirmed price has that word beside it.
 - `call` considers only current flyer prices with a volume. Equal costs go to the nearer store.
 - `Not like for like` appears when the two offers differ in water or pack.
-- Each value has its own row, so the values of three offers align by attribute at 360px.
+- Each value has its own row. At 360px, check each row against its store headings after the fonts load. Require three non-overlapping cells with matching top and bottom edges, each source visible and no page overflow.
 
 ### Data and state
 

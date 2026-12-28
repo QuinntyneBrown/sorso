@@ -24,7 +24,7 @@ Limits, restore, undo, lapsed and unlisted offers are proven.
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [210 — Verify empty, single and complete comparison states](210-verify-empty-single-and-complete-comparison-states.md)
-- [ ] [211 — Check three comparison columns at phone width](211-check-three-comparison-columns-at-phone-width.md)
+- [x] [211 — Check three comparison columns at phone width](211-check-three-comparison-columns-at-phone-width.md)
 - [ ] [212 — Verify ticket entry and the empty return link](212-verify-ticket-entry-and-the-empty-return-link.md)
 - [ ] [213 — Check a reopened deal card after sharing](213-check-a-reopened-deal-card-after-sharing.md)
 

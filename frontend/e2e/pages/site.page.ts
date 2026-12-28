@@ -234,6 +234,21 @@ export class Site {
   });
   get emptyCompareTitle() { return this.page.getByRole('heading', { name: 'Nothing to compare yet' }); }
   get comparePrompt() { return this.page.getByRole('status').filter({ hasText: 'A comparison needs two offers.' }); }
+  get comparisonStores() { return this.page.locator('app-comparison-table th[scope="col"]'); }
+  async comparisonMisalignments(keys: string[]) {
+    return this.page.locator('app-comparison-table table').evaluate(async (table, keys) => {
+      await document.fonts.ready;
+      const boxes = (selector: string) => Array.from(table.querySelectorAll(selector), cell => cell.getBoundingClientRect());
+      const stores = boxes('th[scope="col"]');
+      return keys.filter((key) => {
+        const cells = boxes(`[data-attribute="${key}"] [data-column]`);
+        return cells.length !== stores.length || cells.some((cell, i) =>
+          cell.width <= 0 || cell.height <= 0 || Math.abs(cell.left - stores[i].left) > 1 ||
+          Math.abs(cell.right - stores[i].right) > 1 || Math.abs(cell.top - cells[0].top) > 1 ||
+          Math.abs(cell.bottom - cells[0].bottom) > 1 || (i > 0 && cells[i - 1].right > cell.left + 1));
+      });
+    }, keys);
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

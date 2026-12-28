@@ -315,3 +315,22 @@ test('from no selection to three offers each comparison prompt fits the next ste
   expect(await site.comparisonIds()).toEqual([metro, food, fizz]);
   await expect(site.suggestions).toHaveCount(0);
 });
+
+// Traces to: L2-025.1, L2-025.8
+test('phone comparison keeps all three sets of facts aligned with the store and proof', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  const ids = [food, metro, fizz];
+  await site.openComparison(ids);
+  await expect(site.comparisonStores).toHaveText([/Food Basics/, /Metro/, /Food Basics/]);
+  const keys = ['water-level', 'product', 'case', 'unit', 'water', 'score', 'pack', 'km', 'drive', 'validity', 'proof'];
+  expect(await site.comparisonMisalignments(keys)).toEqual([]);
+  for (const id of ids) {
+    await expect(site.comparedFact('score', id)).toContainText(/\d/);
+    await expect(site.comparedFact('water', id)).toContainText(/Spring|Sparkling/);
+    await expect(site.comparedFact('proof', id)).toContainText('Checked on');
+    await expect(site.comparedSource(id)).toBeVisible();
+    await expect(site.comparedSource(id)).toHaveAttribute('href', /^https:\/\//);
+  }
+  expect(await site.overflow()).toBeLessThanOrEqual(0);
+});
