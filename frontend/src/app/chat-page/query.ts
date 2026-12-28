@@ -5,7 +5,7 @@ import { TOPICS } from '../guide-page/guide.content';
 import { unheldNames, type Unheld } from './unheld';
 
 export interface Query {
-  intent: 'price' | 'closest' | 'compare' | 'guide' | 'scope';
+  intent: 'price' | 'closest' | 'compare' | 'guide' | 'store' | 'scope';
   brand?: Brand;
   pack?: Pack;
   label?: LabelChoice;
@@ -15,6 +15,7 @@ export interface Query {
   bottles?: number;
   topic?: string;
   storeId?: string;
+  storeFact?: 'hours' | 'address' | 'phone' | 'distance';
   water?: 'spring' | 'purified';
   unheld?: Unheld;
 }
@@ -27,7 +28,7 @@ export type Plan = Pick<Query, 'intent' | 'bottles' | 'maxKm' | 'topic'> & {
 const choice = (options: string[]) => ({ type: 'string', enum: options });
 const filter = (options: object) => choice(['keep', 'any', ...Object.keys(options)]);
 const choices = {
-  intent: choice(['price', 'closest', 'compare', 'guide', 'scope']),
+  intent: choice(['price', 'closest', 'compare', 'guide', 'store', 'scope']),
   brand: filter(BRAND_CHOICES),
   pack: filter(PACK_CHOICES),
   kind: filter(KIND_CHOICES),
@@ -42,6 +43,7 @@ export const constraint = {
 
 export const instructions = `Interpret one local bottled water shopping question. Return only the requested JSON.
 Use price for buying, best deal or availability, closest for shortest drive, compare for two prices,
+store for opening hours, address, phone or road distance to a branch,
 guide for information about a kind of water or a pack, scope if unrelated. Use topic none unless asking for guide information.
 Only extract constraints the shopper requested. For omitted filters output keep. Use any only to remove a filter.
 bottles is how much water is wanted, counted in 500 mL bottles: a case is 24. maxKm is a driving radius. Use 0 for either if not specified.
@@ -91,7 +93,7 @@ function aliases(store: Store): string[] {
 }
 
 function namedStore(text: string, stores: Store[]): string | undefined {
-  const words = ' ' + clean(text).replace(/[^a-z0-9&]+/g, ' ') + ' ';
+  const words = ' ' + clean(text.replace(/['’]s\b/gi, '')).replace(/[^a-z0-9&]+/g, ' ') + ' ';
   return stores.find(store => aliases(store).some(alias => words.includes(' ' + alias + ' ')))?.id;
 }
 
@@ -132,6 +134,16 @@ const TOPIC_TERMS: [string, RegExp][] = [
   ['store-brands', /\bstore brands?\b/], ['sizes', /\b(sizes?|litres?)\b/],
 ];
 
+/** A request about the shop is independent of a water price or a model's guess. */
+function storeFact(words: string): Query['storeFact'] {
+  if (/\b(hours?|opens?|opening|closed?|closes|closing)\b/.test(words)) return 'hours';
+  if (/\b(phone|telephone|call|contact number)\b/.test(words)) return 'phone';
+  if (/\b(how far|distance to|driving distance|drive time|how long .* drive)\b/.test(words)) return 'distance';
+  if (/\b(address|located|directions to)\b/.test(words)) return 'address';
+  if (/\bwhere (is|are)\b|where['’]s\b/.test(words) && !/\b(cheapest|best|water|offers?|deals?|price)\b/.test(words)) return 'address';
+  return undefined;
+}
+
 export function shoppingQuery(text: string, stores: Store[], previous?: Query, plan?: Plan): Query {
   const words = text.toLowerCase().replace(/^(?:(?:hi|hey|hello|ask)\s+)?sorso\b[,:!]?/, '').trim();
   const brand = mentioned(words, brandTerms);
@@ -147,12 +159,22 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   const supported = product || (/\b(water|bottles?|cases?)\b/.test(words) && (buying || asking.test(words)));
   const followUp = previous && (radius || /\b(closer|closest|nearest|compare|cheaper|again|instead|more|those|them)\b/.test(words));
   const query: Query = { ...previous, intent: plan?.intent ?? (supported || followUp ? 'price' : 'scope') };
+  delete query.storeFact;
+  if (query.intent === 'store') query.intent = supported ? 'price' : 'scope';
   delete query.topic;
   delete query.unheld;
   if (tapWater.test(words) && !(brand || pack || store || bottles)) return { ...query, intent: 'guide', topic: 'home' };
   if (household.test(words) && !(brand || pack || kind || store)) return { ...query, intent: 'scope' };
 
   const found = unheldNames(words, heldNames(stores));
+  const fact = storeFact(words);
+  if (fact && !found.store) {
+    // Retain the last shop only on a reference, never on a new or unknown name.
+    const reference = /\b(it|its|there|their|they|them|that store)\b/.test(words)
+      || /^(and |what about )?(the )?(address|hours|phone( number)?|distance)\??$/.test(words);
+    const id = store ?? (reference && !found.product ? previous?.storeId : undefined);
+    if (id) return { intent: 'store', storeId: id, storeFact: fact };
+  }
   const topic = TOPIC_TERMS.find(([, term]) => term.test(words))?.[0];
   // A name is only missing from a shopping question, not from any sentence that happens to hold one.
   const shopping = found.listed || supported || buying || followUp;

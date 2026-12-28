@@ -7,7 +7,7 @@ import { activeFilters, applyFilters, NO_FILTERS } from './filters.ts';
 import { selectHero } from './hero.ts';
 import { scoreAll } from './il-sorso.ts';
 import { board, listOffers, lowestOffer } from './leaderboard.ts';
-import { shoppingQuery } from '../chat-page/query.ts';
+import { parsePlan, shoppingQuery } from '../chat-page/query.ts';
 
 const NOON = Date.parse('2026-12-27T12:00:00-05:00');
 const store = (id: string, drivingKm: number, more: Partial<Store> = {}) => ({ id, name: id, chain: id, status: 'open', inMississauga: true, drivingKm, ...more }) as Store;
@@ -120,6 +120,33 @@ describe('filters, comparison and calculator', () => {
 
 describe('Ask sorso', () => {
   const named = [store('nf', 4, { name: "Vito's No Frills (Silver Creek)", chain: 'No Frills' })];
+  // Traces to: L2-061.8 (part), L2-061.13 (part)
+  it.each([
+    ['When does No Frills close?', 'hours'],
+    ['Is Vito’s No Frills open?', 'hours'],
+    ['What is the address of No Frills?', 'address'],
+    ["What’s the phone number for Vito's No Frills?", 'phone'],
+    ['How far is No Frills?', 'distance'],
+  ])('reads %s with and without a model', (question, storeFact) => {
+    const expected = { intent: 'store', storeId: 'nf', storeFact };
+    expect(shoppingQuery(question, named)).toEqual(expected);
+    const plan = parsePlan(JSON.stringify({
+      intent: 'store', brand: 'keep', pack: 'keep', kind: 'keep', label: 'keep', topic: 'none', maxKm: 0, bottles: 0,
+    }));
+    expect(shoppingQuery(question, named, undefined, plan)).toEqual(expected);
+    expect(shoppingQuery(question, named, undefined, { intent: 'price', brand: 'eska' })).toEqual(expected);
+  });
+
+  // Traces to: L2-061.8 (part), L2-061.9 (part)
+  it('uses a store reference but never applies it to a different named shop', () => {
+    const previous = shoppingQuery('Hours at No Frills?', named);
+    expect(shoppingQuery('What is their phone number?', named, previous))
+      .toEqual({ intent: 'store', storeId: 'nf', storeFact: 'phone' });
+    expect(shoppingQuery('Hours at Sobeys?', named, previous).storeId).toBeUndefined();
+    expect(shoppingQuery('Where is the best water at No Frills?', named).intent).toBe('price');
+    expect(shoppingQuery('What is spring water?', named, previous).storeFact).toBeUndefined();
+  });
+
   // Traces to: L2-061.5 (part), L2-061.7 (part), L2-061.9 (part)
   it.each([
     ['How much for 3 cases of Eska?', { intent: 'price', brand: 'eska', bottles: 72 }],

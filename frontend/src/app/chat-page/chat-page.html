@@ -27,6 +27,11 @@
                   {{ turn.amount }} come to about <strong>{{ turn.cards[0].estimate }}</strong> at that price.
                 }
               </p>
+              @if (turn.shop; as shop) {
+                <a class="chat__link" [routerLink]="['/store', shop.id]">
+                  Store details <ng-container *ngTemplateOutlet="arrow" />
+                </a>
+              }
               @if (turn.topic; as topic) {
                 <a class="chat__link" routerLink="/guide" [fragment]="topic.id">
                   {{ topic.link }} <ng-container *ngTemplateOutlet="arrow" />

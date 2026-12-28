@@ -30,7 +30,8 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
-- `intent` is `price`, `closest`, `compare`, `guide` or `scope`. Only words of the shopper add a constraint, and a follow-up keeps the earlier ones.
+- Resolve a store fact from the shopper’s wording and a catalog branch. A local model can classify a store question but cannot choose a branch, supply a fact or trigger a write. A follow-up can refer to the last named store. A new, unknown name must never fall back to that store.
+- `intent` is `price`, `closest`, `compare`, `store`, `guide` or `scope`. Only words of the shopper add a constraint, and a follow-up keeps the earlier ones.
 - "Spring" and "purified" set `water` as well as the still kind, so one never answers for the other.
 - A brand, store or kind of water the catalog does not hold is kept in `unheld`. The reply says there is no price for it, `WaterReader` reads nothing, and earlier brand or store choices are dropped. It lasts over follow-ups until the shopper names something held or asks about water afresh.
 - `unheldNames` blanks every name the catalog holds, then matches a short list of kinds, brands and grocers, then reads the words after "at" or "from" and beside "water", "price", "deals" and "of". A list of ordinary words and adjective endings keeps them from being read as names. A name in another position is missed.

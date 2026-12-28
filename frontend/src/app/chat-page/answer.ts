@@ -46,7 +46,8 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
     const entries = result.ids.map(id => byId.get(id)).filter((entry): entry is Ranked => !!entry);
     // A name we lack has no price to be stale or expired.
     const lacked = query.unheld;
-    const shopping = !lacked && query.intent !== 'guide' && query.intent !== 'scope';
+    const shop = query.intent === 'store' ? catalog.stores.find(store => store.id === query.storeId) : undefined;
+    const shopping = query.intent !== 'store' && !lacked && query.intent !== 'guide' && query.intent !== 'scope';
     const stale = shopping && (catalogStale || result.stale);
     const expired = entries.length !== result.ids.length;
     const cards = stale || expired ? [] : entries.map(e => offerCard(e, unit, ml));
@@ -55,13 +56,14 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
       : { id: found.id, intro: found.intro, link: 'link' in found ? found.link : `${found.heading} in the buyer’s guide` };
     const missing = shopping && !stale && !expired && !cards.length;
     const compare = result.total > 1 && cards.length === 1 && query.intent === 'price';
-    const lead = lacked ? notHeld(lacked)
+    const lead = shop ? shop.name
+      : lacked ? notHeld(lacked)
       : stale ? 'These prices need checking. I can’t recommend a current price.'
       : expired ? 'This offer has expired. Check again for a current price.'
       : topic?.intro ?? introduction(query, result, cards);
     const next = stale ? null : expired ? 'Check again' : compare ? 'Compare the top two'
       : missing && query.brand ? 'Try any brand' : null;
-    return { question, lead, cards, asked: !!query.bottles, amount: `${query.bottles ?? 24} × 500 mL`, topic, next, missing: missing || !!lacked, stale };
+    return { question, lead, shop, cards, asked: !!query.bottles, amount: `${query.bottles ?? 24} × 500 mL`, topic, next, missing: missing || !!lacked, stale };
   });
 }
 

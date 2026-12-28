@@ -38,6 +38,7 @@ class Query {
   +bottles?: number
   +topic?: string
   +storeId?: string
+  +storeFact?: hours | address | phone | distance
   +water?: 'spring' | 'purified'
   +unheld?: Unheld
 }
