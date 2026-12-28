@@ -122,3 +122,36 @@ test('direct copy selects the whole message if denied and restores focus on Esca
   expect(await site.sharedDeals()).toEqual([]);
   await expect(site.copiedNotice).toHaveCount(0);
 });
+
+// Traces to: L2-027.1
+test('the native share sheet receives only the named card, clean URL and selected unit', async ({ page }) => {
+  const site = new Site(page);
+  await site.captureShares();
+  await site.captureClipboard();
+  await site.open(`/deal/${metro}?from=private#saved`);
+  await site.unit('500 mL').press('Space');
+  await expect(site.dealPrice).toContainText('$0.25');
+  await site.shareDeal.press('Enter');
+  expect(await site.sharedDeals()).toEqual([{
+    title: 'Eska Spring Water at Metro',
+    text: 'Eska Spring Water at Metro: $0.25/500 mL. Valid Dec 24, 2026 to Dec 30, 2026. Checked on Dec 27, 2026. ' +
+      'https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/',
+    url: new URL(`/deal/${metro}`, page.url()).href,
+  }]);
+  expect(await site.copiedDeals()).toEqual([]);
+});
+
+// Traces to: L2-027.4
+test('cancelling the native share sheet stays quiet and never copies the message', async ({ page }) => {
+  const site = new Site(page);
+  await site.captureShares('cancelled');
+  await site.captureClipboard();
+  await site.open(`/deal/${food}`);
+  await site.shareDeal.press('Enter');
+  expect(await site.sharedDeals()).toHaveLength(1);
+  expect(await site.copiedDeals()).toEqual([]);
+  await expect(site.dialog).toHaveCount(0);
+  await expect(site.toast).toHaveCount(0);
+  await expect(site.alert).toHaveCount(0);
+  await expect(site.shareDeal).toBeFocused();
+});
