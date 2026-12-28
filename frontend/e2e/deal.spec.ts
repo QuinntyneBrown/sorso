@@ -90,11 +90,11 @@ test('comparison from each card preserves the order and enforces the shared limi
   expect(await site.comparisonIds()).toEqual([food, metro]);
 });
 
-// Traces to: L2-027.10 (part)
+// Traces to: L2-027.10
 test('direct copy keeps the share text and URL without opening a share sheet', async ({ page }) => {
   const site = new Site(page);
   await site.captureShares();
-  await site.captureClipboard();
+  await site.captureClipboard('deny-second');
   await site.open(`/deal/${food}?from=sample#saved`);
   await expect(site.copyDeal).toBeVisible({ timeout: 1600 });
   await site.copyDeal.press('Enter');
@@ -104,6 +104,14 @@ test('direct copy keeps the share text and URL without opening a share sheet', a
   const [shared] = await site.sharedDeals();
   expect(await site.copiedDeals()).toEqual([`${shared.text} ${shared.url}`]);
   expect(shared.url).toBe(new URL(`/deal/${food}`, page.url()).href);
+  await site.copyDeal.press('Enter');
+  await expect(site.manualDealText).toBeFocused();
+  await expect(site.manualDealText).toHaveValue(`${shared.text} ${shared.url}`);
+  expect(await site.selectionMatchesDeal()).toBe(true);
+  await site.manualDealText.press('Escape');
+  await expect(site.copyDeal).toBeFocused();
+  expect(await site.sharedDeals()).toEqual([shared]);
+  expect(await site.copiedDeals()).toEqual([`${shared.text} ${shared.url}`]);
 });
 
 // Traces to: L2-027.10 (part)

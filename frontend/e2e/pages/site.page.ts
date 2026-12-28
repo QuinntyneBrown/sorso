@@ -290,13 +290,13 @@ export class Site {
   get copyDeal() { return this.dealCard.getByRole('button', { name: 'Copy deal text' }); }
   get copiedNotice() { return this.page.getByRole('status').filter({ hasText: 'Copied.' }); }
   get manualDealText() { return this.dialog.getByRole('textbox', { name: 'Deal text' }); }
-  async captureClipboard(outcome: 'copied' | 'denied' | 'absent' = 'copied') {
+  async captureClipboard(outcome: 'copied' | 'denied' | 'absent' | 'deny-second' = 'copied') {
     await this.page.addInitScript((outcome) => {
       const copies: string[] = [];
       Object.assign(window, { copies });
       const clipboard = outcome === 'absent' ? undefined : {
         writeText: async (text: string) => {
-          if (outcome === 'denied') throw new DOMException('Clipboard denied', 'NotAllowedError');
+          if (outcome === 'denied' || (outcome === 'deny-second' && copies.length)) throw new DOMException('Clipboard denied', 'NotAllowedError');
           copies.push(text);
         },
       };

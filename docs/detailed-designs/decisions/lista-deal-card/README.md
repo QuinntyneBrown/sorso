@@ -32,6 +32,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- Check the same deal first with clipboard access, then with access refused. Both paths preserve the complete message and clean link. Escape returns focus to Copy deal text. Only the explicit share action invokes the share sheet.
 - On every visit the card re-evaluates validity from the current Toronto date. The original link carries only the offer id, even when copied from a page with a query and fragment.
 - An expired flyer states its closing date and a stale shelf observation names its last check. A missing id must not offer Share or a guessed alternative.
 - If the share sheet fails or is absent, copy the complete card text and announce success once. When neither API works, preselect that same text in the dialog. Closing returns focus to Share.
