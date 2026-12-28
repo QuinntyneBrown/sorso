@@ -1,5 +1,5 @@
 import { Component, ElementRef, Injector, afterNextRender, inject, input, output } from '@angular/core';
-import type { ActiveFilter, Filters } from '../domain/filters';
+import type { ActiveFilter } from '../domain/filters';
 
 /** Each filter that is on, as a chip that takes it off (L2-018.3), and "Clear filters". */
 @Component({
@@ -11,7 +11,7 @@ export class ActiveFilters {
   readonly active = input.required<ActiveFilter[]>();
   /** Off in the sheet, which has its own "Clear filters" at the foot. */
   readonly clearable = input(true);
-  readonly removed = output<Filters>();
+  readonly removed = output<string>();
   readonly cleared = output<void>();
   /** The last chip went, so the parent says where focus goes. */
   readonly emptied = output<void>();
@@ -21,7 +21,7 @@ export class ActiveFilters {
 
   /** The chip goes with its filter, so focus moves to the chip now in its place. */
   protected remove(filter: ActiveFilter, index: number): void {
-    this.removed.emit(filter.without);
+    this.removed.emit(filter.key);
     afterNextRender(() => {
       const chips = this.host.nativeElement.querySelectorAll<HTMLElement>('.board__remove');
       const next = chips[Math.min(index, chips.length - 1)];

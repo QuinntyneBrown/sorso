@@ -28,7 +28,7 @@
     </p>
   </div>
   @if (furnished()) {
-  <app-active-filters [active]="active()" (removed)="filters.set($event)" (cleared)="reset()" (emptied)="focusHeading()" />
+  <app-active-filters [active]="active()" (removed)="removeChoice($event)" (cleared)="reset()" (emptied)="focusHeading()" />
   <div class="board__body region--tight">
     @if (noCurrent()) {
       <section class="no-matches" aria-label="No current offers">
@@ -125,7 +125,7 @@
   <app-filter-dock (focusout)="keepFilterFocus($event)" [(filters)]="filters" [(sort)]="sort" [counts]="counts()" [active]="active().length" (opened)="sheet.set($event)" />
   }
   @if (sheet()) {
-    <app-filter-sheet [(filters)]="filters" [counts]="counts()" [stores]="stores()" [active]="active()" [matching]="shown().total" (closed)="closeSheet()" />
+    <app-filter-sheet [(filters)]="filters" [counts]="counts()" [stores]="stores()" [active]="active()" [matching]="shown().total" (removed)="removeChoice($event)" (closed)="closeSheet()" />
   }
   @if (subject(); as subject) {
     <app-score-dialog [subject]="subject" (closed)="closeExplanation()" />

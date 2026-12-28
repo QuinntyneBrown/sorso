@@ -16,6 +16,7 @@ export class FilterSheet {
   readonly stores = input.required<StoreChoice[]>();
   readonly active = input.required<ActiveFilter[]>();
   readonly matching = input.required<number>();
+  readonly removed = output<string>();
   readonly closed = output<void>();
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');

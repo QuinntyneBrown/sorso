@@ -10,7 +10,7 @@
   </div>
   <div class="dialog__body">
     <p class="filters__summary" role="status">{{ summary() }}</p>
-    <app-active-filters [active]="active()" [clearable]="false" (removed)="filters.set($event)" (emptied)="focusCloser()" />
+    <app-active-filters [active]="active()" [clearable]="false" (removed)="removed.emit($event)" (emptied)="focusCloser()" />
     <app-filter-ribbon [(filters)]="filters" [counts]="counts()" [stores]="stores()" />
   </div>
   <div class="dialog__foot">

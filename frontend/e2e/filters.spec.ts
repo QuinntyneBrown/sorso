@@ -411,3 +411,38 @@ test('resizing across 768 keeps selections and a visible filter focus target', a
   await expect(site.sentencePack).toHaveValue('small_bottles');
   expect(await site.overflow()).toBe(0);
 });
+
+
+// Traces to: L2-047.1 (part), L2-018.1 (part)
+test('an early filter removal keeps focus as the sheet finishes closing', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await site.open();
+  await site.openFilters.press('Enter');
+  await site.filterCheck(/^Eska/).press('Space');
+  await site.filterCheck(/^Cans/).press('Space');
+  await expect(site.sheetRemovals).toHaveText(['Eska', 'Cans']);
+  expect(await site.closeAndFocusRemoval()).toBe(true);
+  await expect(site.dialog).toHaveCount(0);
+  await expect(site.removals.first()).toBeFocused({ timeout: 1300 });
+  await page.keyboard.press('Enter');
+  await expect(site.removals).toHaveText(['Cans']);
+  await expect(site.removals.first()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(site.resultsHeading).toBeFocused();
+});
+
+
+// Traces to: L2-018.3, L2-018.4 (part)
+test('a rapid removal after Apply preserves the last checkbox change', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await site.open();
+  await site.openFilters.press('Enter');
+  await site.filterCheck(/^Eska/).press('Space');
+  await expect(site.sheetRemovals).toHaveText(['Eska']);
+  await site.selectPackAndRemoveBrandBeforeRender();
+  await expect(site.dialog).toHaveCount(0);
+  await expect(site.removals).toHaveText(['Cans'], { timeout: 1300 });
+  await expect(site.removals.first()).toBeFocused();
+});

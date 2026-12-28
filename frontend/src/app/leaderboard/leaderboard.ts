@@ -292,6 +292,12 @@ export class Leaderboard {
     return entry ? { entry, score: this.scores().get(entry.offer.id) } : null;
   });
 
+  /** A chip can still show the previous selection just after changing another checkbox. */
+  protected removeChoice(key: string): void {
+    const current = this.active().find(choice => choice.key === key);
+    if (current) this.filters.set(current.without);
+  }
+
   /** The control that was used goes away, so focus moves to the results (L2-044.2). */
   protected reset(filters: Filters = NO_FILTERS): void {
     this.filters.set(filters);
@@ -328,9 +334,13 @@ export class Leaderboard {
 
   protected closeSheet(): void {
     const opener = this.sheet();
+    const onClose = document.activeElement;
     this.sheet.set(null);
     // The last filter change can remove the opener in the same render that closes the dialog.
     afterNextRender(() => {
+      // Between native close and this render a shopper may already be on the next control.
+      const current = document.activeElement;
+      if (current && current !== document.body && current !== onClose) return;
       if (!opener?.isConnected) this.heading().nativeElement.focus();
       else if (opener.offsetParent) opener.focus();
       else this.focusFilters();

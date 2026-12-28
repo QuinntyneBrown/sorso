@@ -762,6 +762,25 @@ export class Site {
   async noticesFirst() {
     return this.notices.evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('header')!) & Node.DOCUMENT_POSITION_FOLLOWING));
   }
+  /** Focus an action after native close and before the next Angular render. */
+  async closeAndFocusRemoval() {
+    return this.applyFilterSheet.evaluate(apply => {
+      (apply as HTMLButtonElement).click();
+      const removal = document.querySelector<HTMLButtonElement>('app-leaderboard .board__remove');
+      removal?.focus();
+      return removal === document.activeElement;
+    });
+  }
+  async selectPackAndRemoveBrandBeforeRender() {
+    return this.filterCheck(/^Cans/).evaluate(input => {
+      const sheet = input.closest('dialog')!;
+      (input as HTMLInputElement).click();
+      sheet.querySelector<HTMLButtonElement>('.dialog__foot button')!.click();
+      const first = document.querySelector<HTMLButtonElement>('app-leaderboard .board__remove')!;
+      first.focus();
+      first.click();
+    });
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

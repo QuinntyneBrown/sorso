@@ -39,6 +39,8 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- Resolve a filter removal by its key against the latest selected filters. A chip rendered before the final checkbox change must preserve that last selection.
+- When a sheet closes, only restore the opener if the shopper has not already moved focus to a new control by the next render.
 - Crossing the 768px breakpoint swaps the controls while retaining filters and sort. If a focused field or the dialog opener becomes hidden, focus the visible All filters button. Keep the current checkbox focused when resizing with the dialog open.
 - The sentence ends with a native sort control followed by All filters. Both desktop and phone read and write the same sort. Open the full filters for store and label choices and for multiple selections. Change filters uses the same dialog at every width.
 - The next two sentence controls are pack and maximum driving distance. A multi-pack choice reads as the number of packs. Counts, disabled zero choices, inclusive 2, 5 and 10 km limits, and clearing a single filter work as in the full filters.
