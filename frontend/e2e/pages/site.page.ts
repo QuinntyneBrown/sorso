@@ -477,6 +477,20 @@ export class Site {
         return Math.min(width, height) < 24 ? [node.outerHTML.slice(0, 90)] : [];
       }));
   }
+  get sortAnnouncement() { return this.page.locator('app-leaderboard p.visually-hidden[aria-live]'); }
+
+  async unmarkedItalian() {
+    return this.canvas.evaluate(root => {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const misses = new Set<string>();
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent ?? '';
+        if (/\b(La Mia Lista|Il Sorso|banco|Lista)\b/.test(text) &&
+            node.parentElement?.closest('[lang]')?.getAttribute('lang') !== 'it') misses.add(text.trim());
+      }
+      return [...misses];
+    });
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

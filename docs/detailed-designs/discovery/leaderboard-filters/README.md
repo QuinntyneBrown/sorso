@@ -38,6 +38,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- Announce the new sort order in English, with the name Il Sorso in an Italian span. Keep the region empty on arrival.
 - Selections in one group form a union. Apply the other groups to that union and show every remaining offer when any choice is active.
 - Two offers can share a rank. Expand, save, compare and deal actions resolve by offer id. Keep the store and score buttons available when the row is open.
 - Distinguish no current offers from no matches by checking the entire current set first. Show the last check instead of a zero tally and keep the counted control for old offers. If some prices are still upcoming, avoid implying that all have expired.

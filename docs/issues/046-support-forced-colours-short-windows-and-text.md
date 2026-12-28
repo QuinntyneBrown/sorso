@@ -1,6 +1,6 @@
 # 046 — Support forced colours, short windows and text spacing
 
-**Status:** Open · **Type:** Epic · **Journey:** J20 · **Effort:** 0.55 days
+**Status:** Completed · **Type:** Epic · **Journey:** J20 · **Effort:** 0.55 days
 
 ## Goal
 
@@ -26,11 +26,10 @@ Chosen controls stay distinct in forced colours, sticky bars release in short wi
 - [x] [234 — Make each status understandable without colour](234-make-each-status-understandable-without-colour.md)
 - [x] [235 — Stop motion in reduced-motion mode](235-stop-motion-in-reduced-motion-mode.md)
 - [x] [236 — Check continuous motion and flash limits](236-check-continuous-motion-and-flash-limits.md)
-- [ ] [237 — Check English and Italian language markup](237-check-english-and-italian-language-markup.md)
-
+- [x] [237 — Check English and Italian language markup](237-check-english-and-italian-language-markup.md)
 - [x] [510 — Limit the bottle drops to five seconds](510-limit-the-bottle-drops-to-five-seconds.md)
 
 ## Notes
 
-- No rule handles `forced-colors` or a height of 500px or less (L2-048.7-8). Test L2-048.5, target sizes and motion (L2-048.3, L2-049).
+- The forced-colour, short-window, text-spacing, pointer, motion and language checks run in the browser suite.
 - Check each state as it is implemented and repeat the checks after [045](045-remove-the-old-stylesheets.md).

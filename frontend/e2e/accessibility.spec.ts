@@ -188,3 +188,26 @@ test('loading motion finishes within five seconds even if prices are still pendi
   }
   await expect(site.heroPrice).toBeVisible();
 });
+
+// Traces to: L2-049.3, L2-047.4 (part)
+test('Italian names retain their language in English pages and live messages', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await site.open();
+  await expect(site.documentRoot).toHaveAttribute('lang', 'en-CA');
+  await expect(site.sortAnnouncement).toBeEmpty();
+  await site.saveBest.click();
+  await expect(site.toast).toContainText('Added to La Mia Lista.');
+  expect(await site.unmarkedItalian()).toEqual([]);
+  await site.chip(/^Il Sorso$/).click();
+  await expect(site.sortAnnouncement).toHaveText('Sorted by highest Il Sorso');
+  expect(await site.unmarkedItalian()).toEqual([]);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const route of ['/lista', '/guide', '/chat', '/compare', '/store/metro-iona', '/deal/metro-eska-spring-24x500-599']) {
+    await page.goto(route);
+    await expect(site.documentRoot).toHaveAttribute('lang', 'en-CA');
+    await expect(site.heading).toBeAttached();
+    await expect(site.buildLine).toContainText('Catalog schema');
+    expect(await site.unmarkedItalian(), route).toEqual([]);
+  }
+});

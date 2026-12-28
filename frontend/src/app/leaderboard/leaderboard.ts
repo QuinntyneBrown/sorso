@@ -25,7 +25,6 @@ const BATCH = 2;
 /** The longest the list waits for the web fonts before it is built in the fallback ones. */
 const FONT_WAIT_MS = 1500;
 
-const SORTED_BY: Record<Sort, string> = { price: 'lowest price per litre', value: 'highest Il Sorso', drive: 'closest drive' };
 
 /** The water offers that apply now, and on request those that have lapsed. */
 @Component({
@@ -60,9 +59,9 @@ export class Leaderboard {
   protected readonly leadText: Record<Sort, string> = { price: 'Cheapest per litre', value: 'Top Il Sorso score', drive: 'Closest drive' };
 
   /** Said once when the order changes, which the counts do not show (L2-047.4). Nothing is said on arrival. */
-  protected readonly sortSaid = linkedSignal<Sort, string>({
+  protected readonly sortSaid = linkedSignal<Sort, Sort | null>({
     source: this.sort,
-    computation: (sort, previous) => (previous ? `Sorted by ${SORTED_BY[sort]}` : ''),
+    computation: (sort, previous) => (previous ? sort : null),
   });
 
   /** Not stored either (L2-039): every visit starts with everything. */

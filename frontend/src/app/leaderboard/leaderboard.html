@@ -13,7 +13,13 @@
   @if (!noCurrent()) {
     <p class="lede">Under each price, the water shows what one dollar buys. The further it reaches, the better.</p>
   }
-  <p class="visually-hidden" aria-live="polite">{{ sortSaid() }}</p>
+  <p class="visually-hidden" aria-live="polite">
+    @switch (sortSaid()) {
+      @case ('price') { Sorted by lowest price per litre }
+      @case ('value') { Sorted by highest <span lang="it">Il Sorso</span> }
+      @case ('drive') { Sorted by closest drive }
+    }
+  </p>
   <div class="ribbon">
     <label class="ribbon__label">
       Sort by
