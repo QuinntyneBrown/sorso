@@ -16,3 +16,27 @@
   text-underline-offset: 4px;
   cursor: pointer;
 }
+
+.toast__acts { display: flex; align-items: center; gap: 6px; flex: none; }
+.toast__mark { display: inline-block; vertical-align: -3px; margin-right: var(--space-2); }
+.icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: inherit; flex: none; }
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: var(--space-2) 10px var(--space-2) var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--color-fg-default);
+  color: var(--color-bg-canvas);
+  font-weight: 550;
+  animation: toast-in var(--duration-toast) var(--ease-surface);
+  --color-focus-ring: var(--color-bg-canvas);
+  --color-focus-ring-offset: var(--color-fg-default);
+}
+.toast__message { overflow-wrap: anywhere; }
+.toast .action, .toast .icon-button { color: inherit; }
+@keyframes toast-in { from { opacity: 0; } }
+@media (width < 576px) {
+  .toast { border-radius: var(--radius-lg); width: 100%; justify-content: space-between; gap: var(--space-2); }
+}

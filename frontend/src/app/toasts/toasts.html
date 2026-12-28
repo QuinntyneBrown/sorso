@@ -1,4 +1,4 @@
-<div class="toasts" aria-live="polite">
+<div #stack class="toasts" [style.top.px]="top()" [style.max-height.px]="maxHeight()" aria-live="polite">
   @if (active()) {
     @for (toast of store.toasts(); track toast) {
       <app-toast [toast]="toast" (dismissed)="store.dismiss(toast.text)" />

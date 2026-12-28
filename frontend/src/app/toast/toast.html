@@ -1,21 +1,22 @@
-<div class="notice" (focusin)="pause()" (focusout)="wait()" [class.notice--good]="toast().tone === 'good'" [class.notice--warn]="toast().tone === 'warn'" [attr.role]="toast().tone === 'warn' ? 'alert' : 'status'">
-  @if (toast().tone === 'good') {
-    <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
-  } @else {
-    <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01" /></svg>
-  }
-  <div class="notice__body">
+<div class="toast" (focusin)="pause()" (focusout)="wait()" [class.toast--refuses]="toast().tone === 'warn'"
+  [attr.role]="toast().tone === 'good' ? 'status' : null">
+  <span class="toast__message" [attr.role]="toast().tone === 'warn' ? 'alert' : null">
+    @if (toast().tone === 'warn') {
+      <svg aria-hidden="true" class="toast__mark icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01" /></svg>
+    }
     @for (part of parts(); track $index) {
       @if (part === 'La Mia Lista') {<span lang="it">{{ part }}</span>} @else {<ng-container>{{ part }}</ng-container>}
     }
-  </div>
-  @if (toast().undo; as undo) {
-    <button class="action" type="button" (click)="undo(); dismissed.emit()">Undo</button>
-  }
-  @if (toast().link; as link) {
-    <a class="action" [routerLink]="link.path" (click)="dismissed.emit()">{{ link.label }}</a>
-  }
-  <button class="btn btn--sm btn--icon" type="button" aria-label="Dismiss" (click)="dismissed.emit()">
-    <svg aria-hidden="true" class="icon" width="16" height="16" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-  </button>
+  </span>
+  <span class="toast__acts">
+    @if (toast().undo; as undo) {
+      <button class="action" type="button" (click)="undo(); dismissed.emit()">Undo</button>
+    }
+    @if (toast().link; as link) {
+      <a class="action" [routerLink]="link.path" (click)="dismissed.emit()">{{ link.label }}</a>
+    }
+    <button class="icon-button" type="button" aria-label="Dismiss" (click)="dismissed.emit()">
+      <svg aria-hidden="true" class="icon" width="16" height="16" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+  </span>
 </div>

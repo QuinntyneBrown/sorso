@@ -46,7 +46,7 @@ export class ShortlistStore {
       return 'present';
     }
     if (this.count() >= LISTA_LIMIT) {
-      this.toasts.show({ text: FULL, tone: 'warn' });
+      this.toasts.show({ text: FULL, tone: 'warn', link: { label: 'See list', path: '/lista' } });
       return 'full';
     }
     this.save([...this.list(), { id, addedAt: new Date(this.time.now()).toISOString() }]);

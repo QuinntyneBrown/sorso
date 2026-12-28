@@ -24,7 +24,7 @@ Notices and toasts look and read as designed, leave when they should and appear 
 - [x] [316 — Clear routine confirmations after five seconds](316-clear-routine-confirmations-after-five-seconds.md)
 - [x] [317 — Preserve a focused toast and Undo](317-preserve-a-focused-toast-and-undo.md)
 - [x] [318 — Keep refusal messages until resolved](318-keep-refusal-messages-until-resolved.md)
-- [ ] [319 — Keep the toast clear of focused controls](319-keep-the-toast-clear-of-focused-controls.md)
+- [x] [319 — Keep the toast clear of focused controls](319-keep-the-toast-clear-of-focused-controls.md)
 - [ ] [320 — Apply the lasting notice pattern](320-apply-the-lasting-notice-pattern.md)
 - [ ] [321 — Show invalid record notices on direct routes](321-show-invalid-record-notices-on-direct-routes.md)
 - [ ] [322 — Stack the notices on a phone](322-stack-the-notices-on-a-phone.md)

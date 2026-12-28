@@ -731,8 +731,30 @@ export class Site {
   get confirmationLink() { return this.confirmation.getByRole('link'); }
   get dismissToast() { return this.toast.getByRole('button', { name: 'Dismiss', exact: true }); }
   get refusal() { return this.toast.getByRole('alert'); }
-  get dismissRefusal() { return this.refusal.getByRole('button', { name: 'Dismiss', exact: true }); }
+  get dismissRefusal() { return this.toast.filter({ has: this.page.getByRole('alert') }).getByRole('button', { name: 'Dismiss', exact: true }); }
   get stickerShelves() { return this.calculatorRegion.getByTestId('shelf-alternative'); }
+  get visibleToasts() { return this.page.locator('.toasts .toast'); }
+  async toastClearance() {
+    return this.page.evaluate(() => {
+      const toast = document.querySelector('.toasts:has(.toast)')!.getBoundingClientRect();
+      const active = document.activeElement!.getBoundingClientRect();
+      const tabs = document.querySelector('.tab-bar')!.getBoundingClientRect();
+      return {
+        focused: toast.bottom + 4 <= active.top || toast.top >= active.bottom + 4 ||
+          toast.right + 4 <= active.left || toast.left >= active.right + 4,
+        tabs: !tabs.height || toast.bottom < tabs.top,
+        centered: Math.abs((toast.left + toast.right) / 2 - innerWidth / 2) < 1,
+        visible: toast.left >= 0 && toast.top >= 0 && toast.right <= innerWidth && toast.bottom <= innerHeight,
+      };
+    });
+  }
+  async moveFocusedControlUnderStack() {
+    await this.page.evaluate(() => {
+      const stack = document.querySelector('.toasts:has(.toast)')!.getBoundingClientRect();
+      const control = document.activeElement!.getBoundingClientRect();
+      window.scrollBy({ top: control.top - stack.top, behavior: 'instant' });
+    });
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

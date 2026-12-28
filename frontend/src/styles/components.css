@@ -76,7 +76,6 @@ html { scroll-padding: var(--size-80) 0; }
 .score__num::before { content: ""; background: var(--color-surface); z-index: -1; border-radius: 50%; position: absolute; inset: var(--size-3); }
 @media (width <= 767px) {
   html { scroll-padding-bottom: var(--size-184); }
-  .app:has(.dock) .toasts { bottom: var(--size-184); }
 }
 .notice { gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-surface); border: var(--border-1_5) solid var(--color-line-strong); align-items: flex-start; display: flex; }
 .notice > svg { flex: 0 0 auto; margin-top: var(--size-2); }
@@ -87,8 +86,6 @@ html { scroll-padding: var(--size-80) 0; }
 .app .notice a { color: inherit; }
 .notice .btn { border-color: currentcolor; }
 .banner { border-width: 0 0 var(--border-1_5); border-radius: 0; }
-.toasts { z-index: var(--z-toast); left: var(--space-3); right: var(--space-3); gap: var(--space-2); pointer-events: none; flex-direction: column; display: flex; position: fixed; bottom: var(--size-68); }
-.toasts .notice { pointer-events: auto; box-shadow: var(--shadow-4); align-items: center; }
 .skel { background: var(--color-ink); }
 @supports (color:color-mix(in lab, red, red)) {
   .skel { background: color-mix(in srgb, var(--color-ink) 11%, transparent); }
@@ -164,7 +161,6 @@ html { scroll-padding: var(--size-80) 0; }
 @media (width >= 768px) {
   .scrim { padding: var(--space-6); align-items: center; }
   .dialog { border-radius: var(--radius-lg); max-width: var(--size-560); }
-  .toasts { left: auto; right: var(--space-6); bottom: var(--space-6); width: var(--size-400); }
 }
 @media (width >= 1200px) {
   .hero__grid { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: stretch; }
@@ -407,17 +403,6 @@ html { scroll-padding: var(--size-80) 0; }
 .app :is(.ticket__meta, .versus__proof) .verified__proof { display: inline-block; min-height: var(--space-6); vertical-align: top; }
 /* A link styled as a button keeps the button's own width. */
 @media (width >= 768px) { .app .versus__proof a.btn { width: fit-content; } }
-/* Between tablet and desktop the tab bar is still there, so toasts sit above it (L2-047). */
-@media (width >= 768px) and (width <= 991px) { .app .toasts { bottom: var(--size-68); } }
-/* A toast that stays up must not hide the control being tabbed to. */
-@media (width >= 768px) { html:has(.toasts .notice) { scroll-padding-bottom: var(--size-150); } }
-@media (width < 768px) { html:has(.toasts .notice) { scroll-padding-bottom: calc(var(--size-184) + var(--size-150)); } }
-/* Stacked toasts are taller, and the last controls need room to scroll clear of them. */
-@media (width >= 768px) { html:has(.toasts .notice + .notice) { scroll-padding-bottom: var(--size-380); } }
-@media (width < 768px) { html:has(.toasts .notice + .notice) { scroll-padding-bottom: var(--size-480); } }
-/* A dock that has focus comes in front of the toasts, so they never hide its controls (L2-047). */
-.app .dock:focus-within { z-index: calc(var(--z-toast) + 5); }
-
 /* the Not found drop */
 .empty__drop { color: var(--color-acqua); }
 .empty__eye { fill: var(--color-ink); }
@@ -635,7 +620,7 @@ html { scroll-padding: var(--size-80) 0; }
 }
 @media (width < 768px) {
   /* Chat has a tab bar but no filter dock above it. Keep the answer in that space. */
-  html:has(.chat):not(:has(.toasts .notice)) { scroll-padding-bottom: calc(var(--size-80) + env(safe-area-inset-bottom)); }
+  html:has(.chat) { scroll-padding-bottom: calc(var(--size-80) + env(safe-area-inset-bottom)); }
   .chat--active .chat__composer { margin-top: var(--space-3); }
   .chat__turn, .chat__reply, .chat__answer { gap: var(--space-2); }
   .chat__offer { padding: var(--space-3); }

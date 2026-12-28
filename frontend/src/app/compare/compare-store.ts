@@ -52,7 +52,7 @@ export class CompareStore {
   add(id: string): 'added' | 'full' | 'present' {
     if (this.has(id)) return 'present';
     if (this.count() >= COMPARE_LIMIT) {
-      this.toasts.show({ text: REFUSED, tone: 'warn' });
+      this.toasts.show({ text: REFUSED, tone: 'warn', link: { label: 'Compare', path: '/compare' } });
       return 'full';
     }
     this.save([...this.ids(), id]);

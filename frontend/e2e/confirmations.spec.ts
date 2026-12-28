@@ -125,3 +125,42 @@ test('a full list warning survives three other confirmations and a timeout', asy
   await expect(site.refusal).toHaveCount(0);
   await other.page.close();
 });
+
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  // Traces to: L2-064.3, L2-047.2 (part)
+  test('a confirmation avoids tabs and a moving focused control in ' + colorScheme, async ({ page }) => {
+    const site = new Site(page);
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 360, height: 640 });
+    await site.open();
+    await expect(site.saveBest).toBeVisible();
+    await site.waitForLeaderboard();
+    await site.revealCalculator();
+    await site.saveBest.scrollIntoViewIfNeeded();
+    await page.clock.pauseAt(new Date('2026-12-27T12:01:00-05:00'));
+    await site.saveBest.press('Enter');
+    await page.clock.runFor(32);
+    await expect(site.visibleToasts).toHaveCount(1, { timeout: 1600 });
+    const clear = async () => {
+      await page.clock.runFor(32);
+      await expect.poll(() => site.toastClearance()).toEqual({ focused: true, tabs: true, centered: true, visible: true });
+    };
+    await expect(site.saveBest).toBeFocused();
+    await clear();
+    await site.quickChoices.first().focus();
+    await expect(site.quickChoices.first()).toBeInViewport();
+    await clear();
+    await site.mainLinks.first().focus();
+    await clear();
+    for (const width of [360, 1280]) {
+      await page.setViewportSize({ width, height: 720 });
+      await site.stickerPrice.scrollIntoViewIfNeeded();
+      await site.stickerPrice.focus();
+      await clear();
+      await site.moveFocusedControlUnderStack();
+      await expect(site.stickerPrice).toBeFocused();
+      await clear();
+    }
+  });
+}
