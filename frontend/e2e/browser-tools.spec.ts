@@ -225,3 +225,26 @@ test('assistant rechecks the clock if a flyer ends during approval', async ({ pa
   expect(await tools.saved()).toBeNull();
   expect((await tools.search({})).offers?.map(o => o.offerId)).not.toContain(food);
 });
+
+for (const timing of ['before', 'during']) {
+  for (const status of ['present', 'full']) {
+    // Traces to: L2-060.6, L2-026.6
+    test(`assistant respects the latest ticket when ${status} ${timing} approval`, async ({ page }) => {
+      const tools = new BrowserTools(page);
+      const site = new Site(page);
+      const ids = status === 'present'
+        ? [metro, food]
+        : [metro, ...Array.from({ length: 29 }, (_, i) => `retired-${i}`)];
+      await tools.install();
+      const initial = timing === 'before' ? ids : [metro];
+      await site.openTicket(initial);
+      await expect(site.ticketLines).toHaveCount(initial.length);
+      if (timing === 'during') await tools.changeTicketOnApproval(ids);
+      else page.on('dialog', dialog => dialog.accept());
+      expect(await tools.save(food)).toEqual({ status });
+      expect(await site.savedTicket()).toEqual(ids.map(id => ({ id, addedAt: '2026-12-27T17:00:00.000Z' })));
+      await expect(site.ticketLines).toHaveCount(ids.length);
+      expect(await site.ticketIds()).toEqual(ids);
+    });
+  }
+}

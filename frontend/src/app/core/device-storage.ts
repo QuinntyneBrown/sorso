@@ -24,12 +24,25 @@ export class DeviceStorage {
     this.window?.addEventListener('storage', (event) => {
       for (const codec of CODECS) {
         if (event.key !== null && event.key !== codec.key) continue;
-        const value = event.newValue === null ? codec.fallback : decode(codec, event.newValue);
-        if (value === undefined) continue;
-        this.memory.set(codec.key, value);
-        this.watchers.get(codec.key)?.();
+        this.refresh(codec);
       }
     });
+  }
+
+  /** A native confirmation can delay storage events. Read the latest value before acting on it. */
+  refresh(codec: Codec<unknown>): void {
+    if (this.blocked()) return;
+    let raw: string | null;
+    try {
+      raw = this.window!.localStorage.getItem(codec.key);
+    } catch {
+      this.refused();
+      return;
+    }
+    const value = raw === null ? codec.fallback : decode(codec, raw);
+    if (value === undefined || JSON.stringify(value) === JSON.stringify(this.read(codec))) return;
+    this.memory.set(codec.key, value);
+    this.watchers.get(codec.key)?.();
   }
 
   /** Called when another tab changes this value. */

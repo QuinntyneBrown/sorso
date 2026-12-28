@@ -39,6 +39,7 @@ else ranked
     c --> s : true
     s -> s : Judge the offer again
     s -> l : add(id)
+    l -> l : Refresh saved list, check membership and capacity
     l --> s : added, present or full
     s --> m : status
   end

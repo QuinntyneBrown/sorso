@@ -39,6 +39,7 @@ export class ShortlistStore {
   }
 
   add(id: string): 'added' | 'present' | 'full' {
+    this.storage.refresh(listaCodec);
     if (this.has(id)) {
       this.toasts.show({ text: PRESENT, tone: 'good' });
       return 'present';

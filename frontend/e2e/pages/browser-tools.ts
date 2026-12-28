@@ -67,6 +67,17 @@ export class BrowserTools {
 
   search = (input: unknown) => this.invoke('search_water_offers', input);
   compare = (offerIds: string[]) => this.invoke('compare_water_offers', { offerIds });
+  async changeTicketOnApproval(ids: string[]) {
+    await this.page.evaluate(ids => {
+      window.confirm = () => {
+        // The other tab has written but the storage event is still queued.
+        const value = ids.map(id => ({ id, addedAt: '2026-12-27T17:00:00.000Z' }));
+        localStorage.setItem('sorso.v1.lista', JSON.stringify({ v: 1, value }));
+        return true;
+      };
+    }, ids);
+  }
+
   async expireOnApproval(instant: string) {
     await this.page.evaluate(instant => {
       window.confirm = () => {

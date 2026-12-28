@@ -15,6 +15,7 @@ class DeviceStorage {
   +reset: Codec[]
   +unavailable: Signal<boolean>
   +read(codec): T
+  +refresh(codec): void
   +write(codec, value): boolean
   +watch(codec, changed): void
   +holds(codec): boolean

@@ -1,6 +1,6 @@
 # 055 — Test the browser assistant tools
 
-**Status:** Open · **Type:** Epic · **Journey:** J18 · **Effort:** 0.5 days
+**Status:** Completed · **Type:** Epic · **Journey:** J18 · **Effort:** 0.5 days
 
 ## Goal
 
@@ -26,9 +26,9 @@ Discovery, search, compare and approved save are proven with a stub assistant in
 - [x] [185 — Recover assistant queries after catalog retry](185-recover-assistant-queries-after-catalog-retry.md)
 - [x] [186 — Require explicit approval for an assistant save](186-require-explicit-approval-for-an-assistant-save.md)
 - [x] [187 — Recheck expiry while approval is pending](187-recheck-expiry-while-approval-is-pending.md)
-- [ ] [188 — Refuse duplicate and over-limit assistant saves](188-refuse-duplicate-and-over-limit-assistant-saves.md)
+- [x] [188 — Refuse duplicate and over-limit assistant saves](188-refuse-duplicate-and-over-limit-assistant-saves.md)
 
 ## Notes
 
-- No test exists. Cover malformed arguments, approval, cancellation, expiry during approval, duplicate and full list (L2-060).
+- Browser tests in `frontend/e2e/browser-tools.spec.ts` exercise the Angular registrations through a local browser stub. They include a real confirmation dialog and controlled changes during approval (L2-060).
 - Depends on 002.
