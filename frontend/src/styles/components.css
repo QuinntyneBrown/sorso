@@ -596,36 +596,6 @@ html { scroll-padding: var(--size-80) 0; }
   .guide { grid-template-columns: var(--size-240) 1fr; align-items: start; }
   .guide__toc { flex-direction: column; align-items: flex-start; position: sticky; top: var(--size-90); }
 }
-/* shot E, price source: the proof ticket */
-.proof { flex: 0 0 auto; filter: drop-shadow(0 var(--space-2) var(--size-14) var(--color-proof-shadow)); }
-.app .ticket--proof { padding-block: var(--size-7) var(--space-4); }
-.proof__stamp { display: flex; flex-direction: column; background: var(--color-pool); color: var(--color-ink-fixed); border-bottom: var(--border-8) solid var(--color-skin); padding: var(--space-2) var(--space-4) var(--space-3); }
-.proof__when { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: var(--font-size-28); line-height: 1.15; }
-.proof__day { white-space: nowrap; }
-.proof__rule { font-size: var(--font-size-13); font-weight: 650; }
-.proof__stamp--lapsed { background: var(--color-danger-bg); color: var(--color-danger); border-bottom-color: var(--color-danger); }
-.app .proof__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); padding: var(--space-3) var(--space-4) 0; font-size: var(--font-size-14); font-weight: 650; }
-.proof__amount { font-family: var(--font-display); font-size: var(--font-size-56); font-weight: 800; line-height: 1.1; font-variation-settings: "opsz" 6; font-variant-numeric: tabular-nums lining-nums; }
-.proof__chain { padding: 0 var(--space-4); counter-reset: proof; }
-.proof__step { position: relative; counter-increment: proof; padding: var(--space-3) 0 var(--space-1) var(--size-36); border-top: var(--border-2) dashed var(--color-line-strong); margin-top: var(--space-2); }
-.proof__step::before { content: counter(proof); position: absolute; left: 0; top: var(--space-3); width: var(--space-6); height: var(--space-6); border-radius: var(--radius-full); background: var(--color-ink); color: var(--color-marble); font-size: var(--font-size-13); font-weight: 800; display: flex; align-items: center; justify-content: center; }
-.app .proof__step h3 { font-family: var(--font-ui); font-size: var(--font-size-14); font-weight: 750; line-height: var(--space-6); }
-.app .proof__step p { font-size: var(--font-size-15); }
-.app .proof__step .proof__note { font-size: var(--font-size-13); color: var(--color-muted); }
-.proof__links { display: flex; gap: var(--space-2); width: 100%; }
-.proof__links .btn { flex: 1 1 auto; min-height: var(--space-12); }
-@media (max-width: 767px) {
-  .proof__stamp { padding-block: var(--border-6) var(--space-2); }
-  .proof__when { font-size: var(--font-size-23); }
-  .app .proof__price { padding-top: var(--space-2); }
-  .proof__amount { font-size: var(--font-size-46); }
-  .proof__step { padding-top: var(--space-2); margin-top: var(--space-1); padding-bottom: 0; }
-  .proof__step::before { top: var(--space-2); }
-  .app .proof__step p { font-size: var(--font-size-14); line-height: 1.4; }
-  .app .ticket--proof { padding-bottom: var(--space-3); }
-}
-
-
 /* ================= Design-system additions ================= */
 /* Component tokens: each aliases a semantic token. Override these to re-theme one component. */
 :root, [data-theme] {

@@ -637,6 +637,11 @@ export class Site {
       .map(element => element.scrollWidth - element.clientWidth)));
   get unratedHeading() { return this.dialog.getByRole('heading', { name: 'Not rated' }); }
   get unratedReason() { return this.dialog.getByTestId('score-reason'); }
+  get receipt() { return this.dialog.getByRole('group', { name: 'Proof of price' }); }
+  get receiptPrice() { return this.receipt.locator('.receipt__price'); }
+  get receiptSteps() { return this.receipt.getByRole('listitem'); }
+  get receiptSource() { return this.dialog.getByRole('link', { name: /^Open the source for / }); }
+  get receiptOverflow() { return this.receipt.evaluate(el => el.scrollWidth - el.clientWidth); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

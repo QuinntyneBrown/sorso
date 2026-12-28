@@ -30,6 +30,7 @@ The guide makes no promise about stock. A line about prices always has the date 
 
 ### Rules
 
+- Proof uses a paper receipt inside the native dialog. Head it with the advertised sticker price and exact unit even when the shopper chose a comparison unit. Follow with the advertised pack and validity, arithmetic per litre using the smaller known volume, then the Toronto check date and source. Keep the source action and Close reachable by keyboard.
 - Retry replaces the failed price area and restores focus to the guide title. It preserves the topics a shopper has opened and leaves static advice available throughout.
 - The [Health Canada guidance](https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/information-product/frequently-asked-questions-about-bottled-water.html) covers water kinds, labels, storage and emergency stock. [Peel Region](https://www.peelregion.ca/water/drinking-water/water-quality/water-quality-reports) covers local test results. Neither establishes a cheapest tap-water price.
 - On phones, place each pack source on its own line with a 44px target and space to focus it clear of the tab bar.

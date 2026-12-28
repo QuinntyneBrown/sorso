@@ -6,7 +6,6 @@ import { isShelfPrice, listOffers, type Listed } from '../domain/leaderboard';
 import { torontoDate } from '../domain/offer-status';
 import { litres, longDate, offerView, shortDate } from '../offer-row/offer-view';
 import { TimeStore } from '../time/time-store';
-import { UNIT_NAMES } from '../units/unit-names';
 import { UnitStore } from '../units/unit-store';
 import { PriceSourceStore } from './price-source-store';
 
@@ -57,9 +56,9 @@ export class PriceSource {
       store: view.store,
       shelf: isShelfPrice(offer),
       stamp: stamp(listed, checked),
-      amount: view.amount,
-      per: view.sized ? UNIT_NAMES[unit].per : 'as sold',
-      advertisedHeading: flyer ? 'What the flyer advertised' : 'What the chain listed',
+      sticker: cents(offer.price),
+      advertisedUnit: offer.advertisedUnit,
+      advertisedHeading: flyer ? 'Advertised on the flyer' : 'Listed by the chain',
       advertised: view.advertised.replace(/^(Advertised|Listed) /, ''),
       notes: [offer.caveat, offer.memberCondition].filter((note): note is string => !!note),
       extra: [view.packRange].filter((line): line is string => !!line),
@@ -81,7 +80,10 @@ export class PriceSource {
     this.dialog()?.nativeElement.close();
   }
 
-  protected closeOnBackdrop(event: Event): void {
-    if (event.target === this.dialog()?.nativeElement) this.close();
+  protected closeOnBackdrop(event: MouseEvent): void {
+    const dialog = this.dialog()?.nativeElement;
+    if (!dialog || event.target !== dialog) return;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) this.close();
   }
 }
