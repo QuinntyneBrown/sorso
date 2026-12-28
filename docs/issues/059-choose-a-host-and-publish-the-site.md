@@ -1,6 +1,6 @@
 # 059 — Choose a host and publish the site
 
-**Status:** Open · **Type:** Slice · **Journey:** J22 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J22 · **Effort:** 0.275 days
 
 ## Goal
 
@@ -16,21 +16,18 @@ A shopper can open sorso at a public address, deployed from `main` only after th
 
 - [Static build, performance, security](../detailed-designs/delivery/static-build/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [460 — Record the static host selection](460-record-the-static-host-selection.md)
+- [ ] [461 — Prepare the tested static output for release](461-prepare-the-tested-static-output-for-release.md)
+- [ ] [462 — Publish the checked main build](462-publish-the-checked-main-build.md)
+- [ ] [463 — Verify direct paths at the published address](463-verify-direct-paths-at-the-published-address.md)
+- [ ] [464 — Check published compression and freshness](464-check-published-compression-and-freshness.md)
 
 ## Notes
 
 - **Needs an owner decision and account:** the host. Nothing is chosen; the repository has no deploy or CI workflow.
 - The host must serve direct paths without rewrite rules, compress, and not cache the old catalog (L2-037, L2-038.1).
-- Depends on 058.
+- Publication depends on 058. Provider selection and release instructions can proceed before it.

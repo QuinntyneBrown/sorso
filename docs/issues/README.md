@@ -87,7 +87,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 046 | Epic · [Support forced colours, short windows and text spacing](046-support-forced-colours-short-windows-and-text.md) | J20 | 0.5 |  |
 | 047 | Epic · [Prove the layout from 320px to 1440px](047-prove-the-layout-from-320px-to-1440px.md) | J20 | 0.5 |  |
 | 048 | Epic · [Prove every journey by keyboard with announcements](048-prove-every-journey-by-keyboard-with-announcements.md) | J20 | 0.425 |  |
-| 049 | [Record the originality and licence review](049-record-the-originality-and-licence-review.md) | J22 | 0.5 | Yes |
+| 049 | Epic · [Record the originality and licence review](049-record-the-originality-and-licence-review.md) | J22 | 0.275 | Yes |
 | 050 | Epic · [Acceptance tests for the best buy and leaderboard](050-acceptance-tests-for-the-best-buy-and.md) | J01 | 0.45 |  |
 | 051 | Epic · [Acceptance tests for radar, dossier and directions](051-acceptance-tests-for-radar-dossier-and-directions.md) | J09 | 0.5 |  |
 | 052 | Epic · [Acceptance tests for comparison, list and deal card](052-acceptance-tests-for-comparison-list-and-deal.md) | J12 | 0.2 |  |
@@ -97,8 +97,8 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 056 | Epic · [Cover the state matrix in both themes](056-cover-the-state-matrix-in-both-themes.md) | J20 | 2.375 |  |
 | 057 | Epic · [Measure load and interaction performance](057-measure-load-and-interaction-performance.md) | J22 | 0.825 | Yes |
 | 058 | Epic · [Fail the build on an untested acceptance criterion](058-fail-the-build-on-an-untested-acceptance.md) | J22 | 0.5 |  |
-| 059 | [Choose a host and publish the site](059-choose-a-host-and-publish-the-site.md) | J22 | 2 | Yes |
-| 060 | [Give the site a domain](060-give-the-site-a-domain.md) | J22 | 1 | Yes |
+| 059 | Epic · [Choose a host and publish the site](059-choose-a-host-and-publish-the-site.md) | J22 | 0.275 | Yes |
+| 060 | Epic · [Give the site a domain](060-give-the-site-a-domain.md) | J22 | 0.15 | Yes |
 | 061 | [Add Giant Tiger and Shoppers Drug Mart stores](061-add-giant-tiger-and-shoppers-drug-mart.md) | J21 | 1 | Yes |
 | 062 | [Add an Ontario Costco price](062-add-an-ontario-costco-price.md) | J21 | 0.5 | Yes |
 | 063 | [Decide how prices are refreshed automatically](063-decide-how-prices-are-refreshed-automatically.md) | J21 | 1 | Yes |
@@ -493,3 +493,16 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 452 | [Report uncovered acceptance criteria](452-report-uncovered-acceptance-criteria.md) | J22 | 0.075 |  |
 | 453 | [Fail npm test on an untested criterion](453-fail-npm-test-on-an-untested-criterion.md) | J22 | 0.05 |  |
 | 454 | [Run the entire suite in a clean clone](454-run-the-entire-suite-in-a-clean-clone.md) | J22 | 0.075 |  |
+| 455 | [Inventory the typefaces and their licences](455-inventory-the-typefaces-and-their-licences.md) | J22 | 0.05 |  |
+| 456 | [Trace the icons and their licences](456-trace-the-icons-and-their-licences.md) | J22 | 0.05 |  |
+| 457 | [Inventory illustrations and brand assets](457-inventory-illustrations-and-brand-assets.md) | J22 | 0.075 |  |
+| 458 | [Record the origin of customer-facing copy](458-record-the-origin-of-customer-facing-copy.md) | J22 | 0.05 |  |
+| 459 | [Record the owner’s manual originality review](459-record-the-owner-s-manual-originality-review.md) | J22 | 0.05 | Yes |
+| 460 | [Record the static host selection](460-record-the-static-host-selection.md) | J22 | 0.05 | Yes |
+| 461 | [Prepare the tested static output for release](461-prepare-the-tested-static-output-for-release.md) | J22 | 0.075 |  |
+| 462 | [Publish the checked main build](462-publish-the-checked-main-build.md) | J22 | 0.05 | Yes |
+| 463 | [Verify direct paths at the published address](463-verify-direct-paths-at-the-published-address.md) | J22 | 0.05 |  |
+| 464 | [Check published compression and freshness](464-check-published-compression-and-freshness.md) | J22 | 0.05 |  |
+| 465 | [Confirm the domain and registrar](465-confirm-the-domain-and-registrar.md) | J22 | 0.05 | Yes |
+| 466 | [Configure the approved name and HTTPS](466-configure-the-approved-name-and-https.md) | J22 | 0.05 | Yes |
+| 467 | [Use the public name on links and shares](467-use-the-public-name-on-links-and-shares.md) | J22 | 0.05 |  |

@@ -1,6 +1,6 @@
 # 060 — Give the site a domain
 
-**Status:** Open · **Type:** Slice · **Journey:** J22 · **Effort:** 1 day
+**Status:** Open · **Type:** Epic · **Journey:** J22 · **Effort:** 0.15 days
 
 ## Goal
 
@@ -14,18 +14,13 @@ sorso is reached at its own name over HTTPS.
 
 - [Static build, performance, security](../detailed-designs/delivery/static-build/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [465 — Confirm the domain and registrar](465-confirm-the-domain-and-registrar.md)
+- [ ] [466 — Configure the approved name and HTTPS](466-configure-the-approved-name-and-https.md)
+- [ ] [467 — Use the public name on links and shares](467-use-the-public-name-on-links-and-shares.md)
 
 ## Notes
 

@@ -1,6 +1,6 @@
 # 049 — Record the originality and licence review
 
-**Status:** Open · **Type:** Slice · **Journey:** J22 · **Effort:** 0.5 days
+**Status:** Open · **Type:** Epic · **Journey:** J22 · **Effort:** 0.275 days
 
 ## Goal
 
@@ -14,20 +14,17 @@ Every image, icon, font and passage is recorded as original or licensed.
 
 - [App shell, theming and accessibility](../detailed-designs/platform/app-shell/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [455 — Inventory the typefaces and their licences](455-inventory-the-typefaces-and-their-licences.md)
+- [ ] [456 — Trace the icons and their licences](456-trace-the-icons-and-their-licences.md)
+- [ ] [457 — Inventory illustrations and brand assets](457-inventory-illustrations-and-brand-assets.md)
+- [ ] [458 — Record the origin of customer-facing copy](458-record-the-origin-of-customer-facing-copy.md)
+- [ ] [459 — Record the owner’s manual originality review](459-record-the-owner-s-manual-originality-review.md)
 
 ## Notes
 
 - **Needs the owner:** L2-050.1 is a recorded manual review.
-- Depends on 045.
+- Sign-off depends on 045. Inventory the assets first and reconcile them against the final build.
