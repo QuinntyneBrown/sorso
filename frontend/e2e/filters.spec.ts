@@ -248,3 +248,28 @@ test('each filter removal keeps a keyboard path back to the results or the sheet
   await expect(site.resultsHeading).toBeFocused();
   await expect(site.removals).toHaveCount(0);
 });
+
+// Traces to: L2-044.1, L2-044.2, L2-044.4
+test('single removals show a readable lowest price and source on the phone', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await site.open();
+  await site.openFilters.press('Enter');
+  await site.filterCheck(/^Eska/).press('Space');
+  await site.filterCheck(/^Cans/).press('Space');
+  await site.applyFilterSheet.press('Enter');
+  await expect(site.noMatches).toContainText('None of the current offers matches Eska + Cans.', { timeout: 1400 });
+  await expect(site.recoveryChoices).toHaveText([
+    'Drop “Eska” to see 3 offers, from $1.35 per L',
+    'Drop “cans” to see 1 offer, from $0.50 per L',
+  ]);
+  await expect(site.recoveryChoices.first()).toHaveCSS('text-decoration-line', 'underline');
+  await expect(site.recoverySources).toHaveCount(2);
+  for (const link of await site.recoverySources.all()) await expect(link).toHaveAttribute('href', /^https:\/\//);
+  expect(await site.overflow()).toBe(0);
+  await site.changeFilters.press('Enter');
+  await site.filterCheck(/^Cans/).press('Space');
+  await site.applyFilterSheet.press('Enter');
+  await expect(site.resultsHeading).toBeFocused();
+  await expect(site.rowStores).toHaveCount(1);
+});

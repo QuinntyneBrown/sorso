@@ -1,3 +1,11 @@
-:host {
-  display: block;
-}
+:host { display: block; }
+.no-matches { padding-block: var(--space-10); max-width: 46em; display: grid; gap: var(--space-7); justify-items: start; }
+.no-matches__ways { list-style: none; padding: 0; display: grid; gap: var(--space-1); }
+.action { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0; background: none; border: 0; color: var(--color-fg-default); font: 600 var(--font-size-md)/1.2 var(--font-family-text); text-decoration: none; }
+.action:not(:has(svg)) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.heading-title { font: 600 var(--text-size-title)/1.06 var(--font-family-display); letter-spacing: -0.02em; text-wrap: balance; }
+.lede { font-size: var(--text-size-lede); line-height: 1.45; color: var(--color-fg-muted); max-width: 34em; text-wrap: pretty; }
+.fine-print { font-size: var(--text-size-fine-print); line-height: 1.5; color: var(--color-fg-muted); }
+.no-matches { overflow-wrap: anywhere; }
+.no-matches__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.no-matches__ways .action { text-align: start; line-height: 1.5; }

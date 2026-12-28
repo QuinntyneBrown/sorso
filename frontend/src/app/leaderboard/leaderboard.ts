@@ -324,9 +324,11 @@ export class Leaderboard {
   protected closeSheet(): void {
     const opener = this.sheet();
     this.sheet.set(null);
-    // "Change filters" goes once something matches, and the dock goes if the window has grown wide.
-    if (opener?.isConnected && opener.offsetParent) opener.focus();
-    else this.focusHeading();
+    // The last filter change can remove the opener in the same render that closes the dialog.
+    afterNextRender(() => {
+      if (opener?.isConnected && opener.offsetParent) opener.focus();
+      else this.heading().nativeElement.focus();
+    }, { injector: this.injector });
   }
 
   protected explain(id: string, opener: HTMLElement): void {

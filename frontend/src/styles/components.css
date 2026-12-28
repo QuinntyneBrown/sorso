@@ -18,7 +18,7 @@ a { color: inherit; }
 .app a { color: var(--color-acqua-text); text-underline-offset: var(--size-3); text-decoration: underline; }
 :where(.app) :where(button, input, select, textarea) { font: inherit; color: inherit; }
 .app :focus-visible { outline: var(--border-3) solid var(--color-focus); outline-offset: var(--size-3); }
-.app :is(.nomatch__price, .score-card__total, .score-card__value, .closed__figure) { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; font-variation-settings: "opsz" 6; }
+.app :is(.score-card__total, .score-card__value, .closed__figure) { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; font-variation-settings: "opsz" 6; }
 :is(.board__count, .dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source) { color: var(--color-muted); }
 :is(.dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source, .score-card__formula) { font-size: var(--font-size-13_5); }
 .visually-hidden { clip-path: inset(50%); white-space: nowrap; width: var(--size-1); height: var(--size-1); position: absolute; overflow: hidden; }
@@ -119,23 +119,6 @@ html { scroll-padding: var(--size-80) 0; }
   .app #calculator h2 { font-size: var(--font-size-24); }
   .app #calculator h2 + p { font-size: var(--font-size-13); line-height: 1.35; }
 }
-.nomatch { background: var(--color-surface); border: var(--border-1) solid var(--color-line); border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-tail-card); width: 100%; max-width: var(--size-620); padding-bottom: var(--space-3); margin-inline: auto; overflow: hidden; }
-.nomatch__head { background: var(--color-pool); color: var(--color-on-pool); border-bottom: var(--border-8) solid var(--color-skin); text-align: center; }
-.nomatch__ice { width: 100%; height: var(--size-88); display: block; }
-.nomatch__sign { fill: var(--color-ink-fixed); font-family: "Bodoni Moda", serif; font-size: var(--font-size-38); font-style: italic; font-weight: 700; }
-.app .nomatch__head :is(h2, h3) { padding: var(--space-2) var(--space-4) 0; font-size: var(--font-size-26); font-style: italic; line-height: 1.1; }
-.app .nomatch__head p { padding: var(--space-1) var(--space-4) var(--space-3); font-size: var(--font-size-14); font-weight: 650; line-height: 1.35; }
-.app .nomatch__lede { padding: var(--space-3) var(--space-4) var(--space-1); font-size: var(--font-size-13_5); font-weight: 700; }
-.nomatch__ways { padding: 0 var(--space-3); margin: 0; list-style: none; }
-.nomatch__way { gap: var(--size-2) var(--space-2); text-align: left; border: var(--border-1_5) solid var(--color-line-strong); border-radius: var(--radius-md); width: 100%; padding: var(--space-2) var(--space-3); margin-bottom: var(--space-2); cursor: pointer; color: var(--color-ink); background: 0 0; grid-template-columns: minmax(0, 1fr) auto; align-items: center; display: grid; }
-.nomatch__way:hover { border-color: var(--color-acqua); }
-.nomatch__drop { color: var(--color-acqua-text); font-size: var(--font-size-16); font-weight: 800; }
-.app .nomatch__price { font-variation-settings: "opsz" 6; font-size: var(--font-size-26); font-weight: 800; line-height: 1; }
-.nomatch__price small { font-family: var(--font-ui); color: var(--color-muted); font-size: var(--font-size-12); font-weight: 650; }
-.nomatch__what { color: var(--color-muted); grid-column: 1 / -1; font-size: var(--font-size-12_5); line-height: 1.35; }
-.nomatch__acts { gap: var(--space-2); padding: var(--space-1) var(--space-3) 0; display: flex; }
-.nomatch__acts .btn { flex: 1 1 0%; justify-content: center; }
-.app .nomatch__proof { padding: var(--space-2) var(--space-4) 0; color: var(--color-muted); text-align: center; font-size: var(--font-size-12_5); }
 @media (width <= 767px) {
   .board--empty { padding-top: var(--space-3); }
   .app .board--empty :is(h1, .board__head h2) { font-size: var(--font-size-24); }
@@ -158,7 +141,7 @@ html { scroll-padding: var(--size-80) 0; }
 .closed__field input::placeholder { color: var(--color-paper-line); font-size: var(--font-size-28); font-weight: 500; }
 [data-theme="dark"][data-theme] .app .closed__sum { background: var(--color-paper-dim); }
 .app .closed__out { align-items: center; gap: var(--space-3); min-height: var(--size-64); padding-top: var(--space-2); border-top: var(--border-2) dashed var(--color-paper-line); font-size: var(--font-size-14); font-weight: 700; line-height: 1.35; display: flex; }
-.app .closed__out :is(.nomatch__price, .score-card__total, .score-card__value, .closed__figure) { font-variation-settings: "opsz" 6; font-size: var(--font-size-52); font-weight: 800; line-height: 1; }
+.app .closed__out :is(.score-card__total, .score-card__value, .closed__figure) { font-variation-settings: "opsz" 6; font-size: var(--font-size-52); font-weight: 800; line-height: 1; }
 .app .closed__figure { flex: none; }
 .closed__hint { color: var(--color-paper-muted); font-weight: 500; }
 .app .closed__sum :focus-visible { outline-color: var(--color-paper-focus); }

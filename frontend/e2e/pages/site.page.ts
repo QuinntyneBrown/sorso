@@ -595,6 +595,8 @@ export class Site {
       await Promise.all(dialog.getAnimations().map(animation => animation.finished));
     });
   }
+  get recoverySources() { return this.noMatches.getByRole('link'); }
+  get changeFilters() { return this.noMatches.getByRole('button', { name: 'Change filters' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

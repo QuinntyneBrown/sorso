@@ -1,4 +1,4 @@
-<dialog #dialog class="dialog" aria-labelledby="filter-sheet-title" (close)="closed.emit()" (click)="closeOnBackdrop($event)">
+<dialog #dialog class="dialog" aria-labelledby="filter-sheet-title" (close)="notifyClosed()" (click)="closeOnBackdrop($event)">
   <div class="dialog__head">
     <div>
       <h2 class="heading-title" id="filter-sheet-title">Filters</h2>

@@ -33,9 +33,19 @@ export class FilterSheet {
     afterNextRender(() => this.dialog().nativeElement.showModal());
   }
 
-  /** Closing the element fires its close event, which Escape does too. */
+  /** Release the opener immediately so a quick second request gets a fresh dialog. */
   protected close(): void {
     this.dialog().nativeElement.close();
+    this.notifyClosed();
+  }
+
+  private reported = false;
+
+  /** Escape also fires the native close event. Report either path only once. */
+  protected notifyClosed(): void {
+    if (this.reported) return;
+    this.reported = true;
+    this.closed.emit();
   }
 
   protected closeOnBackdrop(event: MouseEvent): void {
