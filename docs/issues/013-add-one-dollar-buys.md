@@ -1,6 +1,6 @@
 # 013 — Add "One dollar buys"
 
-**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J02 · **Effort:** 0.525 days
 
 ## Goal
 
@@ -14,20 +14,18 @@ A shopper sees how many 500 mL bottles one dollar buys at the two cheapest still
 
 - [Best Buy of the Week](../detailed-designs/discovery/best-buy/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [072 — Calculate bottles per dollar exactly](072-calculate-bottles-per-dollar-exactly.md)
+- [ ] [073 — Select the two still flyers for one dollar](073-select-the-two-still-flyers-for-one-dollar.md)
+- [ ] [074 — Show both bottle counts with their sources](074-show-both-bottle-counts-with-their-sources.md)
+- [ ] [075 — Draw the last bottle to its fractional level](075-draw-the-last-bottle-to-its-fractional-level.md)
+- [ ] [076 — Respect reduced motion when the bottles appear](076-respect-reduced-motion-when-the-bottles-appear.md)
+- [ ] [077 — Check bottle captions at every breakpoint](077-check-bottle-captions-at-every-breakpoint.md)
 
 ## Notes
 
 - Mocks: `pages/one-dollar/`. New `OneDollarBuys` component and `bottlesPerDollar` on exact fractions.
-- Depends on 011.
+- The section sits after the hero in `Home`. It uses the existing `stillWater` selection and does not require the hero restyle in [011](011-restyle-the-best-buy.md).

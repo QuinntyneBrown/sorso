@@ -51,7 +51,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 010 | Epic · [Keep unit, theme and comparison in step across tabs](010-keep-unit-theme-and-comparison-in-step.md) | J19 | 0.3 |  |
 | 011 | [Restyle the best buy](011-restyle-the-best-buy.md) | J01 | 3 |  |
 | 012 | [Complete the best buy: shelf price actions, score and saving](012-complete-the-best-buy-shelf-price-actions.md) | J01 | 2 |  |
-| 013 | [Add "One dollar buys"](013-add-one-dollar-buys.md) | J02 | 2 |  |
+| 013 | Epic · [Add "One dollar buys"](013-add-one-dollar-buys.md) | J02 | 0.525 |  |
 | 014 | [Restyle the leaderboard and the unpriced stores](014-restyle-the-leaderboard-and-the-unpriced-stores.md) | J03 | 3 |  |
 | 015 | [Give every offer row all its facts in the chosen unit](015-give-every-offer-row-all-its-facts.md) | J04 | 2 |  |
 | 016 | [Shorten the leaderboard with "Show all"](016-shorten-the-leaderboard-with-show-all.md) | J03 | 1 |  |
@@ -110,3 +110,9 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 069 | [Sync comparison selections between tabs](069-sync-comparison-selections-between-tabs.md) | J19 | 0.1 |  |
 | 070 | [Verify that ticket changes reach another tab](070-verify-that-ticket-changes-reach-another-tab.md) | J19 | 0.05 |  |
 | 071 | [Limit saved choices to the four device keys](071-limit-saved-choices-to-the-four-device-keys.md) | J19 | 0.05 |  |
+| 072 | [Calculate bottles per dollar exactly](072-calculate-bottles-per-dollar-exactly.md) | J02 | 0.05 |  |
+| 073 | [Select the two still flyers for one dollar](073-select-the-two-still-flyers-for-one-dollar.md) | J02 | 0.05 |  |
+| 074 | [Show both bottle counts with their sources](074-show-both-bottle-counts-with-their-sources.md) | J02 | 0.125 |  |
+| 075 | [Draw the last bottle to its fractional level](075-draw-the-last-bottle-to-its-fractional-level.md) | J02 | 0.1 |  |
+| 076 | [Respect reduced motion when the bottles appear](076-respect-reduced-motion-when-the-bottles-appear.md) | J02 | 0.1 |  |
+| 077 | [Check bottle captions at every breakpoint](077-check-bottle-captions-at-every-breakpoint.md) | J02 | 0.1 |  |
