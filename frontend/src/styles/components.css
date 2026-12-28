@@ -120,7 +120,6 @@ html { scroll-padding: var(--size-80) 0; }
 .ledger__rank { color: var(--color-acqua-text); grid-area: rank; font-size: var(--font-size-16); font-weight: 800; line-height: var(--size-26); }
 .ledger__main { flex-direction: column; grid-area: main; gap: var(--size-3); display: flex; }
 .ledger__store { text-align: left; cursor: pointer; background: 0 0; border: 0; min-height: var(--size-26); padding: 0; font-size: var(--font-size-16); line-height: 1.25; font-weight: 750 !important; }
-.ledger__what { font-size: var(--font-size-13_5); line-height: 1.35; }
 .ledger__status { gap: var(--size-2) var(--space-2); flex-wrap: wrap; align-items: center; font-size: var(--font-size-12_5); display: flex; }
 .ledger__side { flex-direction: column; grid-area: side; gap: var(--size-3); font-size: var(--font-size-13_5); display: none; }
 .ledger__price { align-items: flex-end; gap: var(--space-1); text-align: right; flex-direction: column; grid-area: price; display: flex; }

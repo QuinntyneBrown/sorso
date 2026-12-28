@@ -1,4 +1,12 @@
-/* The ledger styles come from the design system. */
+.offer-row__pack {
+  font-size: var(--font-size-fine);
+  line-height: 1.35;
+}
+
+@media (min-width: 768px) {
+  .offer-row__pack { font-size: var(--font-size-md); }
+}
+
 .ledger__store {
   justify-self: start;
   color: inherit;

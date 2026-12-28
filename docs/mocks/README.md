@@ -80,7 +80,6 @@ L2 wins on behaviour and content; the design wins on wording. Each of these is a
 | 003. Include the usual price for 24 × 500 mL | Only the litre equivalent is shown | Show the case amount and the selected equivalent together |
 | 004: a countdown | End date only | Follow L2 |
 | 005: every store with no current price is listed | Costco only | Follow L2 |
-| 006: rows show the sticker price | Pack only | Follow L2 |
 | 008: figures line up in columns | Proportional figures | Follow L2 |
 | 010: “Reset” | “Reset calculator” | Follow the design |
 | 010: 40 × 500 mL at $5.39 is 1.8% less | The exact sum gives 1.7% ($0.056 of $3.29) | Follow the exact sum. L2 and the app divide the whole cents shown, $0.06 by $3.29 |

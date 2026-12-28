@@ -71,7 +71,9 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
   const verified = torontoDate(Date.parse(offer.verifiedAt));
   const brand = BRAND_CHOICES[offer.brand];
   const label = LABELS[offer.label];
-  const advertised = `${isShelfPrice(offer) ? 'Listed' : 'Advertised'} ${money(offer.price)} for ${offer.advertisedUnit}`;
+  const pack = `${money(offer.price)} for ${offer.advertisedUnit}`;
+  const perCase = units && `${units.perCase} for 24 × 500 mL`;
+  const advertised = `${isShelfPrice(offer) ? 'Listed' : 'Advertised'} ${pack}`;
   // A flyer offer can stay current past seven days; its age is then said outright (L2-033).
   const age = isCurrent(status) && status.ageDays > 7 ? `Checked ${status.ageDays} days ago` : null;
   const badges: Badge[] = [statusBadge(offer, status)];
@@ -87,7 +89,7 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
     store: name,
     branch,
     product: offer.productName,
-    what: `${brand} · ${offer.advertisedUnit} · ${WATER_NAMES[offer.water].toLowerCase()} · ${kilometres(store.drivingKm)}`,
+    what: `${brand}, ${pack}, ${WATER_NAMES[offer.water].toLowerCase()} · ${kilometres(store.drivingKm)}`,
     facts: [...new Set([brand, label, WATER_NAMES[offer.water], volume && (volume.min === volume.max ? litres(volume.min) : null)])].filter(Boolean).join(' · '),
     badges,
     verified: age ?? `Checked ${shortDate(verified)}`,
@@ -95,7 +97,7 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
     sourceUrl: offer.sourceUrl,
     sourceLabel: `Source for ${offer.productName} at ${name}`,
     advertised,
-    serving: units && `${units.perCase} for 24 × 500 mL`,
+    serving: perCase === pack ? null : perCase,
     detailFacts: [advertised, units && `${units.perLitre} per L`, `${kilometres(store.drivingKm)} drive`].filter(Boolean).join(' · '),
     amount: units?.[IN_UNIT[unit]] ?? money(offer.price),
     per: UNIT_NAMES[unit].per,

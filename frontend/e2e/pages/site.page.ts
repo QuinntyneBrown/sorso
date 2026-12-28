@@ -120,6 +120,8 @@ export class Site {
   get heroDossier() { return this.hero.getByRole('button', { name: /^Store dossier/ }); }
   get heroCard() { return this.hero.getByRole('link', { name: /^Deal card/ }); }
   get heroProof() { return this.hero.getByTestId('hero-verified').getByRole('button', { name: /^Proof/ }); }
+  rowPack = (index: number, text: string) => this.rankedRows.nth(index).getByText(text).filter({ visible: true });
+  get rowDetails() { return this.visibleOffers.getByTestId('detail'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

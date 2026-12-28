@@ -24,7 +24,7 @@
     }
     <span class="visually-hidden">, store dossier</span>
   </button>
-  <p class="ledger__what">{{ offer().what }}</p>
+  <p class="offer-row__pack">{{ offer().what }}</p>
   <p class="ledger__status">
     @for (badge of offer().badges; track badge.text) {
       <span class="badge" [class]="'badge--' + badge.tone">
@@ -51,12 +51,11 @@
     <p class="ledger__status">{{ offer().condition }}</p>
   }
 </div>
-<div class="ledger__side" data-testid="side">
-  <span>{{ offer().advertised }}</span>
-  @if (offer().serving) {
+@if (offer().serving) {
+  <div class="ledger__side" data-testid="side">
     <span class="ledger__serving">{{ offer().serving }}</span>
-  }
-</div>
+  </div>
+}
 <div class="ledger__price" data-testid="price">
   <div class="ledger__amount" data-testid="amount">{{ offer().amount }}</div>
   @if (offer().sized) {

@@ -20,7 +20,7 @@ On a phone and in the dossier, a row shows the advertised price, the drive estim
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [094 — Keep the advertised pack price visible on phones](094-keep-the-advertised-pack-price-visible-on-phones.md)
+- [x] [094 — Keep the advertised pack price visible on phones](094-keep-the-advertised-pack-price-visible-on-phones.md)
 - [ ] [095 — Give expanded rows their drive estimate](095-give-expanded-rows-their-drive-estimate.md)
 - [ ] [096 — Use the selected unit in every row label](096-use-the-selected-unit-in-every-row-label.md)
 - [ ] [097 — Explain shelf and range prices before expansion](097-explain-shelf-and-range-prices-before-expansion.md)
