@@ -109,6 +109,13 @@ export class Site {
   get revealLapsed() { return this.hero.getByRole('button', { name: 'Show expired and stale offers' }); }
   get lapsedList() { return this.page.getByRole('list', { name: 'Expired and stale offers' }); }
   get lapsedRows() { return this.lapsedList.locator(':scope > li'); }
+  get heroStore() { return this.hero.getByTestId('hero-store'); }
+  get heroProduct() { return this.hero.getByTestId('hero-product'); }
+  get heroDrive() { return this.hero.getByTestId('hero-drive'); }
+  get heroCountdown() { return this.hero.getByTestId('hero-countdown'); }
+  get heroSource() { return this.hero.getByTestId('hero-verified').getByRole('link'); }
+  get heroUnit() { return this.hero.locator('.slab__unit'); }
+  get heroFacts() { return this.hero.getByTestId('hero-facts'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

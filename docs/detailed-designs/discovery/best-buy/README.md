@@ -35,6 +35,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Rules
 
+- The headline names the selected unit alongside its amount. Keep the advertised price, per-bottle cost, source, check date and estimated drive tied to the same flyer through each unit change.
 - On the first day without a current still flyer, state the catalog check date and strike the former winner’s price. Revealing old offers focuses the list even if the board is still loading.
 - When the winning flyer supplies member terms, display them verbatim immediately after its primary price and unit. The price refers to the terms with `aria-describedby`. Leave out both the flag and reference when no terms are given.
 - The usual case amount and selected unit equivalent come from the same unrounded median. Selecting cases leaves the per-litre equivalent beside the case price.

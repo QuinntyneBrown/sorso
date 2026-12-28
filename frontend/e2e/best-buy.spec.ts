@@ -153,3 +153,30 @@ test('the lapsed best buy identifies the last price and reveals the older offers
   await expect(site.lapsedList).toBeFocused();
   await expect(site.lapsedRows).toHaveCount(10);
 });
+
+// Traces to: L2-001.1, L2-002.1, L2-002.2, L2-008.1 (part)
+test('the complete winning flyer keeps its facts in each headline unit', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.title('Best Buy of the Week')).toBeVisible();
+  await expect(site.heroStore).toHaveText('Food Basics & Pharmacy, Hurontario & Dundas');
+  await expect(site.heroProduct).toHaveText('Selection Spring Water');
+  await expect(site.heroDrive).toHaveText('4–6 min drive (estimate)');
+  await expect(site.heroCountdown).toContainText('ends Dec 30');
+  await expect(site.heroSource).toBeVisible();
+  await expect(site.heroSource).toHaveAccessibleName(
+    'Checked on Dec 27, 2026: source for Selection Spring Water at Food Basics & Pharmacy', { timeout: 1800 });
+  await expect(site.heroSource).toHaveAttribute('href',
+    'https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/', { timeout: 1800 });
+  for (const [choice, price, unit] of [
+    ['$/L', '$0.27', 'per L'], ['500 mL', '$0.14', 'per 500 mL'], ['24-pack', '$3.29', 'per 24 × 500 mL'],
+  ]) {
+    await site.unit(choice).click();
+    await expect(site.heroPrice).toHaveText(price);
+    await expect(site.heroUnit).toHaveText(unit);
+    await expect(site.heroFacts).toContainText('$0.14 each');
+    await expect(site.heroFacts).toContainText('$3.29 for 24 × 500 mL');
+    expect(await site.heroPrice.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)))
+      .toBeGreaterThan(await site.heroFacts.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)));
+  }
+});
