@@ -22,6 +22,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 |---|---|---|
 | `ShortlistStore` | `shortlist/shortlist-store.ts` | Holds the list, its limit and the last removal |
 | `SaveButton` | `save-button/save-button.ts` | Adds one offer and shows that it is saved |
+| `ticketSavings` | `domain/ticket-savings.ts` | Exact range and all lowest lines for each kind of water |
 | `ListaPage` | `lista-page/lista-page.ts` | Ticket, stub, removal and undo |
 | `DealPage` | `deal-page/deal-page.ts` | One offer, its sum, its status and sharing |
 | `buildShareData` | `share/share-data.ts` | Title, text and address to share |
@@ -30,6 +31,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- `ticketSavings` takes the current ranked lines, splits them by `kindOf`, then subtracts the exact 12 L fractions within each group. At least two offers are needed for a stub. Keep equal prices with a zero difference, and keep the original ticket order.
 - `LISTA_LIMIT` is 30, following decision D-01. `add` returns `added`, `present` or `full`.
 - `remove` keeps the entry and its position in `held`. `undo` puts it back, and any other change ends that chance.
 - A saved id that the catalog no longer holds shows "No longer listed" with a remove control.

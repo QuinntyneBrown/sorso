@@ -28,6 +28,13 @@ class Removed {
   +entry: ListaEntry
   +at: number
 }
+class TicketSaving {
+  +kind: still | sparkling
+  +low: entry, price
+  +high: entry, price
+  +less: Rational
+  +lowestIds: Set<string>
+}
 class ListaPage {
   #lines: Signal
   #stub: Signal
