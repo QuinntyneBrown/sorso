@@ -176,11 +176,7 @@ export class ComparePage {
   protected remove(id: string): void {
     const at = this.store.ids().indexOf(id);
     this.announcement.set('');
-    this.store.remove(id, () => {
-      if (!this.host.nativeElement.isConnected) return;
-      this.announcement.set('Offer restored.');
-      this.focus(() => this.all('[data-remove]')[at]);
-    });
+    this.store.remove(id, () => this.restored(at));
     // To the control that now sits where the last one did, or the one before it, or the way back.
     this.focus(() => {
       const removes = this.all('[data-remove]');
@@ -188,9 +184,15 @@ export class ComparePage {
     });
   }
 
+  private restored(at: number): void {
+    if (!this.host.nativeElement.isConnected) return;
+    this.announcement.set('Comparison restored.');
+    this.focus(() => this.all('[data-remove]')[at]);
+  }
+
   protected clear(): void {
-    this.store.clear();
-    this.announcement.set('Comparison cleared.');
+    this.announcement.set('');
+    this.store.clear(() => this.restored(0));
     this.focus(() => this.all('[data-leaderboard]')[0]);
   }
 

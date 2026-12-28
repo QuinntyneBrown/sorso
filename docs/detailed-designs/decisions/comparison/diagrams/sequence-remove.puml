@@ -23,8 +23,13 @@ box "Frontend services — signal stores" #D1FADF
   participant "CompareStore" as s
   participant "DeviceStorage" as d
 end box
-u -> p : Remove one offer
-p -> s : remove(id, restored)
+alt One offer
+  u -> p : Remove one offer
+  p -> s : remove(id, restored)
+else All offers
+  u -> p : Clear comparison
+  p -> s : clear(restored)
+end
 s -> d : write(compareCodec, ids)
 s -> t : show removal with Undo
 p --> u : Focus on the next control (L2-024)

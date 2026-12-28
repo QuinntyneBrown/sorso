@@ -19,7 +19,7 @@ class CompareStore {
   +toggle(id): void
   +add(id): 'added' | 'full' | 'present'
   +remove(id, restored?): void
-  +clear(): void
+  +clear(restored?): void
 }
 class Toast {
   +text: string

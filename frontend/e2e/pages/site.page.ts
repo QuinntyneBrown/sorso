@@ -194,6 +194,8 @@ export class Site {
     await this.page.goto('/compare');
     await this.comparisonProducts.nth(2).waitFor();
   }
+  get clearComparison() { return this.page.getByRole('button', { name: 'Clear comparison' }); }
+  get emptyCompareLink() { return this.page.getByRole('link', { name: 'Go to the leaderboard' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

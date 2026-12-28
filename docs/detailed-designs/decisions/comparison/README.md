@@ -28,6 +28,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 
 ### Rules
 
+- Clearing the comparison offers the same single use of Undo as removing one column. Focus goes to the leaderboard link on clearing, then to the first restored column on Undo.
 - After removal the next available control takes focus. A single Undo toast holds the previous ordered ids in memory until dismissed or the selection changes. Restoring the ids focuses the restored column if the comparison is still open.
 - `COMPARE_LIMIT` is 3. `add` returns `added`, `present` or `full`, and a refusal keeps the stored order and announces “You can compare three offers. Remove one first.” until dismissed or a place opens.
 - `buildComparison` marks every offer at the lowest whole-cent cost. A mark on a lapsed or unconfirmed price has that word beside it.
@@ -53,7 +54,6 @@ No selection shows "Nothing to compare yet". One selected offer asks for one mor
 
 ### Not built
 
-- **Clear comparison (`L2-024`).** Clearing all columns still needs the same Undo action as a single removal.
 - **Separate verdicts (`L2-025`).** `Verdict` receives one of four outcomes: a call, two kinds of water, a lower shelf price, or an unknown pack size. Mixed kinds name no winner. A lower shelf price tells the shopper to call that store first.
 - **Suggestions (`L2-024`).** The page proposes at most 3 offers, and all are flyer prices. The design proposes up to 5 and includes a shelf price below the best buy.
 

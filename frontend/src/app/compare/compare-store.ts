@@ -9,6 +9,7 @@ export { COMPARE_LIMIT };
 const REFUSED = 'You can compare three offers. Remove one first.';
 const ADDED = 'Added to compare.';
 const REMOVED = 'Removed from your comparison.';
+const CLEARED = 'Comparison cleared.';
 
 /** The offers marked for comparison, in the order they were marked. Only ids are held (L2-024). */
 @Injectable({ providedIn: 'root' })
@@ -28,6 +29,7 @@ export class CompareStore {
       this.toasts.dismiss(REFUSED);
       this.toasts.dismiss(ADDED);
       this.toasts.dismiss(REMOVED);
+      this.toasts.dismiss(CLEARED);
       this.selected.set(this.storage.read(compareCodec));
       this.prune();
     });
@@ -59,12 +61,18 @@ export class CompareStore {
   }
 
   remove(id: string, restored?: () => void): void {
+    if (this.has(id)) this.reduceTo(this.ids().filter((other) => other !== id), REMOVED, restored);
+  }
+
+  clear(restored?: () => void): void {
+    if (this.count()) this.reduceTo([], CLEARED, restored);
+  }
+
+  private reduceTo(remaining: string[], text: string, restored?: () => void): void {
     const before = this.ids();
-    if (!before.includes(id)) return;
-    const remaining = before.filter((other) => other !== id);
     this.save(remaining);
     this.toasts.show({
-      text: REMOVED,
+      text,
       tone: 'good',
       undo: () => {
         // A later selection in this tab or another must win over the old snapshot.
@@ -73,10 +81,6 @@ export class CompareStore {
         restored?.();
       },
     });
-  }
-
-  clear(): void {
-    this.save([]);
   }
 
   private prune(): void {
@@ -93,6 +97,7 @@ export class CompareStore {
 
   private save(ids: string[]): void {
     this.toasts.dismiss(REMOVED);
+    this.toasts.dismiss(CLEARED);
     this.toasts.dismiss(REFUSED);
     if (ids.length < this.count()) this.toasts.dismiss(ADDED);
     this.selected.set(ids);

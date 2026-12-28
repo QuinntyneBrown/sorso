@@ -38,3 +38,19 @@ test('removing the middle comparison keeps focus and Undo restores its place', a
   expect(await site.savedComparison()).toEqual([food, metro, fizz]);
   await expect(site.undoComparison).toHaveCount(0);
 });
+
+// Traces to: L2-024.4
+test('clearing all columns and undoing restores the ordered comparison', async ({ page }) => {
+  const site = new Site(page);
+  await site.compareFirstThree();
+  await site.clearComparison.press('Enter');
+  await expect(site.emptyCompareLink).toBeFocused();
+  await expect(site.comparisonProducts).toHaveCount(0);
+  expect(await site.savedComparison()).toEqual([]);
+  await expect(site.toast).toContainText('Comparison cleared.', { timeout: 1500 });
+  await site.undoComparison.press('Enter');
+  await expect(site.removeCompared(food)).toBeFocused();
+  expect(await site.comparisonIds()).toEqual([food, metro, fizz]);
+  expect(await site.savedComparison()).toEqual([food, metro, fizz]);
+  await expect(site.undoComparison).toHaveCount(0);
+});
