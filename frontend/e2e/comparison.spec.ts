@@ -293,3 +293,25 @@ test('both cases in a tie have the same price and a written low marker', async (
     await expect(site.comparedFact('case', id)).toContainText('Lowest', { timeout: 1500 });
   }
 });
+
+// Traces to: L2-024.1, L2-024.3
+test('from no selection to three offers each comparison prompt fits the next step', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/compare');
+  await expect(site.emptyCompareTitle).toBeVisible();
+  await expect(site.emptyCompareLink).toHaveAttribute('href', '/');
+  await expect(site.comparisonProducts).toHaveCount(0);
+  await site.suggestion(metro).press('Enter');
+  await expect(site.emptyCompareTitle).toHaveCount(0);
+  await expect(site.comparePrompt).toContainText('Add at least one more.', { timeout: 1600 });
+  await expect(site.comparisonProducts).toHaveCount(1);
+  await expect(site.verdict).toHaveCount(0);
+  await site.suggestion(food).press('Enter');
+  await expect(site.comparePrompt).toHaveCount(0);
+  await expect(site.verdict).toBeVisible();
+  expect(await site.comparisonIds()).toEqual([metro, food]);
+  await site.suggestion(fizz).press('Enter');
+  await expect(site.comparisonProducts).toHaveCount(3);
+  expect(await site.comparisonIds()).toEqual([metro, food, fizz]);
+  await expect(site.suggestions).toHaveCount(0);
+});

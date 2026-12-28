@@ -232,6 +232,8 @@ export class Site {
     return label.top >= glass.top && label.bottom <= glass.bottom &&
       (label.bottom <= wave.top || label.top >= wave.bottom);
   });
+  get emptyCompareTitle() { return this.page.getByRole('heading', { name: 'Nothing to compare yet' }); }
+  get comparePrompt() { return this.page.getByRole('status').filter({ hasText: 'A comparison needs two offers.' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

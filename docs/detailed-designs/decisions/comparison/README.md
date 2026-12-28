@@ -53,7 +53,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 
 ### Failure handling
 
-No selection shows "Nothing to compare yet". One selected offer asks for one more. A failed catalog load shows `LoadError`. After a removal, focus moves to the control that takes its place.
+No selection shows "Nothing to compare yet". One selected offer asks for one more. The empty prompt and its return link disappear after the first choice. The verdict replaces the single-offer prompt at two, and the suggestion list ends at three. A failed catalog load shows `LoadError`. After a removal, focus moves to the control that takes its place.
 
 ### Dependencies
 
