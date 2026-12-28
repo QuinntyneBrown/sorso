@@ -371,3 +371,31 @@ test('chat withdraws a recommendation as its flyer expires and explains missing 
   await expect(site.chatPrices).toHaveCount(0);
   await expect(site.chatPriceSource).toHaveCount(0);
 });
+
+// Traces to: L2-061.11 (part)
+test('chat keyboard skips blank questions, adds a line, sends once and starts over', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  await site.questionBox.fill('    ');
+  await expect(site.sendQuestion).toBeDisabled();
+  await site.questionBox.press('Enter');
+  await expect(site.chatQuestions).toHaveCount(0);
+  await site.questionBox.fill('Cheapest');
+  await site.questionBox.press('Shift+Enter');
+  await expect(site.questionBox).toHaveValue('Cheapest\n');
+  await expect(site.answer).toHaveCount(0);
+  await site.questionBox.pressSequentially('Eska?');
+  await expect(site.sendQuestion).toBeEnabled();
+  await site.questionBox.press('Enter');
+  await expect(site.answer).toHaveCount(1);
+  await expect(site.chatQuestions).toHaveText(['Cheapest Eska?']);
+  await expect(site.questionBox).toBeFocused();
+  await expect(site.questionBox).toHaveValue('');
+  await site.questionBox.fill('Discard this');
+  await site.newChat.press('Enter');
+  await expect(site.answer).toHaveCount(0, { timeout: 1500 });
+  await expect(site.chatQuestions).toHaveCount(0);
+  await expect(site.questionBox).toHaveValue('');
+  await expect(site.questionBox).toBeFocused();
+  await expect(site.chatExamples).toHaveCount(3);
+});

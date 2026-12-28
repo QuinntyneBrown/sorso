@@ -75,6 +75,8 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Test strategy
 
+The keyboard check uses the labelled composer, Enter, Shift+Enter and the New chat action. Verify the focused control after sending and resetting, and retain no earlier log entries.
+
 Use the controlled Toronto clock to retire a result while its conversation stays open. Check again within that same conversation and continue past the stale threshold.
 
 The follow-up test changes the pack, compares by keyboard, asks for the closest branch and then tightens the radius. The other constraints must survive each turn.

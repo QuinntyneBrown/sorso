@@ -26,7 +26,7 @@ Download, stop, failure, privacy and follow-up behaviour of the chat are proven 
 - [x] [162 — Verify case totals and sparkling road limits](162-verify-case-totals-and-sparkling-road-limits.md)
 - [x] [163 — Carry constraints through follow-up questions](163-carry-constraints-through-follow-up-questions.md)
 - [x] [164 — Withdraw a recommendation when its price expires](164-withdraw-a-recommendation-when-its-price-expires.md)
-- [ ] [165 — Check composer and new chat keyboard actions](165-check-composer-and-new-chat-keyboard-actions.md)
+- [x] [165 — Check composer and new chat keyboard actions](165-check-composer-and-new-chat-keyboard-actions.md)
 - [ ] [166 — Prevent a stopped question from answering late](166-prevent-a-stopped-question-from-answering-late.md)
 - [ ] [167 — Retain the question on a recoverable failure](167-retain-the-question-on-a-recoverable-failure.md)
 - [ ] [168 — Treat model output and chat input as plain data](168-treat-model-output-and-chat-input-as-plain.md)
