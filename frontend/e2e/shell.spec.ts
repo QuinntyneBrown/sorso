@@ -104,3 +104,33 @@ test('phone navigation fixes five large destinations above the safe area', async
   await expect(site.mainNavigation).toHaveCount(1);
   await expect(site.headerLinks).toHaveCount(5);
 });
+
+
+// Traces to: L2-063.4
+test('navigation counts follow compare and save on both sides of 768px', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  const check = async (compared: boolean, saved: boolean) => {
+    for (const width of [320, 360, 767, 768, 1280]) {
+      await page.setViewportSize({ width, height: 780 });
+      const comparison = compared ? 'Compare (1)' : 'Compare';
+      const list = saved ? 'La Mia Lista (1)' : 'La Mia Lista';
+      await expect(site.compareLink).toHaveAccessibleName(comparison);
+      await expect(site.listaLink).toHaveAccessibleName(list);
+      await expect(site.compareLink).toHaveText(comparison);
+      await expect(site.listaLink).toHaveText(list);
+      for (const link of [site.compareLink, site.listaLink]) {
+        expect(await link.evaluate(node => node.scrollWidth <= node.clientWidth + 1), 'count fits at ' + width).toBe(true);
+      }
+    }
+  };
+  await check(false, false);
+  await site.compareBest.press('Enter');
+  await site.saveBest.press('Enter');
+  await check(true, true);
+  await site.compareBest.press('Enter');
+  await check(false, true);
+  await site.listaLink.press('Enter');
+  await site.removeTicketLine.press('Enter');
+  await check(false, false);
+});
