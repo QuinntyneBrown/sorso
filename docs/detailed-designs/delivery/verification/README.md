@@ -31,6 +31,7 @@ Tests run against the production build, a controlled clock and the fixture catal
 
 ### Rules
 
+- Read the numbered lines below each L2 acceptance heading. Check numbering within each requirement, reject duplicate ids and compare the totals with the detailed design index.
 - Check Angular decorators, including aliases. Reject NgModule, standalone opt-outs, decorator inputs and outputs, and reassignable template fields. Private timers and cancellation handles remain ordinary implementation details.
 - The static tests parse component decorators with the TypeScript compiler. Each component has its own folder and references HTML and SCSS files there. Inline templates, inline styles and missing files fail the check.
 - Run one Playwright worker for every two available CPUs, with at least one worker and at most eight. Every worker uses an isolated browser context and the same read-only fixture. The push check still runs the entire suite.
