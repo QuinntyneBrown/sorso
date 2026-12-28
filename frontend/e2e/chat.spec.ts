@@ -1,4 +1,5 @@
 import { expect, test } from './guard';
+import { Model } from './pages/model';
 import { Site } from './pages/site.page';
 
 // Traces to: L2-061.8 (part), L2-035.1 (part)
@@ -234,3 +235,17 @@ test('private chat entry offers three examples and limits a labelled question to
   await site.questionBox.fill('a'.repeat(501));
   await expect(site.questionBox).toHaveValue('a'.repeat(500));
 });
+
+// Traces to: L2-061.2 (part)
+for (const state of ['absent', 'unavailable'] as const) {
+  test(`model fallback runs a sourced search when Gemini Nano is ${state}`, async ({ page }) => {
+    const site = new Site(page);
+    await new Model(page).install(state);
+    await site.open('/chat');
+    await expect(site.chatPrivacy).toContainText('Basic search · Gemini Nano unavailable', { timeout: 1600 });
+    await site.ask('Cheapest Eska water?');
+    await expect(site.chatOffers).toContainText('Eska Spring Water');
+    await expect(site.chatPriceSource).toContainText('Checked on Dec 27, 2026');
+    await expect(site.chatPriceSource).toHaveAttribute('href', /73529641/);
+  });
+}

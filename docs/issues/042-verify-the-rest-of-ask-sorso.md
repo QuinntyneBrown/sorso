@@ -20,7 +20,7 @@ Download, stop, failure, privacy and follow-up behaviour of the chat are proven 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [158 — Verify the private chat entry state](158-verify-the-private-chat-entry-state.md)
-- [ ] [159 — Check the basic search fallback](159-check-the-basic-search-fallback.md)
+- [x] [159 — Check the basic search fallback](159-check-the-basic-search-fallback.md)
 - [ ] [160 — Verify model download requires a request](160-verify-model-download-requires-a-request.md)
 - [ ] [161 — Stop the model download cleanly](161-stop-the-model-download-cleanly.md)
 - [ ] [162 — Verify case totals and sparkling road limits](162-verify-case-totals-and-sparkling-road-limits.md)
