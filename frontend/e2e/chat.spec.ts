@@ -249,3 +249,27 @@ for (const state of ['absent', 'unavailable'] as const) {
     await expect(site.chatPriceSource).toHaveAttribute('href', /73529641/);
   });
 }
+
+// Traces to: L2-061.2 (part)
+test('model download starts only on request and exposes real progress', async ({ page }) => {
+  const site = new Site(page);
+  const model = new Model(page);
+  await model.install('downloadable');
+  await site.open('/chat');
+  await expect(site.downloadModel).toBeVisible();
+  expect(await model.started()).toBe(0);
+  await site.ask('Cheapest Eska?');
+  await expect(site.chatOffers).toContainText('Eska Spring Water');
+  expect(await model.started()).toBe(0);
+  await site.downloadModel.press('Enter');
+  await expect(site.downloadProgress).toHaveAttribute('value', '0');
+  expect(await model.started()).toBe(1);
+  await model.progress(0.37);
+  await expect(site.downloadProgress).toHaveAttribute('value', '37', { timeout: 1600 });
+  await model.finish();
+  await expect(site.downloadProgress).toHaveCount(0);
+  await expect(site.downloadModel).toHaveCount(0);
+  await expect(site.chatPrivacy).toHaveText('Private on this device · Gemini Nano');
+  await expect(site.questionBox).toBeFocused();
+  expect(await model.released()).toBe(1);
+});

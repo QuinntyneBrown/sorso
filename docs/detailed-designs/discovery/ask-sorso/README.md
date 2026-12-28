@@ -75,6 +75,8 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Test strategy
 
+Control the download promise and progress from the test page. Count starts and released sessions at the Prompt API boundary. Ordinary searches must work before the shopper opts in.
+
 The browser stub removes the model or reports it unavailable. Both paths must answer through the same dated local search without creating a model session.
 
 The private entry test covers the named heading and textbox, the enforced character limit, the three example questions and the on-device privacy text.
