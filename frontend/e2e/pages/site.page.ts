@@ -374,6 +374,12 @@ export class Site {
   pinCircles = (i: number) => this.pins.nth(i).locator('circle');
   pinDiamond = (i: number) => this.pins.nth(i).locator('path[stroke-dasharray]');
   radarStore = (i: number) => this.radarRows.nth(i).getByRole('button');
+  get radarIntro() { return this.page.locator('#radar .container__intro'); }
+  get mapLabels() { return this.radarMap.locator('text:not(.radar__digit)'); }
+  pinPositions = () => this.pins.evaluateAll(pins => pins.map(pin => {
+    const { e, f } = (pin as SVGGElement).transform.baseVal.getItem(0).matrix;
+    return { x: e, y: f };
+  }));
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

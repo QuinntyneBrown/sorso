@@ -28,3 +28,21 @@ test('radar pins follow road order and distinguish the winner and unpriced store
   }
   expect(await guard.problems()).toEqual([]);
 });
+
+// Traces to: L2-019.2, L2-023.3
+test('radar plots north above the origin and east to the right with straight-line rings', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#radar');
+  await expect(site.radarMap).toHaveAccessibleName(/North is up/);
+  await expect(site.mapLabels).toHaveText(['2 km', '5 km', 'N', 'L5A 4E6']);
+  await expect(site.radarIntro).toContainText('Rings are straight-line distance; list distances are by road.');
+  await expect(site.pins).toHaveCount(nearby.length);
+  const positions = await site.pinPositions();
+  for (const [i, store] of nearby.entries()) {
+    const { lat, lon } = store.coordinates;
+    expect(Math.sign(positions[i].x), store.name).toBe(Math.sign(lon - fixture.anchor.lon));
+    expect(Math.sign(positions[i].y), store.name).toBe(Math.sign(fixture.anchor.lat - lat));
+    await expect(site.pins.nth(i)).toHaveAccessibleName(/km straight-line/);
+    await expect(site.radarStore(i)).toContainText(store.drivingKm.toFixed(2) + ' km');
+  }
+});

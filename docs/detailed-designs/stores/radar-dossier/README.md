@@ -60,6 +60,8 @@ The store id from the address is only compared with catalog ids. External links 
 
 ### Test strategy
 
+Compare the sign of each SVG translation with the store coordinates relative to the fixture origin. Verify the 2 km and 5 km ring text separately from the road-distance explanation.
+
 Check each SVG button against the road-sorted fixture and corresponding list row. Count circles on the winning marker, inspect the dashed diamond on the unpriced store and retain the request guard throughout.
 
 `journeys.spec.ts` checks each store's lowest price, shelf label, distance, drive estimate and directions link in the radar list, and opens the Costco dossier directly to check its audit note. `domain.spec.ts` covers ties, unsized and lapsed prices in `lowestOffer`.
