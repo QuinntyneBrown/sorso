@@ -66,6 +66,8 @@ export class BrowserTools {
   }
 
   search = (input: unknown) => this.invoke('search_water_offers', input);
+  compare = (offerIds: string[]) => this.invoke('compare_water_offers', { offerIds });
+  choices = () => this.page.evaluate(() => ({ local: { ...localStorage }, session: { ...sessionStorage } }));
   calls = () => this.page.evaluate(() => window.sorsoRegistry.calls);
   saved = () => this.page.evaluate(() => localStorage.getItem('sorso.v1.lista'));
 }

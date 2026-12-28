@@ -54,6 +54,8 @@ Arguments are untrusted. Each field is checked for type and closed value before 
 
 ### Test strategy
 
+Compare pairs and triples in different request orders. Verify all lowest ids and check storage before and after these read-only operations.
+
 Check the structured evidence returned for a member price and the offers that remain after its final day. The browser clock controls both reads.
 
 Compare the returned ids with every ranked row after expanding the leaderboard. Apply each filter, combine store with kind, page through the results and check a drive-first order.

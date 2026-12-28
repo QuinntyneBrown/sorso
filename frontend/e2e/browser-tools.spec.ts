@@ -84,3 +84,28 @@ test('assistant results include all CAD units, conditions, checks and flyer expi
     'metro-irresistible-sparkling-6x1l-549', 'metro-selection-sparkling-12x355-649',
   ]);
 });
+
+const cans = ['nofrills-pc-sparkling-12x355-575', 'rcss-pc-sparkling-12x355-575'];
+const metroCans = 'metro-selection-sparkling-12x355-649';
+
+// Traces to: L2-060.3
+test('assistant comparisons return every lowest case price without changing choices', async ({ page }) => {
+  const site = new Site(page);
+  const tools = new BrowserTools(page);
+  await tools.install();
+  await site.open();
+  await expect(site.heroPrice).toBeVisible();
+  const before = await tools.choices();
+  for (const [ids, winners] of [
+    [[metro, food], [food]],
+    [cans, cans],
+    [[cans[1], metroCans, cans[0]], [cans[1], cans[0]]],
+    [[...cans, food], [food]],
+  ]) {
+    const result = await tools.compare(ids);
+    expect(result.status).toBe('ok');
+    expect(result.offers?.map(o => o.offerId)).toEqual(ids);
+    expect(result.cheapestIds).toEqual(winners);
+    expect(await tools.choices()).toEqual(before);
+  }
+});
