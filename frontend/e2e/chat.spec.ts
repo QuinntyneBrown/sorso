@@ -172,3 +172,29 @@ test('chat asks for a missing size and judges a typed pack in the selected unit'
   await expect(reply).toContainText('Your price is $3.23 per 24 × 500 mL');
   await expect(reply).toContainText('$0.06 (1.8%) less');
 });
+
+// Traces to: L2-061.3, L2-035.5 (part), L2-029.1 (part)
+test('chat keeps both matching and cheaper shelf prices beside the best flyer', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await site.open('/chat');
+  await site.ask("Where's the cheapest still water?");
+  await expect(site.shelfAlternatives).toHaveCount(2, { timeout: 1800 });
+  await expect(site.chatOffers).toHaveCount(1);
+  for (const fact of ['Food Basics & Pharmacy', '$0.27/L', '1.77 km', 'Ends Dec 30', 'Checked on Dec 27, 2026']) {
+    await expect(site.chatOffers).toContainText(fact);
+  }
+  await expect(site.chatPriceSource).toHaveAttribute('href', /73528669/);
+  const lower = site.shelfAlternatives.first();
+  for (const fact of ["Vito's No Frills may be lower", '$2.98 for 24 × 500 mL', 'confirm in store', 'This store may charge a different price.', 'Checked on Dec 24, 2026']) {
+    await expect(lower).toContainText(fact);
+  }
+  await expect(site.shelfAlternatives.last()).toContainText('Real Canadian Superstore may match it');
+  for (const i of [0, 1]) await expect(site.shelfSource(i)).toHaveAttribute('href', /grocerypulse.ca/);
+  expect(await site.overflow()).toBeLessThanOrEqual(0);
+  await site.ask('Is $4 for 24 × 500 mL a good deal?');
+  await expect(site.shelfAlternatives).toHaveCount(4);
+  await site.ask('Any sparkling water?');
+  await expect(site.answer.nth(2)).not.toContainText('may be lower');
+  await expect(site.shelfAlternatives).toHaveCount(4);
+});

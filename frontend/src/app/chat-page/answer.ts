@@ -1,7 +1,7 @@
 import type { Catalog, Store } from '../domain/catalog';
 import { CASE_ML, costOf, formatCad, pricePerLitre } from '../domain/conversion';
 import { BRAND_CHOICES } from '../domain/filters';
-import { selectHero } from '../domain/hero';
+import { selectHero, shelfAlternatives } from '../domain/hero';
 import { judge, type dealIn } from './typed-deal';
 import { kindOf } from '../domain/il-sorso';
 import { board, listOffers, type Listed, type Ranked } from '../domain/leaderboard';
@@ -133,7 +133,8 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
     const lead = shopping && query.exclude?.length ? `${reply} ${leftOut(query.exclude)}` : reply;
     const next = stale ? null : expired ? 'Check again' : compare ? 'Compare the top two'
       : missing && query.brand ? 'Try any brand' : null;
-    return { question, lead, shop, endProof: cards.length ? undefined : proof, cards, amount: '24 × 500 mL', topic, next, missing: missing || !!lacked, stale };
+    const shelves = shelfAlternatives(listed, cards.map(card => card.id));
+    return { question, lead, shelves, shop, endProof: cards.length ? undefined : proof, cards, amount: '24 × 500 mL', topic, next, missing: missing || !!lacked, stale };
   });
 }
 

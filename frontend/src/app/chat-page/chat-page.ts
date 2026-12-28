@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CatalogRepository } from '../catalog/catalog-repository';
+import { ShelfNotes } from '../shelf-notes/shelf-notes';
 import { TimeStore } from '../time/time-store';
 import { UNIT_NAMES } from '../units/unit-names';
 import { UnitStore } from '../units/unit-store';
@@ -14,7 +15,7 @@ import { LocalModel, type Mode } from './local-model';
 @Component({
   selector: 'app-chat-page',
   host: { '(keydown.escape)': 'stop()' },
-  imports: [NgTemplateOutlet, RouterLink],
+  imports: [NgTemplateOutlet, RouterLink, ShelfNotes],
   templateUrl: './chat-page.html',
   styleUrl: './chat-page.scss',
 })

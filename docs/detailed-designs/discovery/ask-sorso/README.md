@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- Use the shared shelf notes whenever an answer presents the best buy or a tied winner, including a typed-deal verdict. Keep every current lower or equal observation with its own price, advertised pack, caveat, check date and listing. Never count it as a ranked answer.
 - Route a typed pack directly to the calculator before model interpretation. Keep its inputs on the turn, outside the model and read tools. Ask for the missing value and accept a size reply. Compute the selected unit and the case-price verdict against the current best buy. Without a current reference only state the shopper’s own unit price.
 - Use the same decimal parser as the calculator for the stated price, pack count and volume. Keep exact millilitres for litre inputs. Missing or ambiguous details need a clarification. A budget without a quoted deal stays a spending limit.
 - Apply exclusions locally to every candidate before selecting the two offers, including comparison follow-ups. Say which terms were left out, including on an empty result. An explicit new positive choice can replace an earlier exclusion.
@@ -74,10 +75,6 @@ The question reaches the model as data with fixed `instructions` and a response 
 ### Test strategy
 
 `domain.spec.ts` covers `shoppingQuery`, including unlisted names, ordinary wording and follow-ups. `journeys.spec.ts` covers the price of three cases and the replies for what the catalog does not hold.
-
-### Not built
-
-- **Lower shelf price (`L2-061`, `L2-035`).** An answer that presents the best buy also names `cheaperShelf` from `selectHero`.
 
 ## Requirements
 

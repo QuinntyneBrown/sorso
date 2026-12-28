@@ -74,6 +74,9 @@
                   </div>
                 </div>
               }
+              @if (turn.shelves.length) {
+                <app-shelf-notes [alternatives]="turn.shelves" />
+              }
               @if ($last && !pending()) {
                 @if (turn.next; as next) {
                   <button type="button" class="chat__link" (click)="send(next)">

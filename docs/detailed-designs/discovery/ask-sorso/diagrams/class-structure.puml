@@ -23,6 +23,8 @@ class ChatPage {
   #reset(): void
   #download(): Promise<void>
 }
+class ShelfNotes
+ChatPage --> ShelfNotes
 class Turn {
   +question: string
   +sticker?: CalcInput or clarification
