@@ -8,7 +8,7 @@ import { buildComparison, call, casePrice } from '../domain/compare';
 import { formatCad, inUnit, pricePerLitre, wholeCents } from '../domain/conversion';
 import { scoreAll } from '../domain/il-sorso';
 import { comparisonLevels } from '../domain/one-dollar';
-import { isCurrent } from '../domain/offer-status';
+import { isCurrent, torontoDate } from '../domain/offer-status';
 import { BRAND_CHOICES } from '../domain/filters';
 import { selectHero } from '../domain/hero';
 import { board, isShelfPrice, listOffers, type Listed } from '../domain/leaderboard';
@@ -163,7 +163,7 @@ export class ComparePage {
     const what = (entry: Listed) => `${WATER_NAMES[entry.offer.water].toLowerCase()} in ${PACK_NAMES[entry.offer.pack]}`;
     const other = a.store === b.store ? `the ${b.product}` : second;
     const validity = winner.offer.window
-      ? `${a.badges[0].text.replace(/^Ends/, 'ends')}, checked ${shortDate(winner.offer.verifiedAt.slice(0, 10))}`
+      ? `${a.badges[0].text.replace(/^Ends/, 'ends')}, checked ${shortDate(torontoDate(Date.parse(winner.offer.verifiedAt)))}`
       : a.badges[0].text.toLowerCase();
     return {
       kind: 'take',

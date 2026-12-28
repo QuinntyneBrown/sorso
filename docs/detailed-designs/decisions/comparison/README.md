@@ -28,6 +28,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 
 ### Rules
 
+- For a flyer winner, format the verification instant as a Toronto date before shortening it. The recommendation and the source column must show the same local day regardless of the offset in the catalog.
 - Reuse the qualified display name once when composing each comparison column or price difference. Use the same store when opening the score explanation.
 - For fewer than two current prices, use the affected stores and their validity labels to explain why there is no winner. Only current prices can receive recommendation styling. A future price says “Upcoming” and shows its start date.
 - Where a listing has no size, spell out why there is no water level and use “Not published” in both price rows. If fewer than two comparable sizes are available, explain the missing pack size in the verdict.

@@ -352,3 +352,24 @@ test('regional comparison headings and verdicts qualify the branch once', async 
   await page.keyboard.press('Escape');
   await expect(site.comparedScore(metro)).toBeFocused();
 });
+
+// Traces to: L2-025.1 (part), L2-025.2, L2-029.1 (part)
+test('the comparison winner and its source column use the same Toronto day', async ({ page }) => {
+  const site = new Site(page);
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    const winner = json.offers.find((o: { id: string }) => o.id === food);
+    // The check is the same instant, expressed on the next calendar day.
+    const instant = Date.parse(winner.verifiedAt);
+    winner.verifiedAt = new Date(instant + 14 * 3_600_000).toISOString().replace('Z', '+14:00');
+    expect(Date.parse(winner.verifiedAt)).toBe(instant);
+    await route.fulfill({ json });
+  });
+  await site.open('/compare');
+  await site.suggestion(food).click();
+  await site.suggestion(metro).click();
+  await expect(site.verdict).toContainText('$2.70 under Metro');
+  await expect(site.comparedFact('proof', food)).toContainText('Checked on Dec 27, 2026');
+  await expect(site.verdict).toContainText('ends Dec 30, checked Dec 27', { timeout: 1400 });
+  await expect(site.verdict).not.toContainText('checked Dec 28');
+});
