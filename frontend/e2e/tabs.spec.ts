@@ -55,3 +55,31 @@ test('the ticket and the best buy reflect changes from each other', async ({ pag
   await expect(first.saveBest).toHaveAccessibleName(/^Add to/);
   await expect(second.emptyTicket).toBeVisible();
 });
+
+// Traces to: L2-039.1
+test('only four versioned choices persist after shopping and asking a question', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await site.open();
+  await site.unit('24-pack').click();
+  await site.themeToggle.click();
+  await site.saveBest.click();
+  await site.compareBest.click();
+  await site.chip(/^Eska/).click();
+  await site.calculate('5.39', '40', '500');
+  await expect(site.truePrice).toContainText('$0.27');
+  await page.goto('/chat');
+  await site.ask('How much for 3 cases of Eska?');
+  await expect(site.answer).toContainText('$17.97');
+  const id = 'foodbasics-selection-spring-24x500-329';
+  const saved = await page.evaluate(() => Object.fromEntries(
+    Object.entries(localStorage).map(([key, raw]) => [key, JSON.parse(raw)]),
+  ));
+  expect(saved).toEqual({
+    'sorso.v1.unit': { v: 1, value: 'case' },
+    'sorso.v1.theme': { v: 1, value: 'dark' },
+    'sorso.v1.compare': { v: 1, value: [id] },
+    'sorso.v1.lista': { v: 1, value: [{ id, addedAt: expect.stringMatching(/^2026-12-27T17:/) }] },
+  });
+  expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
+});

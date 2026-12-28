@@ -68,7 +68,7 @@ Stored text is untrusted. Only shapes that a codec accepts reach a store, and an
 
 ### Test strategy
 
-`journeys.spec.ts` covers a filter that matches nothing and the stale notice. `tabs.spec.ts` checks all four shared choices with two live pages. The failure, offline and toast states still need tests.
+`journeys.spec.ts` covers a filter that matches nothing and the stale notice. `tabs.spec.ts` checks all four shared choices with two live pages. It checks the exact keys and values after filtering, calculating and asking a question. The failure, offline and toast states still need tests.
 
 ### Not built
 
