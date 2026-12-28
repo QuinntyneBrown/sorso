@@ -33,6 +33,7 @@ export function checkComponents(files: ReadonlyMap<string, string>): string[] {
       for (const { expression } of ts.getDecorators(component) ?? []) {
         if (!ts.isCallExpression(expression)) continue;
         const kind = angular(expression.expression);
+        if (kind === 'NgModule') report('NgModule is not allowed');
         if (kind !== 'Component') continue;
         const folder = path.dirname(file);
         if (folders.has(folder)) report('shares a folder with ' + folders.get(folder));
@@ -52,6 +53,21 @@ export function checkComponents(files: ReadonlyMap<string, string>): string[] {
           const key = property.name.text;
           if (key === 'template' || key === 'styles') report('inline ' + key);
           values.set(key, property.initializer);
+        }
+        // Standalone is the default for this project.
+        const standalone = values.get('standalone');
+        if (standalone && standalone.kind !== ts.SyntaxKind.TrueKeyword) report('component must be standalone');
+        for (const member of component.members) {
+          if (!ts.isPropertyDeclaration(member)) continue;
+          for (const decorator of ts.getDecorators(member) ?? []) {
+            const binding = decorator.expression;
+            const name = angular(ts.isCallExpression(binding) ? binding.expression : binding);
+            if (name === 'Input' || name === 'Output') report('replace @' + name + ' with a signal API');
+          }
+          // Timers, abort controllers and other private resources do not represent view state.
+          const modifiers = ts.getCombinedModifierFlags(member);
+          if (modifiers & (ts.ModifierFlags.Readonly | ts.ModifierFlags.Private) || ts.isPrivateIdentifier(member.name)) continue;
+          report(member.name.getText() + ' is mutable view state. Use a readonly signal');
         }
         const checkFile = (url: ts.Expression | undefined, extension: string) => {
           if (!url || !ts.isStringLiteralLike(url) || !url.text.endsWith(extension)) {

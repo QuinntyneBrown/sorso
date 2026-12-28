@@ -38,3 +38,17 @@ test('rejects inline, absent and shared component files including aliased decora
   outside.set('shared.html', '');
   assert.match(checkComponents(outside).join(), /same folder/);
 });
+
+// Traces to: L2-058.1
+test('requires standalone components and signal-based view state', () => {
+  const view = sample(external + ', standalone: true', 'readonly count = signal(0);');
+  view.set('card/card.ts', "import { signal } from '@angular/core';" + view.get('card/card.ts'));
+  assert.deepEqual(checkComponents(view), []);
+  const invalid = sample(external + ', standalone: false', '@ng.Input() readonly title = ""; protected count = 0;');
+  invalid.set('card/card.ts', "import * as ng from '@angular/core';" + invalid.get('card/card.ts') + '\n@ng.NgModule({}) class AppModule {}');
+  const errors = checkComponents(invalid).join('\n');
+  assert.match(errors, /standalone/);
+  assert.match(errors, /NgModule/);
+  assert.match(errors, /Input/);
+  assert.match(errors, /count.*signal/);
+});

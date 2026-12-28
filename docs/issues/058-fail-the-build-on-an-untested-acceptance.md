@@ -19,7 +19,7 @@ Every L2 criterion has a traced test or a recorded manual reason, checked by `np
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [447 — Check one folder and external files per component](447-check-one-folder-and-external-files-per-component.md)
-- [ ] [448 — Check standalone components and signal state](448-check-standalone-components-and-signal-state.md)
+- [x] [448 — Check standalone components and signal state](448-check-standalone-components-and-signal-state.md)
 - [ ] [449 — Enumerate the acceptance criteria](449-enumerate-the-acceptance-criteria.md)
 - [ ] [450 — Read criterion traces from executable tests](450-read-criterion-traces-from-executable-tests.md)
 - [ ] [451 — Validate manual verification records](451-validate-manual-verification-records.md)
