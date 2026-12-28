@@ -1,6 +1,6 @@
 # 043 — Restyle loading, failure and not-found states
 
-**Status:** Open · **Type:** Slice · **Journey:** J19 · **Effort:** 3 days
+**Status:** Open · **Type:** Epic · **Journey:** J19 · **Effort:** 0.575 days
 
 ## Goal
 
@@ -18,18 +18,20 @@ Waiting and trouble look as designed, each page waits in its own shape and keeps
 - [Device state, notices and recovery](../detailed-designs/platform/resilience-notices/README.md)
 - [App shell, theming and accessibility](../detailed-designs/platform/app-shell/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [368 — Style the waiting best buy](368-style-the-waiting-best-buy.md)
+- [ ] [369 — Give comparison its own loading shape](369-give-comparison-its-own-loading-shape.md)
+- [ ] [370 — Give the ticket its own loading shape](370-give-the-ticket-its-own-loading-shape.md)
+- [ ] [371 — Give a deal its own loading shape](371-give-a-deal-its-own-loading-shape.md)
+- [ ] [372 — Style a failed price load and retry](372-style-a-failed-price-load-and-retry.md)
+- [ ] [373 — Keep one heading on failed secondary pages](373-keep-one-heading-on-failed-secondary-pages.md)
+- [ ] [374 — Style the sticker sum during loading and failure](374-style-the-sticker-sum-during-loading-and-failure.md)
+- [ ] [375 — Place a section error inside its own view](375-place-a-section-error-inside-its-own-view.md)
+- [ ] [376 — Style an unknown path](376-style-an-unknown-path.md)
+- [ ] [377 — Style an unknown deal](377-style-an-unknown-deal.md)
 
 ## Notes
 

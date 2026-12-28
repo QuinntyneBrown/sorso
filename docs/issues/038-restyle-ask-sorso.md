@@ -1,6 +1,6 @@
 # 038 — Restyle Ask sorso
 
-**Status:** Open · **Type:** Slice · **Journey:** J17 · **Effort:** 3 days
+**Status:** Open · **Type:** Epic · **Journey:** J17 · **Effort:** 0.5 days
 
 ## Goal
 
@@ -15,18 +15,19 @@ The conversation, composer and model states take the new look, and each offer ca
 
 - [Ask sorso](../detailed-designs/discovery/ask-sorso/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [359 — Style the start of Ask sorso](359-style-the-start-of-ask-sorso.md)
+- [ ] [360 — Place the question box and send control](360-place-the-question-box-and-send-control.md)
+- [ ] [361 — Style the search and model options](361-style-the-search-and-model-options.md)
+- [ ] [362 — Show model download progress and recovery](362-show-model-download-progress-and-recovery.md)
+- [ ] [363 — Style a pending or failed question](363-style-a-pending-or-failed-question.md)
+- [ ] [364 — Put proof on chat price cards](364-put-proof-on-chat-price-cards.md)
+- [ ] [365 — Lay out quantities and follow-up answers](365-lay-out-quantities-and-follow-up-answers.md)
+- [ ] [366 — Style store answers and missing results](366-style-store-answers-and-missing-results.md)
+- [ ] [367 — Keep the chat draft within reach](367-keep-the-chat-draft-within-reach.md)
 
 ## Notes
 

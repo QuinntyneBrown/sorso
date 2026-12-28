@@ -1,6 +1,6 @@
 # 045 — Remove the old stylesheets
 
-**Status:** Open · **Type:** Slice · **Journey:** J20 · **Effort:** 1 day
+**Status:** Open · **Type:** Epic · **Journey:** J20 · **Effort:** 0.375 days
 
 ## Goal
 
@@ -14,20 +14,18 @@ Colour, spacing and type come from the design system tokens only.
 
 - [App shell, theming and accessibility](../detailed-designs/platform/app-shell/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [378 — Scan app and reference styles for utility frameworks](378-scan-app-and-reference-styles-for-utility-frameworks.md)
+- [ ] [379 — Check component colours and type against tokens](379-check-component-colours-and-type-against-tokens.md)
+- [ ] [380 — Remove the remaining legacy component sheet](380-remove-the-remaining-legacy-component-sheet.md)
+- [ ] [381 — Retire old tokens and unused fonts](381-retire-old-tokens-and-unused-fonts.md)
+- [ ] [382 — Check spacing and BEM against the reference styles](382-check-spacing-and-bem-against-the-reference-styles.md)
+- [ ] [383 — Reconcile the design adoption notes](383-reconcile-the-design-adoption-notes.md)
 
 ## Notes
 
 - Delete `frontend/src/styles/`, scan for utility frameworks and stray values (L2-050.2), and update the status notes in the design system and mocks READMEs.
-- Depends on 009, 012, 015, 016, 017, 019, 021, 027, 028, 031, 033, 035, 037, 038, 043.
+- The old sheets remain until all view migrations listed in [380](380-remove-the-remaining-legacy-component-sheet.md) pass. The first two checks can run during migration.

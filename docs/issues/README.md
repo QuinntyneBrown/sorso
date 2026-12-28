@@ -76,14 +76,14 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 035 | Epic · [Complete sharing: shelf price, list, compare and copy](035-complete-sharing-shelf-price-list-compare-and.md) | J13 | 0.4 |  |
 | 036 | Epic · [Restyle the buyer's guide](036-restyle-the-buyers-guide.md) | J14 | 0.275 |  |
 | 037 | Epic · [Finish the guide: folding topics, all seven listed, dated claims](037-finish-the-guide-folding-topics-all-seven.md) | J14 | 0.4 |  |
-| 038 | [Restyle Ask sorso](038-restyle-ask-sorso.md) | J17 | 3 |  |
+| 038 | Epic · [Restyle Ask sorso](038-restyle-ask-sorso.md) | J17 | 0.5 |  |
 | 039 | Epic · [Answer questions about stores and end dates](039-answer-questions-about-stores-and-end-dates.md) | J17 | 0.3 |  |
 | 040 | Epic · [Understand budgets and exclusions](040-understand-budgets-and-exclusions.md) | J17 | 0.375 |  |
 | 041 | Epic · [Judge a typed deal and name the lower shelf price](041-judge-a-typed-deal-and-name-the.md) | J17 | 0.25 |  |
 | 042 | Epic · [Verify the rest of Ask sorso](042-verify-the-rest-of-ask-sorso.md) | J17 | 0.65 |  |
-| 043 | [Restyle loading, failure and not-found states](043-restyle-loading-failure-and-not-found-states.md) | J19 | 3 |  |
+| 043 | Epic · [Restyle loading, failure and not-found states](043-restyle-loading-failure-and-not-found-states.md) | J19 | 0.575 |  |
 | 044 | Epic · [Name not-found views correctly and keep focus after the dossier](044-name-not-found-views-correctly-and-keep.md) | J20 | 0.15 |  |
-| 045 | [Remove the old stylesheets](045-remove-the-old-stylesheets.md) | J20 | 1 |  |
+| 045 | Epic · [Remove the old stylesheets](045-remove-the-old-stylesheets.md) | J20 | 0.375 |  |
 | 046 | Epic · [Support forced colours, short windows and text spacing](046-support-forced-colours-short-windows-and-text.md) | J20 | 0.5 |  |
 | 047 | Epic · [Prove the layout from 320px to 1440px](047-prove-the-layout-from-320px-to-1440px.md) | J20 | 0.5 |  |
 | 048 | Epic · [Prove every journey by keyboard with announcements](048-prove-every-journey-by-keyboard-with-announcements.md) | J20 | 0.425 |  |
@@ -397,3 +397,28 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 356 | [Check every score by offer on two dates](356-check-every-score-by-offer-on-two-dates.md) | J07 | 0.05 |  |
 | 357 | [Break tied scores by each specified key](357-break-tied-scores-by-each-specified-key.md) | J07 | 0.05 |  |
 | 358 | [Check the persistent price warning on every route](358-check-the-persistent-price-warning-on-every-route.md) | J16 | 0.05 |  |
+| 359 | [Style the start of Ask sorso](359-style-the-start-of-ask-sorso.md) | J17 | 0.05 |  |
+| 360 | [Place the question box and send control](360-place-the-question-box-and-send-control.md) | J17 | 0.075 |  |
+| 361 | [Style the search and model options](361-style-the-search-and-model-options.md) | J17 | 0.05 |  |
+| 362 | [Show model download progress and recovery](362-show-model-download-progress-and-recovery.md) | J17 | 0.05 |  |
+| 363 | [Style a pending or failed question](363-style-a-pending-or-failed-question.md) | J17 | 0.05 |  |
+| 364 | [Put proof on chat price cards](364-put-proof-on-chat-price-cards.md) | J17 | 0.075 |  |
+| 365 | [Lay out quantities and follow-up answers](365-lay-out-quantities-and-follow-up-answers.md) | J17 | 0.05 |  |
+| 366 | [Style store answers and missing results](366-style-store-answers-and-missing-results.md) | J17 | 0.05 |  |
+| 367 | [Keep the chat draft within reach](367-keep-the-chat-draft-within-reach.md) | J17 | 0.05 |  |
+| 368 | [Style the waiting best buy](368-style-the-waiting-best-buy.md) | J19 | 0.075 |  |
+| 369 | [Give comparison its own loading shape](369-give-comparison-its-own-loading-shape.md) | J19 | 0.05 |  |
+| 370 | [Give the ticket its own loading shape](370-give-the-ticket-its-own-loading-shape.md) | J19 | 0.05 |  |
+| 371 | [Give a deal its own loading shape](371-give-a-deal-its-own-loading-shape.md) | J19 | 0.05 |  |
+| 372 | [Style a failed price load and retry](372-style-a-failed-price-load-and-retry.md) | J19 | 0.075 |  |
+| 373 | [Keep one heading on failed secondary pages](373-keep-one-heading-on-failed-secondary-pages.md) | J19 | 0.05 |  |
+| 374 | [Style the sticker sum during loading and failure](374-style-the-sticker-sum-during-loading-and-failure.md) | J19 | 0.075 |  |
+| 375 | [Place a section error inside its own view](375-place-a-section-error-inside-its-own-view.md) | J19 | 0.05 |  |
+| 376 | [Style an unknown path](376-style-an-unknown-path.md) | J19 | 0.05 |  |
+| 377 | [Style an unknown deal](377-style-an-unknown-deal.md) | J19 | 0.05 |  |
+| 378 | [Scan app and reference styles for utility frameworks](378-scan-app-and-reference-styles-for-utility-frameworks.md) | J20 | 0.05 |  |
+| 379 | [Check component colours and type against tokens](379-check-component-colours-and-type-against-tokens.md) | J20 | 0.075 |  |
+| 380 | [Remove the remaining legacy component sheet](380-remove-the-remaining-legacy-component-sheet.md) | J20 | 0.075 |  |
+| 381 | [Retire old tokens and unused fonts](381-retire-old-tokens-and-unused-fonts.md) | J20 | 0.05 |  |
+| 382 | [Check spacing and BEM against the reference styles](382-check-spacing-and-bem-against-the-reference-styles.md) | J20 | 0.075 |  |
+| 383 | [Reconcile the design adoption notes](383-reconcile-the-design-adoption-notes.md) | J20 | 0.05 |  |
