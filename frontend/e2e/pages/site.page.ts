@@ -131,6 +131,13 @@ export class Site {
   rowAmount = (id: string) => this.offerRow(id).getByTestId('amount');
   rowRank = (id: string) => this.offerRow(id).getByTestId('rank');
   rowScore = (id: string) => this.offerRow(id).getByTestId('score');
+  waterTrack = (id: string) => this.offerRow(id).getByRole('img', { name: /^One dollar buys/ });
+  waterFill = (id: string) => this.waterTrack(id).locator('.offer-row__water');
+  async waterPercent(id: string) {
+    const track = (await this.waterTrack(id).boundingBox())!;
+    const fill = (await this.waterFill(id).boundingBox())!;
+    return Math.round(100 * fill.width / track.width);
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

@@ -93,3 +93,24 @@ test('unsized rows keep the exact sticker in every unit mode', async ({ page }) 
     }
   }
 });
+
+// Traces to: L2-006.10, L2-047.5 (part), L2-062.2 (part)
+test('water levels show the same bottle counts as the expanded row', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await site.open();
+  const first = 'foodbasics-selection-spring-24x500-329';
+  for (const [id, bottles, fill] of [
+    [first, '7.3', 85], ['metro-eska-spring-24x500-599', '4.0', 47], ['nofrills-shelf-spring-24x500-298', '8.1', 94],
+  ] as const) {
+    await expect(site.waterTrack(id)).toHaveAccessibleName(
+      'One dollar buys the equivalent of ' + bottles + ' bottles of 500 mL', { timeout: 1800 });
+    expect(await site.waterPercent(id)).toBe(fill);
+    expect(await site.waterFill(id).evaluate((el) => el.getAnimations().length)).toBe(0);
+  }
+  await site.moreForRank(0).click();
+  await expect(site.rowDetails).toContainText('One dollar buys 7.3 × 500 mL');
+  await site.chip(/^Perrier/).click();
+  await expect(site.offerRow('nofrills-perrier-699')).toBeVisible();
+  await expect(site.waterTrack('nofrills-perrier-699')).toHaveCount(0);
+});

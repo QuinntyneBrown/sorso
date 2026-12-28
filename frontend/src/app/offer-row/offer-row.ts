@@ -2,6 +2,7 @@ import { RouterLink } from '@angular/router';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { injectOpenDossier } from '../core/open-dossier';
 import { CompareButton } from '../compare-button/compare-button';
+import type { WaterLevel } from '../domain/one-dollar';
 import type { OfferView } from './offer-view';
 
 import { SaveButton } from '../save-button/save-button';
@@ -21,6 +22,11 @@ import { ProofButton } from '../proof-button/proof-button';
 })
 export class OfferRow {
   readonly offer = input.required<OfferView>();
+  readonly level = input<WaterLevel>();
+  protected readonly bottles = computed(() => {
+    const level = this.level();
+    return level && (level.tenths / 10).toFixed(1);
+  });
   /** The first offer of the ranked list carries the art and says why it is first. */
   readonly lead = input<string | null>(null);
   readonly lapsed = input(false);

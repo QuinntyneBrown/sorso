@@ -84,10 +84,16 @@
     @if (offer().caveat) { <p>{{ offer().caveat }}</p> }
   </div>
 }
+@if (level(); as water) {
+  <div class="offer-row__track" role="img" [attr.aria-label]="'One dollar buys the equivalent of ' + bottles() + ' bottles of 500 mL'">
+    <div class="offer-row__water" [style.--fill]="water.fill + '%'"></div>
+  </div>
+}
 @if (open()) {
   <div class="ledger__detail" data-testid="detail" [id]="detailId()">
     <p><strong>{{ offer().product }}</strong></p>
     <p>{{ offer().facts }}</p>
+    @if (bottles(); as count) { <p>One dollar buys {{ count }} × 500 mL</p> }
     <p class="ledger__detail-facts">{{ offer().detailFacts }}</p>
     <div class="deal__acts">
       <app-save-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />

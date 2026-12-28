@@ -7,6 +7,7 @@ import { sortRanked, tiedUnder, type Sort } from '../domain/sort';
 import { FilterDock } from '../filter-dock/filter-dock';
 import { FilterSheet } from '../filter-sheet/filter-sheet';
 import { board, listOffers, place, unpricedStores, type Listed, type Placed } from '../domain/leaderboard';
+import { waterLevels } from '../domain/one-dollar';
 import { isCurrent } from '../domain/offer-status';
 import { FilterRibbon, type StoreChoice } from '../filter-ribbon/filter-ribbon';
 import { NoMatches, type Way } from '../no-matches/no-matches';
@@ -87,6 +88,7 @@ export class Leaderboard {
 
   /** Scored over every offer, so nothing the shopper chooses can move a score (L2-012). */
   private readonly scores = computed(() => scoreAll(this.listed()));
+  protected readonly levels = computed(() => waterLevels(this.current()));
 
   /** Sorted once; a filter only takes offers out of it. */
   private readonly everything = computed(() => board(this.listed()));

@@ -33,3 +33,5 @@
 .offer-rows:not([hidden]) + .offer-rows .offer-rows__kind {
   margin-top: clamp(var(--space-14), 6vw, var(--space-24));
 }
+
+.lede { font-size: var(--text-size-lede); line-height: 1.45; color: var(--color-fg-muted); max-width: 34em; text-wrap: pretty; }
