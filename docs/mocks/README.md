@@ -86,7 +86,7 @@ L2 wins on behaviour and content; the design wins on wording. Each of these is a
 | 011: a comma is refused, with limits | A comma is read as a dot, no limits | Follow L2 |
 | 016: a choice that finds nothing cannot be chosen | It can | Follow L2 |
 | 018: each filter has its own remove control, and the count is stated | “Clear filters” only | Follow L2 |
-| 021: starting-soon and lapsed offers, source links in the dossier | None | Follow L2 |
+| 021: starting-soon and lapsed offers, source links in the dossier | The Prices leaderboard has a Dec 23 preview with `start="upcoming"`. | Follow L2 for lapsed offers and source links. |
 | 022: directions start at L5A 4E6 | No start | Follow L2 |
 | 025: “Not published” for a pack with no size | “No size given” | Follow the design |
 | 025: an expired column carries its label | None | Follow L2 |

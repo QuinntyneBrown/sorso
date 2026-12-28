@@ -60,3 +60,38 @@ test('the open page moves old prices at Toronto midnight without reloading', asy
   await expect(flyer).toContainText('Expired Dec 30');
   expect(navigations).toEqual([]);
 });
+
+// Traces to: L2-033.6
+test('a future flyer appears only under Starting soon and cannot change the median', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  let future = 'foodbasics-selection-spring-24x500-329';
+  await page.route('**/data/catalog.*.json', async (route) => {
+    const json = await (await route.fetch()).json();
+    const flyer = json.offers.find((offer: { id: string }) => offer.id === future);
+    flyer.window.from = flyer.window.to;
+    await route.fulfill({ json });
+  });
+  await site.open();
+  await expect(site.heroStore).toContainText('Metro');
+  await expect(site.upcomingToggle).toHaveText('Show 1 offer starting soon', { timeout: 1800 });
+  await expect(site.upcomingToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(site.offerRow(future)).toHaveCount(0);
+  await site.upcomingToggle.press('Enter');
+  await expect(site.upcomingToggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(site.upcomingHeading).toBeVisible();
+  await expect(site.upcomingList).toContainText('Starts Dec 30');
+  await expect(site.offerRow(future)).toHaveCount(1);
+  await expect(site.rowRank(future)).toHaveText('Unranked');
+  await expect(site.rowScore(future)).toHaveCount(0);
+  await expect(site.waterTrack(future)).toHaveCount(0);
+  await site.upcomingToggle.press('Enter');
+  await expect(site.upcomingList).toHaveCount(0);
+  await expect(site.upcomingToggle).toBeFocused();
+
+  future = 'metro-eska-spring-24x500-599';
+  await page.reload();
+  await expect(site.heroStore).toContainText('Food Basics');
+  await expect(site.heroSaving).toContainText('2.8% below the usual $3.39');
+  await expect(site.heroSaving).toContainText('the middle of 6 still water prices');
+});

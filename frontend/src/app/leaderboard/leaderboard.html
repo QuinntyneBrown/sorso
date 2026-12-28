@@ -95,11 +95,15 @@
       }
     }
     @if (rows().upcoming.length) {
-      <button class="btn btn--quiet" type="button" [attr.data-state]="showUpcoming() ? 'pressed' : null" (click)="showUpcoming.set(!showUpcoming())">
-        {{ showUpcoming() ? 'Hide' : 'Show' }} offers starting soon ({{ rows().upcoming.length }})
+      <button class="button button--line offer-rows__all" type="button" [attr.aria-expanded]="showUpcoming()" [attr.aria-controls]="showUpcoming() ? 'upcoming' : null" (click)="showUpcoming.set(!showUpcoming())">
+        {{ showUpcoming() ? 'Hide' : 'Show' }} {{ rows().upcoming.length }} {{ rows().upcoming.length === 1 ? 'offer' : 'offers' }} starting soon
       </button>
       @if (showUpcoming()) {
-        <ul class="ledger" aria-label="Starting soon">
+        <div class="subheading">
+          <h3 class="heading-title" id="upcoming-title">Starting soon</h3>
+          <p class="fine-print">Not on sale yet, so not ranked or scored.</p>
+        </div>
+        <ul class="ledger" id="upcoming" aria-labelledby="upcoming-title">
           @for (row of rows().upcoming; track row.id) {
             <li app-offer-row [offer]="row" (explain)="explain(row.id, $event)"><div class="ledger__rank ledger__rank--none" data-testid="rank"><span class="visually-hidden">Unranked</span></div></li>
           }
