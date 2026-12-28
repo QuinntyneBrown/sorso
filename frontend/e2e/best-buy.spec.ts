@@ -225,3 +225,12 @@ test('no usual amount survives a smaller sample or a zero saving', async ({ page
     await expect(site.hero).not.toContainText('the usual');
   }
 });
+
+// Traces to: L2-004.1, L2-004.2
+test('the winning countdown changes from days to tonight', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.heroCountdown).toHaveText('3 d 12 h left · ends Dec 30');
+  await page.clock.fastForward(3 * 86_400_000);
+  await expect(site.heroCountdown).toHaveText('Ends tonight · 12 h 0 min left', { timeout: 1500 });
+});
