@@ -54,7 +54,7 @@
             <circle [attr.r]="ring.r + 7" stroke="var(--color-ripple-shade)" stroke-width="12" opacity="0.5" />
             <circle class="map__crest" [attr.r]="ring.r" stroke="url(#radar-crest)" stroke-width="4" />
           </g>
-          <text class="map__km" text-anchor="end" [attr.x]="ring.r - 8" [attr.y]="$even ? -12 : 22">{{ ring.km }} km</text>
+          <text class="map__km" text-anchor="end" [attr.x]="ring.r - 8" [attr.y]="$even ? -36 : 22">{{ ring.km }} km</text>
         }
         <text class="map__km" x="0" y="-287" text-anchor="middle">N</text>
         <path class="map__drop" d="M0 -30C13 -10 21 2 21 13A21 20 0 0 1 -21 13C-21 2 -13 -10 0 -30Z" fill="var(--color-foam)" />
@@ -68,8 +68,12 @@
           }
         }
         @for (store of stores(); track store.id) {
-          <g class="pin" role="button" tabindex="0" [attr.aria-label]="store.label" [attr.transform]="'translate(' + store.x + ' ' + store.y + ')'"
+          <g class="pin" [class.pin--on]="highlighted() === store.id"
+            (pointerenter)="hovered.set(store.id)" (pointerleave)="hovered.set(null)"
+            (focus)="focused.set(store.id)" (blur)="focused.set(null)"
+            role="button" tabindex="0" [attr.aria-label]="store.label" [attr.transform]="'translate(' + store.x + ' ' + store.y + ')'"
             (click)="openDossier(store.id, $event)" (keydown.enter)="openDossier(store.id, $event)" (keydown.space)="openDossier(store.id, $event)">
+            <circle class="pin__halo" r="25" aria-hidden="true" />
             @if (store.outside) {
               <rect x="-21" y="-21" width="42" height="42" fill="var(--color-water-deep-fixed)" stroke="var(--color-foam)" stroke-width="2.5" [attr.stroke-dasharray]="store.priced ? null : '5 3'" />
             } @else if (!store.priced) {
@@ -104,7 +108,9 @@
     <div>
       <ul class="radar__list" aria-label="Stores, closest by road first">
         @for (store of stores(); track store.id) {
-          <li class="radar__row">
+          <li class="radar__row" [class.radar__row--on]="highlighted() === store.id"
+            (pointerenter)="hovered.set(store.id)" (pointerleave)="hovered.set(null)"
+            (focusin)="focused.set(store.id)" (focusout)="focused.set(null)">
             <button class="radar__item" type="button" (click)="openDossier(store.id, $event)">
               <span class="radar__name">
                 <strong>{{ store.number }}. {{ store.name }}</strong>&ngsp;

@@ -532,3 +532,38 @@ test('the radar shows scaled rings, a drop, a double winner and a dashed diamond
     expect(await site.overflow()).toBe(0);
   }
 });
+
+// Traces to: L2-019.3, L2-019.6
+test('the focused radar pin and the matching store stay marked together', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#radar');
+  await site.radarStore(1).hover();
+  await expect(site.pinHalo(1)).toHaveCSS('stroke', 'rgb(255, 255, 255)', { timeout: 1400 });
+  await site.radarHeading.hover();
+  await expect(site.pinHalo(1)).toHaveCSS('stroke', 'rgba(0, 0, 0, 0)');
+  await site.pins.nth(2).focus();
+  await expect(site.pinHalo(2)).toHaveCSS('stroke', 'rgb(255, 255, 255)');
+  await expect(site.radarStoreName(2)).toHaveCSS('text-decoration-line', 'underline');
+  await site.pins.nth(2).press('Tab');
+  await expect(site.pinHalo(2)).toHaveCSS('stroke', 'rgba(0, 0, 0, 0)');
+  await expect(site.pinHalo(3)).toHaveCSS('stroke', 'rgb(255, 255, 255)');
+  await site.radarStore(7).focus();
+  await expect(site.pinHalo(7)).toHaveCSS('stroke', 'rgb(255, 255, 255)');
+});
+
+test.describe('touch radar', () => {
+  test.use({ hasTouch: true, viewport: { width: 360, height: 760 } });
+
+  // Traces to: L2-019.3, L2-019.6
+  test('a tap on a crowded pin reaches the same store as its list button', async ({ page }) => {
+    const site = new Site(page);
+    await site.open('/#radar');
+    for (const control of [site.pins.first(), site.radarStore(0)]) {
+      await control.tap();
+      await expect(site.dialog).toHaveAccessibleName(nameOf(nearby[0]));
+      await site.closeDialog.tap();
+      await expect(control).toBeFocused();
+      await expect(site.pinHalo(0)).toHaveCSS('stroke', 'rgb(255, 255, 255)');
+    }
+  });
+});

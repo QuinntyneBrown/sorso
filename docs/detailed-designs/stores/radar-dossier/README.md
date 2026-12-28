@@ -32,6 +32,7 @@ The radar uses no map service. A list beside it has the same stores and actions,
 
 ### Rules
 
+- Pointing to a store in either view marks its numbered pin and underlines the same store name. The focused store takes priority. The halo never intercepts a touch. Returning from a dossier restores the original pin or list control.
 - Keep the measured bearing and square-root distance scale. Draw the two labelled rings with the water crest and shadow tokens and use a droplet at the postal code. Current locations use filled circles, the winning flyer uses a yellow double circle, and a dashed diamond marks an unpriced store. Preserve the square for regional locations.
 - The flyer panel draws its store links, dates, terms and validity from the winning and tied flyer records only. The general list can point to a separate, lower shelf price at the very same store.
 - Derive each row’s calendar date and source from the very same lowest offer as the displayed amount, including a shelf price. Format the verification instant in Toronto. Keep the source link outside the open-store button. A row with no price has neither a check date for a price nor a price link.

@@ -50,7 +50,14 @@
 
 .map__here { font-size: 24px; }
 .pin { cursor: pointer; }
-.pin:focus-visible { outline: 3px solid var(--color-foam); }
+.pin:focus-visible { outline: none; }
+.pin__halo { fill: none; stroke: transparent; stroke-width: 3; pointer-events: none; }
+.pin:focus-visible .pin__halo, .pin--on .pin__halo { stroke: var(--color-white-fixed); }
+.radar__row--on .radar__name strong { text-decoration: underline; text-underline-offset: 5px; }
+
+@media (forced-colors: active) {
+  .pin:focus-visible .pin__halo, .pin--on .pin__halo { stroke: Highlight; }
+}
 .pin__number {
   font: 700 21px var(--font-family-text);
   text-anchor: middle;

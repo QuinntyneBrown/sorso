@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, inject, input, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { injectOpenDossier } from '../core/open-dossier';
 import type { Catalog, Offer } from '../domain/catalog.ts';
 import { BRAND_CHOICES } from '../domain/filters';
@@ -31,6 +31,10 @@ export class Radar {
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
 
   protected readonly openDossier = injectOpenDossier();
+
+  protected readonly hovered = signal<string | null>(null);
+  protected readonly focused = signal<string | null>(null);
+  protected readonly highlighted = computed(() => this.focused() ?? this.hovered());
 
   private readonly listed = computed(() => listOffers(this.catalog().offers, this.catalog().stores, this.time.asOf()));
   private readonly lowest = computed(() => selectHero(this.listed()));

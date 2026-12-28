@@ -371,7 +371,7 @@ export class Site {
   }
   get radarMap() { return this.page.getByRole('group', { name: /^Map of stores checked/ }); }
   get pins() { return this.radarMap.getByRole('button'); }
-  pinCircles = (i: number) => this.pins.nth(i).locator('circle');
+  pinCircles = (i: number) => this.pins.nth(i).locator('circle:not(.pin__halo)');
   pinDiamond = (i: number) => this.pins.nth(i).locator('path[stroke-dasharray]');
   radarStore = (i: number) => this.radarRows.nth(i).getByRole('button');
   get radarIntro() { return this.page.locator('#radar .container__intro'); }
@@ -652,6 +652,8 @@ export class Site {
   ticketSource = (index: number) => this.ticketLines.nth(index).getByRole('link', { name: /^Source for / });
   get radarCrests() { return this.radarMap.locator('.map__crest'); }
   get radarDrop() { return this.radarMap.locator('.map__drop'); }
+  pinHalo = (i: number) => this.pins.nth(i).locator('.pin__halo');
+  radarStoreName = (i: number) => this.radarStore(i).locator('.radar__name strong');
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
