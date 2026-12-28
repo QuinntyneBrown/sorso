@@ -1,6 +1,6 @@
 # 028 — Turn the Truth Calculator into a sentence in the new look
 
-**Status:** Open · **Type:** Epic · **Journey:** J06 · **Effort:** 0.65 days
+**Status:** Completed · **Type:** Epic · **Journey:** J06 · **Effort:** 0.65 days
 
 ## Goal
 
@@ -28,7 +28,7 @@ A shopper types a price into a sentence and reads the answer, with what one doll
 - [x] [300 — Connect calculator errors to the affected fields](300-connect-calculator-errors-to-the-affected-fields.md)
 - [x] [301 — Check calculator limits and literal markup](301-check-calculator-limits-and-literal-markup.md)
 - [x] [302 — Check price updates without submitting](302-check-price-updates-without-submitting.md)
-- [ ] [303 — Keep the calculator sentence usable below 576px](303-keep-the-calculator-sentence-usable-below-576px.md)
+- [x] [303 — Keep the calculator sentence usable below 576px](303-keep-the-calculator-sentence-usable-below-576px.md)
 
 ## Notes
 

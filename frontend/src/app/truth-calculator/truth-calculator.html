@@ -1,8 +1,8 @@
 <section class="container region" id="calculator" aria-labelledby="calc-title">
   <h2 class="heading-display" id="calc-title">Truth Calculator</h2>
   <p class="lede">Type any price you see on a shelf or a flyer. We turn it into the true price per litre.</p>
-  <div class="calculator">
-    <form class="calculator__form" aria-label="Shelf price" novalidate (input)="selectedExample.set(null)" (submit)="$event.preventDefault()">
+  <form class="calculator" aria-label="Shelf price" novalidate (input)="selectedExample.set(null)" (submit)="$event.preventDefault()">
+    <div class="calculator__form">
       <div class="sentence">
         It costs $<input #price class="sentence__input" aria-label="Price ($)" placeholder="0.00" id="calc-price" inputmode="decimal" autocomplete="off" [formField]="fields.price"
           [attr.aria-invalid]="!!errors().price" [attr.aria-describedby]="errors().price ? 'calc-price-error' : null" />
@@ -31,19 +31,7 @@
       <button class="action" type="button" (click)="switchBasis()">
         {{ basis() === 'bottles' ? 'I only know the total volume' : 'I know the number of bottles' }}
       </button>
-      @if (presets().length) {
-        <div class="calculator__more" role="group" aria-label="Try a real one">
-          <p class="fine-print">Try a real one</p>
-          <div class="actions">
-            @for (preset of presets(); track preset.id) {
-              <button class="action" type="button" [attr.aria-pressed]="example()?.id === preset.id"
-                (click)="use(preset)">{{ preset.label }}</button>
-            }
-          </div>
-        </div>
-      }
-      <button class="action" type="button" (click)="reset()">Reset calculator</button>
-    </form>
+    </div>
 
     <div class="calculator__out" aria-live="polite">
       @if (result(); as result) {
@@ -80,7 +68,21 @@
         <p class="lede" data-testid="waiting">{{ waiting() }}</p>
       }
     </div>
-  </div>
+    <div class="calculator__more">
+      @if (presets().length) {
+        <div class="calculator__examples" role="group" aria-label="Try a real one">
+          <p class="fine-print">Try a real one</p>
+          <div class="actions">
+            @for (preset of presets(); track preset.id) {
+              <button class="action" type="button" [attr.aria-pressed]="example()?.id === preset.id"
+                (click)="use(preset)">{{ preset.label }}</button>
+            }
+          </div>
+        </div>
+      }
+      <button class="action" type="button" (click)="reset()">Reset calculator</button>
+    </div>
+  </form>
 </section>
 
 <ng-template #warning>

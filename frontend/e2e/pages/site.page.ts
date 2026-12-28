@@ -707,6 +707,23 @@ export class Site {
         samples: { price: string; elapsed: number }[]; submissions: number;
       } }).stickerMeasurements());
   }
+  get stickerInputs() { return this.priceSentence.getByRole('textbox'); }
+  async stickerGeometry() {
+    return this.calculatorRegion.evaluate(region => {
+      const controls = [...region.querySelectorAll('input')].map(field => field.getBoundingClientRect());
+      const content = [...region.querySelectorAll('.sentence, .calculator__words, .field-error, .tank, .tank__num')];
+      const fits = content.every(element => {
+        const box = element.getBoundingClientRect();
+        return box.left >= -0.5 && box.right <= innerWidth + 0.5;
+      });
+      return {
+        targets: controls.map(rect => rect.height),
+        fits: fits && controls.every(rect => rect.left >= 0 && rect.right <= innerWidth),
+        resultsFirst: region.querySelector('.calculator__out')!.getBoundingClientRect().bottom <=
+          region.querySelector('.calculator__more')!.getBoundingClientRect().top,
+      };
+    });
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

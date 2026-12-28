@@ -601,6 +601,7 @@ test('each store row pairs the road estimate and directions with the live unit a
 test('the radar key explains distances and excluded stores from the keyboard', async ({ page }) => {
   const site = new Site(page);
   await site.open('/#radar');
+  await expect(site.radarHeading).toBeFocused();
   for (const width of [360, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await expect(site.radarKey).toBeVisible({ timeout: 1800 });

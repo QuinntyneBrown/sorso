@@ -281,3 +281,37 @@ test('price, count and volume each update the sticker within 100 ms without subm
   expect(submissions).toBe(0);
   expect(requests).toEqual([]);
 });
+
+
+for (const width of [360, 575]) {
+  // Traces to: L2-010.7, L2-011.1 (part)
+  test('the calculator fits both bases and puts the result before examples at ' + width, async ({ page }) => {
+    const site = new Site(page);
+    await page.setViewportSize({ width, height: 760 });
+    await site.open('/#calculator');
+    await site.calculate('10000.00', '100', '100000');
+    await expect(site.truePrice).toHaveText('$1.00/L');
+    const check = async (fields: number) => {
+      await expect(site.stickerInputs).toHaveCount(fields);
+      const geometry = await site.stickerGeometry();
+      expect(geometry.targets).toHaveLength(fields);
+      expect(Math.min(...geometry.targets)).toBeGreaterThanOrEqual(44);
+      expect(geometry.fits).toBe(true);
+      expect(geometry.resultsFirst).toBe(true);
+      expect(await site.overflow()).toBe(0);
+    };
+    await check(3);
+    await site.stickerBasis.press('Enter');
+    await site.packVolume.fill('1');
+    await expect(site.truePrice).toHaveText('$10,000,000.00/L');
+    await check(2);
+    await site.stickerPrice.fill('3,29');
+    await site.packVolume.fill('-1');
+    await expect(site.calculatorErrors).toHaveCount(2);
+    await check(2);
+    await site.stickerBasis.press('Enter');
+    await site.bottleCount.fill('0');
+    await expect(site.calculatorErrors).toHaveCount(3);
+    await check(3);
+  });
+}
