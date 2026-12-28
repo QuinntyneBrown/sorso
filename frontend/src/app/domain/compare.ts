@@ -29,14 +29,20 @@ export function buildComparison(entries: Listed[]): Comparison {
 
 export type Decision =
   | { kind: 'mixed' | 'none' }
+  | { kind: 'shelf'; shelf: Listed; flyer?: Listed }
   | { kind: 'take'; winner: Listed; next: Listed; cents: bigint; less: bigint };
 
 /** Compare like drinks only. Equal costs go to the nearer store. */
 export function call(entries: Listed[]): Decision {
   if (new Set(entries.map(({ offer }) => kindOf(offer))).size > 1) return { kind: 'mixed' };
-  const [winner, next] = entries
-    .filter((entry) => isCurrent(entry.status) && !isShelfPrice(entry.offer) && casePrice(entry) !== null)
+  const current = entries
+    .filter((entry) => isCurrent(entry.status) && casePrice(entry) !== null)
     .sort((a, b) => Number(casePrice(a)! - casePrice(b)!) || a.store.drivingKm - b.store.drivingKm || a.offer.id.localeCompare(b.offer.id));
+  const [winner, next] = current.filter(({ offer }) => !isShelfPrice(offer));
+  const shelf = current.find(({ offer }) => isShelfPrice(offer));
+  if (shelf && (!winner || casePrice(shelf)! <= casePrice(winner)!)) {
+    return { kind: 'shelf', shelf, flyer: winner };
+  }
   if (!next) return { kind: 'none' };
   const cents = casePrice(winner)!;
   return { kind: 'take', winner, next, cents, less: casePrice(next)! - cents };

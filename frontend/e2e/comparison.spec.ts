@@ -205,3 +205,23 @@ test('still and sparkling never get a joint winner, even alongside a second stil
   await site.removeCompared(fizz).press('Enter');
   await expect(site.verdict).toContainText('$2.70 under Metro');
 });
+
+// Traces to: L2-025.5
+test('a cheaper shelf price prompts a call before choosing between flyers', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/compare');
+  await site.suggestion(food).press('Enter');
+  await site.suggestion(lower).press('Enter');
+  await expect(site.verdict).toContainText("Call Vito's No Frills first.", { timeout: 1600 });
+  await expect(site.verdict).toContainText('confirm');
+  await expect(site.verdict).toContainText('$0.31 less than Food Basics & Pharmacy');
+  await expect(site.comparedFact('case', lower)).toContainText('Lowest, unconfirmed');
+  await site.suggestion(metro).press('Enter');
+  await expect(site.verdict).toContainText("Call Vito's No Frills first.");
+  await expect(site.verdict).not.toContainText('Take the');
+  await site.removeCompared(lower).press('Enter');
+  await expect(site.verdict).toContainText('$2.70 under Metro');
+  await site.suggestion(equal).press('Enter');
+  await expect(site.verdict).toContainText('Call Real Canadian Superstore first.');
+  await expect(site.verdict).toContainText('matches');
+});

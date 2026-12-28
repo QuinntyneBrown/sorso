@@ -44,6 +44,9 @@ p -> c : call(chosen)
 alt still and sparkling
   c --> p : mixed
   p -> v : Explain the different drinks without a winner
+else shelf observation at the current low
+  c --> p : Shelf and optional flyer
+  p -> v : Call the store first, give any saving conditionally
 else two current flyer prices with a volume
   c --> p : Winner, next and difference
   p -> v : Call

@@ -134,6 +134,16 @@ export class ComparePage {
     if (called.kind === 'mixed') {
       return { kind: 'explain', title: 'Still or sparkling?', why: 'They are different drinks. Choose the kind you want before comparing prices.' };
     }
+    if (called.kind === 'shelf') {
+      const { shelf, flyer } = called;
+      let why = 'Ask the store to confirm this chain shelf price before you go.';
+      if (flyer) {
+        const less = casePrice(flyer)! - casePrice(shelf)!;
+        const comparison = less ? `is ${formatCad({ num: less, den: 1n })} less than` : 'matches';
+        why += ` If confirmed, it ${comparison} ${placedName(flyer.store)} for the same 12 litres.`;
+      }
+      return { kind: 'explain', title: `Call ${placedName(shelf.store)} first.`, why };
+    }
     if (called.kind !== 'take') {
       return { kind: 'explain', title: 'No call to make.', why: 'It takes two current flyer prices with a pack size.' };
     }
