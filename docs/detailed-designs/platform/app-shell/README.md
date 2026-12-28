@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- At 500px high or below, scroll the header, filters, table headings, Guide contents and calculation with the page. Slim the bars on a landscape phone. Keep mobile navigation fixed within half the window.
 - In forced colours, underline the selected unit, current page and pressed sort or filter in addition to their changing fills. Reserve the outline for keyboard focus.
 - Remove an old variable only after tracing its uses through all aliases and theme overrides. A required CSS variable must resolve to a declaration or an Angular style binding.
 - Load only controls used by the site. The manual copy textarea keeps its own rules. Count the actual CSS requests before offline preparation at each measured width and compare their compressed bytes with the 30 KB limit.
@@ -76,8 +77,6 @@ An unknown path shows `NotFound` inside the shell. When storage is blocked, `the
 
 - **One heading (`L2-047`).** On `/compare`, `/lista` and `/deal/:id`, the page heading appears together with the heading of `LoadingSkeleton` or `LoadError`. Both use the id `view-title`. The design gives those two components an input that lowers their heading when the page has its own.
 - **Design system (`L2-050`).** The app reads `tokens.css` and `components.css` in `frontend/src/styles/`, which hold the earlier look. The design replaces both with the files of the [design system](../../../design-system/README.md).
-- **Forced colours (`L2-048`).** No style rule handles `forced-colors`. The design adds a border or outline that separates a chosen control from the rest.
-- **Short windows (`L2-048`).** No style rule reacts to a height of 500px or less. The design releases sticky bars at that height.
 - **Licence record (`L2-050`).** The fonts have licence files. A recorded manual review of images and copy is `<TO SUPPLY>`.
 - Tests shall add widths 320, 576, 768, 992, 1200 and 1440px, text spacing, 200% zoom and a keyboard journey.
 

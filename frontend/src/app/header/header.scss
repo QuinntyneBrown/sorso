@@ -76,3 +76,12 @@
 @media (max-width: 767px) {
   .header__nav { display: none; }
 }
+
+@media (max-height: 500px) {
+  .header { position: relative; }
+  .header--stuck .header__in { height: 100%; }
+}
+@media (min-width: 521px) and (max-height: 500px) {
+  .header { height: 56px; }
+  .header__logo-art { height: 34px; }
+}

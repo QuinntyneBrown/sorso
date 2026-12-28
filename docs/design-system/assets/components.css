@@ -996,3 +996,9 @@ a.link:has(+ button.link) { margin-right: var(--space-4); }
   .vessel__label { left: var(--space-2); right: var(--space-2); font-size: var(--font-size-xs); }
   .versus.versus--3 .vessel__amount { font-size: var(--font-size-xl); }
 }
+
+@media (max-height: 500px) {
+  .header { position: relative; }
+  .guide__nav, .lista__intro, .chat--on .composer { position: static; }
+  .tab-bar { max-height: 50svh; overflow-y: auto; }
+}

@@ -463,6 +463,7 @@ export class Site {
   get buildRevision() { return this.page.locator('meta[name="build-revision"]'); }
   get skipLink() { return this.page.getByRole('link', { name: 'Skip to the content' }); }
   get mainContent() { return this.page.getByRole('main'); }
+  get sortDock() { return this.page.getByRole('group', { name: 'Sort and filter' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

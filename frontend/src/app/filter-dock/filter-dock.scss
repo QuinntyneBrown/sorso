@@ -2,3 +2,7 @@
 :host {
   display: contents;
 }
+
+@media (max-height: 500px) {
+  .dock { position: static; }
+}

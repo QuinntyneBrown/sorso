@@ -30,3 +30,29 @@ for (const width of [360, 1280]) {
     await expect(site.mainLinks.first()).toHaveCSS('text-decoration-line', 'none');
   });
 }
+
+// Traces to: L2-048.8
+test('short windows give at least half the height to scrolling prices', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 501 });
+  await site.open();
+  await expect(site.count).toBeVisible();
+  await expect(site.header).toHaveCSS('position', 'sticky');
+  await expect(site.sortDock).toHaveCSS('position', 'sticky');
+  for (const [width, height] of [[360, 500], [640, 320], [360, 240], [1280, 500]]) {
+    await page.setViewportSize({ width, height });
+    await site.count.evaluate(el => el.scrollIntoView({ block: 'start' }));
+    await expect(site.header).toHaveCSS('position', 'relative', { timeout: 1500 });
+    await expect(site.header).not.toBeInViewport();
+    if (width < 768) {
+      await expect(site.sortDock).toHaveCSS('position', 'static');
+      await expect(site.mainNavigation).toHaveCSS('position', 'fixed');
+      const tabs = (await site.mainNavigation.boundingBox())!;
+      expect(tabs.y).toBeGreaterThanOrEqual(height / 2);
+      await expect(site.mainNavigation).toBeInViewport({ ratio: 1 });
+      await site.openFilters.scrollIntoViewIfNeeded();
+      await expect(site.openFilters).toBeInViewport({ ratio: 1 });
+    }
+    expect(await site.overflow()).toBeLessThanOrEqual(0);
+  }
+});

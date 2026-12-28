@@ -20,7 +20,7 @@ Chosen controls stay distinct in forced colours, sticky bars release in short wi
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [230 — Keep selected controls distinct in forced colours](230-keep-selected-controls-distinct-in-forced-colours.md)
-- [ ] [231 — Release the bars in a short viewport](231-release-the-bars-in-a-short-viewport.md)
+- [x] [231 — Release the bars in a short viewport](231-release-the-bars-in-a-short-viewport.md)
 - [ ] [232 — Apply the text-spacing overrides](232-apply-the-text-spacing-overrides.md)
 - [ ] [233 — Check the target size of primary actions](233-check-the-target-size-of-primary-actions.md)
 - [ ] [234 — Make each status understandable without colour](234-make-each-status-understandable-without-colour.md)
