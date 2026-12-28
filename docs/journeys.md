@@ -11,7 +11,7 @@
 | J09 Open store details | Read offers, hours, address, phone, aisle note and travel times. | 4 | 95% |
 | J10 Get directions | Open a route from L5A 4E6 to the store. | 1 | 100% |
 | J11 Compare offers | Put two or three offers side by side and choose. | 5 | 96% |
-| J12 Keep a shopping list | Save offers on the device, remove, undo and see savings. | 5 | 90% |
+| J12 Keep a shopping list | Save offers on the device, remove, undo and see savings. | 5 | 92% |
 | J13 Share a deal | Send or copy a deal card with price, dates and source. | 3 | 85% |
 | J14 Read the buyer's guide | Learn water kinds, pack sizes and how prices are checked. | 3 | 85% |
 | J15 Check the proof | See when and where any price was checked. | 2 | 100% |

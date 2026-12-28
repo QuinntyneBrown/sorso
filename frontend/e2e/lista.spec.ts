@@ -82,3 +82,34 @@ test('a saved best buy carries both shelf checks outside the ticket saving', asy
   await site.removeTicketLine.first().press('Enter');
   await expect(site.shelfAlternatives).toHaveCount(0);
 });
+
+// Traces to: L2-026.2, L2-026.3
+test('three keyboard saves keep their order through reload, removal and Undo', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  for (const [rank, id] of [[1, metro], [0, food], [2, fizz]] as const) {
+    await site.moreForRank(rank).press('Enter');
+    await site.rowSave(id).press('Enter');
+    await expect(site.rowSave(id)).toHaveAccessibleName(/^Saved to/);
+  }
+  await page.goto('/lista');
+  await expect(site.ticketLines).toHaveCount(3);
+  await page.reload();
+  await expect(site.ticketLines).toHaveCount(3);
+  expect(await site.ticketIds()).toEqual([metro, food, fizz]);
+  await site.removeTicketLine.nth(1).press('Enter');
+  await expect(site.ticketUndo).toBeFocused();
+  expect(await site.ticketIds()).toEqual([metro, fizz]);
+  await site.ticketUndo.press('Enter');
+  await expect(site.ticketLines).toHaveCount(3);
+  expect(await site.ticketIds()).toEqual([metro, food, fizz]);
+  await expect(site.removeTicketLine.nth(1)).toBeFocused();
+  await site.removeTicketLine.nth(1).press('Enter');
+  await expect(site.ticketLines).toHaveCount(2);
+  await site.removeTicketLine.first().press('Enter');
+  await expect(site.ticketLines).toHaveCount(1);
+  await site.ticketUndo.press('Enter');
+  await expect(site.ticketLines).toHaveCount(2);
+  expect(await site.ticketIds()).toEqual([metro, fizz]);
+  await expect(site.ticketUndo).toHaveCount(0);
+});
