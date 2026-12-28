@@ -125,3 +125,27 @@ test('requested bottles use whole packs, including the last partly needed pack',
   await expect(site.answer.nth(3)).toContainText('one bottle count');
   await expect(site.answer.nth(3)).not.toContainText('total');
 });
+
+// Traces to: L2-061.6 (part), L2-061.7 (part)
+test('chat excludes packs and brands before choosing, comparing or finding no match', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  await site.ask('Cheapest sparkling water, not cans, under $5');
+  await expect(site.answer).toContainText('I left out cans.', { timeout: 1800 });
+  await expect(site.chatOffers).toContainText('Irresistible');
+  await expect(site.chatOffers).not.toContainText('cans');
+  await site.ask('Compare the top two');
+  await expect(site.answer.nth(1)).toContainText('I left out cans.');
+  await expect(site.chatOffers).toHaveCount(2);
+  await expect(site.chatOffers.last()).toContainText('1 L bottle');
+  await expect(site.chatOffers.last()).not.toContainText('cans');
+  await site.ask('At Metro instead');
+  await expect(site.answer.nth(2)).toContainText('No whole pack fits');
+  await expect(site.answer.nth(2)).toContainText('I left out cans.');
+  await expect(site.chatOffers).toHaveCount(0);
+  await page.reload();
+  await site.ask('Cheapest still water without Selection');
+  await expect(site.answer).toContainText('I left out Selection.');
+  await expect(site.chatOffers).toContainText('Eska');
+  await expect(site.chatOffers).not.toContainText('Selection');
+});

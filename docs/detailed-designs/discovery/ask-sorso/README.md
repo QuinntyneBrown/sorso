@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- Apply exclusions locally to every candidate before selecting the two offers, including comparison follow-ups. Say which terms were left out, including on an empty result. An explicit new positive choice can replace an earlier exclusion.
 - Read exclusions from the shopper’s words before positive terms. Preserve the other words, including “No Frills”. A negation can cover alternatives joined with “or”. A model’s optional exclusion list accepts catalog keys only and cannot add a restriction of its own.
 - Keep a valid budget across refinements and comparisons. Apply it to whole packs locally after validating the read tool’s first page. Search all matches so an affordable single can beat an unaffordable multipack. A price outside the limit is never recommended. Refuse ambiguous money before searching.
 - For a budget, divide integer cents by the advertised whole-pack price and round down. Calculate the total from that price. Count bottles or cans only for an explicit unambiguous pack matching its published volume. Never treat an unsized listing as a single item.
@@ -74,7 +75,6 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Not built
 
-- **Exclusions (`L2-061`).** The design adds `exclude`, a set of brands, packs and kinds. Today a question that rules out cans is read as a request for cans.
 - **Typed deals (`L2-061`).** A typed price and pack go to `calculate`, and the reply compares them with the best buy.
 - **Lower shelf price (`L2-061`, `L2-035`).** An answer that presents the best buy also names `cheaperShelf` from `selectHero`.
 

@@ -326,6 +326,7 @@ export class Site {
   get chatStoreSource() { return this.answer.last().getByRole('link', { name: 'Store listing' }); }
   get chatStoreDetails() { return this.answer.last().getByRole('link', { name: 'Store details' }); }
   get chatPriceSource() { return this.answer.last().getByRole('link', { name: /Checked on/ }).first(); }
+  get chatOffers() { return this.answer.last().locator('.chat__offer'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

@@ -1,6 +1,6 @@
-import type { Brand, Pack, Store } from '../domain/catalog';
+import type { Brand, Offer, Pack, Store } from '../domain/catalog';
 import { BRAND_CHOICES, KIND_CHOICES, LABEL_CHOICES, PACK_CHOICES, type LabelChoice } from '../domain/filters';
-import type { Kind } from '../domain/il-sorso';
+import { kindOf, type Kind } from '../domain/il-sorso';
 import { TOPICS } from '../guide-page/guide.content';
 import { budgetIn } from './budget';
 import { unheldNames, type Unheld } from './unheld';
@@ -166,6 +166,20 @@ export function splitExclusions(text: string) {
   return { words: words.trim(), exclude: [...exclude] };
 }
 
+export function permits(offer: Offer, exclude: Exclusion[] = []): boolean {
+  return !exclude.some(key => key === offer.brand || key === offer.pack || key === offer.label
+    || key === offer.water || key === kindOf(offer));
+}
+
+const exclusionNames = {
+  ...BRAND_CHOICES, ...PACK_CHOICES, ...KIND_CHOICES, ...LABEL_CHOICES, spring: 'spring water', purified: 'purified water',
+};
+
+export function leftOut(keys: Exclusion[]): string {
+  const names = keys.map(key => Object.hasOwn(BRAND_CHOICES, key) ? exclusionNames[key] : exclusionNames[key].toLowerCase());
+  return `I left out ${names.join(' and ')}.`;
+}
+
 const TOPIC_TERMS: [string, RegExp][] = [
   ['spring', /\bspring\b/], ['purified', /\b(purified|aquafina)\b/], ['sparkling', /\b(sparkling|fizzy|carbonated)\b/],
   ['store-brands', /\bstore brands?\b/], ['sizes', /\b(sizes?|litres?)\b/],
@@ -182,7 +196,8 @@ function storeFact(words: string): Query['storeFact'] {
 }
 
 export function shoppingQuery(text: string, stores: Store[], previous?: Query, plan?: Plan): Query {
-  const words = text.toLowerCase().replace(/^(?:(?:hi|hey|hello|ask)\s+)?sorso\b[,:!]?/, '').trim();
+  const raw = text.toLowerCase().replace(/^(?:(?:hi|hey|hello|ask)\s+)?sorso\b[,:!]?/, '').trim();
+  const { words, exclude } = splitExclusions(raw);
   const brand = mentioned(words, brandTerms);
   const pack = mentioned(words, packTerms);
   const kind = mentioned(words, kindTerms);
@@ -194,7 +209,7 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   const product = brand || pack || kind || label || store || quantity;
   const buying = /\b(price|prices|cost|buy|shop|deal|cheap|cheapest|best|bargain|offers?|sale|how much|affordable|inexpensive|economical|budget|discount(s|ed)?|coupons?|flyer)\b/.test(words);
   const guide = /\b(what is|what['’]s|difference|mean|taste|tastes)\b/.test(words);
-  const supported = product || (/\b(water|bottles?|cases?)\b/.test(words) && (buying || asking.test(words)));
+  const supported = product || exclude.length || (/\b(water|bottles?|cases?)\b/.test(words) && (buying || asking.test(words)));
   const followUp = previous && (radius || /\b(closer|closest|nearest|compare|cheaper|again|instead|more|those|them)\b/.test(words));
   const query: Query = { ...previous, intent: plan?.intent ?? (supported || followUp ? 'price' : 'scope') };
   delete query.invalidBudget;
@@ -249,6 +264,16 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   if (query.intent === 'guide') {
     query.topic = topic ?? plan?.topic;
     return query;
+  }
+  // Only the shopper's words can exclude an offer, even if the model suggested another filter.
+  const positive = [brand, pack, kind, label, words.match(/\b(spring|purified)\b/)?.[1]];
+  const retained = previous?.exclude?.filter(key => !positive.includes(key)) ?? [];
+  const excluded = [...new Set([...retained, ...exclude])];
+  if (excluded.length) query.exclude = excluded;
+  else delete query.exclude;
+  for (const key of ['brand', 'pack', 'kind', 'label', 'water'] as const) {
+    const value = query[key];
+    if (value && exclude.includes(value)) delete query[key];
   }
   if (brand) query.brand = brand;
   if (/\bany brand\b/.test(words)) delete query.brand;

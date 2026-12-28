@@ -2,7 +2,7 @@ import { Injector, inject, runInInjectionContext } from '@angular/core';
 import { buildComparison } from '../domain/compare';
 import { waterReads, searchPage } from '../webmcp/water-tools';
 import { withinBudget } from './budget';
-import type { Query } from './query';
+import { permits, type Query } from './query';
 
 export interface Result {
   ids: string[];
@@ -32,7 +32,7 @@ export class WaterReader {
   }
 
   async read(query: Query, signal: AbortSignal): Promise<Result> {
-    const { intent, bottles, cases, budgetCents, invalidBudget, topic, unheld, ...filters } = query;
+    const { intent, bottles, cases, budgetCents, invalidBudget, topic, unheld, exclude, ...filters } = query;
     // Nothing is read for a name the catalog lacks, so no other offer can stand in for it.
     if (invalidBudget || intent === 'store' || intent === 'guide' || intent === 'scope' || unheld) return { ids: [], stale: false, total: 0 };
     const input = { ...filters, limit: 2, order: intent === 'closest' ? 'drive' : 'price' };
@@ -46,8 +46,9 @@ export class WaterReader {
       throw new Error('Invalid search result');
     }
     // Apply private constraints across all qualifying offers before taking the first two.
-    const page = budgetCents === undefined ? expected
-      : runInInjectionContext(this.injector, () => searchPage(input, entry => withinBudget(entry.offer, budgetCents).packs > 0));
+    const page = budgetCents === undefined && !exclude ? expected
+      : runInInjectionContext(this.injector, () => searchPage(input, ({ offer }) =>
+        permits(offer, exclude) && (budgetCents === undefined || withinBudget(offer, budgetCents).packs > 0)));
     if (!('entries' in page)) throw new Error('Search unavailable');
     const ids = page.entries.map(entry => entry.offer.id);
     if (intent !== 'compare' || ids.length < 2 || found.catalogStale) {

@@ -8,7 +8,7 @@ import { TOPICS } from '../guide-page/guide.content';
 import { kilometres, longDate, offerView } from '../offer-row/offer-view';
 import type { Unit } from '../units/unit-store';
 import { forQuantity, withinBudget } from './budget';
-import type { Query } from './query';
+import { leftOut, permits, type Query } from './query';
 import type { Unheld } from './unheld';
 import type { Result } from './water-reader';
 
@@ -74,7 +74,8 @@ function budgetAnswer(entry: Ranked | undefined, cents: number): string {
 }
 
 function matches(query: Query, { offer, store }: Listed): boolean {
-  return (!query.storeId || query.storeId === store.id)
+  return permits(offer, query.exclude)
+    && (!query.storeId || query.storeId === store.id)
     && (!query.brand || query.brand === offer.brand)
     && (!query.kind || query.kind === kindOf(offer))
     && (!query.water || query.water === offer.water)
@@ -116,12 +117,13 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
       ? quantityAnswer(entries[0], query) : undefined;
     const spending = shopping && query.budgetCents && query.intent !== 'compare'
       ? budgetAnswer(entries[0], query.budgetCents) : undefined;
-    const lead = query.invalidBudget ? 'Give me one budget in dollars, with up to two decimal places.'
+    const reply = query.invalidBudget ? 'Give me one budget in dollars, with up to two decimal places.'
       : shop ? shop.text
       : lacked ? notHeld(lacked)
       : stale ? 'These prices need checking. I can’t recommend a current price.'
       : expired ? 'This offer has expired. Check again for a current price.'
       : deadline ?? spending ?? purchase ?? topic?.intro ?? introduction(query, result, cards);
+    const lead = shopping && query.exclude?.length ? `${reply} ${leftOut(query.exclude)}` : reply;
     const next = stale ? null : expired ? 'Check again' : compare ? 'Compare the top two'
       : missing && query.brand ? 'Try any brand' : null;
     return { question, lead, shop, endProof: cards.length ? undefined : proof, cards, amount: '24 × 500 mL', topic, next, missing: missing || !!lacked, stale };
