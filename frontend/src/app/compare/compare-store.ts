@@ -26,12 +26,12 @@ export class CompareStore {
 
   constructor() {
     this.storage.watch(compareCodec, () => {
-      this.toasts.dismiss(REFUSED);
       this.toasts.dismiss(ADDED);
       this.toasts.dismiss(REMOVED);
       this.toasts.dismiss(CLEARED);
       this.selected.set(this.storage.read(compareCodec));
       this.prune();
+      if (this.count() < COMPARE_LIMIT) this.toasts.dismiss(REFUSED);
     });
     // Ids are only judged against a catalog that loaded: a failed load keeps the selection.
     effect(() => {

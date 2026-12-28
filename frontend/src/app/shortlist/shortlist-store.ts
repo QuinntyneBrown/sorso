@@ -31,6 +31,7 @@ export class ShortlistStore {
     this.storage.watch(listaCodec, () => {
       this.held.set(null);
       this.list.set(this.storage.read(listaCodec));
+      if (this.count() < LISTA_LIMIT) this.toasts.dismiss(FULL);
     });
   }
 

@@ -28,7 +28,15 @@ export class ToastStore {
 
   /** The same message again replaces the one showing. */
   show(toast: Toast): void {
-    this.list.update((all) => [...all.filter((other) => other.text !== toast.text), toast].slice(-LIMIT));
+    this.list.update((all) => {
+      const next = [...all.filter(other => other.text !== toast.text), toast];
+      if (next.length > LIMIT) {
+        // A routine confirmation can make room. A refusal or an unexpired Undo cannot.
+        const index = next.findIndex(message => message.tone === 'good' && !message.undo);
+        if (index !== -1) next.splice(index, 1);
+      }
+      return next;
+    });
   }
 
   dismiss(text: string): void {

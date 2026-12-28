@@ -35,6 +35,7 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 
 ### Rules
 
+- Leave a refusal until a dismissal or a change that frees space, including in another tab. When the stack fills, evict the oldest ordinary confirmation ahead of any refusal or available Undo. The browser assistant returns its own unavailable result for an ineligible ID without starting a UI action.
 - Count only unfocused time toward a routine confirmation’s five-second lifetime. Moving between its link and dismiss button retains the remaining time. Undo has no automatic deadline and ends when the underlying edit is superseded.
 - A successful confirmation stays until five seconds after it appears. The shopper keeps focus on the initiating control. Focused messages and Undo are separate cases.
 - Announce additions as a status. Use “See list” for /lista and “Compare” for /compare, with an explicit dismiss button. Following the link dismisses that confirmation.

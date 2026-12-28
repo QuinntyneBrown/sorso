@@ -67,3 +67,61 @@ test('a focused confirmation preserves its remaining time through both controls'
   await expect(site.toast).toHaveCount(0, { timeout: 1400 });
   await expect(site.saveBest).toBeFocused();
 });
+
+
+// Traces to: L2-064.2 (part), L2-024.2
+test('a fourth offer stays refused until dismissal or a comparison slot opens', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.rankedRows.nth(3)).toBeVisible();
+  const ids = (await site.rankedIds()).slice(0, 4);
+  for (const [rank, id] of ids.entries()) {
+    await site.moreForRank(rank).press('Enter');
+    await site.rowCompare(id!).press('Enter');
+  }
+  await expect(site.refusal).toHaveText('You can compare three offers. Remove one first.');
+  await page.clock.fastForward(20000);
+  await expect(site.refusal).toBeVisible();
+  await site.dismissRefusal.press('Enter');
+  await expect(site.refusal).toHaveCount(0);
+  await site.rowCompare(ids[3]!).press('Enter');
+  await expect(site.refusal).toBeVisible();
+  await site.compareBest.press('Enter');
+  await expect(site.refusal).toHaveCount(0);
+  expect(await site.savedComparison()).toHaveLength(2);
+});
+
+// Traces to: L2-064.2 (part), L2-026.6
+test('a full list warning survives three other confirmations and a timeout', async ({ page, context }) => {
+  const site = new Site(page);
+  const saved = ['foodbasics-selection-spring-24x500-329', ...Array.from({ length: 29 }, (_, i) => 'retired-' + i)];
+  await site.openTicket(saved);
+  await page.goto('/');
+  await site.moreForRank(1).press('Enter');
+  await expect(site.documentRoot).toHaveAttribute('data-offline-ready', '');
+  await site.rowSave('metro-eska-spring-24x500-599').press('Enter');
+  await expect(site.refusal).toContainText('La Mia Lista holds 30 offers.');
+  await site.saveBest.press('Enter');
+  await expect(site.alreadyOnTicket).toBeVisible();
+  await site.compareBest.press('Enter');
+  await expect(site.confirmation).toHaveCount(2);
+  await context.setOffline(true);
+  try {
+    await expect(site.offlineNotice).toBeVisible();
+  } finally {
+    await context.setOffline(false);
+  }
+  await expect(site.offlineNotice).toHaveCount(0);
+  await expect(site.toast).toHaveCount(3);
+  await page.clock.fastForward(20000);
+  await expect(site.refusal).toBeVisible({ timeout: 1600 });
+  await site.dismissRefusal.click();
+  await expect(site.refusal).toHaveCount(0);
+  await site.rowSave('metro-eska-spring-24x500-599').press('Enter');
+  await expect(site.refusal).toBeVisible();
+  const other = new Site(await context.newPage());
+  await other.open('/lista');
+  await other.removeTicketLine.first().press('Enter');
+  await expect(site.refusal).toHaveCount(0);
+  await other.page.close();
+});
