@@ -1,7 +1,25 @@
 <footer class="footer">
-  <div class="container footer__in">
-    <app-marble />
-    <p><strong>sorso</strong> is Italian for a sip. Water prices near L5A 4E6, each with its source.</p>
-    <p><span data-testid="build-line">{{ buildLine() }}</span>. No accounts, cookies or tracking.</p>
+  <svg class="footer__mark" viewBox="0 0 1200 290" aria-hidden="true">
+    <clipPath id="footer-above"><path d="M0 150C150 118 300 128 470 156S800 190 960 158S1120 128 1200 140V0H0Z"></path></clipPath>
+    <clipPath id="footer-below"><path d="M0 150C150 118 300 128 470 156S800 190 960 158S1120 128 1200 140V290H0Z"></path></clipPath>
+    <g clip-path="url(#footer-above)"><text class="footer__name" x="600" y="252" text-anchor="middle" fill="var(--color-fg-default)">sorso</text></g>
+    <path d="M0 150C150 118 300 128 470 156S800 190 960 158S1120 128 1200 140V292H0Z" fill="var(--color-water)"></path>
+    <g clip-path="url(#footer-below)">
+      <g transform="translate(8 0)"><text class="footer__name" x="600" y="252" text-anchor="middle" fill="var(--color-foam)">sorso</text></g>
+    </g>
+    <path
+      d="M0 150C150 118 300 128 470 156S800 190 960 158S1120 128 1200 140"
+      fill="none"
+      stroke="var(--color-crest)"
+      stroke-width="4"
+      vector-effect="non-scaling-stroke"></path>
+  </svg>
+  <div class="footer__in sea">
+    <p class="fine-print container footer__text">
+      <span lang="it">sorso</span> is Italian for a sip. Water prices near L5A 4E6, each with its source.
+      @if (checked(); as date) { Checked on {{ date }}. }
+      No accounts, cookies or tracking.
+      <span class="footer__build" data-testid="build-line">{{ buildLine() }}.</span>
+    </p>
   </div>
 </footer>

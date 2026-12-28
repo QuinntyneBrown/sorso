@@ -29,7 +29,7 @@ Header, navigation, unit switch, theme control, footer, skip link and base type 
 - [x] [309 — Restyle the unit switches](309-restyle-the-unit-switches.md)
 - [x] [310 — Restyle the theme control](310-restyle-the-theme-control.md)
 - [x] [311 — Check theme selection at first paint](311-check-theme-selection-at-first-paint.md)
-- [ ] [312 — Use the sorso footer](312-use-the-sorso-footer.md)
+- [x] [312 — Use the sorso footer](312-use-the-sorso-footer.md)
 - [ ] [313 — Check the build and data line](313-check-the-build-and-data-line.md)
 - [ ] [314 — Style the skip link](314-style-the-skip-link.md)
 

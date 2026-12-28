@@ -458,6 +458,8 @@ export class Site {
   get selectedUnitLabel() { return this.header.locator('.unit-switch__input:checked + .unit-switch__label'); }
   get themeSun() { return this.themeToggle.locator('.theme-toggle__sun'); }
   get themeMoon() { return this.themeToggle.locator('.theme-toggle__moon'); }
+  get footerMark() { return this.footer.locator('.footer__mark'); }
+  get buildLine() { return this.footer.getByTestId('build-line'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

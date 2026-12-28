@@ -78,6 +78,10 @@ test('phone navigation fixes five large destinations above the safe area', async
   await page.setViewportSize({ width: 360, height: 740 });
   await site.open('/guide');
   await expect(site.mainNavigation).toHaveCSS('position', 'fixed', { timeout: 1500 });
+  // Wait for the lazy guide and its fonts before measuring the bottom of the document.
+  await expect(site.heading).toBeVisible();
+  await expect(site.footer).toContainText('Checked on Dec 27, 2026.');
+  await page.evaluate(() => document.fonts.ready);
   for (const width of [360, 767]) {
     await page.setViewportSize({ width, height: 740 });
     await expect(site.mainNavigation).toHaveCount(1);
@@ -236,4 +240,26 @@ test('system changes apply until an explicit theme wins from the first frame', a
   expect(await page.evaluate(() => (window as Window & { finishThemeSample(): string[] }).finishThemeSample())).toEqual(['dark']);
   await expect(site.themeToggle).toHaveAccessibleName('Theme: dark. Switch to light');
   await expect(site.documentRoot).toHaveAttribute('data-theme', 'dark');
+});
+
+
+// Traces to: L2-063.5, L2-050.3
+test('the footer shows the sorso waterline, meaning, last check and privacy statement', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.homeLink).toHaveAccessibleName('sorso home');
+  await expect(page).toHaveTitle(/ · sorso$/);
+  await expect(site.footerMark).toHaveAttribute('aria-hidden', 'true', { timeout: 1200 });
+  await expect(site.footer).toContainText('sorso is Italian for a sip.');
+  await expect(site.footer).toContainText('Checked on Dec 27, 2026.');
+  await expect(site.footer).toContainText('No accounts, cookies or tracking.');
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.emulateMedia({ colorScheme: width === 360 ? 'dark' : 'light' });
+    await site.settle();
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    await expect(site.buildLine).toBeInViewport({ ratio: 1 });
+    await expect(site.footerMark).toHaveCSS('width', width + 'px');
+    expect(await site.overflow()).toBeLessThanOrEqual(0);
+  }
 });

@@ -51,7 +51,6 @@ html { scroll-padding: var(--size-80) 0; }
 .badge--good { background: var(--color-good-bg); color: var(--color-good); border-color: transparent; }
 .badge--warn { background: var(--color-warn-bg); color: var(--color-warn); border-color: transparent; }
 .badge--danger { background: var(--color-danger-bg); color: var(--color-danger); border-color: transparent; }
-.footer { border-top: var(--border-1) solid var(--color-line); padding-block: var(--space-8); margin-top: var(--space-12); color: var(--color-muted); font-size: var(--font-size-13_5); }
 .hero { padding-block: var(--space-4) var(--space-6); }
 .hero__grid { gap: var(--space-4); display: grid; }
 .slab { background: var(--color-pool); color: var(--color-on-pool); padding: var(--space-6) var(--space-4) var(--space-6) var(--space-6); isolation: isolate; border-bottom: var(--border-10) solid var(--color-skin); border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-tail-hero); position: relative; overflow: hidden; }
@@ -330,7 +329,6 @@ html { scroll-padding: var(--size-80) 0; }
 .filters__legend { font-weight: 700; margin-bottom: var(--space-2); }
 .filters__summary { font-weight: 700; }
 .chip__count { font-weight: 400; }
-.footer__in { display: flex; flex-direction: column; gap: var(--space-3); }
 .board__count, .ledger__verified, .ledger__serving, .ledger__branch, .ledger__sold, .unpriced__reason, .dialog__sub,
 .score-card__weight, .score-card__why, .score-card__formula, .ticketfacts__source, .ledger__detail-facts { color: var(--color-muted); }
 .ledger__branch, .ledger__sold, .unpriced__reason, .dialog__sub, .score-card__weight, .score-card__why,
