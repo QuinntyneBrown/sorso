@@ -8,6 +8,7 @@ import { place, project, radiusFor, spread } from '../domain/geo';
 import { selectHero } from '../domain/hero';
 import { isShelfPrice, listOffers, lowestOffer } from '../domain/leaderboard';
 import { kilometres, offerView, shortDate, storeName } from '../offer-row/offer-view';
+import { StoreList } from '../store-list/store-list';
 import { TimeStore } from '../time/time-store';
 import { UnitStore } from '../units/unit-store';
 
@@ -20,6 +21,7 @@ const brand = (offer: Offer) => BRAND_CHOICES[offer.brand];
 /** Every audited store around L5A 4E6, drawn from the catalog, with a list that does all the map does (L2-019). */
 @Component({
   selector: 'app-radar',
+  imports: [StoreList],
   templateUrl: './radar.html',
   styleUrl: './radar.scss',
 })

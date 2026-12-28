@@ -22,7 +22,7 @@ The radar and store list take the new look, with a source link for each store.
 - [x] [285 — Add a source to each priced store](285-add-a-source-to-each-priced-store.md)
 - [x] [286 — Apply the radar rings and bearing layout](286-apply-the-radar-rings-and-bearing-layout.md)
 - [x] [287 — Style pin selection and focus](287-style-pin-selection-and-focus.md)
-- [ ] [288 — Apply the nearby store row design](288-apply-the-nearby-store-row-design.md)
+- [x] [288 — Apply the nearby store row design](288-apply-the-nearby-store-row-design.md)
 - [ ] [289 — Explain radar rings and road distances](289-explain-radar-rings-and-road-distances.md)
 
 ## Notes

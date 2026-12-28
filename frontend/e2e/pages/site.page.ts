@@ -374,7 +374,7 @@ export class Site {
   pinCircles = (i: number) => this.pins.nth(i).locator('circle:not(.pin__halo)');
   pinDiamond = (i: number) => this.pins.nth(i).locator('path[stroke-dasharray]');
   radarStore = (i: number) => this.radarRows.nth(i).getByRole('button');
-  get radarIntro() { return this.page.locator('#radar .container__intro'); }
+  get radarIntro() { return this.page.locator('#radar .lede'); }
   get mapLabels() { return this.radarMap.locator('text:not(.pin__number)'); }
   pinPositions = () => this.pins.evaluateAll(pins => pins.map(pin => {
     const { e, f } = (pin as SVGGElement).transform.baseVal.getItem(0).matrix;
@@ -653,7 +653,9 @@ export class Site {
   get radarCrests() { return this.radarMap.locator('.map__crest'); }
   get radarDrop() { return this.radarMap.locator('.map__drop'); }
   pinHalo = (i: number) => this.pins.nth(i).locator('.pin__halo');
-  radarStoreName = (i: number) => this.radarStore(i).locator('.radar__name strong');
+  radarStoreName = (i: number) => this.radarStore(i).locator('.store-list__name');
+  get storeFigures() { return this.radarRows.locator('.store-list__amount'); }
+  radarDirections = (i: number) => this.radarRows.nth(i).getByRole('link', { name: /^Directions to / });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

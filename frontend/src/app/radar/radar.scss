@@ -3,23 +3,6 @@
   display: block;
 }
 
-.radar > div {
-  min-width: 0;
-}
-
-.radar__source {
-  grid-column: 1 / -1;
-  font-size: var(--text-size-fine-print);
-  color: var(--color-fg-muted);
-}
-
-.radar__source a {
-  display: inline-block;
-  min-height: var(--target-min);
-  color: var(--color-fg-link);
-  text-underline-offset: 3px;
-}
-
 .banco__listing { min-width: 0; overflow-wrap: anywhere; }
 .banco__source { font-size: var(--text-size-fine-print); }
 .banco__source a {
@@ -53,7 +36,6 @@
 .pin:focus-visible { outline: none; }
 .pin__halo { fill: none; stroke: transparent; stroke-width: 3; pointer-events: none; }
 .pin:focus-visible .pin__halo, .pin--on .pin__halo { stroke: var(--color-white-fixed); }
-.radar__row--on .radar__name strong { text-decoration: underline; text-underline-offset: 5px; }
 
 @media (forced-colors: active) {
   .pin:focus-visible .pin__halo, .pin--on .pin__halo { stroke: Highlight; }
@@ -79,4 +61,27 @@
     margin-inline: calc(-1 * var(--layout-page-gutter));
     border-radius: 0;
   }
+}
+
+.sea {
+  --color-fg-default: var(--color-foam);
+  --color-fg-muted: var(--color-foam-muted);
+  --color-fg-link: var(--color-foam);
+  --color-border-default: var(--color-foam-line);
+  --color-border-strong: var(--color-foam-soft);
+  --color-accent: var(--color-foam);
+  --color-fg-on-accent: var(--color-water-deep-fixed);
+  --color-focus-ring: var(--color-white-fixed);
+  --color-focus-ring-offset: var(--color-water-deep-fixed);
+  color: var(--color-fg-default);
+}
+.lede { font-size: var(--text-size-lede); line-height: 1.45; color: var(--color-fg-muted); max-width: 34em; text-wrap: pretty; }
+.radar { padding-block: var(--layout-region-gap); background: var(--color-water-deep); }
+.radar__grid { display: grid; gap: var(--space-7) clamp(var(--space-8), 6vw, 112px); }
+.radar__chart, .radar__guide { min-width: 0; }
+.radar__guide { grid-column: 1 / -1; }
+.radar .lede { margin-block: var(--space-7); }
+.radar__guide .radar__note, .radar__guide .radar__checked { color: var(--color-fg-muted); }
+@media (width >= 992px) {
+  .radar__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 45%); }
 }

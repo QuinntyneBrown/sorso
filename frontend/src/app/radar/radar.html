@@ -1,40 +1,8 @@
-<section class="container region" id="radar" aria-labelledby="radar-h">
-  <h2 #heading class="radar__title" id="radar-h" tabindex="-1">Store radar</h2>
-  <p class="container__intro">{{ counts() }} Rings are straight-line distance; list distances are by road.</p>
-  @if (banco(); as banco) {
-    <div class="banco">
-      <div class="banco__head">
-        <span class="banco__amount">{{ banco.amount }}</span>
-        <span class="banco__what"><strong>{{ banco.per }}, lowest still water on a flyer</strong>Mississauga</span>
-      </div>
-      <ul class="banco__stores" aria-label="Stores at the lowest still water flyer price, closest first">
-        @for (store of banco.stores; track store.offerId) {
-          <li class="banco__row">
-            <div class="banco__listing">
-              <button class="banco__store" type="button" (click)="openDossier(store.id, $event)">
-                <strong>{{ store.number }}. {{ store.name }}</strong>
-                <span>{{ store.distance }} · {{ store.ends }}</span>
-                @if (store.condition) {
-                  <span>{{ store.condition }}</span>
-                }
-              </button>
-              <p class="banco__source">
-                {{ store.verified }} ·
-                @if (store.source; as url) {
-                  <a [href]="url" [attr.aria-label]="store.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
-                } @else {
-                  No source link
-                }
-              </p>
-            </div>
-            <a class="banco__go" [href]="store.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + store.name + ', lowest still water on a flyer, in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Directions</a>
-          </li>
-        }
-      </ul>
-    </div>
-  }
-  <div class="radar">
-    <div>
+<section class="radar sea region" id="radar" aria-labelledby="radar-h">
+  <div class="container radar__grid">
+    <div class="radar__chart">
+      <h2 #heading class="heading-display" id="radar-h" tabindex="-1">Store radar</h2>
+      <p class="lede">{{ counts() }} Rings are straight-line distance; list distances are by road.</p>
       <svg class="map map__drawing" viewBox="-300 -315 600 630" role="group" aria-label="Map of stores checked around L5A 4E6. North is up." focusable="false">
         <defs>
           <radialGradient id="radar-glow">
@@ -88,6 +56,42 @@
           </g>
         }
       </svg>
+      @if (banco(); as banco) {
+        <div class="banco">
+          <div class="banco__head">
+            <span class="banco__amount">{{ banco.amount }}</span>
+            <span class="banco__what"><strong>{{ banco.per }}, lowest still water on a flyer</strong>Mississauga</span>
+          </div>
+          <ul class="banco__stores" aria-label="Stores at the lowest still water flyer price, closest first">
+            @for (store of banco.stores; track store.offerId) {
+              <li class="banco__row">
+                <div class="banco__listing">
+                  <button class="banco__store" type="button" (click)="openDossier(store.id, $event)">
+                    <strong>{{ store.number }}. {{ store.name }}</strong>
+                    <span>{{ store.distance }} · {{ store.ends }}</span>
+                    @if (store.condition) {
+                      <span>{{ store.condition }}</span>
+                    }
+                  </button>
+                  <p class="banco__source">
+                    {{ store.verified }} ·
+                    @if (store.source; as url) {
+                      <a [href]="url" [attr.aria-label]="store.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+                    } @else {
+                      No source link
+                    }
+                  </p>
+                </div>
+                <a class="banco__go" [href]="store.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + store.name + ', lowest still water on a flyer, in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Directions</a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+    <app-store-list class="radar__stores" [stores]="stores()" [highlighted]="highlighted()"
+      [(hovered)]="hovered" [(focused)]="focused" />
+    <div class="radar__guide">
       <ul class="radar__key" aria-label="Map key">
         <li><svg aria-hidden="true" viewBox="-12 -12 24 24"><circle r="10" fill="var(--color-foam)" /></svg>Current price</li>
         <li><svg aria-hidden="true" viewBox="-12 -12 24 24"><circle r="10" fill="var(--color-winner)" stroke="var(--color-ink-fixed)" stroke-width="2" /><circle r="6" fill="none" stroke="var(--color-ink-fixed)" stroke-width="1.5" /></svg>Lowest still water on a flyer, two rings</li>
@@ -104,55 +108,6 @@
           <p class="radar__checked">Checked {{ verified() }}.</p>
         </div>
       }
-    </div>
-    <div>
-      <ul class="radar__list" aria-label="Stores, closest by road first">
-        @for (store of stores(); track store.id) {
-          <li class="radar__row" [class.radar__row--on]="highlighted() === store.id"
-            (pointerenter)="hovered.set(store.id)" (pointerleave)="hovered.set(null)"
-            (focusin)="focused.set(store.id)" (focusout)="focused.set(null)">
-            <button class="radar__item" type="button" (click)="openDossier(store.id, $event)">
-              <span class="radar__name">
-                <strong>{{ store.number }}. {{ store.name }}</strong>&ngsp;
-                <span class="radar__note">{{ store.branch }}</span>
-              </span>
-              <span class="radar__price">
-                @if (store.priced) {
-                  <span class="radar__amount">{{ store.amount }}</span>
-                  <span class="radar__per">{{ store.per }}</span>
-                } @else {
-                  <span class="radar__per radar__per--none">No current price</span>
-                }
-              </span>
-              <span class="radar__meta"><strong class="radar__km">{{ store.distance }}</strong> · {{ store.drive }}</span>
-              @if (store.condition) {
-                <span class="radar__meta">{{ store.condition }}</span>
-              }
-              @if (store.flag || store.outside) {
-                <span class="radar__flags">
-                  @if (store.flag) {
-                    <span class="radar__note">{{ store.flag }}</span>
-                  }
-                  @if (store.outside) {
-                    <span class="badge">Outside Mississauga</span>
-                  }
-                </span>
-              }
-            </button>
-            <a class="radar__go" [href]="store.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + store.name + ' in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Directions</a>
-            @if (store.priced) {
-              <p class="radar__source">
-                {{ store.verified }} ·
-                @if (store.source; as url) {
-                  <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="store.sourceLabel">Source</a>
-                } @else {
-                  No source link
-                }
-              </p>
-            }
-          </li>
-        }
-      </ul>
     </div>
   </div>
 </section>

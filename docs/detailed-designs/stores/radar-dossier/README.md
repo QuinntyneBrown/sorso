@@ -20,6 +20,7 @@ The radar uses no map service. A list beside it has the same stores and actions,
 
 | Building block | Location | Role |
 |---|---|---|
+| `StoreList` | `store-list/store-list.ts` | The list equivalent of the pins, with source and directions links |
 | `Radar` | `radar/radar.ts` | Drawing and list of all stores |
 | `project`, `place`, `radiusFor`, `spread` | `domain/geo.ts` | Position, scale and separation of markers |
 | `Dossier` | `dossier/dossier.ts` | Drawer from 768px and bottom sheet below it |
@@ -32,6 +33,7 @@ The radar uses no map service. A list beside it has the same stores and actions,
 
 ### Rules
 
+- Present the map and numbered list on a deep water background. Each list button opens the store and carries its number and name. Show the amount with its unit and status or an explicit absence, plus the catalog road distance and drive estimate. Make Directions and Source separate keyboard targets.
 - Pointing to a store in either view marks its numbered pin and underlines the same store name. The focused store takes priority. The halo never intercepts a touch. Returning from a dossier restores the original pin or list control.
 - Keep the measured bearing and square-root distance scale. Draw the two labelled rings with the water crest and shadow tokens and use a droplet at the postal code. Current locations use filled circles, the winning flyer uses a yellow double circle, and a dashed diamond marks an unpriced store. Preserve the square for regional locations.
 - The flyer panel draws its store links, dates, terms and validity from the winning and tied flyer records only. The general list can point to a separate, lower shelf price at the very same store.

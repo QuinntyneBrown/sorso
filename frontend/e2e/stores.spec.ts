@@ -567,3 +567,28 @@ test.describe('touch radar', () => {
     }
   });
 });
+
+// Traces to: L2-019.4, L2-023.1, L2-023.2
+test('each store row pairs the road estimate and directions with the live unit and source', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#radar');
+  await expect(site.storeFigures).toHaveCount(7, { timeout: 1500 });
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 820 });
+    for (const [i, store] of nearby.entries()) {
+      const row = site.radarRows.nth(i);
+      await expect(row).toContainText(store.drivingKm.toFixed(2) + ' km · ' + store.driveMin.min + '–' + store.driveMin.max + ' min drive (estimate)');
+      const link = site.radarDirections(i);
+      const url = new URL((await link.getAttribute('href'))!);
+      expect(url.searchParams.get('destination')).toBe(store.address);
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(site.radarSource(i)).toHaveCount(store.id === 'costco-dundas-e' ? 0 : 1);
+    }
+    expect(await site.overflow()).toBe(0);
+  }
+  await site.unit('500 mL').click();
+  await expect(site.storeFigures.nth(1)).toHaveText('$0.14');
+  await expect(site.radarRows.nth(1)).toContainText('per 500 mL');
+  await expect(site.radarRows.last()).toContainText('No current price');
+});

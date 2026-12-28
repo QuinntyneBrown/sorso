@@ -1,0 +1,35 @@
+<ol class="store-list" aria-label="Stores, closest by road first">
+  @for (store of stores(); track store.id) {
+    <li class="store-list__item" [class.store-list__item--on]="highlighted() === store.id"
+      (pointerenter)="hovered.set(store.id)" (pointerleave)="hovered.set(null)"
+      (focusin)="focused.set(store.id)" (focusout)="focused.set(null)">
+      <button class="store-list__store" type="button" (click)="openDossier(store.id, $event)">
+        <span class="figure">{{ store.number }}<span class="visually-hidden">.&ngsp;</span></span>
+        <strong class="store-list__name">{{ store.name }}</strong>
+        <span class="store-list__line">{{ store.distance }} · {{ store.drive }}</span>
+      </button>
+      <p class="store-list__kind">
+        @if (store.amount) {
+          <span class="figure store-list__amount">{{ store.amount }}</span>
+          <span class="store-list__unit">{{ store.per }}</span>
+        } @else {
+          No current price
+        }
+      </p>
+      @if (store.branch || store.outside) {
+        <p class="store-list__line">{{ store.branch }} @if (store.outside) { <strong>Outside Mississauga</strong> }</p>
+      }
+      @if (store.flag) {
+        <p class="store-list__line"><strong>{{ store.flag }}</strong> @if (store.condition) { · {{ store.condition }} }</p>
+        <p class="store-list__line">{{ store.verified }} @if (!store.source) { · No source link }</p>
+      }
+      <p class="store-list__line">
+        <a class="link" [href]="store.directions" target="_blank" rel="noopener noreferrer"
+          [attr.aria-label]="'Directions to ' + store.name + ' in Google Maps'">Directions</a>
+        @if (store.source; as url) {
+          <a class="link" [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="store.sourceLabel">Source</a>
+        }
+      </p>
+    </li>
+  }
+</ol>
