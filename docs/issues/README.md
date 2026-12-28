@@ -24,6 +24,7 @@ Without the server, open [tools/issues-viewer/index.html](../../tools/issues-vie
   | Effort | a number of days |
 
 - **Checklists:** `- [ ]` and `- [x]` items are counted for each issue.
+- **Done:** [the definition of done](../definition-of-done.md) says what each checklist step means and when it is N/A.
 - **Links:** relative links to `.md` files under `docs/` open inside the viewer.
 
 ## All issues
