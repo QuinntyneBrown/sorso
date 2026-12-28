@@ -1,3 +1,4 @@
+import { WaterScene } from '../water-scene/water-scene';
 import { RouterLink } from '@angular/router';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { injectOpenDossier } from '../core/open-dossier';
@@ -34,7 +35,7 @@ import { ProofButton } from '../proof-button/proof-button';
 /** The Best Buy of the Week: the lowest still water on a flyer today, or plainly that there is none (L2-001). */
 @Component({
   selector: 'app-hero',
-  imports: [ProofButton, ScoreDialog, RouterLink, SaveButton, CompareButton, Countdown],
+  imports: [WaterScene, ProofButton, ScoreDialog, RouterLink, SaveButton, CompareButton, Countdown],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })

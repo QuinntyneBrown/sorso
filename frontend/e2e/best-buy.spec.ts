@@ -298,3 +298,30 @@ test('the offer count, usual case price and saving change together on catalog re
   await expect(site.heroSaving).toContainText(`${tenths / 10}% below the usual $3.99`);
   await expect(site.heroSaving).toContainText('the middle of 5 still water prices');
 });
+
+// Traces to: L2-002.1 (part), L2-002.2, L2-050.2 (part)
+test('the waterline price and its reflection track each live unit', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await site.open();
+  await expect(site.priceScene).toBeVisible({ timeout: 1200 });
+  await expect(site.sceneBottles).toHaveCount(2);
+  await expect(site.sceneBottles.first()).toHaveAttribute('href', 'art/bottle-tilted.webp');
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: width === 360 ? 640 : 720 });
+    await page.emulateMedia({ colorScheme: width === 360 ? 'dark' : 'light' });
+    await expect(site.surfaceLine).toHaveAttribute('d', /^M0 .*Q.*L/);
+    for (const [label, price] of [['$/L', '$0.27'], ['500 mL', '$0.14'], ['24-pack', '$3.29']]) {
+      await site.unit(label).click();
+      await expect(site.heroPrice).toHaveText(price);
+      await expect(site.priceReflection).toHaveText(price);
+      await expect(site.priceReflection).toHaveAttribute('aria-hidden', 'true');
+      const box = (await site.heroPrice.boundingBox())!;
+      const wave = (await site.surfaceLine.boundingBox())!;
+      expect(box.y).toBeLessThan(wave.y);
+      expect(box.y + box.height).toBeGreaterThan(wave.y + wave.height);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      expect(await site.overflow()).toBeLessThanOrEqual(0);
+    }
+  }
+});

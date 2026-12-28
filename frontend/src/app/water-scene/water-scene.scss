@@ -1,0 +1,23 @@
+:host { display: block; }
+.hero__scene { display: block; width: 100%; height: auto; overflow: visible; clip-path: inset(-52px 0 0); }
+.hero__digits {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 52;
+  letter-spacing: -0.045em;
+  font-variant-numeric: lining-nums tabular-nums;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.hero__digits--air { fill: var(--color-fg-default); stroke: var(--color-bg-canvas); }
+.hero__digits--sea { fill: var(--color-foam); stroke: var(--color-water); }
+.hero__water { fill: var(--color-water); }
+.hero__crest { fill: none; stroke: var(--color-crest); stroke-width: 4; }
+@media (max-width: 1023px) {
+  .hero__digits { font-variation-settings: 'opsz' 30; }
+}
+@media (max-width: 767px) {
+  .hero__digits { font-variation-settings: 'opsz' 15; letter-spacing: -0.06em; }
+  .hero__crest { stroke-width: 3; }
+}

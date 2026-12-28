@@ -116,7 +116,7 @@ export class Site {
   get heroDrive() { return this.hero.getByTestId('hero-drive'); }
   get heroCountdown() { return this.hero.getByTestId('hero-countdown'); }
   get heroSource() { return this.hero.getByTestId('hero-verified').getByRole('link'); }
-  get heroUnit() { return this.hero.locator('.slab__unit'); }
+  get heroUnit() { return this.hero.getByTestId('hero-unit'); }
   get heroFacts() { return this.hero.getByTestId('hero-facts'); }
   get heroDirections() { return this.hero.getByRole('link', { name: /^Directions to .* in Google Maps$/ }); }
   get heroDossier() { return this.hero.getByRole('button', { name: /^Store dossier/ }); }
@@ -491,6 +491,10 @@ export class Site {
       return [...misses];
     });
   }
+  get priceScene() { return this.hero.locator('.hero__scene'); }
+  get priceReflection() { return this.priceScene.locator('.hero__digits--sea'); }
+  get surfaceLine() { return this.priceScene.locator('.hero__crest'); }
+  get sceneBottles() { return this.priceScene.locator('image'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

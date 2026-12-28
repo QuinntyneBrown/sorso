@@ -1,28 +1,26 @@
-<section class="hero container" data-testid="hero" aria-labelledby="view-title">
+<section class="hero" [class.container]="!deal()" data-testid="hero" aria-labelledby="view-title">
   @if (deal(); as deal) {
-    <div class="hero__grid" data-testid="hero-grid">
-      <div class="slab slab--bottle">
-        <div class="slab__ice" aria-hidden="true">
-          <img class="slab__ice-bed slab__ice-bed--light" alt="" src="art/slab-ice-bed-1-light.svg" />
-          <img class="slab__ice-bed slab__ice-bed--dark" alt="" src="art/slab-ice-bed-1-dark.svg" />
-          <img class="slab__bottle slab__bottle--light" alt="" src="art/slab-bottle-1-light.svg" />
-          <img class="slab__bottle slab__bottle--dark" alt="" src="art/slab-bottle-1-dark.svg" />
-        </div>
-        <h1 class="slab__title" id="view-title" tabindex="-1">Best Buy of the Week</h1>
-        <p class="slab__price">
-          <span class="slab__figure" data-testid="hero-price" [attr.aria-describedby]="deal.condition ? 'hero-terms' : null" [attr.data-per]="deal.unit">{{ deal.price.slice(0, -3) }}<wbr />{{ deal.price.slice(-3) }}</span>
-          <span class="slab__unit">{{ deal.per }}</span>
-        </p>
+    <div class="container hero__top">
+      <h1 class="hero__title" id="view-title" tabindex="-1">Best Buy of the <span class="kern-w">W</span>eek</h1>
+    </div>
+    <app-water-scene [price]="deal.price" [describedBy]="deal.condition ? 'hero-terms' : null" />
+    <div class="hero__under sea">
+      <div class="container">
+        <p class="hero__per" data-testid="hero-unit">{{ deal.per }}</p>
         @if (deal.condition) {
           <span class="flag flag--on-water" id="hero-terms" data-testid="hero-terms">{{ deal.condition }}</span>
         }
+        <p class="hero__store" data-testid="hero-store">{{ deal.store }}</p>
+      </div>
+    </div>
+    <div class="container hero__grid" data-testid="hero-grid">
+      <div class="slab">
         @if (deal.perLitre) {
           <p class="slab__true"><span data-testid="hero-per-litre">{{ deal.perLitre }}</span> per L</p>
         }
         @if (deal.saving; as saving) {
           <p class="slab__saving" data-testid="hero-saving"><strong>{{ saving.percent }}% below</strong> the usual {{ saving.median }}, the middle of {{ saving.count }} still water prices we found</p>
         }
-        <p class="slab__store" data-testid="hero-store">{{ deal.store }}</p>
         <p class="slab__ties">
           <span data-testid="hero-drive">{{ deal.drive }}</span>@if (deal.alsoAt) {<span>. </span><span data-testid="hero-also-at">Also at this price: {{ deal.alsoAt }}</span>}
         </p>
@@ -96,7 +94,7 @@
       </div>
     </div>
     @if (deal.shelves.length) {
-      <div class="hero__shelves" data-testid="hero-shelf">
+      <div class="container hero__shelves" data-testid="hero-shelf">
         @for (shelf of deal.shelves; track shelf.id) {
           <div class="hero__shelf">
             <p><strong>{{ shelf.store }} lists {{ shelf.what }} at {{ shelf.price }}.</strong>

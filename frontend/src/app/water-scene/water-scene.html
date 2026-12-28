@@ -1,0 +1,27 @@
+@let frame = scene();
+<svg class="hero__scene" [attr.viewBox]="frame.viewBox" focusable="false">
+  <defs>
+    <clipPath id="hero-air"><path [attr.d]="frame.air" /></clipPath>
+    <clipPath id="hero-sea"><path [attr.d]="frame.water" /></clipPath>
+  </defs>
+  <g clip-path="url(#hero-air)">
+    <g [attr.transform]="frame.bottle" aria-hidden="true">
+      <image href="art/bottle-tilted.webp" width="200" height="600" />
+    </g>
+    <text class="hero__digits hero__digits--air" data-testid="hero-price" [attr.aria-describedby]="describedBy()"
+      [attr.x]="frame.left" [attr.y]="frame.baseline" [attr.font-size]="frame.size"
+      [attr.stroke-width]="frame.size * 0.035">{{ price() }}</text>
+  </g>
+  <path class="hero__water" [attr.d]="frame.water" aria-hidden="true" />
+  <g clip-path="url(#hero-sea)" aria-hidden="true">
+    <g [attr.transform]="frame.bend">
+      <g [attr.transform]="frame.bottle" [attr.opacity]="frame.phone ? 0.3 : 0.72">
+        <image href="art/bottle-tilted.webp" width="200" height="600" />
+      </g>
+      <text class="hero__digits hero__digits--sea" aria-hidden="true"
+        [attr.x]="frame.left" [attr.y]="frame.baseline" [attr.font-size]="frame.size"
+        [attr.stroke-width]="frame.size * 0.035">{{ price() }}</text>
+    </g>
+  </g>
+  <path class="hero__crest" [attr.d]="frame.line" aria-hidden="true" />
+</svg>
