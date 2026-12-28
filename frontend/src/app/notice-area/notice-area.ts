@@ -41,6 +41,10 @@ export class NoticeArea {
     return isCatalogStale(metadata.verifiedDate, offers, this.time.asOf()) ? longDate(metadata.verifiedDate) : null;
   });
 
+  protected readonly hasNotices = computed(() => this.offline() || this.staleSince() ||
+    (this.unsaved() && !this.unsavedDismissed()) || (this.message && !this.dismissed()) ||
+    (this.dropped() && !this.droppedDismissed()));
+
   constructor() {
     let wasOnline = true;
     effect(() => {

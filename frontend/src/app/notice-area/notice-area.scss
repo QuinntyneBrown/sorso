@@ -1,3 +1,18 @@
 :host {
   display: contents;
 }
+
+.notices { position: relative; z-index:var(--z-notice); }
+.notices .notice + .notice { border-top: 1px solid color-mix(in srgb, var(--color-bg-canvas) 35%, transparent); }
+.notice { position: relative; z-index:var(--z-notice); background: var(--color-fg-default); color: var(--color-bg-canvas); }
+.notice__in { display: flex; gap: 14px; align-items: center; padding-block: 14px; font-size: var(--font-size-md); }
+.notice__in > svg { flex: none; }
+.notice__text { flex: 1; }
+.icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: inherit; flex: none; }
+.icon-button:hover, .icon-button[data-state='hover'] { background: color-mix(in srgb, currentColor 12%, transparent); }
+.notice { display: block; border-radius: 0; padding: 0; border: 0; }
+.notice__text { min-width: 0; overflow-wrap: anywhere; }
+.icon-button:focus-visible { outline-color: currentColor; }
+@media (max-width: 767px) {
+  .notice__in { padding-block: var(--space-2); font-size: var(--font-size-fine); line-height: 1.4; gap: 10px; }
+}

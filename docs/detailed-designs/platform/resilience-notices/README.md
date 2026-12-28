@@ -35,6 +35,7 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 
 ### Rules
 
+- Place the named Notices region before the header on every route. Explain the limits of loaded prices offline, show the last verification date when stale and state how long blocked device choices last. Only optional notices offer dismissal.
 - Only the newest outlet renders messages. Keep an ordinary confirmation’s unused time with the message when a dialog opens or closes. The dialog’s links and dismissal buttons stay keyboard reachable.
 - Keep confirmations centered, above the tab bar on phones and below the header on wide screens. Reposition a stack if a focused control moves into its space, keeping a scrollable stack for short windows.
 - Leave a refusal until a dismissal or a change that frees space, including in another tab. When the stack fills, evict the oldest ordinary confirmation ahead of any refusal or available Undo. The browser assistant returns its own unavailable result for an ineligible ID without starting a UI action.

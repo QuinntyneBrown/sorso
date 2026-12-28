@@ -85,7 +85,6 @@ html { scroll-padding: var(--size-80) 0; }
 .notice--danger { background: var(--color-danger-bg); color: var(--color-danger); border-color: currentcolor; }
 .app .notice a { color: inherit; }
 .notice .btn { border-color: currentcolor; }
-.banner { border-width: 0 0 var(--border-1_5); border-radius: 0; }
 .skel { background: var(--color-ink); }
 @supports (color:color-mix(in lab, red, red)) {
   .skel { background: color-mix(in srgb, var(--color-ink) 11%, transparent); }

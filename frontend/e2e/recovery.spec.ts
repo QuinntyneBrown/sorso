@@ -338,3 +338,34 @@ test('sticker calculation works after a failed load, flags bad input and never g
     await context.setOffline(false);
   }
 });
+
+
+// Traces to: L2-064.4, L2-046.4
+test('lasting notices explain available actions before navigation on every direct page', async ({ page, guard }) => {
+  const site = new Site(page);
+  guard.allow(storageProblem);
+  await page.emulateMedia({ colorScheme: 'light' });
+  guard.allow(/^console error: .*status of 404.*\/nowhere\)$/);
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } });
+    Object.defineProperty(navigator, 'onLine', { value: false });
+  });
+  await site.open('/', '2027-01-04T10:00:00-05:00');
+  for (const path of ['/', '/guide', '/chat', '/compare', '/lista', '/deal/' + food, '/nowhere']) {
+    if (path !== '/') await page.goto(path);
+    await expect(site.noticeItems, path).toHaveCount(3, { timeout: 2000 });
+    expect(await site.noticesFirst()).toBe(true);
+    await expect(site.noticeItems.first()).toHaveCSS('background-color', 'rgb(9, 41, 58)');
+    await expect(site.noticeItems).toContainText([
+      'Prices shown are the last ones loaded. Source and map links need a connection.',
+      'Data was last checked on Dec 27, 2026. Confirm any price in store before you go.',
+      'This browser is blocking or out of storage. Everything works until you close the tab.',
+    ]);
+    await expect(site.noticeActions).toHaveCount(1);
+    await expect(site.noticeActions).toHaveAccessibleName('Dismiss notice: Your choices will not be saved.');
+    await site.dismissUnsaved.press('Enter');
+    await expect(site.noticeItems).toHaveCount(2);
+    await expect(site.offlineNotice).toBeVisible();
+    await expect(site.staleNotice).toBeVisible();
+  }
+});

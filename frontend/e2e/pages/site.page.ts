@@ -756,6 +756,12 @@ export class Site {
     });
   }
   get dialogConfirmation() { return this.dialog.getByRole('link', { name: 'See list' }); }
+  get notices() { return this.page.getByRole('region', { name: 'Notices' }); }
+  get noticeItems() { return this.notices.getByRole('status'); }
+  get noticeActions() { return this.notices.getByRole('button'); }
+  async noticesFirst() {
+    return this.notices.evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector('header')!) & Node.DOCUMENT_POSITION_FOLLOWING));
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
