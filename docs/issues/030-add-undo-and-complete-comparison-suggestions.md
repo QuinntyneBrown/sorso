@@ -1,6 +1,6 @@
 # 030 — Add Undo and complete comparison suggestions
 
-**Status:** Open · **Type:** Slice · **Journey:** J11 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J11 · **Effort:** 0.425 days
 
 ## Goal
 
@@ -15,20 +15,19 @@ A removed or cleared comparison can be undone, and up to 5 offers are suggested,
 
 - [Side-by-side comparison](../detailed-designs/decisions/comparison/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [107 — Refuse a fourth comparison in plain language](107-refuse-a-fourth-comparison-in-plain-language.md)
+- [ ] [108 — Undo removal of one comparison column](108-undo-removal-of-one-comparison-column.md)
+- [ ] [109 — Undo clearing the comparison](109-undo-clearing-the-comparison.md)
+- [ ] [110 — Invalidate comparison undo after another change](110-invalidate-comparison-undo-after-another-change.md)
+- [ ] [111 — Suggest unselected deals including a qualifying shelf price](111-suggest-unselected-deals-including-a-qualifying-shelf-price.md)
+- [ ] [112 — Explain a shelf suggestion on Compare](112-explain-a-shelf-suggestion-on-compare.md)
+- [ ] [113 — Drop retired comparisons with notice](113-drop-retired-comparisons-with-notice.md)
 
 ## Notes
 
 - L2-024.4 and L2-024.6; refusal text exactly as L2-024.2. Mocks: `removed.html`, `cleared.html`.
-- Depends on 029.
+- Use existing selection controls. Preserve these states in [029](029-restyle-the-comparison-page.md).

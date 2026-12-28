@@ -1,6 +1,6 @@
 # 031 — Give each kind of comparison its own verdict and show advertised prices
 
-**Status:** Open · **Type:** Slice · **Journey:** J11 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J11 · **Effort:** 0.475 days
 
 ## Goal
 
@@ -14,22 +14,21 @@ The page names a winner only when the offers are alike and confirmed, and every 
 
 - [Side-by-side comparison](../detailed-designs/decisions/comparison/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [114 — Include the advertised pack price in each column](114-include-the-advertised-pack-price-in-each-column.md)
+- [ ] [115 — Add the bottle equivalent to each comparison](115-add-the-bottle-equivalent-to-each-comparison.md)
+- [ ] [116 — Name mixed drinks without choosing a winner](116-name-mixed-drinks-without-choosing-a-winner.md)
+- [ ] [117 — Recommend a call for a cheaper shelf price](117-recommend-a-call-for-a-cheaper-shelf-price.md)
+- [ ] [118 — Explain a missing size on Compare](118-explain-a-missing-size-on-compare.md)
+- [ ] [119 — Exclude lapsed and future columns from the verdict](119-exclude-lapsed-and-future-columns-from-the-verdict.md)
+- [ ] [120 — Check case differences and joint low prices](120-check-case-differences-and-joint-low-prices.md)
 
 ## Notes
 
 - Separate verdicts for two kinds of water, a lower shelf price and an unknown size (L2-025.4-6).
 - Columns show the pack but never the advertised price (L2-025.1).
 - Add the "One dollar buys" water level per column from the mocks.
-- Depends on 029, 013.
+- Use the shared calculation in [072](072-calculate-bottles-per-dollar-exactly.md). Keep these verdicts through [029](029-restyle-the-comparison-page.md).

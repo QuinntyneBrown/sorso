@@ -68,8 +68,8 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 027 | [Restyle the store dossier](027-restyle-the-store-dossier.md) | J09 | 2 |  |
 | 028 | [Turn the Truth Calculator into a sentence in the new look](028-turn-the-truth-calculator-into-a-sentence.md) | J06 | 3 |  |
 | 029 | [Restyle the comparison page](029-restyle-the-comparison-page.md) | J11 | 2 |  |
-| 030 | [Add Undo and complete comparison suggestions](030-add-undo-and-complete-comparison-suggestions.md) | J11 | 2 |  |
-| 031 | [Give each kind of comparison its own verdict and show advertised prices](031-give-each-kind-of-comparison-its-own.md) | J11 | 2 |  |
+| 030 | Epic · [Add Undo and complete comparison suggestions](030-add-undo-and-complete-comparison-suggestions.md) | J11 | 0.425 |  |
+| 031 | Epic · [Give each kind of comparison its own verdict and show advertised prices](031-give-each-kind-of-comparison-its-own.md) | J11 | 0.475 |  |
 | 032 | [Restyle La Mia Lista](032-restyle-la-mia-lista.md) | J12 | 2 |  |
 | 033 | [Complete the ticket: a sum per kind and visible warnings](033-complete-the-ticket-a-sum-per-kind.md) | J12 | 1.5 |  |
 | 034 | [Restyle the deal card and copy dialog](034-restyle-the-deal-card-and-copy-dialog.md) | J13 | 2 |  |
@@ -145,3 +145,17 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 104 | [Show dated badges on lapsed offers](104-show-dated-badges-on-lapsed-offers.md) | J16 | 0.075 |  |
 | 105 | [Move an expired offer at Toronto midnight](105-move-an-expired-offer-at-toronto-midnight.md) | J16 | 0.05 |  |
 | 106 | [Separate upcoming prices from current offers](106-separate-upcoming-prices-from-current-offers.md) | J16 | 0.075 |  |
+| 107 | [Refuse a fourth comparison in plain language](107-refuse-a-fourth-comparison-in-plain-language.md) | J11 | 0.05 |  |
+| 108 | [Undo removal of one comparison column](108-undo-removal-of-one-comparison-column.md) | J11 | 0.075 |  |
+| 109 | [Undo clearing the comparison](109-undo-clearing-the-comparison.md) | J11 | 0.075 |  |
+| 110 | [Invalidate comparison undo after another change](110-invalidate-comparison-undo-after-another-change.md) | J11 | 0.05 |  |
+| 111 | [Suggest unselected deals including a qualifying shelf price](111-suggest-unselected-deals-including-a-qualifying-shelf-price.md) | J11 | 0.075 |  |
+| 112 | [Explain a shelf suggestion on Compare](112-explain-a-shelf-suggestion-on-compare.md) | J11 | 0.05 |  |
+| 113 | [Drop retired comparisons with notice](113-drop-retired-comparisons-with-notice.md) | J11 | 0.05 |  |
+| 114 | [Include the advertised pack price in each column](114-include-the-advertised-pack-price-in-each-column.md) | J11 | 0.075 |  |
+| 115 | [Add the bottle equivalent to each comparison](115-add-the-bottle-equivalent-to-each-comparison.md) | J11 | 0.075 |  |
+| 116 | [Name mixed drinks without choosing a winner](116-name-mixed-drinks-without-choosing-a-winner.md) | J11 | 0.075 |  |
+| 117 | [Recommend a call for a cheaper shelf price](117-recommend-a-call-for-a-cheaper-shelf-price.md) | J11 | 0.075 |  |
+| 118 | [Explain a missing size on Compare](118-explain-a-missing-size-on-compare.md) | J11 | 0.075 |  |
+| 119 | [Exclude lapsed and future columns from the verdict](119-exclude-lapsed-and-future-columns-from-the-verdict.md) | J11 | 0.05 |  |
+| 120 | [Check case differences and joint low prices](120-check-case-differences-and-joint-low-prices.md) | J11 | 0.05 |  |
