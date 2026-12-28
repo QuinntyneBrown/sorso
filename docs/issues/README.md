@@ -557,3 +557,6 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 516 | [Label regional calculator examples](516-qualify-regional-calculator-examples.md) | J06 | 0.05 |  |
 | 517 | [Check regional names in saved and shared deals](517-check-regional-saved-and-shared-deals.md) | J13 | 0.05 |  |
 | 518 | [Check regional comparison names](518-check-regional-comparison-names.md) | J11 | 0.05 |  |
+| 519 | [Keep the radar flyer tied to its own source](519-keep-the-radar-flyer-tied-to-its-own-source.md) | J08 | 0.05 |  |
+| 520 | [Read the comparison check date in Toronto](520-read-the-comparison-check-date-in-toronto.md) | J11 | 0.05 |  |
+| 521 | [Check dated sources from rows through saved offers](521-check-dated-sources-from-rows-through-saved-offers.md) | J15 | 0.075 |  |
