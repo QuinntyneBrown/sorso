@@ -104,3 +104,4 @@ Implement in number order: each issue depends only on lower numbers. "Owner" mar
 | 063 | [Decide how prices are refreshed automatically](063-decide-how-prices-are-refreshed-automatically.md) | J21 | 1 | Yes |
 | 064 | [Propose a price refresh for review](064-propose-a-price-refresh-for-review.md) | J21 | 3 | Yes |
 | 065 | [Check the content security policy in the built page](065-check-the-built-content-security-policy.md) | J22 | 0.05 |  |
+| 066 | [Reject shelf prices without a readable caveat](066-reject-shelf-prices-without-a-caveat.md) | J21 | 0.05 |  |

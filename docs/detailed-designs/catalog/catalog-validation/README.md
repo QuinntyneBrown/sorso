@@ -34,7 +34,7 @@ An unknown value stays unknown. The schema holds `null` where a listing is silen
 ### Rules
 
 - The build and the browser share `priceError` from `domain/conversion.ts`. A price of zero or less, or a `pack` offer without a positive volume, is refused in both places.
-- `check` refuses a duplicate id, an unknown store, a window that ends before it starts, and a shelf price without a caveat.
+- `check` refuses a duplicate id, an unknown store, a window that ends before it starts, and a shelf price without a caveat. Both `check` and `parseCatalog` call `hasShelfCaveat` to require a shelf caveat with at least one non-whitespace character.
 - `build.ts` sorts stores, offers and notes by id and writes keys in schema order. Equal sources therefore produce equal bytes, and the name `catalog.<sha8>.json` changes only with the data.
 - `parseCatalog` accepts any minor version of major version 1. Another major version gives the `version` result, and no offer is shown.
 - `safeUrl` replaces a source address that is not `https://` with `null`, so no template can link it.

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import ajvFormats from 'ajv-formats';
-import type { Catalog } from '../../frontend/src/app/domain/catalog.ts';
+import { hasShelfCaveat, type Catalog } from '../../frontend/src/app/domain/catalog.ts';
 import { priceError } from '../../frontend/src/app/domain/conversion.ts';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -46,7 +46,7 @@ function crossFailures(catalog: Catalog): Failure[] {
     if (offer.window && offer.window.to < offer.window.from) fail('window', 'valid_to is before valid_from');
     const price = priceError(offer);
     if (price) fail(price.split(' ')[0], price);
-    if (offer.verification === 'chain_shelf_price' && !offer.caveat) fail('caveat', 'a shelf price must say where it was seen');
+    if (!hasShelfCaveat(offer)) fail('caveat', 'a shelf price must say where it was seen');
   }
   return failures;
 }

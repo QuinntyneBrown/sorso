@@ -1,6 +1,6 @@
 // The browser's own defence against a bad record (L2-045). The build already validates with the schema;
 // this small guard excludes anything unusable before a count or a price is derived from it.
-import { BRANDS, PACKS, WATERS, type Catalog, type Offer, type Store } from '../domain/catalog.ts';
+import { BRANDS, PACKS, WATERS, hasShelfCaveat, type Catalog, type Offer, type Store } from '../domain/catalog.ts';
 import { priceError } from '../domain/conversion.ts';
 
 export type Parsed = { kind: 'ok'; catalog: Catalog; rejected: string[] } | { kind: 'version' } | { kind: 'invalid' };
@@ -55,7 +55,7 @@ export function parseCatalog(json: unknown): Parsed {
   const accepted: Offer[] = [];
   const rejected: string[] = [];
   offers.forEach((offer: any, index: number) => {
-    if (passes(offer, OFFER) && storeIds.has(offer.storeId) && !priceError(offer)) accepted.push({ ...offer, sourceUrl: safeUrl(offer.sourceUrl) });
+    if (passes(offer, OFFER) && storeIds.has(offer.storeId) && hasShelfCaveat(offer) && !priceError(offer)) accepted.push({ ...offer, sourceUrl: safeUrl(offer.sourceUrl) });
     else rejected.push(String(offer?.id ?? `offer ${index + 1}`));
   });
   return { kind: 'ok', catalog: { metadata, anchor, stores: kept, offers: accepted, notes: Array.isArray(notes) ? notes : [] } as Catalog, rejected };

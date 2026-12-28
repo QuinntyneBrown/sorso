@@ -1,4 +1,4 @@
-// The shape of the published catalog (data/catalog.schema.json). Types only, plus the closed value lists.
+// The shape of the published catalog (data/catalog.schema.json). Types, closed value lists and shared record checks.
 export const BRANDS = ['selection', 'irresistible', 'pcBlueMenu', 'eska', 'aquafina', 'perrier', 'unnamed'] as const;
 export const WATERS = ['spring', 'purified', 'sparkling'] as const;
 export const PACKS = ['small_bottles', 'large_bottles', 'cans', 'unstated'] as const;
@@ -28,6 +28,10 @@ export interface Offer {
   verification: 'flyer_listing' | 'chain_shelf_price';
   verifiedAt: string; sourceUrl: string | null; caveat?: string; memberCondition?: string;
 }
+
+/** A chain price needs an explanation of where it was seen (L2-031.3). */
+export const hasShelfCaveat = (offer: Pick<Offer, 'verification' | 'caveat'>): boolean =>
+  offer.verification !== 'chain_shelf_price' || (typeof offer.caveat === 'string' && offer.caveat.trim().length > 0);
 
 export interface Catalog {
   metadata: { edition: string; schemaVersion: string; verifiedDate: string; verifiedAt: string; currency: 'CAD'; constants: { bottleMl: number; caseMl: number } };
