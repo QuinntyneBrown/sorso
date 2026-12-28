@@ -27,6 +27,12 @@ Without the server, open [tools/issues-viewer/index.html](../../tools/issues-vie
 - **Done:** [the definition of done](../definition-of-done.md) says what each checklist step means and when it is N/A.
 - **Links:** relative links to `.md` files under `docs/` open inside the viewer.
 
+## Reserved work
+
+Only the Codex session that opened [065](065-check-the-built-content-security-policy.md) may implement or close issues marked **Reserved for** `sorso-codex-065`. Other processes skip these issues when choosing work. The reservation does not grant approval for owner decisions.
+
+Each reserved slice covers one observable result. Start from a failing check, apply [the definition of done](../definition-of-done.md), and commit one slice at a time. Fetch `origin/main` before publishing, rebase local commits if it moved, run `npm test` on the result, push normally and verify the remote before the next slice.
+
 ## All issues
 
 Implement in number order: each issue depends only on lower numbers. "Owner" marks one that needs a decision, an account or a manual check by the owner (see its Notes).
@@ -97,3 +103,4 @@ Implement in number order: each issue depends only on lower numbers. "Owner" mar
 | 062 | [Add an Ontario Costco price](062-add-an-ontario-costco-price.md) | J21 | 0.5 | Yes |
 | 063 | [Decide how prices are refreshed automatically](063-decide-how-prices-are-refreshed-automatically.md) | J21 | 1 | Yes |
 | 064 | [Propose a price refresh for review](064-propose-a-price-refresh-for-review.md) | J21 | 3 | Yes |
+| 065 | [Check the content security policy in the built page](065-check-the-built-content-security-policy.md) | J22 | 0.05 |  |

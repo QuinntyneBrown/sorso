@@ -33,6 +33,7 @@ No accounts, forms, cookies or analytics exist, so there is nothing to sign in t
 - `npm run build` runs the catalog build, the Angular build and the post-build step, in that order.
 - `postbuild.ts` copies `index.html` to `guide`, `lista`, `compare`, `chat`, each `store/<id>` and each `deal/<id>`. It writes no `CNAME` file.
 - The policy sets `default-src` to `'none'` and allows same-origin scripts, connections and fonts. Images may also be `data:` addresses, and styles may be inline.
+- `guard.spec.ts` checks the directives in the served page against the allowed sources (`L2-056.3`). The [journey guard](../verification/README.md) checks requests, cookies and policy violations during each browser test.
 - The best buy is painted first. `Home` defers the leaderboard, radar, calculator and dossier, and each other page loads on demand.
 - Catalog text, route parameters, stored ids and typed values are untrusted. They are shown as text or compared with known ids.
 
@@ -68,7 +69,6 @@ A missing chunk, an exceeded budget or a found secret ends the command with exit
 - **Load and interaction times (`L2-052`, `L2-053`).** No command measures paint, layout shift, blocking time or interaction delay. The tool for this measurement is `<TO SUPPLY>`.
 - **200-offer catalog (`L2-053`).** No large test catalog exists. `serve.ts` accepts `--catalog`, so a generated catalog can replace the published one in a test.
 - **Dependency audit (`L2-054`).** The lockfile pins versions, but `npm test` runs no audit. The design adds `npm audit` for production dependencies at the high level.
-- **Request and cookie check (`L2-036`, `L2-055`).** The browser tests record neither. A shared fixture shall fail a test on a request to another origin or on a policy violation.
 - **Hosting.** The host and the domain are `<TO SUPPLY>`. No requirement names either.
 
 ## Requirements

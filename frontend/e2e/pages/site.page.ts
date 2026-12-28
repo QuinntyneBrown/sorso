@@ -16,6 +16,7 @@ export class Site {
   }
 
   title = (name: string) => this.page.getByRole('heading', { level: 1, name });
+  get policy() { return this.page.locator('head meta[http-equiv="Content-Security-Policy" i]'); }
   get hero() { return this.page.getByTestId('hero'); }
   get shelfTip() { return this.page.getByTestId('hero-shelf'); }
   get heroPrice() { return this.page.getByTestId('hero-price'); }
