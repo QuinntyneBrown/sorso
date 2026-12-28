@@ -161,6 +161,16 @@ export class Site {
   rowDeal = (id: string) => this.offerRow(id).getByRole('link', { name: /^Deal card/ });
   rowExplain = (id: string) => this.offerRow(id).getByRole('button', { name: /how this is scored/i });
   get labelFilter() { return this.page.getByRole('combobox', { name: 'Whose brand' }); }
+  get unitNotice() { return this.page.locator('app-unit-switcher [aria-live="polite"]'); }
+  get unitTabStops() { return this.page.getByRole('radiogroup', { name: 'Price unit' }).locator('[tabindex="0"]'); }
+  watchUnitNotices() {
+    return this.unitNotice.evaluateHandle((region) => {
+      const messages: string[] = [];
+      new MutationObserver(() => messages.push(region.textContent!.trim()))
+        .observe(region, { childList: true, characterData: true, subtree: true });
+      return messages;
+    });
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

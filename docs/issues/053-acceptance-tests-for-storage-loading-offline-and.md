@@ -24,7 +24,7 @@ Blocked or corrupted storage, slow or failed loads, offline use and the unit con
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [214 — Check keyboard unit selection and announcements](214-check-keyboard-unit-selection-and-announcements.md)
+- [x] [214 — Check keyboard unit selection and announcements](214-check-keyboard-unit-selection-and-announcements.md)
 - [ ] [215 — Carry the same unit through every shopping view](215-carry-the-same-unit-through-every-shopping-view.md)
 - [ ] [216 — Check tabular numerals on shopping facts](216-check-tabular-numerals-on-shopping-facts.md)
 - [ ] [217 — Block device storage on first load](217-block-device-storage-on-first-load.md)
