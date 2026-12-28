@@ -438,6 +438,7 @@ export class Site {
   get retryLoad() { return this.page.locator('app-load-error').getByRole('button', { name: 'Retry', exact: true }); }
   get failedSection() { return this.page.locator('app-section-error').getByRole('alert'); }
   get retrySection() { return this.failedSection.getByRole('button', { name: 'Try again' }); }
+  rowNotRated = (id: string) => this.offerRow(id).getByRole('button', { name: /^Not rated/ });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
