@@ -75,6 +75,9 @@ export class Site {
   get unpricedChoice() { return this.storeFilter.getByRole('option', { name: 'Costco Wholesale (0)' }); }
   get recoveryChoices() { return this.noMatches.getByRole('button', { name: /^Drop / }); }
   get resultsHeading() { return this.page.getByRole('heading', { name: 'Water price leaderboard' }); }
+  get rankedRows() { return this.page.getByRole('list', { name: 'Offers', exact: true }).getByRole('listitem'); }
+  get rankedPrices() { return this.rankedRows.getByTestId('amount'); }
+  rankedIds = () => this.rankedRows.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-offer')));
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
