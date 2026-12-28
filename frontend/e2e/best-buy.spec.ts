@@ -441,3 +441,31 @@ test('the water rises once, responds briefly and stops immediately for reduced m
   expect(await site.surfaceLine.getAttribute('d')).toBe(resting);
   await expect(site.heroPrice).toHaveText('$0.27');
 });
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  // Traces to: L2-002.3, L2-050.2 (part)
+  test(`winning price and store fit before scrolling in ${colorScheme}`, async ({ page }) => {
+    const site = new Site(page);
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 360, height: 640 });
+    await site.open();
+    for (const [width, height] of [[360, 640], [1280, 720]]) {
+      await page.setViewportSize({ width, height });
+      await expect(site.heroPrice).toHaveText('$0.27');
+      await site.settle();
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => scrollY)).toBe(0);
+      expect(await site.overflow()).toBe(0);
+      const bar = (await site.headerBar.boundingBox())!;
+      let bottom = bar.y + bar.height;
+      // Both halves of the price are clipped to this SVG, including the reflection.
+      for (const line of [site.heading, site.priceScene, site.heroStore]) {
+        await expect(line).toBeInViewport({ ratio: 1, timeout: 1500 });
+        const box = (await line.boundingBox())!;
+        expect(box.y).toBeGreaterThanOrEqual(bottom);
+        bottom = box.y + box.height;
+      }
+      expect(bottom).toBeLessThanOrEqual(width === 360 ? (await site.mainNavigation.boundingBox())!.y : height);
+    }
+  });
+}

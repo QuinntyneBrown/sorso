@@ -54,7 +54,6 @@ html { scroll-padding: var(--size-80) 0; }
 @media (width <= 767px) {
   .slab { padding-block: var(--space-4) var(--space-6); }
 }
-.slab .badge { background: var(--color-marble); color: var(--color-ink-fixed); border-color: transparent; }
 .ticketfacts { background: var(--color-surface); border-radius: var(--radius-md); border: var(--border-1) solid var(--color-line); padding: var(--space-6); gap: var(--space-4); flex-direction: column; display: flex; }
 .facts { gap: var(--space-4) var(--space-3); grid-template-columns: 1fr 1fr; margin: 0; display: grid; }
 .facts dt { color: var(--color-muted); font-size: var(--font-size-13); }
@@ -273,7 +272,7 @@ html { scroll-padding: var(--size-80) 0; }
 .board__head { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; }
 :where(.app .board__head) > h1 { font-size: clamp(var(--font-size-28), 4vw, var(--font-size-42)); }
 .board__body { display: flex; flex-direction: column; gap: var(--space-3); }
-.board__tools, .ticketfacts__actions, .filters__chips, .filters__selects { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.filters__chips, .filters__selects { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .filters__chips { gap: var(--space-2); }
 /* The strip of filters in force, above the results or the sheet's groups. */
 .filters__chips:has(> [aria-label^="Remove filter"]) { gap: var(--space-3); }

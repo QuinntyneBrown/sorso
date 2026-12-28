@@ -35,6 +35,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Rules
 
+- Keep the heading, full price scene and store between the header and the bottom navigation on first paint at 360×640 and 1280×720. Check both palettes after local fonts load.
 - The line rises once per document for 1.5 seconds, including its small overshoot. A tap or pointer crossing the water starts a single damped ripple, with a small related tilt of the bottle. Stop rendering on completion, reduced motion or destruction. No preference is stored.
 - With no current flyer, keep the old amount crossed out in the selected unit, identify the pack and source, and never show it as today’s price. The empty bottle is decorative. Keep separate ways to reach the current offers, check a sticker, call up past prices and ask in store.
 - Below the price, announce a strictly lower shelf observation as a possibility. Link directly to a focusable explanation. Qualify every matching or cheaper shelf price and keep each source, proof, phone and store action with that observation. Show winner facts, savings, score and actions beside it on wide screens.

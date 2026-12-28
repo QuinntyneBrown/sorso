@@ -14,7 +14,7 @@
 
 .action { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0; background: none; border: 0; color: var(--color-fg-default); font: 600 var(--font-size-md)/1.2 var(--font-family-text); text-decoration: none; }
 .action:not(:has(svg)) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.action:hover, .action[data-state='hover'] { text-decoration: underline; text-underline-offset: 5px; }
+.action:hover { text-decoration: underline; text-underline-offset: 5px; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-1) 30px; }
 
 .hero__score { grid-column: 1 / -1; }

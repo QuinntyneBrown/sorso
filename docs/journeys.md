@@ -1,6 +1,6 @@
 | Name | Description | Estimate (days) | Completion % |
 | --- | --- | --- | --- |
-| J01 See the best buy | See today's cheapest flyer water, its saving, end date and source. | 4 | 99% |
+| J01 See the best buy | See today's cheapest flyer water, its saving, end date and source. | 4 | 100% |
 | J02 See what one dollar buys | Compare 500 mL bottles per dollar for the two cheapest current still flyers. | 2 | 100% |
 | J03 Browse ranked prices | Scan every current offer, and stores with no price. | 5 | 93% |
 | J04 Switch units | Show prices per litre, 500 mL bottle or 24-pack. | 2 | 99% |

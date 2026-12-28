@@ -1,6 +1,6 @@
 # 011 — Restyle the best buy
 
-**Status:** Open · **Type:** Epic · **Journey:** J01 · **Effort:** 0.7 days
+**Status:** Completed · **Type:** Epic · **Journey:** J01 · **Effort:** 0.7 days
 
 ## Goal
 
@@ -26,7 +26,7 @@ The best buy shows as the price at the waterline, with its facts and countdown, 
 - [x] [258 — Group the winner actions at the surface](258-group-the-winner-actions-at-the-surface.md)
 - [x] [259 — Group shelf evidence and facts below the surface](259-group-shelf-evidence-and-facts-below-the-surface.md)
 - [x] [260 — Restyle the no-deal panel](260-restyle-the-no-deal-panel.md)
-- [ ] [261 — Verify the winner fits before scrolling](261-verify-the-winner-fits-before-scrolling.md)
+- [x] [261 — Verify the winner fits before scrolling](261-verify-the-winner-fits-before-scrolling.md)
 
 - [x] [511 — Ship the tilted bottle once](511-ship-the-tilted-bottle-once.md)
 - [x] [512 — Fit the price to the waterline](512-fit-the-price-to-the-waterline.md)
