@@ -49,15 +49,15 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 008 | [Move the app shell to the design system](008-move-the-app-shell-to-the-design.md) | J20 | 3 |  |
 | 009 | [Restyle notices and toasts and finish their behaviour](009-restyle-notices-and-toasts-and-finish-their.md) | J19 | 2 |  |
 | 010 | Epic · [Keep unit, theme and comparison in step across tabs](010-keep-unit-theme-and-comparison-in-step.md) | J19 | 0.3 |  |
-| 011 | [Restyle the best buy](011-restyle-the-best-buy.md) | J01 | 3 |  |
+| 011 | Epic · [Restyle the best buy](011-restyle-the-best-buy.md) | J01 | 0.55 |  |
 | 012 | Epic · [Complete the best buy: shelf price actions, score and saving](012-complete-the-best-buy-shelf-price-actions.md) | J01 | 0.5 |  |
 | 013 | Epic · [Add "One dollar buys"](013-add-one-dollar-buys.md) | J02 | 0.525 |  |
-| 014 | [Restyle the leaderboard and the unpriced stores](014-restyle-the-leaderboard-and-the-unpriced-stores.md) | J03 | 3 |  |
+| 014 | Epic · [Restyle the leaderboard and the unpriced stores](014-restyle-the-leaderboard-and-the-unpriced-stores.md) | J03 | 0.575 |  |
 | 015 | Epic · [Give every offer row all its facts in the chosen unit](015-give-every-offer-row-all-its-facts.md) | J04 | 0.4 |  |
 | 016 | Epic · [Shorten the leaderboard with "Show all"](016-shorten-the-leaderboard-with-show-all.md) | J03 | 0.2 |  |
 | 017 | Epic · [Say so when the leaderboard has no current offer](017-say-so-when-the-leaderboard-has-no.md) | J16 | 0.275 |  |
-| 018 | [Restyle the filters, chips and no-match state](018-restyle-the-filters-chips-and-no-match.md) | J05 | 2 |  |
-| 019 | [Add the filter sentence](019-add-the-filter-sentence.md) | J05 | 3 |  |
+| 018 | Epic · [Restyle the filters, chips and no-match state](018-restyle-the-filters-chips-and-no-match.md) | J05 | 0.4 |  |
+| 019 | Epic · [Add the filter sentence](019-add-the-filter-sentence.md) | J05 | 0.275 |  |
 | 020 | Epic · [Correct the distance and store filter choices](020-correct-the-distance-and-store-filter-choices.md) | J05 | 0.1 |  |
 | 021 | Epic · [List still and sparkling apart when sorted by score](021-list-still-and-sparkling-apart-when-sorted.md) | J05 | 0.225 |  |
 | 022 | Epic · [Offer pairs of filters to remove when nothing matches](022-offer-pairs-of-filters-to-remove-when.md) | J19 | 0.15 |  |
@@ -293,3 +293,27 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 252 | [Measure focus thickness and contrast](252-measure-focus-thickness-and-contrast.md) | J20 | 0.075 |  |
 | 253 | [Check a single announcement for each change](253-check-a-single-announcement-for-each-change.md) | J20 | 0.05 |  |
 | 254 | [Check graphic and icon equivalents](254-check-graphic-and-icon-equivalents.md) | J20 | 0.05 |  |
+| 255 | [Set the winner price at the waterline](255-set-the-winner-price-at-the-waterline.md) | J01 | 0.1 |  |
+| 256 | [Place the winning store and condition at the price](256-place-the-winning-store-and-condition-at-the.md) | J01 | 0.075 |  |
+| 257 | [Place the countdown on the waterline](257-place-the-countdown-on-the-waterline.md) | J01 | 0.075 |  |
+| 258 | [Group the winner actions at the surface](258-group-the-winner-actions-at-the-surface.md) | J01 | 0.075 |  |
+| 259 | [Group shelf evidence and facts below the surface](259-group-shelf-evidence-and-facts-below-the-surface.md) | J01 | 0.1 |  |
+| 260 | [Restyle the no-deal panel](260-restyle-the-no-deal-panel.md) | J01 | 0.075 |  |
+| 261 | [Verify the winner fits before scrolling](261-verify-the-winner-fits-before-scrolling.md) | J01 | 0.05 |  |
+| 262 | [Restyle the board summary and counts](262-restyle-the-board-summary-and-counts.md) | J03 | 0.075 |  |
+| 263 | [Apply the ranked row grid](263-apply-the-ranked-row-grid.md) | J03 | 0.1 |  |
+| 264 | [Stack a ranked row on phones](264-stack-a-ranked-row-on-phones.md) | J03 | 0.075 |  |
+| 265 | [Restyle expanded row facts and actions](265-restyle-expanded-row-facts-and-actions.md) | J03 | 0.075 |  |
+| 266 | [Restyle shelf and unsized rows](266-restyle-shelf-and-unsized-rows.md) | J03 | 0.075 |  |
+| 267 | [Distinguish expired, stale and upcoming rows](267-distinguish-expired-stale-and-upcoming-rows.md) | J03 | 0.05 |  |
+| 268 | [Style the stores with no current price](268-style-the-stores-with-no-current-price.md) | J03 | 0.075 |  |
+| 269 | [Check store exclusions and audit notes](269-check-store-exclusions-and-audit-notes.md) | J03 | 0.05 |  |
+| 270 | [Style the phone filter and sort controls](270-style-the-phone-filter-and-sort-controls.md) | J05 | 0.075 |  |
+| 271 | [Restyle the full phone filter sheet](271-restyle-the-full-phone-filter-sheet.md) | J05 | 0.1 |  |
+| 272 | [Center the full filters above the breakpoint](272-center-the-full-filters-above-the-breakpoint.md) | J05 | 0.075 |  |
+| 273 | [Restyle removable filter chips](273-restyle-removable-filter-chips.md) | J05 | 0.075 |  |
+| 274 | [Restyle the no-match choices](274-restyle-the-no-match-choices.md) | J05 | 0.075 |  |
+| 275 | [Put kind and brand into the filter sentence](275-put-kind-and-brand-into-the-filter-sentence.md) | J05 | 0.075 |  |
+| 276 | [Add pack and radius to the sentence](276-add-pack-and-radius-to-the-sentence.md) | J05 | 0.075 |  |
+| 277 | [Complete the sentence with sort and all filters](277-complete-the-sentence-with-sort-and-all-filters.md) | J05 | 0.075 |  |
+| 278 | [Preserve the filter sentence across resize](278-preserve-the-filter-sentence-across-resize.md) | J05 | 0.05 |  |

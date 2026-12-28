@@ -1,6 +1,6 @@
 # 014 — Restyle the leaderboard and the unpriced stores
 
-**Status:** Open · **Type:** Slice · **Journey:** J03 · **Effort:** 3 days
+**Status:** Open · **Type:** Epic · **Journey:** J03 · **Effort:** 0.575 days
 
 ## Goal
 
@@ -17,18 +17,18 @@ Ranked, unranked, lapsed and upcoming offers and stores with no price take the n
 
 - [Leaderboard, filters and sorting](../detailed-designs/discovery/leaderboard-filters/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [262 — Restyle the board summary and counts](262-restyle-the-board-summary-and-counts.md)
+- [ ] [263 — Apply the ranked row grid](263-apply-the-ranked-row-grid.md)
+- [ ] [264 — Stack a ranked row on phones](264-stack-a-ranked-row-on-phones.md)
+- [ ] [265 — Restyle expanded row facts and actions](265-restyle-expanded-row-facts-and-actions.md)
+- [ ] [266 — Restyle shelf and unsized rows](266-restyle-shelf-and-unsized-rows.md)
+- [ ] [267 — Distinguish expired, stale and upcoming rows](267-distinguish-expired-stale-and-upcoming-rows.md)
+- [ ] [268 — Style the stores with no current price](268-style-the-stores-with-no-current-price.md)
+- [ ] [269 — Check store exclusions and audit notes](269-check-store-exclusions-and-audit-notes.md)
 
 ## Notes
 

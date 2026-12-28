@@ -1,6 +1,6 @@
 # 011 — Restyle the best buy
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days
+**Status:** Open · **Type:** Epic · **Journey:** J01 · **Effort:** 0.55 days
 
 ## Goal
 
@@ -16,18 +16,17 @@ The best buy shows as the price at the waterline, with its facts and countdown, 
 
 - [Best Buy of the Week](../detailed-designs/discovery/best-buy/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [255 — Set the winner price at the waterline](255-set-the-winner-price-at-the-waterline.md)
+- [ ] [256 — Place the winning store and condition at the price](256-place-the-winning-store-and-condition-at-the.md)
+- [ ] [257 — Place the countdown on the waterline](257-place-the-countdown-on-the-waterline.md)
+- [ ] [258 — Group the winner actions at the surface](258-group-the-winner-actions-at-the-surface.md)
+- [ ] [259 — Group shelf evidence and facts below the surface](259-group-shelf-evidence-and-facts-below-the-surface.md)
+- [ ] [260 — Restyle the no-deal panel](260-restyle-the-no-deal-panel.md)
+- [ ] [261 — Verify the winner fits before scrolling](261-verify-the-winner-fits-before-scrolling.md)
 
 ## Notes
 

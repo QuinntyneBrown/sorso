@@ -1,6 +1,6 @@
 # 019 — Add the filter sentence
 
-**Status:** Open · **Type:** Slice · **Journey:** J05 · **Effort:** 3 days
+**Status:** Open · **Type:** Epic · **Journey:** J05 · **Effort:** 0.275 days
 
 ## Goal
 
@@ -14,18 +14,14 @@ From 768px a shopper filters and sorts by changing words in one sentence; "All f
 
 - [Leaderboard, filters and sorting](../detailed-designs/discovery/leaderboard-filters/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [275 — Put kind and brand into the filter sentence](275-put-kind-and-brand-into-the-filter-sentence.md)
+- [ ] [276 — Add pack and radius to the sentence](276-add-pack-and-radius-to-the-sentence.md)
+- [ ] [277 — Complete the sentence with sort and all filters](277-complete-the-sentence-with-sort-and-all-filters.md)
+- [ ] [278 — Preserve the filter sentence across resize](278-preserve-the-filter-sentence-across-resize.md)
 
 ## Notes
 

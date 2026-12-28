@@ -1,6 +1,6 @@
 # 018 — Restyle the filters, chips and no-match state
 
-**Status:** Open · **Type:** Slice · **Journey:** J05 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J05 · **Effort:** 0.4 days
 
 ## Goal
 
@@ -16,18 +16,15 @@ The full filter set, active filters and the no-match state take the new look as 
 
 - [Leaderboard, filters and sorting](../detailed-designs/discovery/leaderboard-filters/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [270 — Style the phone filter and sort controls](270-style-the-phone-filter-and-sort-controls.md)
+- [ ] [271 — Restyle the full phone filter sheet](271-restyle-the-full-phone-filter-sheet.md)
+- [ ] [272 — Center the full filters above the breakpoint](272-center-the-full-filters-above-the-breakpoint.md)
+- [ ] [273 — Restyle removable filter chips](273-restyle-removable-filter-chips.md)
+- [ ] [274 — Restyle the no-match choices](274-restyle-the-no-match-choices.md)
 
 ## Notes
 
