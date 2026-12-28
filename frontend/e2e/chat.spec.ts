@@ -459,16 +459,33 @@ test('a failed model question keeps the wording and retries without duplicating 
   expect(await model.released()).toBe(2);
 });
 
-// Traces to: L2-061.13 (part)
+function monitorQuestion(site: Site, marker: string) {
+  const { page } = site;
+  const seen: string[] = [];
+  page.on('request', request => seen.push(request.url(), request.postData() ?? '', JSON.stringify(request.headers())));
+  page.on('console', message => seen.push(message.text()));
+  page.on('framenavigated', frame => seen.push(frame.url()));
+  return async () => {
+    const state = await page.context().storageState({ indexedDB: true });
+    const browser = await page.evaluate(() => ({
+      location: location.href, history: history.state, session: { ...sessionStorage }, local: { ...localStorage },
+    }));
+    expect(JSON.stringify({ seen, state, browser })).not.toContain(marker);
+  };
+}
+
+// Traces to: L2-061.13
 test('chat treats literal markup as text and never lets a model select a write tool', async ({ page }) => {
   const site = new Site(page);
   const model = new Model(page);
   const tools = new BrowserTools(page);
   await tools.install();
   await model.install('available');
+  const marker = 'privateEskaQuestion42';
+  const verify = monitorQuestion(site, marker);
   await site.open('/chat');
   const saved = await tools.saved();
-  const question = '<b>Cheapest Eska?</b>';
+  const question = `<b>Cheapest Eska?</b> ${marker}`;
   await site.ask(question);
   await expect.poll(() => model.pending()).toBe(1);
   await model.reply(0, JSON.stringify({
@@ -477,6 +494,7 @@ test('chat treats literal markup as text and never lets a model select a write t
   }));
   await expect(site.alert).toContainText('Gemini Nano couldn’t read that', { timeout: 1600 });
   expect(await tools.calls()).toEqual([]);
+  await verify();
   await site.retryQuestion.press('Enter');
   await expect.poll(() => model.pending()).toBe(2);
   await model.reply(1, 'incomplete JSON');
@@ -488,24 +506,15 @@ test('chat treats literal markup as text and never lets a model select a write t
   await expect(site.questionMarkup).toHaveCount(0);
   expect(await tools.calls()).toEqual(['search_water_offers']);
   expect(await tools.saved()).toBe(saved);
+  await verify();
 });
 
 // Traces to: L2-061.13 (part)
-test('a chat question stays out of requests, storage, navigation and console logs', async ({ page, context }) => {
+test('a chat question stays out of requests, storage, navigation and console logs', async ({ page }) => {
   const site = new Site(page);
   await new Model(page).install('absent');
   const marker = 'sorsoPrivateProbe79';
-  const seen: string[] = [];
-  page.on('request', request => seen.push(request.url(), request.postData() ?? '', JSON.stringify(request.headers())));
-  page.on('console', message => seen.push(message.text()));
-  page.on('framenavigated', frame => seen.push(frame.url()));
-  const verify = async () => {
-    const state = await context.storageState({ indexedDB: true });
-    const browser = await page.evaluate(() => ({
-      location: location.href, history: history.state, session: { ...sessionStorage }, local: { ...localStorage },
-    }));
-    expect(JSON.stringify({ seen, state, browser })).not.toContain(marker);
-  };
+  const verify = monitorQuestion(site, marker);
   await site.open('/chat');
   await site.ask('Cheapest Eska? ' + marker);
   await expect(site.answer).toContainText('Eska Spring Water');
