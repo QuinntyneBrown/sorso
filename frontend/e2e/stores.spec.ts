@@ -332,3 +332,25 @@ test('missing phone and hours keep the store usable without a broken call action
   await expect(site.answer).not.toContainText(/undefined|null|Call .* at \./);
   await expect(site.chatStoreDetails).toHaveAttribute('href', '/store/metro-iona');
 });
+
+
+// Traces to: L2-047.6, L2-020.4
+test('a dossier restores its opener on dismissal and focuses the card on navigation', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await site.heroDossier.press('Enter');
+  await expect(site.dossierTitle).toBeFocused();
+  await expect(page).toHaveTitle('Food Basics & Pharmacy · sorso');
+  await page.keyboard.press('Escape');
+  await expect(site.heroDossier).toBeFocused();
+  await expect(page).toHaveTitle('Best Buy of the Week · sorso');
+
+  await site.heroDossier.press('Enter');
+  const id = 'foodbasics-selection-spring-24x500-329';
+  await site.dossierDeal(id).press('Enter');
+  await expect(page).toHaveURL('/deal/' + id);
+  await expect(page).toHaveTitle('Deal card · sorso');
+  await expect(site.dialog).toHaveCount(0);
+  await expect(site.heading).toContainText('Food Basics');
+  await expect(site.heading).toBeFocused({ timeout: 1500 });
+});

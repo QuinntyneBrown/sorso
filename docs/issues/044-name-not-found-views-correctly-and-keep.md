@@ -1,6 +1,6 @@
 # 044 — Name not-found views correctly and keep focus after the dossier
 
-**Status:** Open · **Type:** Epic · **Journey:** J20 · **Effort:** 0.15 days
+**Status:** Completed · **Type:** Epic · **Journey:** J20 · **Effort:** 0.15 days
 
 ## Goal
 
@@ -20,7 +20,7 @@ The document title and focus match the view a shopper lands on.
 
 - [x] [227 — Name a missing store in the document title](227-name-a-missing-store-in-the-document-title.md)
 - [x] [228 — Name a missing offer in the document title](228-name-a-missing-offer-in-the-document-title.md)
-- [ ] [229 — Focus the destination after leaving a dossier](229-focus-the-destination-after-leaving-a-dossier.md)
+- [x] [229 — Focus the destination after leaving a dossier](229-focus-the-destination-after-leaving-a-dossier.md)
 
 ## Notes
 

@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- Dismissal restores the control that opened a store overlay on the prices page, including a restored fragment. Following a deal card or navigating to another page transfers focus to the destination heading.
 - When the catalog resolves a deal address to an unknown offer, the rendered error heading takes focus and the title reads “Offer not found · sorso”. Returning to that address through browser history does the same.
 - The store error view sets “Store not found · sorso” and focuses its own heading when rendered. The return link restores the prices title and focuses the radar heading.
 - `Header` navigation shows from 768px and `TabBar` below it. The hidden one is not exposed to assistive technology.

@@ -26,8 +26,9 @@ export class RouteFocus {
         skip(1),
       )
       .subscribe(({ event, from, to }) => {
-        // A dossier is opened over the view and closed back to it; it moves focus itself.
-        if (from.startsWith('/store/') || to.startsWith('/store/')) return;
+        // The drawer manages entry and dismissal over prices. A link out opens a new view.
+        const dismissing = from.startsWith('/store/') && to.split(/[?#]/, 1)[0] === '/';
+        if (dismissing || to.startsWith('/store/')) return;
         // The skip link asks for the prices themselves and focuses them.
         if (event.urlAfterRedirects.endsWith('#prices')) return;
         afterNextRender(() => this.document.querySelector<HTMLElement>('main h1')?.focus(), { injector: this.injector });
