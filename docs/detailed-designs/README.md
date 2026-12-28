@@ -6,7 +6,7 @@ Each design describes the code that exists. A part that the requirements ask for
 
 ## Coverage
 
-The 16 designs cover all 64 L2 requirements, each exactly once, with their 315 acceptance criteria.
+The 16 designs cover all 64 L2 requirements, each exactly once, with their 317 acceptance criteria.
 
 | Feature design | Subsystem | L2 requirements |
 |---|---|---|
@@ -141,7 +141,7 @@ A Content Security Policy allows same-origin scripts, connections and fonts only
 | `L2-003` Saving against the usual price | `L1-001` | 3 | [discovery/best-buy](discovery/best-buy/README.md) |
 | `L2-004` Flyer countdown | `L1-001` | 4 | [discovery/best-buy](discovery/best-buy/README.md) |
 | `L2-005` Leaderboard coverage and stores with no price | `L1-002` | 5 | [discovery/leaderboard-filters](discovery/leaderboard-filters/README.md) |
-| `L2-006` Leaderboard rows and ranking | `L1-002` | 9 | [discovery/leaderboard-filters](discovery/leaderboard-filters/README.md) |
+| `L2-006` Leaderboard rows and ranking | `L1-002` | 11 | [discovery/leaderboard-filters](discovery/leaderboard-filters/README.md) |
 | `L2-007` Store list integrity | `L1-002` | 2 | [discovery/leaderboard-filters](discovery/leaderboard-filters/README.md) |
 | `L2-008` Unit switcher | `L1-003` | 6 | [pricing/units-calculator](pricing/units-calculator/README.md) |
 | `L2-009` Exact conversion and rounding | `L1-003` | 4 | [pricing/units-calculator](pricing/units-calculator/README.md) |

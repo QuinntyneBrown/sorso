@@ -1,8 +1,6 @@
 # 099 — Add the bottle equivalent to a sized row
 
-**Status:** Open · **Type:** Slice · **Journey:** J04 · **Effort:** 0.1 days
-
-**Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
+**Status:** Open · **Type:** Epic · **Journey:** J04 · **Effort:** 0.1 days
 
 ## Goal
 
@@ -18,20 +16,15 @@ Draw the row water level from the exact bottles per dollar calculation. Provide 
 - [Water price leaderboard, filters and sorting](../detailed-designs/discovery/leaderboard-filters/README.md)
 - [Best Buy of the Week](../detailed-designs/discovery/best-buy/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [325 — Calculate the common water scale for the current board](325-calculate-the-common-water-scale-for-the-current.md)
+- [ ] [326 — Show the water and its bottle count on each priced row](326-show-the-water-and-its-bottle-count-on.md)
+- [ ] [327 — Rescale the water when filtering out the leader](327-rescale-the-water-when-filtering-out-the-leader.md)
 
 ## Notes
 
-- Part of [015](015-give-every-offer-row-all-its-facts.md). Check L2-006.2, L2-062.2.
+- Part of [015](015-give-every-offer-row-all-its-facts.md). Check L2-006.10, L2-006.11 and L2-062.2.
 - Depends on [002](002-pin-browser-tests-to-a-fixture-catalog.md), [013](013-add-one-dollar-buys.md).

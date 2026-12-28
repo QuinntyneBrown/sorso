@@ -137,7 +137,7 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 096 | [Use the selected unit in every row label](096-use-the-selected-unit-in-every-row-label.md) | J04 | 0.05 |  |
 | 097 | [Explain shelf and range prices before expansion](097-explain-shelf-and-range-prices-before-expansion.md) | J04 | 0.075 |  |
 | 098 | [Check the unsized row as sold](098-check-the-unsized-row-as-sold.md) | J04 | 0.05 |  |
-| 099 | [Add the bottle equivalent to a sized row](099-add-the-bottle-equivalent-to-a-sized-row.md) | J04 | 0.1 |  |
+| 099 | Epic · [Add the bottle equivalent to a sized row](099-add-the-bottle-equivalent-to-a-sized-row.md) | J04 | 0.1 |  |
 | 100 | [Start with five ranked rows](100-start-with-five-ranked-rows.md) | J03 | 0.075 |  |
 | 101 | [Keep qualifying shelf prices in the short list](101-keep-qualifying-shelf-prices-in-the-short-list.md) | J03 | 0.075 |  |
 | 102 | [Check the list limits after a filter change](102-check-the-list-limits-after-a-filter-change.md) | J03 | 0.05 |  |
@@ -363,3 +363,6 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 322 | [Stack the notices on a phone](322-stack-the-notices-on-a-phone.md) | J19 | 0.05 |  |
 | 323 | [Clear unsaved status on a successful write](323-clear-unsaved-status-on-a-successful-write.md) | J19 | 0.05 |  |
 | 324 | [Clear each resolved notice independently](324-clear-each-resolved-notice-independently.md) | J19 | 0.05 |  |
+| 325 | [Calculate the common water scale for the current board](325-calculate-the-common-water-scale-for-the-current.md) | J04 | 0.025 |  |
+| 326 | [Show the water and its bottle count on each priced row](326-show-the-water-and-its-bottle-count-on.md) | J04 | 0.05 |  |
+| 327 | [Rescale the water when filtering out the leader](327-rescale-the-water-when-filtering-out-the-leader.md) | J04 | 0.025 |  |
