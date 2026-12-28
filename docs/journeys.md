@@ -4,7 +4,7 @@
 | J02 See what one dollar buys | Compare 500 mL bottles per dollar for the two cheapest current still flyers. | 2 | 100% |
 | J03 Browse ranked prices | Scan every current offer, and stores with no price. | 5 | 80% |
 | J04 Switch units | Show prices per litre, 500 mL bottle or 24-pack. | 2 | 95% |
-| J05 Filter and sort | Narrow by brand, pack, kind, distance or store, then reorder. | 5 | 76% |
+| J05 Filter and sort | Narrow by brand, pack, kind, distance or store, then reorder. | 5 | 78% |
 | J06 Check a sticker price | Type a shelf price and compare it with the best buy. | 3 | 85% |
 | J07 Understand a score | See how price, distance and freshness make an Il Sorso score. | 3 | 95% |
 | J08 Find nearby stores | See stores around L5A 4E6 on the radar and list. | 4 | 92% |

@@ -78,6 +78,9 @@ export class Site {
   get rankedRows() { return this.page.getByRole('list', { name: 'Offers', exact: true }).getByRole('listitem'); }
   get rankedPrices() { return this.rankedRows.getByTestId('amount'); }
   rankedIds = () => this.rankedRows.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-offer')));
+  get sortBy() { return this.page.getByRole('combobox', { name: 'Sort by' }); }
+  get visibleOffers() { return this.page.locator('app-leaderboard [data-offer]').filter({ visible: true }); }
+  visibleIds = () => this.visibleOffers.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-offer')));
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

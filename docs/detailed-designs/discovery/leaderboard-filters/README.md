@@ -43,7 +43,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 - `board` ranks by whole cents for 24 × 500 mL through `caseCents`. `isShelfPrice` offers and unsized offers go to `unranked`.
 - `Filters` holds sets for `brand` and `pack`, and one value each for `label`, `kind`, `maxKm` and `store`. Choices within a set combine with OR, and filters combine with AND.
 - An offer with label `unspecified` matches neither the store brand choice nor the national brand choice.
-- `Sort` is `price`, `value` or `drive`. `sortRanked` compares exact prices before any unit formatting. Equal prices use shorter distance, then higher score, then ascending offer ID. Unranked offers follow in every order.
+- `Sort` is `price`, `value` or `drive`. `sortRanked` compares exact prices before any unit formatting. Equal prices use shorter distance, then higher score, then ascending offer ID. Drive order uses the measured road distance, then exact price and offer ID. Unranked offers follow in every order. Sorting preserves the filters.
 - `optionCounts` counts current offers for each choice. A count of zero disables the choice.
 
 ### Data and state

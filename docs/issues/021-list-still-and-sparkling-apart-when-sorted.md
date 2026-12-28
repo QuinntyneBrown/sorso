@@ -20,7 +20,7 @@
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [082 — Keep cheapest order independent of units](082-keep-cheapest-order-independent-of-units.md)
-- [ ] [083 — Keep unranked offers last when sorting by drive](083-keep-unranked-offers-last-when-sorting-by-drive.md)
+- [x] [083 — Keep unranked offers last when sorting by drive](083-keep-unranked-offers-last-when-sorting-by-drive.md)
 - [ ] [084 — Rank still and sparkling scores separately](084-rank-still-and-sparkling-scores-separately.md)
 
 ## Notes
