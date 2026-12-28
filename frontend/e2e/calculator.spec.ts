@@ -36,3 +36,33 @@ test('a new calculator sentence starts with the price and a quiet prompt', async
   await expect(site.calculatorErrors).toHaveCount(0);
   await expect(site.truePrice).toHaveCount(0);
 });
+
+
+// Traces to: L2-010.1, L2-010.2
+test('the price sentence switches from a bottle count to one total volume and back', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#calculator');
+  await expect(site.priceSentence).toContainText('bottles or cans of', { timeout: 1600 });
+  await expect(site.bottleCount).toHaveValue('24');
+  await expect(site.eachVolume).toHaveValue('500');
+  await site.calculate('5.39', '40', '500');
+  await expect(site.truePrice).toHaveText('$0.27/L');
+  await expect(site.stickerMaths).toContainText('$5.39 ÷ (40 × 500 mL) × 1000 = $0.27');
+  await expect(site.stickerMaths).toContainText('$0.13');
+  await expect(site.stickerMaths).toContainText('$3.23');
+  await site.stickerBasis.press('Enter');
+  await expect(site.stickerBasis).toBeFocused();
+  await expect(site.bottleCount).toHaveCount(0);
+  await expect(site.eachVolume).toHaveCount(0);
+  await expect(site.packVolume).toHaveValue('500');
+  await expect(site.priceSentence).toContainText('for a total of');
+  await site.stickerPrice.fill('1.25');
+  await site.packVolume.fill('1000');
+  await expect(site.truePrice).toHaveText('$1.25/L');
+  await expect(site.stickerMaths).toContainText('$1.25 ÷ 1000 mL × 1000 = $1.25');
+  await expect(site.stickerMaths).toContainText('$15.00');
+  await site.stickerBasis.press('Space');
+  await expect(site.bottleCount).toHaveValue('40');
+  await expect(site.eachVolume).toHaveValue('1000');
+  await expect(site.truePrice).toHaveText('$0.03/L');
+});

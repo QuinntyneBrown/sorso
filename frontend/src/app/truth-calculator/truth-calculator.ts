@@ -28,7 +28,7 @@ export class TruthCalculator {
   private readonly price = viewChild.required<ElementRef<HTMLInputElement>>('price');
 
   private readonly time = inject(TimeStore);
-  private readonly model = signal({ ...EMPTY });
+  private readonly model = signal({ ...EMPTY, count: '24', ml: '500' });
   protected readonly fields = form(this.model);
 
   protected readonly presets = computed(() => calculatorPresets(this.catalog(), this.time.asOf()));

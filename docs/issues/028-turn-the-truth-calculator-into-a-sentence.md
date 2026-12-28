@@ -20,7 +20,7 @@ A shopper types a price into a sentence and reads the answer, with what one doll
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
 - [x] [294 — Start the calculator sentence with the price](294-start-the-calculator-sentence-with-the-price.md)
-- [ ] [295 — Switch between individual sizes and total volume](295-switch-between-individual-sizes-and-total-volume.md)
+- [x] [295 — Switch between individual sizes and total volume](295-switch-between-individual-sizes-and-total-volume.md)
 - [ ] [296 — Show all unit amounts and the case difference](296-show-all-unit-amounts-and-the-case-difference.md)
 - [ ] [297 — Show the water level for a typed deal](297-show-the-water-level-for-a-typed-deal.md)
 - [ ] [298 — Attach evidence to calculator presets](298-attach-evidence-to-calculator-presets.md)

@@ -6,28 +6,28 @@
       <div class="sentence">
         It costs $<input #price class="sentence__input" aria-label="Price ($)" placeholder="0.00" id="calc-price" inputmode="decimal" autocomplete="off" [formField]="fields.price"
           [attr.aria-invalid]="!!errors().price" [attr.aria-describedby]="errors().price ? 'calc-price-error' : null" />
-        @if (errors().price) {
-          <span class="field__error" id="calc-price-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().price }}</span>
-        }
-      </div>
-      @if (basis() === 'bottles') {
-        <div class="field field--count">
-          <label for="calc-count">Bottles or cans in the pack</label>
-          <input class="field__input" id="calc-count" inputmode="numeric" autocomplete="off" [formField]="fields.count"
+        @if (basis() === 'bottles') {
+          for <input class="sentence__input sentence__input--count" id="calc-count" aria-label="Bottles or cans in the pack"
+            inputmode="numeric" autocomplete="off" [formField]="fields.count"
             [attr.aria-invalid]="!!errors().count" [attr.aria-describedby]="errors().count ? 'calc-count-error' : null" />
-          @if (errors().count) {
-            <span class="field__error" id="calc-count-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().count }}</span>
-          }
-        </div>
-      }
-      <div class="field field--grams">
-        <label for="calc-ml">{{ basis() === 'bottles' ? 'Size of each one (mL)' : 'Total volume (mL)' }}</label>
-        <input class="field__input" id="calc-ml" inputmode="decimal" autocomplete="off" [formField]="fields.ml"
-          [attr.aria-invalid]="!!errors().ml" [attr.aria-describedby]="errors().ml ? 'calc-ml-error' : null" />
-        @if (errors().ml) {
-          <span class="field__error" id="calc-ml-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().ml }}</span>
+          bottles or cans of
+        } @else {
+          for a total of
         }
+        <input class="sentence__input" id="calc-ml" inputmode="decimal" autocomplete="off" [formField]="fields.ml"
+          [attr.aria-label]="basis() === 'bottles' ? 'Size of each one (mL)' : 'Total volume (mL)'"
+          [attr.aria-invalid]="!!errors().ml" [attr.aria-describedby]="errors().ml ? 'calc-ml-error' : null" />
+        {{ basis() === 'bottles' ? 'mL each.' : 'mL.' }}
       </div>
+      @if (errors().price) {
+        <span class="field__error" id="calc-price-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().price }}</span>
+      }
+      @if (errors().count) {
+        <span class="field__error" id="calc-count-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().count }}</span>
+      }
+      @if (errors().ml) {
+        <span class="field__error" id="calc-ml-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().ml }}</span>
+      }
       <button class="action" type="button" (click)="switchBasis()">
         {{ basis() === 'bottles' ? 'I only know the total volume' : 'I know the number of bottles' }}
       </button>

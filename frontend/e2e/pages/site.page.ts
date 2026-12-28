@@ -669,6 +669,9 @@ export class Site {
   get stickerBasis() { return this.calculatorRegion.getByRole('button', { name: /^I (only )?know/ }); }
   get stickerPrompt() { return this.calculatorRegion.getByTestId('waiting'); }
   get calculatorErrors() { return this.calculatorRegion.getByRole('alert'); }
+  get bottleCount() { return this.calculatorRegion.getByLabel('Bottles or cans in the pack'); }
+  get eachVolume() { return this.calculatorRegion.getByLabel('Size of each one (mL)'); }
+  get stickerMaths() { return this.calculatorRegion.getByRole('group', { name: 'The maths' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
@@ -688,8 +691,8 @@ export class Site {
   async calculate(price: string, count: string, ml: string) {
     await this.revealCalculator();
     await this.stickerPrice.fill(price);
-    await this.page.getByLabel('Bottles or cans in the pack').fill(count);
-    await this.page.getByLabel('Size of each one (mL)').fill(ml);
+    await this.bottleCount.fill(count);
+    await this.eachVolume.fill(ml);
   }
 
   async ask(question: string) {
