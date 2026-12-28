@@ -1,0 +1,8 @@
+:host { display: contents; }
+.icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: inherit; flex: none; }
+.icon-button:hover, .icon-button[data-state='hover'] { background: color-mix(in srgb, currentColor 12%, transparent); }
+.theme-toggle__sun { display: none; }
+:host-context([data-theme="dark"]) {
+  .theme-toggle__moon { display: none; }
+  .theme-toggle__sun { display: block; }
+}

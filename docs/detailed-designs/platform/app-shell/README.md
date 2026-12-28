@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- The header theme button shows a moon in light mode and a sun in dark mode. Its accessible name states the current theme and the action. Keep the full 44px target and the focus ring visible.
 - Use a named radio group for the three units and the shared unit-switch styles. Only the checked option is in the tab sequence. Native arrow navigation and a single change event move the price selection and its announcement together.
 - Changing a saved or compared offer updates the number in the corresponding link. At zero omit the number. The mobile label “Lista” keeps “La Mia Lista” in its accessible name.
 - Below 768px replace the header navigation with one fixed bottom bar. Keep all five links at least 44px square. Display “Lista” and expose its full Italian label to assistive technology. Reserve the bottom safe area and keep the final footer line reachable.

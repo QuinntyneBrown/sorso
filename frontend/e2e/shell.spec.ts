@@ -160,3 +160,27 @@ test('price units highlight one 44px label and move with the arrow keys', async 
   await expect(site.selectedUnitLabel).toHaveText('24-pack');
   await expect(site.heroPrice).toHaveText('$3.29');
 });
+
+
+// Traces to: L2-042.3, L2-063.1
+test('the theme button names the current choice and shows the other theme', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await site.open();
+  await site.unit('$/L').focus();
+  await page.keyboard.press('Tab');
+  await expect(site.themeToggle).toBeFocused();
+  await expect(site.themeToggle).toHaveAccessibleName('Theme: light. Switch to dark');
+  await expect(site.themeMoon).toBeVisible({ timeout: 1200 });
+  await expect(site.themeSun).toBeHidden();
+  await expect(site.themeToggle).toHaveCSS('width', '44px');
+  await expect(site.themeToggle).toHaveCSS('height', '44px');
+  await expect(site.themeToggle).toHaveCSS('outline-width', '3px');
+  await site.themeToggle.press('Space');
+  await expect(site.themeToggle).toBeFocused();
+  await expect(site.themeToggle).toHaveAccessibleName('Theme: dark. Switch to light');
+  await expect(site.themeSun).toBeVisible();
+  await expect(site.themeMoon).toBeHidden();
+  await expect(site.documentRoot).toHaveAttribute('data-theme', 'dark');
+});
