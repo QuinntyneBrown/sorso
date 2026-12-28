@@ -33,6 +33,7 @@ An unknown value stays unknown. The schema holds `null` where a listing is silen
 
 ### Rules
 
+- For every branch compare the displayed address, contact, travel and hours with the fixed records. For every offer verify the original price and size, check date, source, and a per-litre amount calculated independently from integer cents and millilitres. Unsized prices keep the sticker amount.
 - Keep the source schema strict. During browser recovery normalize missing or unusable phone text to an empty string and missing hours to null. The store and its other facts remain available.
 - Track the same qualifying shelf observation through the winner, suggestions, saved ticket, deal and local chat answer. The ticket also states the advertised pack, caveat, check date and source.
 - A membership condition travels with the same offer id on the leaderboard, deal card, comparison and saved ticket. Do not apply the condition to a neighbouring offer.

@@ -157,7 +157,7 @@ const checked = (date: string) => new Intl.DateTimeFormat('en-CA', {
 }).format(Date.parse(date));
 
 for (const store of nearby) {
-  // Traces to: L2-021.1, L2-021.5, L2-023.1, L2-023.2
+  // Traces to: L2-021.1, L2-021.5, L2-023.1, L2-023.2, L2-035.2
   test('dossier facts match ' + store.id, async ({ page }) => {
     const site = new Site(page);
     await site.open('/store/' + store.id);
@@ -179,6 +179,19 @@ for (const store of nearby) {
     await expect(site.dialog).toContainText('Store details checked on ' + checked(store.verifiedDate));
     expect(await site.dossierSources.evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))))
       .toEqual(store.sourceUrls);
+
+    // Independently scale integer sticker cents to a litre. A missing size keeps the original price.
+    const offers = fixture.offers.filter(offer => offer.storeId === store.id);
+    for (const offer of offers) {
+      const row = site.dossierOffer(offer.id);
+      const sticker = Math.round(offer.price * 100);
+      const ml = offer.volumeMl?.min;
+      const cents = ml ? Math.floor((sticker * 2000 + ml) / (2 * ml)) : sticker;
+      await expect(site.dossierAmount(offer.id)).toHaveText('$' + (cents / 100).toFixed(2));
+      await expect(row).toContainText('$' + offer.price.toFixed(2) + ' for ' + offer.advertisedUnit);
+      await expect(row).toContainText(checked(offer.verifiedAt.slice(0, 10)));
+      await expect(site.dossierOfferSource(offer.id)).toHaveAttribute('href', offer.sourceUrl);
+    }
   });
 }
 

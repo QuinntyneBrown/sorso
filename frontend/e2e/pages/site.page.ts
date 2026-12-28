@@ -439,6 +439,7 @@ export class Site {
   get failedSection() { return this.page.locator('app-section-error').getByRole('alert'); }
   get retrySection() { return this.failedSection.getByRole('button', { name: 'Try again' }); }
   rowNotRated = (id: string) => this.offerRow(id).getByRole('button', { name: /^Not rated/ });
+  dossierAmount = (id: string) => this.dossierOffer(id).locator('.deal__amount');
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
