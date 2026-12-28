@@ -28,4 +28,71 @@ Without the server, open [tools/issues-viewer/index.html](../../tools/issues-vie
 
 ## All issues
 
-None yet. Add each new issue here.
+Implement in number order: each issue depends only on lower numbers. "Owner" marks one that needs a decision, an account or a manual check by the owner (see its Notes).
+
+| # | Issue | Journey | Days | Owner |
+| --- | --- | --- | --- | --- |
+| 001 | [Write the definition of done](001-write-the-definition-of-done.md) | n/a | 0.5 |  |
+| 002 | [Pin browser tests to a fixture catalog and guard every journey](002-pin-browser-tests-to-a-fixture-catalog.md) | J22 | 2 |  |
+| 003 | [Show each store's true lowest price on the radar list](003-show-each-stores-true-lowest-price-on.md) | J08 | 1 |  |
+| 004 | [Stop Ask sorso substituting another water, brand or store](004-stop-ask-sorso-substituting-another-water-brand.md) | J17 | 1.5 |  |
+| 005 | [Cover conversion, status and score rules with unit tests](005-cover-conversion-status-and-score-rules-with.md) | J16 | 2 |  |
+| 006 | [Test the catalog tools and the browser record guard](006-test-the-catalog-tools-and-the-browser.md) | J21 | 2 |  |
+| 007 | [Audit production dependencies in npm test](007-audit-production-dependencies-in-npm-test.md) | J22 | 0.5 |  |
+| 008 | [Move the app shell to the design system](008-move-the-app-shell-to-the-design.md) | J20 | 3 |  |
+| 009 | [Restyle notices and toasts and finish their behaviour](009-restyle-notices-and-toasts-and-finish-their.md) | J19 | 2 |  |
+| 010 | [Keep unit, theme and comparison in step across tabs](010-keep-unit-theme-and-comparison-in-step.md) | J19 | 1 |  |
+| 011 | [Restyle the best buy](011-restyle-the-best-buy.md) | J01 | 3 |  |
+| 012 | [Complete the best buy: shelf price actions, score and saving](012-complete-the-best-buy-shelf-price-actions.md) | J01 | 2 |  |
+| 013 | [Add "One dollar buys"](013-add-one-dollar-buys.md) | J02 | 2 |  |
+| 014 | [Restyle the leaderboard and the unpriced stores](014-restyle-the-leaderboard-and-the-unpriced-stores.md) | J03 | 3 |  |
+| 015 | [Give every offer row all its facts in the chosen unit](015-give-every-offer-row-all-its-facts.md) | J04 | 2 |  |
+| 016 | [Shorten the leaderboard with "Show all"](016-shorten-the-leaderboard-with-show-all.md) | J03 | 1 |  |
+| 017 | [Say so when the leaderboard has no current offer](017-say-so-when-the-leaderboard-has-no.md) | J16 | 1 |  |
+| 018 | [Restyle the filters, chips and no-match state](018-restyle-the-filters-chips-and-no-match.md) | J05 | 2 |  |
+| 019 | [Add the filter sentence](019-add-the-filter-sentence.md) | J05 | 3 |  |
+| 020 | [Correct the distance and store filter choices](020-correct-the-distance-and-store-filter-choices.md) | J05 | 1 |  |
+| 021 | [List still and sparkling apart when sorted by score](021-list-still-and-sparkling-apart-when-sorted.md) | J05 | 1 |  |
+| 022 | [Offer pairs of filters to remove when nothing matches](022-offer-pairs-of-filters-to-remove-when.md) | J19 | 1 |  |
+| 023 | [Restyle the score dialog and say the kinds are scored apart](023-restyle-the-score-dialog-and-say-the.md) | J07 | 1 |  |
+| 024 | [Restyle the proof dialog](024-restyle-the-proof-dialog.md) | J15 | 1 |  |
+| 025 | [Restyle the store radar and list](025-restyle-the-store-radar-and-list.md) | J08 | 2 |  |
+| 026 | [Show a short store list on phones](026-show-a-short-store-list-on-phones.md) | J08 | 1 | Yes |
+| 027 | [Restyle the store dossier](027-restyle-the-store-dossier.md) | J09 | 2 |  |
+| 028 | [Turn the Truth Calculator into a sentence in the new look](028-turn-the-truth-calculator-into-a-sentence.md) | J06 | 3 |  |
+| 029 | [Restyle the comparison page](029-restyle-the-comparison-page.md) | J11 | 2 |  |
+| 030 | [Add Undo and complete comparison suggestions](030-add-undo-and-complete-comparison-suggestions.md) | J11 | 2 |  |
+| 031 | [Give each kind of comparison its own verdict and show advertised prices](031-give-each-kind-of-comparison-its-own.md) | J11 | 2 |  |
+| 032 | [Restyle La Mia Lista](032-restyle-la-mia-lista.md) | J12 | 2 |  |
+| 033 | [Complete the ticket: a sum per kind and visible warnings](033-complete-the-ticket-a-sum-per-kind.md) | J12 | 1.5 |  |
+| 034 | [Restyle the deal card and copy dialog](034-restyle-the-deal-card-and-copy-dialog.md) | J13 | 2 |  |
+| 035 | [Complete sharing: shelf price, list, compare and copy](035-complete-sharing-shelf-price-list-compare-and.md) | J13 | 1.5 |  |
+| 036 | [Restyle the buyer's guide](036-restyle-the-buyers-guide.md) | J14 | 2 |  |
+| 037 | [Finish the guide: folding topics, all seven listed, dated claims](037-finish-the-guide-folding-topics-all-seven.md) | J14 | 2 |  |
+| 038 | [Restyle Ask sorso](038-restyle-ask-sorso.md) | J17 | 3 |  |
+| 039 | [Answer questions about stores and end dates](039-answer-questions-about-stores-and-end-dates.md) | J17 | 2 |  |
+| 040 | [Understand budgets and exclusions](040-understand-budgets-and-exclusions.md) | J17 | 2 |  |
+| 041 | [Judge a typed deal and name the lower shelf price](041-judge-a-typed-deal-and-name-the.md) | J17 | 2 |  |
+| 042 | [Verify the rest of Ask sorso](042-verify-the-rest-of-ask-sorso.md) | J17 | 2 |  |
+| 043 | [Restyle loading, failure and not-found states](043-restyle-loading-failure-and-not-found-states.md) | J19 | 3 |  |
+| 044 | [Name not-found views correctly and keep focus after the dossier](044-name-not-found-views-correctly-and-keep.md) | J20 | 1 |  |
+| 045 | [Remove the old stylesheets](045-remove-the-old-stylesheets.md) | J20 | 1 |  |
+| 046 | [Support forced colours, short windows and text spacing](046-support-forced-colours-short-windows-and-text.md) | J20 | 2 |  |
+| 047 | [Prove the layout from 320px to 1440px](047-prove-the-layout-from-320px-to-1440px.md) | J20 | 2 |  |
+| 048 | [Prove every journey by keyboard with announcements](048-prove-every-journey-by-keyboard-with-announcements.md) | J20 | 2 |  |
+| 049 | [Record the originality and licence review](049-record-the-originality-and-licence-review.md) | J22 | 0.5 | Yes |
+| 050 | [Acceptance tests for the best buy and leaderboard](050-acceptance-tests-for-the-best-buy-and.md) | J01 | 2 |  |
+| 051 | [Acceptance tests for radar, dossier and directions](051-acceptance-tests-for-radar-dossier-and-directions.md) | J09 | 2 |  |
+| 052 | [Acceptance tests for comparison, list and deal card](052-acceptance-tests-for-comparison-list-and-deal.md) | J12 | 2 |  |
+| 053 | [Acceptance tests for storage, loading, offline and unit](053-acceptance-tests-for-storage-loading-offline-and.md) | J19 | 2 |  |
+| 054 | [Acceptance tests for direct paths, security and privacy](054-acceptance-tests-for-direct-paths-security-and.md) | J22 | 1.5 |  |
+| 055 | [Test the browser assistant tools](055-test-the-browser-assistant-tools.md) | J18 | 1.5 |  |
+| 056 | [Cover the state matrix in both themes](056-cover-the-state-matrix-in-both-themes.md) | J20 | 3 |  |
+| 057 | [Measure load and interaction performance](057-measure-load-and-interaction-performance.md) | J22 | 3 | Yes |
+| 058 | [Fail the build on an untested acceptance criterion](058-fail-the-build-on-an-untested-acceptance.md) | J22 | 1.5 |  |
+| 059 | [Choose a host and publish the site](059-choose-a-host-and-publish-the-site.md) | J22 | 2 | Yes |
+| 060 | [Give the site a domain](060-give-the-site-a-domain.md) | J22 | 1 | Yes |
+| 061 | [Add Giant Tiger and Shoppers Drug Mart stores](061-add-giant-tiger-and-shoppers-drug-mart.md) | J21 | 1 | Yes |
+| 062 | [Add an Ontario Costco price](062-add-an-ontario-costco-price.md) | J21 | 0.5 | Yes |
+| 063 | [Decide how prices are refreshed automatically](063-decide-how-prices-are-refreshed-automatically.md) | J21 | 1 | Yes |
+| 064 | [Propose a price refresh for review](064-propose-a-price-refresh-for-review.md) | J21 | 3 | Yes |
