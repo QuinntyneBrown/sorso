@@ -22,7 +22,7 @@ Chosen controls stay distinct in forced colours, sticky bars release in short wi
 - [x] [230 — Keep selected controls distinct in forced colours](230-keep-selected-controls-distinct-in-forced-colours.md)
 - [x] [231 — Release the bars in a short viewport](231-release-the-bars-in-a-short-viewport.md)
 - [x] [232 — Apply the text-spacing overrides](232-apply-the-text-spacing-overrides.md)
-- [ ] [233 — Check the target size of primary actions](233-check-the-target-size-of-primary-actions.md)
+- [x] [233 — Check the target size of primary actions](233-check-the-target-size-of-primary-actions.md)
 - [ ] [234 — Make each status understandable without colour](234-make-each-status-understandable-without-colour.md)
 - [ ] [235 — Stop motion in reduced-motion mode](235-stop-motion-in-reduced-motion-mode.md)
 - [ ] [236 — Check continuous motion and flash limits](236-check-continuous-motion-and-flash-limits.md)

@@ -84,3 +84,30 @@ test('phone controls survive text spacing overrides', async ({ page }) => {
     expect(await site.clippedLabels()).toEqual([]);
   }
 });
+
+// Traces to: L2-048.3
+test('phone targets have room for a pointer including sources and dialog actions', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await site.open();
+  await expect(site.count).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  expect(await site.smallTargets()).toEqual([]);
+  for (const action of [site.heroDirections, site.openFilters, site.themeToggle]) {
+    const box = (await action.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+  }
+  await site.openFilters.click();
+  await expect(site.closeDialog).toBeVisible();
+  for (const action of [site.closeDialog, site.applyFilterSheet]) {
+    const box = (await action.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+  }
+  expect(await site.smallTargets()).toEqual([]);
+  await site.closeDialog.click();
+  for (const path of ['/guide', '/chat', '/compare', '/lista', '/deal/metro-eska-spring-24x500-599', '/store/metro-iona']) {
+    await page.goto(path);
+    await site.settle();
+    expect(await site.smallTargets(), path).toEqual([]);
+  }
+});

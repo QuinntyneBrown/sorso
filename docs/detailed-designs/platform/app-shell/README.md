@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- Keep inline source links at least 24px in both dimensions. The main action, filter sheet controls and close buttons have a 44px minimum on phones.
 - With increased spacing, the bottle count can move its label to a new line. Reserve room for unit labels and let the phone sort columns size to their words.
 - At 500px high or below, scroll the header, filters, table headings, Guide contents and calculation with the page. Slim the bars on a landscape phone. Keep mobile navigation fixed within half the window.
 - In forced colours, underline the selected unit, current page and pressed sort or filter in addition to their changing fills. Reserve the outline for keyboard focus.

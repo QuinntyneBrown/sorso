@@ -469,6 +469,14 @@ export class Site {
       labels.filter(el => el.clientWidth > 1 && el.scrollWidth > el.clientWidth + 1)
         .map(el => el.textContent?.trim().slice(0, 60)));
   }
+  get applyFilterSheet() { return this.dialog.getByRole('button', { name: /^Show [0-9]/ }); }
+  async smallTargets() {
+    return this.page.locator('a[href], button, input, select, textarea, summary, [role=button]')
+      .filter({ visible: true }).evaluateAll(nodes => nodes.flatMap(node => {
+        const { width, height } = node.getBoundingClientRect();
+        return Math.min(width, height) < 24 ? [node.outerHTML.slice(0, 90)] : [];
+      }));
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
