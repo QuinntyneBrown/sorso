@@ -1,7 +1,7 @@
 /* sorso design tokens: the single source of truth for docs/design-system and docs/mocks.
    Three tiers: --palette-* primitives, semantic --color-* (themes override these), and component properties in
    assets/components.css. Components read semantic tokens, never the palette.
-   The running app still reads frontend/src/styles/; see "Status" in README.md. */
+   The running app loads these tokens directly. See "Status" in README.md. */
 @font-face {
   font-family: 'Archivo';
   font-style: normal;

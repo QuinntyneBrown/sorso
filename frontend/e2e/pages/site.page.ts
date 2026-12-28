@@ -441,6 +441,8 @@ export class Site {
   rowNotRated = (id: string) => this.offerRow(id).getByRole('button', { name: /^Not rated/ });
   dossierAmount = (id: string) => this.dossierOffer(id).locator('.deal__amount');
   dossierDeal = (id: string) => this.dossierOffer(id).getByRole('link', { name: /^Deal card/ });
+  get pageContainer() { return this.page.getByRole('main').locator('.container').first(); }
+  get canvas() { return this.page.locator('body'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

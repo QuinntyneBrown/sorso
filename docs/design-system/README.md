@@ -6,7 +6,7 @@ Prices, stores and dates in the examples are copied from the mocks. They are not
 
 ## Status
 
-The app loads these tokens before its original styles. [One dollar buys](components/dollar.html) uses the new design. Existing screens retain their styles in `frontend/src/styles/` until their migration. The CSS budget stays at 30 KB.
+The app uses these tokens for its body type, foreground, canvas and page gutters. The remaining original components declare only extra tokens. [One dollar buys](components/dollar.html) uses the new design. Existing screens retain their styles in `frontend/src/styles/` until their migration. The CSS budget stays at 30 KB.
 
 The fonts in `assets/fonts/` are shared by both.
 
