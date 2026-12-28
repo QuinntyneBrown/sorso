@@ -21,7 +21,7 @@ Every L2 criterion has a traced test or a recorded manual reason, checked by `np
 - [x] [447 — Check one folder and external files per component](447-check-one-folder-and-external-files-per-component.md)
 - [x] [448 — Check standalone components and signal state](448-check-standalone-components-and-signal-state.md)
 - [x] [449 — Enumerate the acceptance criteria](449-enumerate-the-acceptance-criteria.md)
-- [ ] [450 — Read criterion traces from executable tests](450-read-criterion-traces-from-executable-tests.md)
+- [x] [450 — Read criterion traces from executable tests](450-read-criterion-traces-from-executable-tests.md)
 - [ ] [451 — Validate manual verification records](451-validate-manual-verification-records.md)
 - [ ] [452 — Report uncovered acceptance criteria](452-report-uncovered-acceptance-criteria.md)
 - [ ] [453 — Fail npm test on an untested criterion](453-fail-npm-test-on-an-untested-criterion.md)

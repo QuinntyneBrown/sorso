@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { criteria } from './check-traces.ts';
+import { criteria, projectTraces, traces } from './check-traces.ts';
 
 const spec = readFileSync(new URL('../../docs/specs/L2.md', import.meta.url), 'utf8');
 const sample = `## L2-001: Sample
@@ -29,4 +29,41 @@ test('the L2 inventory agrees with the design index', () => {
   const requirements = new Set([...inventory.keys()].map(id => id.split('.')[0]));
   assert.ok(designs.includes('all ' + requirements.size + ' L2 requirements'));
   assert.ok(designs.includes(inventory.size + ' acceptance criteria'));
+});
+
+// Traces to: L2-058.2 (part)
+test('resolves only runnable test declarations and their enclosing tables and suites', () => {
+  const declarations = [
+    "// Traces to: L2-001.1, L2-001.2 (part)",
+    "test('direct', () => {});",
+    "// Traces to: L2-001.1 (part)",
+    "describe('suite', () => { it.each([[1]])('example', n => {}); });",
+    "// Traces to: L2-001.2",
+    "for (const n of [1, 2]) { test('loop', () => {}); }",
+    "const cases = [",
+    "  // Traces to: L2-001.2 (part: one example)",
+    "  ['case', 1],",
+    "];",
+    "for (const item of cases) { test('table', () => {}); }",
+    "// Traces to: L2-001.2",
+    "test.skip('skipped', () => {});",
+    "// Traces to: L2-001.2",
+    "const unused = 'test()';",
+  ].join('\n');
+  const inventory = criteria(sample);
+  const result = traces('sample.spec.ts', declarations, inventory);
+  assert.deepEqual(result.map(({ id, partial, line }) => [id, partial, line]), [
+    ['L2-001.1', false, 2], ['L2-001.2', true, 2], ['L2-001.1', true, 4],
+    ['L2-001.2', false, 6], ['L2-001.2', true, 11],
+  ]);
+  assert.throws(() => traces('sample.spec.ts', declarations.replace('L2-001.1', 'L2-001.3'), inventory),
+    /sample\.spec\.ts:2.*L2-001\.3/);
+});
+
+// Traces to: L2-058.2 (part)
+test('every criterion named by a live test exists in the L2 inventory', () => {
+  const mapped = projectTraces(criteria(spec));
+  for (const path of ['frontend/src/', 'frontend/e2e/', 'tools/build/', 'tools/catalog/']) {
+    assert.ok(mapped.some(trace => trace.file.startsWith(path)), 'missing traces in ' + path);
+  }
 });
