@@ -32,3 +32,6 @@
 .fine-print a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
 .action[aria-pressed="true"] { color: var(--color-fg-link); text-decoration-style: double; }
+.field-error { display: flex; gap: var(--space-2); align-items: center; color: var(--color-danger-fg); font-weight: 600; font-size: var(--font-size-md); }
+.field-error svg { flex: none; }
+.field-error svg { align-self: start; margin-top: 3px; }

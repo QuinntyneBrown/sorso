@@ -34,6 +34,7 @@ The unit applies to the whole interface and is kept on the device. Calculator en
 
 ### Rules
 
+- Describe each invalid field with only its own message. Include the accepted range and dot-decimal hint where a fraction is allowed. Drop the association on correction and withhold the total until all visible fields are valid.
 - Reset returns focus to the labelled price input and clears the price, count, mL, example selection, any field messages and any previous result. Reset is an empty form even though the first opening includes the comparison pack.
 - Only explicit selection of a current catalog example sets its attribution. Any typed edit or basis change clears it. Matching a preset’s numbers alone cannot identify a source.
 - For a valid sticker, divide one dollar by the exact bottle cost. Show the equivalent water volume in text with the price, and draw its level beside the local best buy when available. Withhold both the calculated level and price on empty or invalid input.

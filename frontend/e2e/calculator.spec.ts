@@ -172,3 +172,29 @@ test('keyboard reset clears presets and invalid entries then focuses price', asy
     await expect(site.stickerPrompt).toContainText('Enter a price');
   }
 });
+
+
+// Traces to: L2-011.1, L2-011.2, L2-011.3
+test('each invalid sticker field describes only its own range until corrected', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#calculator');
+  await site.calculate('5,39', '1.5', '500,5');
+  await expect(site.truePrice).toHaveCount(0);
+  await expect(site.calculatorErrors).toHaveCount(3);
+  const fields = [
+    [site.stickerPrice, 'price', 'Price: enter 0.01 to 10000.00, using a dot and at most two decimals.', '5.39'],
+    [site.bottleCount, 'count', 'Number of bottles: enter a whole number from 1 to 100.', '40'],
+    [site.eachVolume, 'ml', 'Volume: enter 1 to 100000 mL. Use a dot for decimals.', '500'],
+  ] as const;
+  for (const [field, id, reason, value] of fields) {
+    await expect(field).toHaveAttribute('aria-invalid', 'true');
+    await expect(field).toHaveAttribute('aria-describedby', 'calc-' + id + '-error');
+    await expect(field).toHaveAccessibleDescription(reason, { timeout: 1500 });
+    await field.fill(value);
+    await expect(field).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(field).not.toHaveAttribute('aria-describedby');
+    if (id !== 'ml') await expect(site.truePrice).toHaveCount(0);
+  }
+  await expect(site.calculatorErrors).toHaveCount(0);
+  await expect(site.truePrice).toHaveText('$0.27/L');
+});

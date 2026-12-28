@@ -96,7 +96,6 @@
                     autocomplete="off"
                     aria-label="Price ($)"
                     placeholder="0.00"
-                    aria-describedby="calc-err"
                     value="7.50"
                     class="sentence__input"
                     style="--w: 4.8ch" />
@@ -105,14 +104,13 @@
                     inputmode="decimal"
                     autocomplete="off"
                     aria-label="Total volume (mL)"
-                    aria-describedby="calc-err"
                     value="2640"
                     class="sentence__input"
                     style="--w: 5.4ch" />
                   mL.
                 </p>
                 <button type="button" class="action u-mt-8" data-mock-href="../../pages/calculator/result-more.html">I know the number of bottles</button>
-                <div id="calc-err" role="alert"></div>
+                <div class="calculator__errors"></div>
               </form>
               <div class="calculator__out" aria-live="polite">
                 <div class="calculator__words">

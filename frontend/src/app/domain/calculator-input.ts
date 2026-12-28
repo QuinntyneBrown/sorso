@@ -7,7 +7,7 @@ export type Parsed = { value: Rational } | { error: string };
 /** Limits and most decimals, with the message that names both. */
 const RULES: Record<FieldKind, { min: [bigint, bigint]; max: bigint; decimals: number; error: string }> = {
   price: { min: [1n, 100n], max: 10_000n, decimals: 2, error: 'Price: enter 0.01 to 10000.00, using a dot and at most two decimals.' },
-  volume: { min: [1n, 1n], max: 100_000n, decimals: Infinity, error: 'Volume: enter 1 to 100000 mL.' },
+  volume: { min: [1n, 1n], max: 100_000n, decimals: Infinity, error: 'Volume: enter 1 to 100000 mL. Use a dot for decimals.' },
   count: { min: [1n, 1n], max: 100n, decimals: 0, error: 'Number of bottles: enter a whole number from 1 to 100.' },
 };
 

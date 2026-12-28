@@ -20,13 +20,13 @@
         {{ basis() === 'bottles' ? 'mL each.' : 'mL.' }}
       </div>
       @if (errors().price) {
-        <span class="field__error" id="calc-price-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().price }}</span>
+        <span class="field-error" id="calc-price-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().price }}</span>
       }
       @if (errors().count) {
-        <span class="field__error" id="calc-count-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().count }}</span>
+        <span class="field-error" id="calc-count-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().count }}</span>
       }
       @if (errors().ml) {
-        <span class="field__error" id="calc-ml-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().ml }}</span>
+        <span class="field-error" id="calc-ml-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().ml }}</span>
       }
       <button class="action" type="button" (click)="switchBasis()">
         {{ basis() === 'bottles' ? 'I only know the total volume' : 'I know the number of bottles' }}

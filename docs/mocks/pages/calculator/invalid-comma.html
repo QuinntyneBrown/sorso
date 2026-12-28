@@ -97,7 +97,7 @@
                     aria-label="Price ($)"
                     placeholder="0.00"
                     aria-invalid="true"
-                    aria-describedby="calc-err"
+                    aria-describedby="calc-price-error"
                     value="3,29"
                     class="sentence__input"
                     style="--w: 4.8ch" />
@@ -106,7 +106,6 @@
                     inputmode="numeric"
                     autocomplete="off"
                     aria-label="Bottles or cans in the pack"
-                    aria-describedby="calc-err"
                     value="24"
                     class="sentence__input"
                     style="--w: 2.8ch" />
@@ -115,15 +114,14 @@
                     inputmode="decimal"
                     autocomplete="off"
                     aria-label="Size of each one (mL)"
-                    aria-describedby="calc-err"
                     value="500"
                     class="sentence__input"
                     style="--w: 4.2ch" />
                   mL each.
                 </p>
                 <button type="button" class="action u-mt-8" data-mock-href="../../pages/calculator/total-volume.html">I only know the total volume</button>
-                <div id="calc-err" role="alert">
-                  <p class="field-error">
+                <div class="calculator__errors">
+                  <p class="field-error" id="calc-price-error" role="alert">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -138,7 +136,7 @@
                       <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
                       <path d="M12 9v4"></path>
                       <path d="M12 17h.01"></path></svg
-                    >Enter a price from 0.01 to 10000.00, with a dot, such as 3.29.
+                    >Price: enter 0.01 to 10000.00, using a dot and at most two decimals.
                   </p>
                 </div>
               </form>

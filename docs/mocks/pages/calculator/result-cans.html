@@ -96,7 +96,6 @@
                     autocomplete="off"
                     aria-label="Price ($)"
                     placeholder="0.00"
-                    aria-describedby="calc-err"
                     value="6.49"
                     class="sentence__input"
                     style="--w: 4.8ch" />
@@ -105,7 +104,6 @@
                     inputmode="numeric"
                     autocomplete="off"
                     aria-label="Bottles or cans in the pack"
-                    aria-describedby="calc-err"
                     value="12"
                     class="sentence__input"
                     style="--w: 2.8ch" />
@@ -114,14 +112,13 @@
                     inputmode="decimal"
                     autocomplete="off"
                     aria-label="Size of each one (mL)"
-                    aria-describedby="calc-err"
                     value="355"
                     class="sentence__input"
                     style="--w: 4.2ch" />
                   mL each.
                 </p>
                 <button type="button" class="action u-mt-8" data-mock-href="../../pages/calculator/total-volume.html">I only know the total volume</button>
-                <div id="calc-err" role="alert"></div>
+                <div class="calculator__errors"></div>
               </form>
               <div class="calculator__out" aria-live="polite">
                 <div class="calculator__words">
