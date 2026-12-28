@@ -25,8 +25,9 @@
       }
       <p class="fine-print">Still and sparkling water are scored apart. Taste is yours to judge. Filters and units never change the score.</p>
     } @else {
-      <div class="notice notice--warn">
-        <div class="notice__body"><strong>Not rated. </strong>This offer has no score because {{ reason() }}.</div>
+      <div class="dialog__sect dialog__sect--tight">
+        <h3>Not rated</h3>
+        <p data-testid="score-reason">This offer has no score because {{ reason() }}.</p>
       </div>
     }
   </div>

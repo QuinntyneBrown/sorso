@@ -31,7 +31,12 @@ async function unrated(site: Site, id: string, reason: string) {
   await expect(site.rowScore(id)).toHaveCount(0);
   await button.click();
   await expect(site.dialog).toContainText('This offer has no score because ' + reason + '.');
+  await expect(site.unratedHeading).toBeVisible({ timeout: 1400 });
+  await expect(site.unratedReason).toHaveText('This offer has no score because ' + reason + '.');
   await expect(site.scoreTotal).toHaveCount(0);
+  await expect(site.scoreBars).toHaveCount(0);
+  await expect(site.scoreValues).toHaveCount(0);
+  await expect(site.scoreWeights).toHaveCount(0);
   await site.page.keyboard.press('Escape');
   await expect(button).toBeFocused();
 }

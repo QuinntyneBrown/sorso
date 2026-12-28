@@ -1,6 +1,6 @@
 # 023 — Restyle the score dialog and say the kinds are scored apart
 
-**Status:** Open · **Type:** Epic · **Journey:** J07 · **Effort:** 0.175 days
+**Status:** Completed · **Type:** Epic · **Journey:** J07 · **Effort:** 0.175 days
 
 ## Goal
 
@@ -20,7 +20,7 @@
 
 - [x] [279 — Explain separate scoring for each water kind](279-explain-separate-scoring-for-each-water-kind.md)
 - [x] [280 — Style the score breakdown and bars](280-style-the-score-breakdown-and-bars.md)
-- [ ] [281 — Present the reason an offer has no score](281-present-the-reason-an-offer-has-no-score.md)
+- [x] [281 — Present the reason an offer has no score](281-present-the-reason-an-offer-has-no-score.md)
 
 ## Notes
 

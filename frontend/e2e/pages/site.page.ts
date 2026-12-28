@@ -635,6 +635,8 @@ export class Site {
   dialogOverflow = () => this.dialog.evaluate(dialog => Math.max(0,
     ...[dialog, ...dialog.querySelectorAll<HTMLElement>('.dialog__head, .dialog__body, .dialog__sect')]
       .map(element => element.scrollWidth - element.clientWidth)));
+  get unratedHeading() { return this.dialog.getByRole('heading', { name: 'Not rated' }); }
+  get unratedReason() { return this.dialog.getByTestId('score-reason'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
