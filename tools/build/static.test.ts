@@ -57,3 +57,8 @@ test('every direct static address in the published catalog has its own page', ()
     assert.equal(readFileSync(path.join(dist, route, 'index.html'), 'utf8'), index, route);
   }
 });
+
+// Traces to: L2-037.3
+test('the site has no CNAME before a domain is chosen', () => {
+  assert.deepEqual(files.filter(file => path.basename(file).toUpperCase() === 'CNAME'), []);
+});
