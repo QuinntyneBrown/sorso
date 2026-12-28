@@ -119,3 +119,27 @@ test('shelf suggestions state the original pack price with their own caveat and 
   await expect(site.suggestionItem(lower)).toContainText('Listed $2.98 for 24 × 500 mL');
   expect(await site.overflow()).toBeLessThanOrEqual(0);
 });
+
+// Traces to: L2-024.5
+test('only a retired comparison disappears after a catalog refresh', async ({ page }) => {
+  const site = new Site(page);
+  await site.compareFirstThree();
+  await page.reload();
+  await expect(site.comparisonProducts).toHaveCount(3);
+  expect(await site.comparisonIds()).toEqual([food, metro, fizz]);
+
+  await page.route('**/data/catalog.*.json', async (route) => {
+    const json = await (await route.fetch()).json();
+    json.offers = json.offers.filter((offer: { id: string }) => offer.id !== metro);
+    await route.fulfill({ json });
+  });
+  await page.reload();
+  await expect(site.droppedComparison).toContainText('1 saved offer is gone.', { timeout: 1700 });
+  await expect(site.comparisonProducts).toHaveCount(2);
+  expect(await site.comparisonIds()).toEqual([food, fizz]);
+  expect(await site.savedComparison()).toEqual([food, fizz]);
+  await page.reload();
+  await expect(site.comparisonProducts).toHaveCount(2);
+  expect(await site.comparisonIds()).toEqual([food, fizz]);
+  await expect(site.droppedComparison).toHaveCount(0);
+});

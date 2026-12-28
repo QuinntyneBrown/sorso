@@ -1,6 +1,6 @@
 # 030 — Add Undo and complete comparison suggestions
 
-**Status:** Open · **Type:** Epic · **Journey:** J11 · **Effort:** 0.425 days
+**Status:** Completed · **Type:** Epic · **Journey:** J11 · **Effort:** 0.425 days
 
 ## Goal
 
@@ -25,7 +25,7 @@ A removed or cleared comparison can be undone, and up to 5 offers are suggested,
 - [x] [110 — Invalidate comparison undo after another change](110-invalidate-comparison-undo-after-another-change.md)
 - [x] [111 — Suggest unselected deals including a qualifying shelf price](111-suggest-unselected-deals-including-a-qualifying-shelf-price.md)
 - [x] [112 — Explain a shelf suggestion on Compare](112-explain-a-shelf-suggestion-on-compare.md)
-- [ ] [113 — Drop retired comparisons with notice](113-drop-retired-comparisons-with-notice.md)
+- [x] [113 — Drop retired comparisons with notice](113-drop-retired-comparisons-with-notice.md)
 
 ## Notes
 
