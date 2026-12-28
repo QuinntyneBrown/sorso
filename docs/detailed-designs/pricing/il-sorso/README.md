@@ -28,6 +28,7 @@ Still and sparkling water are scored apart, so a score of one kind says nothing 
 
 ### Rules
 
+- The score uses the same native bottom sheet and centered dialog as All filters. Keep the close button reachable as explanations scroll. A 104px total sits above three text weights and values. Each decorative meter fills to the displayed component percentage and never substitutes for the number.
 - State in each score breakdown that still and sparkling water are scored apart. Identify the water, store and cohort. Pair each weight with the corresponding component for this offer, rounded once to one decimal with trailing zero omitted.
 | Component | Formula |
 |---|---|

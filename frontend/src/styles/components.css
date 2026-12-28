@@ -18,9 +18,9 @@ a { color: inherit; }
 .app a { color: var(--color-acqua-text); text-underline-offset: var(--size-3); text-decoration: underline; }
 :where(.app) :where(button, input, select, textarea) { font: inherit; color: inherit; }
 .app :focus-visible { outline: var(--border-3) solid var(--color-focus); outline-offset: var(--size-3); }
-.app :is(.score-card__total, .score-card__value, .closed__figure) { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; font-variation-settings: "opsz" 6; }
-:is(.board__count, .dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source) { color: var(--color-muted); }
-:is(.dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source, .score-card__formula) { font-size: var(--font-size-13_5); }
+.app .closed__figure { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; font-variation-settings: "opsz" 6; }
+:is(.board__count, .dialog__sub, .ticketfacts__source) { color: var(--color-muted); }
+:is(.dialog__sub, .ticketfacts__source) { font-size: var(--font-size-13_5); }
 .visually-hidden { clip-path: inset(50%); white-space: nowrap; width: var(--size-1); height: var(--size-1); position: absolute; overflow: hidden; }
 .container { width: 100%; max-width: calc(var(--layout-page-max) + 2 * var(--layout-page-gutter)); margin-inline: auto; padding-inline: var(--layout-page-gutter); }
 html { scroll-padding: var(--size-80) 0; }
@@ -135,7 +135,7 @@ html { scroll-padding: var(--size-80) 0; }
 .closed__field input::placeholder { color: var(--color-paper-line); font-size: var(--font-size-28); font-weight: 500; }
 [data-theme="dark"][data-theme] .app .closed__sum { background: var(--color-paper-dim); }
 .app .closed__out { align-items: center; gap: var(--space-3); min-height: var(--size-64); padding-top: var(--space-2); border-top: var(--border-2) dashed var(--color-paper-line); font-size: var(--font-size-14); font-weight: 700; line-height: 1.35; display: flex; }
-.app .closed__out :is(.score-card__total, .score-card__value, .closed__figure) { font-variation-settings: "opsz" 6; font-size: var(--font-size-52); font-weight: 800; line-height: 1; }
+.app .closed__out .closed__figure { font-variation-settings: "opsz" 6; font-size: var(--font-size-52); font-weight: 800; line-height: 1; }
 .app .closed__figure { flex: none; }
 .closed__hint { color: var(--color-paper-muted); font-weight: 500; }
 .app .closed__sum :focus-visible { outline-color: var(--color-paper-focus); }
@@ -189,16 +189,9 @@ html { scroll-padding: var(--size-80) 0; }
 .board__body { display: flex; flex-direction: column; gap: var(--space-3); }
 .filters__summary { font-weight: 700; }
 .board__count, .dialog__sub,
-.score-card__weight, .score-card__why, .score-card__formula, .ticketfacts__source { color: var(--color-muted); }
-.dialog__sub, .score-card__weight, .score-card__why,
-.score-card__formula, .ticketfacts__source { font-size: var(--font-size-13_5); }
+.ticketfacts__source { color: var(--color-muted); }
+.dialog__sub, .ticketfacts__source { font-size: var(--font-size-13_5); }
 .app .dialog__title { font-size: var(--font-size-26); }
-.app .score-card__total { font-size: var(--font-size-72); font-weight: 800; line-height: 1; }
-.score-card__of { font-size: var(--font-size-22); }
-.score-card__value { font-size: var(--font-size-22); font-family: var(--font-display); }
-.score-card__line { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; }
-.score-card__bar, .score-card__fill { height: var(--space-2); border-radius: var(--radius-full); background: var(--color-line); }
-.score-card__fill { width: calc(var(--v) * 1%); background: var(--color-acqua); }
 .app .region--tight { padding-top: var(--space-4); }
 .icon { flex: 0 0 auto; }
 .icon--inline { display: inline; vertical-align: -0.125em; }

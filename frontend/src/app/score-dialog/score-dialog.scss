@@ -1,22 +1,12 @@
-/* The native dialog is the scrim: its own box is cleared so the design system's sheet and card apply. */
-.scrim {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  color: var(--color-ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.scrim::backdrop {
-  background: transparent;
-}
-
-@media (width >= 768px) {
-  .scrim {
-    padding: var(--space-6);
-  }
-}
+:host { display: contents; }
+.figure { font-family: var(--font-family-display); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.score__total { font-size: 104px; line-height: 0.9; }
+.score__part { display: flex; justify-content: space-between; }
+.dialog__sect { display: grid; gap: var(--space-3); }
+.dialog__sect--tight { gap: var(--space-2); }
+.meter { height: 14px; border-radius: var(--radius-xs) var(--radius-sm) var(--radius-sm) var(--radius-xs); background: var(--color-shallow); overflow: hidden; }
+.meter__fill { display: block; height: 100%; width: var(--fill); background: var(--color-meter); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.score__part { gap: var(--space-4); }
+.score__part strong:first-child { overflow-wrap: anywhere; }
+.score__part strong:last-child { flex: none; }
+.dialog__head .fine-print { margin-top: 6px; overflow-wrap: anywhere; }

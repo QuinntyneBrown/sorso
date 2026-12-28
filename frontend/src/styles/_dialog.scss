@@ -1,0 +1,65 @@
+/* Keep both actions in view as the options scroll. */
+dialog.dialog:not([open]) { display: none; }
+dialog.dialog {
+  margin: auto 0 0;
+  width: 100vw;
+  max-width: none;
+  max-height: 92dvh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--color-bg-surface);
+  color: var(--color-fg-default);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: rise var(--duration-sheet) var(--ease-sheet);
+}
+dialog.dialog::backdrop { background: var(--color-bg-backdrop); }
+dialog.dialog .dialog__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-5); padding: var(--space-6) 14px 14px 22px; border: 0; }
+dialog.dialog .dialog__close {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  flex: none;
+  width: var(--target-comfortable);
+  height: var(--target-comfortable);
+  background: var(--color-bg-subtle);
+  color: inherit;
+  border: 0;
+}
+dialog.dialog .dialog__body {
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 6px 22px var(--space-9);
+  gap: var(--space-10);
+  overscroll-behavior: contain;
+}
+dialog.dialog .dialog__foot {
+  justify-content: flex-start;
+  padding: 14px 22px calc(18px + env(safe-area-inset-bottom));
+  border-color: var(--color-border-default);
+}
+dialog.dialog .dialog__foot .button { padding-inline: var(--space-3); }
+dialog.dialog .dialog__foot .button:disabled { opacity: 0.55; cursor: default; }
+dialog.dialog .dialog__head, dialog.dialog .dialog__foot { flex: none; }
+dialog.dialog .heading-title { font: 600 var(--text-size-title)/1.06 var(--font-family-display); letter-spacing: -0.02em; text-wrap: balance; }
+dialog.dialog .fine-print { font-size: var(--text-size-fine-print); line-height: 1.5; color: var(--color-fg-muted); }
+@media (height <= 500px) {
+  dialog.dialog { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  dialog.dialog .dialog__body { overflow: visible; }
+}
+
+@media (width >= 768px) {
+  dialog.dialog {
+    margin: auto;
+    width: min(620px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    border-radius: var(--radius-lg);
+  }
+  dialog.dialog .dialog__head { padding: var(--space-8) var(--space-7) 18px var(--space-10); }
+  dialog.dialog .dialog__body { padding: var(--space-2) var(--space-10) var(--space-11); }
+  dialog.dialog .dialog__foot { padding: 18px var(--space-10) 26px; }
+  dialog.dialog .dialog__foot .button { padding-inline: 26px; }
+}

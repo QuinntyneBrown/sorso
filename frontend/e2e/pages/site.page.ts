@@ -627,6 +627,14 @@ export class Site {
   get sheetDistance() { return this.dialog.getByRole('combobox', { name: 'Max driving distance' }); }
   get scoreWeights() { return this.dialog.getByTestId('score-weight'); }
   get scoreValues() { return this.dialog.getByTestId('score-value'); }
+  get scoreFigures() { return this.scoreTotal.locator('.score__total'); }
+  get scoreBars() { return this.dialog.locator('.meter'); }
+  get scoreCaptions() { return this.dialog.locator('.dialog__sect .fine-print'); }
+  scoreBarFractions = () => this.scoreBars.evaluateAll(bars =>
+    bars.map(bar => bar.firstElementChild!.getBoundingClientRect().width / bar.getBoundingClientRect().width));
+  dialogOverflow = () => this.dialog.evaluate(dialog => Math.max(0,
+    ...[dialog, ...dialog.querySelectorAll<HTMLElement>('.dialog__head, .dialog__body, .dialog__sect')]
+      .map(element => element.scrollWidth - element.clientWidth)));
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

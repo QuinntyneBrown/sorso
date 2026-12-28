@@ -14,7 +14,7 @@ test('score explanations describe value without judging taste or quality', async
     await expect(site.dialog).toBeVisible();
     if (id === shelf) await expect(site.dialog).toContainText('Not rated');
     else {
-      await expect(site.scoreTotal).toHaveText('98 / 100');
+      await expect(site.scoreTotal).toHaveText('98 of 100');
       for (const label of ['Price', 'Proximity', 'Freshness of check']) await expect(site.dialog).toContainText(label);
     }
     const explanation = (await site.dialog.innerText()).replace('Taste is yours to judge.', '');
@@ -103,10 +103,38 @@ test('the offer score names its own water group and explains all three component
     await expect(site.dialog).toContainText('Still and sparkling water are scored apart.', { timeout: 1200 });
     await expect(site.dialog).toContainText(product);
     await expect(site.dialog).toContainText(group);
-    await expect(site.scoreTotal).toHaveText(total + ' / 100');
+    await expect(site.scoreTotal).toHaveText(total + ' of 100');
     await expect(site.scoreWeights).toHaveText(['60%', '25%', '15%']);
     await expect(site.scoreValues).toHaveText([...values]);
     await site.closeDialog.press('Enter');
     await expect(site.rowExplain(id)).toBeFocused();
+  }
+});
+
+// Traces to: L2-015.3, L2-048.3 (part)
+test('score meters fit beside long captions and the close control stays reachable', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await site.open();
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 640 });
+    await site.heroScore.press('Enter');
+    await expect(site.scoreBars).toHaveCount(3, { timeout: 1400 });
+    await expect(site.scoreFigures).toHaveCSS('font-size', '104px');
+    await expect(site.scoreBars.first()).toHaveCSS('height', '14px');
+    await expect(site.scoreCaptions).toHaveText([
+      'Cheaper than 1 of 1 other still waters, 0 tied', '1.77 km drive from L5A 4E6', 'Checked today',
+    ]);
+    const fractions = await site.scoreBarFractions();
+    for (const [i, fraction] of [1, 0.912, 1].entries()) expect(fractions[i]).toBeCloseTo(fraction, 3);
+    await expect(site.closeDialog).toBeFocused();
+    await expect(site.closeDialog).toBeInViewport({ ratio: 1 });
+    const box = (await site.dialog.boundingBox())!;
+    expect(box.width).toBe(width === 360 ? 360 : 620);
+    expect(await site.dialogOverflow()).toBe(0);
+    await site.scoreCaptions.last().scrollIntoViewIfNeeded();
+    await expect(site.closeDialog).toBeInViewport({ ratio: 1 });
+    await site.closeDialog.press('Enter');
+    await expect(site.heroScore).toBeFocused();
   }
 });

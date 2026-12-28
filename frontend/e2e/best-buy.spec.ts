@@ -79,7 +79,7 @@ test('the winning score opens its own breakdown and takes focus back', async ({ 
   await site.heroScore.press('Enter');
   await expect(site.dialog).toHaveAccessibleName('How this is scored');
   await expect(site.dialog).toContainText('Selection Spring Water, Food Basics & Pharmacy');
-  await expect(site.scoreTotal).toHaveText('98 / 100');
+  await expect(site.scoreTotal).toHaveText('98 of 100');
   await page.keyboard.press('Escape');
   await expect(site.heroScore).toBeFocused();
   await expect(site.dialog).toHaveCount(0);

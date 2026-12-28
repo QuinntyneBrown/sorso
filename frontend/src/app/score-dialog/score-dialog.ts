@@ -1,4 +1,4 @@
-import { Component, ElementRef, afterNextRender, computed, input, output, viewChild } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, computed, input, output, viewChild } from '@angular/core';
 import { WEIGHTS, kindOf, notRatedReason, type Score } from '../domain/il-sorso';
 import type { Rational } from '../domain/conversion';
 import type { Listed } from '../domain/leaderboard';
@@ -53,15 +53,34 @@ export class ScoreDialog {
   });
 
   constructor() {
-    afterNextRender(() => this.dialog().nativeElement.showModal());
+    // A second score can replace the first within a frame, reusing the native dialog.
+    afterRenderEffect(() => {
+      this.subject();
+      const dialog = this.dialog().nativeElement;
+      if (dialog.open) return;
+      this.reported = false;
+      dialog.showModal();
+    });
   }
 
-  /** Closing the element fires its close event, which Escape does too. */
+  /** The shopper can move directly to the next score before the native close event. */
   protected close(): void {
     this.dialog().nativeElement.close();
+    this.notifyClosed();
   }
 
-  protected closeOnBackdrop(event: Event): void {
-    if (event.target === this.dialog().nativeElement) this.close();
+  private reported = false;
+
+  protected notifyClosed(): void {
+    if (this.reported || this.dialog().nativeElement.open) return;
+    this.reported = true;
+    this.closed.emit();
+  }
+
+  protected closeOnBackdrop(event: MouseEvent): void {
+    const dialog = this.dialog().nativeElement;
+    if (event.target !== dialog) return;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) this.close();
   }
 }

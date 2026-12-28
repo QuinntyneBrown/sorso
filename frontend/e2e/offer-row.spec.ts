@@ -157,7 +157,7 @@ test('the two sixth places keep their own actions when expanded on a phone', asy
   await expect(site.offerRow(first)).toContainText('We use only the days both agree on.');
   await expect(site.rowDeal(first)).toHaveAttribute('href', '/deal/' + first, { timeout: 1600 });
   await site.rowExplain(first).press('Enter');
-  await expect(site.scoreTotal).toHaveText('60 / 100');
+  await expect(site.scoreTotal).toHaveText('60 of 100');
   await page.keyboard.press('Escape');
   await expect(site.rowExplain(first)).toBeFocused();
   await site.rankedStore(5).press('Enter');
@@ -272,7 +272,7 @@ test('expanded facts keep member terms, score and store controls together', asyn
   await expect(site.rowDetails).toContainText(terms);
   await expect(site.detailScore).toHaveAccessibleName(/Il Sorso 98 of 100/);
   await site.detailScore.press('Enter');
-  await expect(site.scoreTotal).toHaveText('98 / 100');
+  await expect(site.scoreTotal).toHaveText('98 of 100');
   await page.keyboard.press('Escape');
   await expect(site.detailScore).toBeFocused();
   await page.setViewportSize({ width: 360, height: 740 });
