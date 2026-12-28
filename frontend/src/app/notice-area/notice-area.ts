@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, computed, effect, inject, linkedSignal, signal, untracked } from '@angular/core';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import { CompareStore } from '../compare/compare-store';
 import { ConnectivityStore } from '../connectivity/connectivity-store';
@@ -41,7 +41,12 @@ export class NoticeArea {
     return isCatalogStale(metadata.verifiedDate, offers, this.time.asOf()) ? longDate(metadata.verifiedDate) : null;
   });
 
-  protected readonly hasNotices = computed(() => this.offline() || this.staleSince() ||
+  /** Only counts may leave the validator. A new catalog can have new failures. */
+  protected readonly rejected = linkedSignal(() => {
+    const state = this.repository.state();
+    return state.kind === 'ready' ? state.rejected.length : 0;
+  });
+  protected readonly hasNotices = computed(() => this.offline() || this.staleSince() || this.rejected() ||
     (this.unsaved() && !this.unsavedDismissed()) || (this.message && !this.dismissed()) ||
     (this.dropped() && !this.droppedDismissed()));
 

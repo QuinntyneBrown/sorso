@@ -127,3 +127,24 @@ test('non-HTTPS catalog sources leave the check date and no outbound link', asyn
   await expect(site.chatOffers).toContainText('Checked on Dec 27, 2026. No source link');
   expect((await site.outboundLinks()).every(link => !link.href.includes('example.test'))).toBe(true);
 });
+
+
+// Traces to: L2-045.1, L2-045.2
+test('invalid record notices appear once on direct routes and reveal no rejected details', async ({ page }) => {
+  const site = new Site(page);
+  await serveChanged(page, catalog => catalog.offers.push(
+    bargain(catalog, 'invalid-offer-marker', { productName: 'Rejected marker', storeId: 'missing-store-marker' }),
+  ));
+  await site.open('/deal/foodbasics-selection-spring-24x500-329');
+  for (const path of ['', '/lista', '/compare', '/guide', '/chat', '/']) {
+    if (path) await page.goto(path);
+    await expect(site.noticeItems).toHaveCount(1, { timeout: 1800 });
+    await expect(site.rejectedNotice).toHaveText('1 offer could not be shown');
+    await expect(site.notices).toContainText('An incomplete record is left out of every count.');
+    await expect(site.body).not.toContainText(/missing-store-marker|Rejected marker|invalid-offer-marker/);
+    await expect(site.noticeActions).toHaveAccessibleName('Dismiss notice: 1 offer could not be shown.');
+    await site.noticeActions.press('Enter');
+    await expect(site.notices).toHaveCount(0);
+  }
+  await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');
+});

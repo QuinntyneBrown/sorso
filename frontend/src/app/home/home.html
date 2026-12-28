@@ -16,17 +16,6 @@
     }
     @case ('ready') {
       @if (summary(); as summary) {
-        @if (summary.rejected && !dismissed()) {
-          <div class="container">
-            <div class="notice notice--warn banner" role="status">
-              <div class="notice__body">
-                <strong data-testid="notice">{{ summary.rejected }} {{ summary.rejected === 1 ? 'offer' : 'offers' }} could not be shown</strong>
-                <span class="home__why">. An incomplete record is left out of every count.</span>
-              </div>
-              <button class="btn btn--sm" type="button" (click)="dismissed.set(true)">Dismiss</button>
-            </div>
-          </div>
-        }
         @boundary {
           <app-hero [catalog]="summary.catalog" (comparePrices)="boardWanted.set(true)" (revealLapsed)="revealLapsed()" (checkSticker)="checkSticker()" />
         } @error (let error; reset = $reset) {

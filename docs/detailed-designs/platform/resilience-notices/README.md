@@ -28,13 +28,14 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 | `StickerSum` | `sticker-sum/sticker-sum.ts` | Price per litre without a catalog |
 | `SectionError` | `section-error/section-error.ts` | Replaces one failed section |
 | `NoMatches` | `no-matches/no-matches.ts` | Ways back from filters that match nothing |
-| `NoticeArea` | `notice-area/notice-area.ts` | Offline, unsaved, stale, reset and dropped notices |
+| `NoticeArea` | `notice-area/notice-area.ts` | Offline, stale, unsaved, rejected record, reset and dropped notices |
 | `ToastStore`, `Toasts`, `Toast` | `toasts/toast-store.ts`, `toasts/toasts.ts`, `toast/toast.ts` | At most three messages in one live region |
 | `ConnectivityStore` | `connectivity/connectivity-store.ts` | Online state of the device |
 | `prepareForOffline` | `offline/offline-ready.ts` | Fetches the remaining code during idle time after the first pointer, wheel or keyboard action |
 
 ### Rules
 
+- Give the shared notice area the number of excluded records. Never render their names, identifiers or prices. Show one dismissible warning for the loaded catalog, including a direct entry to a valid card.
 - Place the named Notices region before the header on every route. Explain the limits of loaded prices offline, show the last verification date when stale and state how long blocked device choices last. Only optional notices offer dismissal.
 - Only the newest outlet renders messages. Keep an ordinary confirmation’s unused time with the message when a dialog opens or closes. The dialog’s links and dismissal buttons stay keyboard reachable.
 - Keep confirmations centered, above the tab bar on phones and below the header on wide screens. Reposition a stack if a focused control moves into its space, keeping a scrollable stack for short windows.

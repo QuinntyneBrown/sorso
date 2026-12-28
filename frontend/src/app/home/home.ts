@@ -61,7 +61,6 @@ export class Home {
   });
 
   protected readonly state = this.repository.state;
-  protected readonly dismissed = signal(false);
   /** Set after the first render, so screen readers hear the live region change. */
   private readonly rendered = signal(false);
 
@@ -79,13 +78,12 @@ export class Home {
   protected readonly summary = computed(() => {
     const state = this.state();
     if (state.kind !== 'ready') return null;
-    const { catalog, rejected } = state;
+    const { catalog } = state;
     return {
       catalog,
       ...statusCounts(catalog.offers, this.time.asOf()),
       stores: storeCounts(catalog.stores),
       verified: longDate(catalog.metadata.verifiedDate),
-      rejected: rejected.length,
     };
   });
 
@@ -165,7 +163,6 @@ export class Home {
   protected async retry(): Promise<void> {
     const focusHeading = () =>
       afterNextRender(() => this.region().nativeElement.querySelector<HTMLElement>('h1')?.focus(), { injector: this.injector });
-    this.dismissed.set(false);
     const loading = this.repository.reload();
     focusHeading();
     await loading;
