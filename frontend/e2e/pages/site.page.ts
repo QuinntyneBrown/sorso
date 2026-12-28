@@ -665,6 +665,10 @@ export class Site {
   get storeOfferRows() { return this.dialog.locator('.store-offers__item'); }
   get storePrices() { return this.storeOfferRows.locator('.figure'); }
   get storeActions() { return this.storeOfferRows.locator('.actions'); }
+  get priceSentence() { return this.calculatorRegion.locator('.sentence'); }
+  get stickerBasis() { return this.calculatorRegion.getByRole('button', { name: /^I (only )?know/ }); }
+  get stickerPrompt() { return this.calculatorRegion.getByTestId('waiting'); }
+  get calculatorErrors() { return this.calculatorRegion.getByRole('alert'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

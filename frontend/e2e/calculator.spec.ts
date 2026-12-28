@@ -18,3 +18,21 @@ test('regional calculator examples keep their own evidence and a local compariso
   await expect(site.exampleLink).toHaveAttribute('href', 'https://www.flyerdeals.ca/specials/water');
   await expect(site.stickerVerdict).toContainText('$3.29 at Food Basics & Pharmacy');
 });
+
+
+// Traces to: L2-010.1 (part), L2-011.2
+test('a new calculator sentence starts with the price and a quiet prompt', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#calculator');
+  await site.revealCalculator();
+  await expect(site.priceSentence).toContainText('It costs $', { timeout: 1500 });
+  await expect(site.stickerPrice).toHaveAccessibleName('Price ($)');
+  await expect(site.stickerPrice).toHaveValue('');
+  await expect(site.stickerPrice).toHaveAttribute('inputmode', 'decimal');
+  await expect(site.stickerPrice).toHaveAttribute('placeholder', '0.00');
+  await expect(site.stickerPrice).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(site.stickerBasis).toHaveText('I only know the total volume');
+  await expect(site.stickerPrompt).toContainText('Enter a price');
+  await expect(site.calculatorErrors).toHaveCount(0);
+  await expect(site.truePrice).toHaveCount(0);
+});

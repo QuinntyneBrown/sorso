@@ -1,5 +1,17 @@
-/* The calculator's styles come from the design system. The mock nests each control in its label;
-   here the message sits beside the label so that it does not become part of the field's name. */
-:host {
-  display: block;
+:host { display: block; }
+.heading-display { font: 600 var(--text-size-display)/0.98 var(--font-family-display); letter-spacing: -0.025em; text-wrap: balance; }
+.lede { font-size: var(--text-size-lede); line-height: 1.45; color: var(--color-fg-muted); max-width: 34em; text-wrap: pretty; }
+.calculator { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(var(--space-6), 2vw, var(--space-8)) clamp(var(--space-12), 8vw, 140px); margin-top: clamp(var(--space-8), 3vw, var(--space-12)); align-items: start; }
+.sentence { font: 500 var(--text-size-sentence)/1.55 var(--font-family-text); font-stretch: 92%; letter-spacing: -0.02em; max-width: 24em; text-wrap: pretty; }
+.calculator .sentence { line-height: 1.7; }
+.sentence__input {
+  font: inherit; font-stretch: inherit; letter-spacing: inherit; color: var(--color-fg-link); background: transparent; border: 0; border-bottom: 3px solid currentColor; border-radius: 0; padding: 0 0 var(--space-0-5); margin: 0 var(--space-0-5); min-height: 44px; line-height: 1.15; max-width: 100%;
+}
+.sentence__input:focus-visible { outline: var(--focus-ring-width) solid transparent; outline-offset: 0; box-shadow: 0 4px 0 currentColor; background-color: color-mix(in srgb, currentColor 14%, transparent); }
+.sentence__input { width: 4.2ch; text-align: center; }
+.sentence__input[aria-invalid='true'] { color: var(--color-danger-fg); }
+.lede { margin-top: var(--space-7); }
+.action { align-self: flex-start; min-height: 44px; padding: 0; text-align: left; color: inherit; font-weight: 600; background: none; border: none; text-decoration: underline; text-underline-offset: 5px; }
+@media (width >= 992px) {
+  .calculator { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

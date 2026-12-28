@@ -1,25 +1,14 @@
 <section class="container region" id="calculator" aria-labelledby="calc-title">
-  <h2 class="calc__title" id="calc-title">Truth Calculator</h2>
-  <p class="container__intro">Type any price you see on a shelf or a flyer. We turn it into the true price per litre.</p>
-  <div class="calc calc--answer-first">
+  <h2 class="heading-display" id="calc-title">Truth Calculator</h2>
+  <p class="lede">Type any price you see on a shelf or a flyer. We turn it into the true price per litre.</p>
+  <div class="calculator">
     <form class="panel" aria-label="Shelf price" novalidate (submit)="$event.preventDefault()">
-      <div class="calc__try calc__try--top">
-        <ng-container [ngTemplateOutlet]="examples" />
-      </div>
-      <div class="field field--price">
-        <label for="calc-price">Price ($)</label>
-        <input #price class="field__input" id="calc-price" inputmode="decimal" autocomplete="off" [formField]="fields.price"
+      <div class="sentence">
+        It costs $<input #price class="sentence__input" aria-label="Price ($)" placeholder="0.00" id="calc-price" inputmode="decimal" autocomplete="off" [formField]="fields.price"
           [attr.aria-invalid]="!!errors().price" [attr.aria-describedby]="errors().price ? 'calc-price-error' : null" />
         @if (errors().price) {
           <span class="field__error" id="calc-price-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().price }}</span>
         }
-      </div>
-      <div class="field field--basis">
-        <label for="calc-basis">The price is</label>
-        <select class="field__input" id="calc-basis" [formField]="fields.basis">
-          <option value="bottles">for a number of bottles or cans</option>
-          <option value="pack">for one total volume</option>
-        </select>
       </div>
       @if (basis() === 'bottles') {
         <div class="field field--count">
@@ -39,7 +28,10 @@
           <span class="field__error" id="calc-ml-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().ml }}</span>
         }
       </div>
-      <div class="calc__try calc__try--foot">
+      <button class="action" type="button" (click)="switchBasis()">
+        {{ basis() === 'bottles' ? 'I only know the total volume' : 'I know the number of bottles' }}
+      </button>
+      <div class="calc__try">
         <ng-container [ngTemplateOutlet]="examples" />
       </div>
       <button class="btn" type="button" (click)="reset()">Reset calculator</button>

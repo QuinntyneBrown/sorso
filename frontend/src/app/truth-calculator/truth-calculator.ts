@@ -95,6 +95,10 @@ export class TruthCalculator {
     this.price().nativeElement.focus();
   }
 
+  protected switchBasis(): void {
+    this.fields.basis().value.set(this.basis() === 'bottles' ? 'pack' : 'bottles');
+  }
+
   protected use(preset: Preset): void {
     this.fields().reset();
     this.model.set({ price: preset.price, basis: 'pack', count: '', ml: preset.ml });

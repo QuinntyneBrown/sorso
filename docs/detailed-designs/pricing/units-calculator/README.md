@@ -34,6 +34,7 @@ The unit applies to the whole interface and is kept on the device. Calculator en
 
 ### Rules
 
+- Start the sentence with a labelled decimal price input. Offer the other volume basis as a button. The untouched calculator prompts for a price with no alert and no calculation.
 - Use the placed store name on a calculator example, its provenance and the source link. An example may come from a regional branch, but the comparison still uses the local winner.
 - Prices, quantities, distances, countdowns and scores use tabular numerals. Check the computed style after the display font and component styles apply on both phone and desktop.
 - A selected unit applies to every shopping view. Comparison names the unit in the row heading and chat uses the short slash label. Neither changes the advertised pack or its price.
