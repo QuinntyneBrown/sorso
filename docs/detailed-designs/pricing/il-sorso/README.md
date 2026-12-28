@@ -55,6 +55,8 @@ An offer that is expired, stale, upcoming, a shelf price or unsized has no score
 
 ### Test strategy
 
+Exercise the visible Not rated control on a shelf price and an unsized flyer. Advance the fixture state to include future, expired and stale rows. Every explanation identifies the reason and omits the numeric total.
+
 Open the breakdown for each kind and for an unscored offer. The dialog may tell shoppers to judge taste themselves. It makes no claim about taste or quality.
 
 Compare both groups before and after switching units on the leaderboard. Filter to cans and check the three surviving scores again under a third unit.
