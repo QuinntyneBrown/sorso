@@ -37,6 +37,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- The full filters and quick choices read the same `DISTANCES` list. D-02 allows 2, 5 or 10 km by road, or any distance.
 - `board` ranks by whole cents for 24 × 500 mL through `caseCents`. `isShelfPrice` offers and unsized offers go to `unranked`.
 - `Filters` holds sets for `brand` and `pack`, and one value each for `label`, `kind`, `maxKm` and `store`. Choices within a set combine with OR, and filters combine with AND.
 - An offer with label `unspecified` matches neither the store brand choice nor the national brand choice.
@@ -66,7 +67,6 @@ Rows are drawn two at a time after the best buy is painted. `complete` turns tru
 - **Filter sentence (`L2-018`).** The design introduces a component `FilterSentence` that reads and writes the same `filters` and `sort` models as `FilterRibbon`. From 768px it replaces the ribbon in the page. Its `All filters` control opens `FilterSheet` as a centred dialog.
 - **Short lists (`L2-006`).** With no filter on, the ranked list shows 5 offers and the unranked list shows 2. A control named with the full count reveals the rest. Every shelf price at or below the best buy stays visible.
 - **Separate score lists (`L2-017`).** Under `value`, the ranked list splits by `kindOf` into two labelled lists, each ranked from 1.
-- **Distance choices (`L2-016`).** `DISTANCES` holds 2, 5, 8, 10 and 15. Decision D-02 requires 2, 5 and 10, so the design removes 8 and 15.
 - **Drive estimate (`L2-006`).** The expanded row shows the driving distance without the drive minutes. `offerView` gains the estimate from `Store.driveMin`.
 - **Pairs of filters (`L2-044`).** `ways` tries single removals only. The design tries pairs when no single removal brings an offer back.
 

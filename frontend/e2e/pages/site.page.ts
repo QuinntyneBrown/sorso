@@ -66,6 +66,10 @@ export class Site {
   get hero() { return this.page.getByTestId('hero'); }
   get shelfTip() { return this.page.getByTestId('hero-shelf'); }
   get heroPrice() { return this.page.getByTestId('hero-price'); }
+  get distance() { return this.page.getByRole('combobox', { name: 'Max driving distance' }); }
+  get distanceOptions() { return this.distance.getByRole('option'); }
+  get openFilters() { return this.page.getByRole('button', { name: /^Filters( |$)/ }); }
+  get rowStores() { return this.page.locator('app-leaderboard').getByTestId('store').filter({ visible: true }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

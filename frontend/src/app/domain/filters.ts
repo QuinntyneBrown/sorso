@@ -9,7 +9,7 @@ export const BRAND_CHOICES: Record<Brand, string> = {
 export const PACK_CHOICES: Record<Pack, string> = { small_bottles: 'Small bottles', large_bottles: '1 L bottles', cans: 'Cans', unstated: 'Size not given' };
 export const LABEL_CHOICES = { store: 'Store brand', national: 'National brand' } as const;
 export const KIND_CHOICES: Record<Kind, string> = { still: 'Still', sparkling: 'Sparkling' };
-export const DISTANCES = [2, 5, 8, 10, 15] as const;
+export const DISTANCES = [2, 5, 10] as const;
 
 export type LabelChoice = keyof typeof LABEL_CHOICES;
 

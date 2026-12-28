@@ -18,7 +18,7 @@ Distance offers Any, 2, 5 and 10 km, and every store is listed, disabled with 0 
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [078 — Limit distance choices to the agreed radii](078-limit-distance-choices-to-the-agreed-radii.md)
+- [x] [078 — Limit distance choices to the agreed radii](078-limit-distance-choices-to-the-agreed-radii.md)
 - [ ] [079 — Include unpriced stores in the store choices](079-include-unpriced-stores-in-the-store-choices.md)
 
 ## Notes
