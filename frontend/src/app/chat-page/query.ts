@@ -2,6 +2,7 @@ import type { Brand, Pack, Store } from '../domain/catalog';
 import { BRAND_CHOICES, KIND_CHOICES, LABEL_CHOICES, PACK_CHOICES, type LabelChoice } from '../domain/filters';
 import type { Kind } from '../domain/il-sorso';
 import { TOPICS } from '../guide-page/guide.content';
+import { budgetIn } from './budget';
 import { unheldNames, type Unheld } from './unheld';
 
 export interface Query {
@@ -13,6 +14,8 @@ export interface Query {
   maxKm?: number;
   /** How much water was asked for, in 500 mL bottles. */
   bottles?: number;
+  budgetCents?: number;
+  invalidBudget?: boolean;
   topic?: string;
   storeId?: string;
   storeFact?: 'hours' | 'address' | 'phone' | 'distance';
@@ -152,6 +155,7 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   const label = mentioned(words, labelTerms);
   const store = namedStore(words, stores);
   const bottles = bottlesIn(words);
+  const budget = budgetIn(words);
   const radius = words.match(/\b(\d+(?:\.\d+)?|[a-z]+)\s*(?:km|kilomet(?:er|re)s?)\b/)?.[1];
   const product = brand || pack || kind || label || store || bottles;
   const buying = /\b(price|prices|cost|buy|shop|deal|cheap|cheapest|best|bargain|offers?|sale|how much|affordable|inexpensive|economical|budget|discount(s|ed)?|coupons?|flyer)\b/.test(words);
@@ -159,6 +163,15 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   const supported = product || (/\b(water|bottles?|cases?)\b/.test(words) && (buying || asking.test(words)));
   const followUp = previous && (radius || /\b(closer|closest|nearest|compare|cheaper|again|instead|more|those|them)\b/.test(words));
   const query: Query = { ...previous, intent: plan?.intent ?? (supported || followUp ? 'price' : 'scope') };
+  delete query.invalidBudget;
+  if (budget === 'invalid') return { intent: 'price', invalidBudget: true };
+  if (budget !== undefined) {
+    query.budgetCents = budget;
+    delete query.bottles;
+    query.intent = 'price';
+  } else if (bottles || /\b(no budget|any price|no limit)\b/.test(words)) {
+    delete query.budgetCents;
+  }
   delete query.storeFact;
   if (query.intent === 'store') query.intent = supported ? 'price' : 'scope';
   delete query.topic;
@@ -217,7 +230,7 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
     delete query.water;
   }
   if (label) query.label = label;
-  if (bottles) query.bottles = bottles;
+  if (bottles && budget === undefined) query.bottles = bottles;
   if (radius) {
     const km = /^\d/.test(radius) ? Number(radius) : numbers.indexOf(radius);
     if (km >= 0) query.maxKm = km;

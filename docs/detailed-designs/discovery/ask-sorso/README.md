@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- Keep a valid budget across refinements and comparisons. Apply it to whole packs locally after validating the read tool’s first page. Search all matches so an affordable single can beat an unaffordable multipack. A price outside the limit is never recommended. Refuse ambiguous money before searching.
 - For a budget, divide integer cents by the advertised whole-pack price and round down. Calculate the total from that price. Count bottles or cans only for an explicit unambiguous pack matching its published volume. Never treat an unsized listing as a single item.
 - Read one explicit spending amount from the question, independently of kilometres and bottle counts. Use the calculator’s decimal price rules to get integer cents. A typed price for a particular pack is a deal question. An invalid or ambiguous budget needs clarification.
 - For an end-date question use the selected current flyer and its source. If only an unranked match exists, use its own window or explicitly say that the shelf observation has no end date. Keep check dates separate from end dates and retain the caveat.
@@ -72,7 +73,7 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Not built
 
-- **Budgets and whole packs (`L2-061`).** The design adds `budgetCents` to `Query`. The total covers whole packs at the advertised price. Today an amount is scaled by the litre.
+- **Whole packs (`L2-061`).** The total covers whole packs at the advertised price. Today an amount is scaled by the litre.
 - **Exclusions (`L2-061`).** The design adds `exclude`, a set of brands, packs and kinds. Today a question that rules out cans is read as a request for cans.
 - **Typed deals (`L2-061`).** A typed price and pack go to `calculate`, and the reply compares them with the best buy.
 - **Lower shelf price (`L2-061`, `L2-035`).** An answer that presents the best buy also names `cheaperShelf` from `selectHero`.

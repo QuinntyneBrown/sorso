@@ -7,6 +7,7 @@ import { isCatalogStale } from '../domain/offer-status';
 import { TOPICS } from '../guide-page/guide.content';
 import { kilometres, longDate, offerView } from '../offer-row/offer-view';
 import type { Unit } from '../units/unit-store';
+import { withinBudget } from './budget';
 import type { Query } from './query';
 import type { Unheld } from './unheld';
 import type { Result } from './water-reader';
@@ -51,6 +52,16 @@ function storeAnswer(store: Store, fact: Query['storeFact']): string {
   return store.name;
 }
 
+function budgetAnswer(entry: Ranked | undefined, cents: number): string {
+  const limit = formatCad({ num: BigInt(cents), den: 1n });
+  if (!entry) return `No whole pack fits your ${limit} budget with these choices.`;
+  const { packs, total, units, unit } = withinBudget(entry.offer, cents);
+  const containers = units === null ? '' : ` (${units} ${unit}${units === 1 ? '' : 's'})`;
+  const cost = formatCad({ num: total, den: 1n });
+  const name = offerView(entry, 'L').store;
+  return `At ${name}, ${limit} buys ${packs} pack${packs === 1 ? '' : 's'} of ${entry.offer.productName}${containers} for ${cost} total.`;
+}
+
 function matches(query: Query, { offer, store }: Listed): boolean {
   return (!query.storeId || query.storeId === store.id)
     && (!query.brand || query.brand === offer.brand)
@@ -76,7 +87,7 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
       id: branch.id, checked: longDate(branch.verifiedDate), source: branch.sourceUrls.find(Boolean),
       text: storeAnswer(branch, query.storeFact),
     };
-    const shopping = query.intent !== 'store' && !lacked && query.intent !== 'guide' && query.intent !== 'scope';
+    const shopping = !query.invalidBudget && query.intent !== 'store' && !lacked && query.intent !== 'guide' && query.intent !== 'scope';
     const stale = shopping && (catalogStale || result.stale);
     const expired = entries.length !== result.ids.length;
     const cards = stale || expired ? [] : entries.map(e => offerCard(e, unit, ml));
@@ -91,11 +102,14 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
       : `${proof.product} at ${proof.store} is a chain shelf price with no published end date. ${proof.caveat ?? ''}`);
     const missing = !ending && shopping && !stale && !expired && !cards.length;
     const compare = result.total > 1 && cards.length === 1 && query.intent === 'price';
-    const lead = shop ? shop.text
+    const spending = shopping && query.budgetCents && query.intent !== 'compare'
+      ? budgetAnswer(entries[0], query.budgetCents) : undefined;
+    const lead = query.invalidBudget ? 'Give me one budget in dollars, with up to two decimal places.'
+      : shop ? shop.text
       : lacked ? notHeld(lacked)
       : stale ? 'These prices need checking. I can’t recommend a current price.'
       : expired ? 'This offer has expired. Check again for a current price.'
-      : deadline ?? topic?.intro ?? introduction(query, result, cards);
+      : deadline ?? spending ?? topic?.intro ?? introduction(query, result, cards);
     const next = stale ? null : expired ? 'Check again' : compare ? 'Compare the top two'
       : missing && query.brand ? 'Try any brand' : null;
     return { question, lead, shop, endProof: cards.length ? undefined : proof, cards, asked: !!query.bottles, amount: `${query.bottles ?? 24} × 500 mL`, topic, next, missing: missing || !!lacked, stale };

@@ -47,7 +47,7 @@ function currentOffers() {
 }
 
 /** The same ordered page verifies IDs returned across the browser boundary. */
-export function searchPage(input: unknown) {
+export function searchPage(input: unknown, accept?: (entry: Ranked) => boolean) {
   if (!fields(input, ['pack', 'brand', 'label', 'kind', 'water', 'storeId', 'order', 'maxKm', 'limit', 'offset'])) return invalid;
   const { pack, brand, label, kind, water, storeId, order, maxKm, limit = 5, offset = 0 } = input;
   if (pack !== undefined && (typeof pack !== 'string' || !Object.hasOwn(PACK_CHOICES, pack))) return invalid;
@@ -69,7 +69,7 @@ export function searchPage(input: unknown) {
     (kind === undefined || kindOf(offer) === kind) &&
     (water === undefined || offer.water === water) &&
     (storeId === undefined || store.id === storeId) &&
-    (maxKm === undefined || store.drivingKm <= maxKm));
+    (maxKm === undefined || store.drivingKm <= maxKm)).filter(entry => !accept || accept(entry));
   // A stable sort keeps the cheaper offer first at a given driving distance.
   if (order === 'drive') matches.sort((a, b) => a.store.drivingKm - b.store.drivingKm);
   return { status: 'ok', catalogStale: result.catalogStale, total: matches.length, entries: matches.slice(offset, offset + limit) } as const;

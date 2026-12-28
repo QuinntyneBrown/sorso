@@ -1,6 +1,7 @@
 import { Injector, inject, runInInjectionContext } from '@angular/core';
 import { buildComparison } from '../domain/compare';
 import { waterReads, searchPage } from '../webmcp/water-tools';
+import { withinBudget } from './budget';
 import type { Query } from './query';
 
 export interface Result {
@@ -31,31 +32,36 @@ export class WaterReader {
   }
 
   async read(query: Query, signal: AbortSignal): Promise<Result> {
-    const { intent, bottles, topic, unheld, ...filters } = query;
+    const { intent, bottles, budgetCents, invalidBudget, topic, unheld, ...filters } = query;
     // Nothing is read for a name the catalog lacks, so no other offer can stand in for it.
-    if (intent === 'store' || intent === 'guide' || intent === 'scope' || unheld) return { ids: [], stale: false, total: 0 };
+    if (invalidBudget || intent === 'store' || intent === 'guide' || intent === 'scope' || unheld) return { ids: [], stale: false, total: 0 };
     const input = { ...filters, limit: 2, order: intent === 'closest' ? 'drive' : 'price' };
     const found = await this.call('search_water_offers', input, signal);
     signal.throwIfAborted();
-    const ids = offerIds(found);
+    const returned = offerIds(found);
     // Validate membership, ordering and freshness before forwarding any IDs to another tool.
     const expected = runInInjectionContext(this.injector, () => searchPage(input));
     if (!('entries' in expected) || expected.total !== found.total || expected.catalogStale !== found.catalogStale
-      || expected.entries.length !== ids.length || expected.entries.some((entry, i) => entry.offer.id !== ids[i])) {
+      || expected.entries.length !== returned.length || expected.entries.some((entry, i) => entry.offer.id !== returned[i])) {
       throw new Error('Invalid search result');
     }
+    // Apply private constraints across all qualifying offers before taking the first two.
+    const page = budgetCents === undefined ? expected
+      : runInInjectionContext(this.injector, () => searchPage(input, entry => withinBudget(entry.offer, budgetCents).packs > 0));
+    if (!('entries' in page)) throw new Error('Search unavailable');
+    const ids = page.entries.map(entry => entry.offer.id);
     if (intent !== 'compare' || ids.length < 2 || found.catalogStale) {
-      return { ids: ids.slice(0, 1), stale: found.catalogStale, total: found.total };
+      return { ids: ids.slice(0, 1), stale: found.catalogStale, total: page.total };
     }
     const comparison = await this.call('compare_water_offers', { offerIds: ids }, signal);
     const compared = offerIds(comparison);
     const cheapest = comparison.cheapestIds;
-    const { cheapestIds } = buildComparison(expected.entries);
+    const { cheapestIds } = buildComparison(page.entries);
     if (compared.length !== ids.length || compared.some((id, i) => ids[i] !== id)
       || !Array.isArray(cheapest) || cheapest.length !== cheapestIds.size || ![...cheapestIds].every(id => cheapest.includes(id))) {
       throw new Error('Invalid comparison');
     }
-    return { ids, stale: comparison.catalogStale, total: found.total, cheapestIds: cheapest };
+    return { ids, stale: comparison.catalogStale, total: page.total, cheapestIds: cheapest };
   }
 }
 

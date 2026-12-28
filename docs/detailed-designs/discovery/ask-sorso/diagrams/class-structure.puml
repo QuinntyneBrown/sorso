@@ -36,6 +36,8 @@ class Query {
   +kind?: Kind
   +maxKm?: number
   +bottles?: number
+  +budgetCents?: number
+  +invalidBudget?: boolean
   +topic?: string
   +storeId?: string
   +storeFact?: hours | address | phone | distance
@@ -47,7 +49,6 @@ class Unheld {
   +store?: string
 }
 class "Query additions" as qa <<Not built>> {
-  +budgetCents?: number
   +exclude?: Set
 }
 class Result {

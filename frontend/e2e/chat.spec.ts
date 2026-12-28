@@ -84,3 +84,25 @@ test('chat dates only a matched flyer and explains a shelf without a window', as
   await expect(site.answer.nth(2)).toContainText('ends Jan 6, 2027');
   await expect(site.answer.nth(2)).not.toContainText('Aquafina');
 });
+
+// Traces to: L2-061.7 (part), L2-029.1 (part)
+test('a budget in chat buys whole packs at the sticker price or asks for clarification', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  await site.ask('How many bottles of Eska can I get for $11.98?');
+  await expect(site.answer).toContainText('2 packs', { timeout: 1800 });
+  await expect(site.answer).toContainText('48 bottles');
+  await expect(site.answer).toContainText('$11.98 total');
+  await expect(site.chatPriceSource).toHaveAttribute('href', /73529641/);
+  await expect(site.chatPriceSource).toContainText('Dec 27, 2026');
+  await site.ask('What about $5.98?');
+  await expect(site.answer.nth(1)).toContainText('No whole pack fits');
+  await expect(site.answer.nth(1)).not.toContainText('lowest');
+  await site.ask('I have $5 or $6 for water');
+  await expect(site.answer.nth(2)).toContainText('one budget');
+  await page.reload();
+  await site.ask('Any sparkling water with a budget of $1.25?');
+  await expect(site.answer).toContainText('1 bottle');
+  await expect(site.answer).toContainText('$1.25 total');
+  await expect(site.answer).not.toContainText('Irresistible');
+});
