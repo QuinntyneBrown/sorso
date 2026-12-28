@@ -460,6 +460,7 @@ export class Site {
   get themeMoon() { return this.themeToggle.locator('.theme-toggle__moon'); }
   get footerMark() { return this.footer.locator('.footer__mark'); }
   get buildLine() { return this.footer.getByTestId('build-line'); }
+  get buildRevision() { return this.page.locator('meta[name="build-revision"]'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

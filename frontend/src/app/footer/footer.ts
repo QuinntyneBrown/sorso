@@ -21,7 +21,7 @@ export class Footer {
     const state = this.state();
     const metadata = state.kind === 'ready' ? state.catalog.metadata : null;
     return [
-      'Edition sorso-v1',
+      metadata && `Edition ${metadata.edition}`,
       this.revision && `Build ${this.revision}`,
       metadata && `Catalog schema ${metadata.schemaVersion}`,
     ].filter(Boolean).join(' · ');

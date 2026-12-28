@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- Show only the build revision until a catalog loads. Read the edition, schema and check date from that same catalog on every route, including unknown pages.
 - The footer contains the decorative waterline mark, the meaning of sorso, the last catalog check when available, the privacy statement and a separate build line. Let the bar reserve its own safe area. The footer must remain readable at the page end.
 - While no theme is stored, follow changes to the device preference. Once the shopper picks a theme, keep it even on a fresh document. Hold the application script to sample the initial canvas and watch the applied theme on each frame through the first render of the theme control.
 - The header theme button shows a moon in light mode and a sun in dark mode. Its accessible name states the current theme and the action. Keep the full 44px target and the focus ring visible.

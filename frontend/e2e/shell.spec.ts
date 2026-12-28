@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import fixture from './fixtures/catalog.source.json';
 import { expect, test } from './guard';
 import { Site } from './pages/site.page';
 
@@ -262,4 +264,40 @@ test('the footer shows the sorso waterline, meaning, last check and privacy stat
     await expect(site.footerMark).toHaveCSS('width', width + 'px');
     expect(await site.overflow()).toBeLessThanOrEqual(0);
   }
+});
+
+// Traces to: L2-059.1, L2-059.2 (part), L2-063.5
+test('the footer identifies the actual catalog and build on each route', async ({ page, guard }) => {
+  guard.allow(/^console error: Failed to load resource: .*404 .*\/missing\)$/);
+  const site = new Site(page);
+  const hash = execFileSync('git', ['rev-parse', '--short=7', 'HEAD'], { encoding: 'utf8' }).trim();
+  await site.open();
+  const revision = await site.buildRevision.getAttribute('content');
+  expect([hash, hash + '+changes']).toContain(revision);
+  const { edition, schemaVersion } = fixture.metadata;
+  const build = 'Build ' + revision;
+  const line = 'Edition ' + edition + ' · ' + build + ' · Catalog schema ' + schemaVersion + '.';
+  for (const route of ['/', '/compare', '/lista', '/guide', '/chat', '/deal/' + fixture.offers[0].id,
+    '/store/' + fixture.stores[0].id, '/missing']) {
+    if (route !== '/') await page.goto(route);
+    await expect(site.buildLine).toHaveText(line);
+    await expect(site.footer).toContainText('Checked on Dec 27, 2026.');
+    await expect(site.footer).toContainText('No accounts, cookies or tracking.');
+  }
+  const metadata = { ...fixture.metadata, edition: 'test-edition', schemaVersion: '1.99' };
+  await page.route('**/data/catalog.*.json', route => route.fulfill({ json: { ...fixture, metadata } }));
+  await page.reload();
+  await expect(site.buildLine).toHaveText('Edition test-edition · ' + build + ' · Catalog schema 1.99.', { timeout: 1500 });
+});
+
+// Traces to: L2-059.1, L2-059.3 (part)
+test('the footer identifies only the available build if the catalog fails', async ({ page, guard }) => {
+  guard.allow(/^console warning: sorso: the price catalog did not load \(/);
+  guard.allow(/^console error: Failed to load resource: .*\/data\/catalog\.[\w-]+\.json\)$/);
+  await page.route('**/data/catalog.*.json', route => route.fulfill({ status: 500 }));
+  const site = new Site(page);
+  await site.open();
+  await expect(site.retryLoad).toBeVisible();
+  await expect(site.buildLine).toHaveText('Build ' + await site.buildRevision.getAttribute('content') + '.', { timeout: 1500 });
+  await expect(site.footer).not.toContainText('Checked on');
 });
