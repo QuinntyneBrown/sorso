@@ -31,6 +31,7 @@
             <p class="ticket__lede">Your water run. It stays on this device.</p>
           </div>
           @if (lines().length) {
+            <app-shelf-notes [alternatives]="alternatives()" />
             <ol class="ticket__lines" aria-label="Saved offers">
               @for (line of lines(); track line.id; let i = $index) {
                 @if (line.offer; as offer) {
@@ -60,6 +61,7 @@
                           }
                         </p>
                       }
+                      @if (offer.caveat) { <p class="ticket__note">{{ offer.caveat }}</p> }
                       @if (offer.condition) {
                         <p class="ticket__sum">{{ offer.condition }}</p>
                       }

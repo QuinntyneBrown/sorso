@@ -23,6 +23,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 | `ShortlistStore` | `shortlist/shortlist-store.ts` | Holds the list, its limit and the last removal |
 | `SaveButton` | `save-button/save-button.ts` | Adds one offer and shows that it is saved |
 | `ticketSavings` | `domain/ticket-savings.ts` | Exact range and all lowest lines for each kind of water |
+| `ShelfNotes` | `shelf-notes/shelf-notes.ts` | Separate source and caveat for each qualifying shelf price |
 | `ListaPage` | `lista-page/lista-page.ts` | Ticket, stub, removal and undo |
 | `DealPage` | `deal-page/deal-page.ts` | One offer, its sum, its status and sharing |
 | `buildShareData` | `share/share-data.ts` | Title, text and address to share |
@@ -31,6 +32,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- If the saved ids include the best buy or another flyer tied with it, show each current lower or matching shelf observation once. Keep the original advertised amount and pack, store, conditions, caveat, local check date and direct source together. Do not add observations to the ticket or to a saving.
 - Show “Not a current price” in the ticket body alongside an expired or stale price, with the dated validity badge. The line stays available for removal.
 - Show one saving per qualifying kind. Mark every joint low within its own group. When all prices are tied, say they cost the same. Changing the display unit leaves the 12 L difference intact.
 - `ticketSavings` takes the current ranked lines, splits them by `kindOf`, then subtracts the exact 12 L fractions within each group. At least two offers are needed for a stub. Keep equal prices with a zero difference, and keep the original ticket order.

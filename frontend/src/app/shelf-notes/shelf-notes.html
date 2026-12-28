@@ -1,0 +1,11 @@
+@for (note of notes(); track note.id) {
+  <p class="may-be-lower" data-testid="shelf-alternative">
+    <strong>{{ note.store }} {{ note.matches ? 'may match it' : 'may be lower' }}.</strong>
+    {{ note.advertised }}. @if (note.serving) { {{ note.serving }}. }
+    @if (note.condition) { {{ note.condition }}. }
+    Shelf price, confirm in store. {{ note.caveat }} {{ note.verifiedOn }}.
+    @if (note.sourceUrl; as url) {
+      <a class="link" [href]="url" [attr.aria-label]="note.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+    }
+  </p>
+}

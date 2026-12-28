@@ -2,6 +2,8 @@ import { Component, ElementRef, Injector, afterNextRender, computed, inject, sig
 import { RouterLink } from '@angular/router';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import { LISTA_LIMIT } from '../core/codecs';
+import { shelfAlternatives } from '../domain/hero';
+import { ShelfNotes } from '../shelf-notes/shelf-notes';
 import { ticketSavings } from '../domain/ticket-savings';
 import { formatCad, unitPrices } from '../domain/conversion';
 import { listOffers } from '../domain/leaderboard';
@@ -18,7 +20,7 @@ import { CompareButton } from '../compare-button/compare-button';
 /** La Mia Lista as a shopping ticket (L2-026). */
 @Component({
   selector: 'app-lista-page',
-  imports: [CompareButton, ProofButton, LoadError, LoadingSkeleton, RouterLink],
+  imports: [ShelfNotes, CompareButton, ProofButton, LoadError, LoadingSkeleton, RouterLink],
   templateUrl: './lista-page.html',
   styleUrl: './lista-page.scss',
 })
@@ -43,6 +45,10 @@ export class ListaPage {
     if (state.kind !== 'ready') return new Map<string, ReturnType<typeof listOffers>[number]>();
     return new Map(listOffers(state.catalog.offers, state.catalog.stores, this.time.asOf()).map((entry) => [entry.offer.id, entry]));
   });
+
+  protected readonly alternatives = computed(() =>
+    shelfAlternatives([...this.listed().values()], this.store.entries().map(({ id }) => id)),
+  );
 
   private readonly ticket = computed(() => {
     const listed = this.listed();

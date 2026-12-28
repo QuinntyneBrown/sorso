@@ -261,6 +261,8 @@ export class Site {
   }
   get ticketLines() { return this.page.getByRole('list', { name: 'Saved offers' }).getByRole('listitem'); }
   ticketWarning = (index: number) => this.ticketLines.nth(index).getByText('Not a current price.', { exact: true });
+  get shelfAlternatives() { return this.page.getByTestId('shelf-alternative'); }
+  shelfSource = (index: number) => this.shelfAlternatives.nth(index).getByRole('link', { name: /^Source for/ });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

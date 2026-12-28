@@ -6,6 +6,7 @@ title Components — La Mia Lista and deal card
 Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
   Component(sb, "SaveButton", "Angular component", "Adds an offer")
   Component(sl, "ShortlistStore", "Signal service", "List and undo")
+  Component(sn, "ShelfNotes", "Angular component", "Lower and equal shelf prices")
   Component(lp, "ListaPage", "Angular component", "Ticket")
   Component(dv, "DeviceStorage", "Service", "Guards localStorage")
   Component(dp, "DealPage", "Angular component", "One offer")
@@ -14,6 +15,7 @@ Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
   Component(mc, "ManualCopy", "Angular component", "Selected text")
 }
 Rel(sb, sl, "Adds to")
+Rel(lp, sn, "Shows alongside a saved best buy")
 Rel(lp, sl, "Reads, removes, undoes")
 Rel(sl, dv, "Reads and writes")
 Rel(dp, sd, "Builds with")

@@ -58,3 +58,27 @@ test('lapsed ticket lines state the warning visibly beside the expired and stale
   }
   await expect(site.ticketStubs).toHaveCount(0);
 });
+
+// Traces to: L2-026.1 (part), L2-026.8 (part), L2-035.5 (part)
+test('a saved best buy carries both shelf checks outside the ticket saving', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await site.openTicket([food, metro]);
+  await expect(site.shelfAlternatives).toHaveCount(2, { timeout: 1600 });
+  await site.unit('500 mL').press('Space');
+  for (const [index, store, amount] of [[0, 'No Frills', '$2.98'], [1, 'Real Canadian Superstore', '$3.29']] as const) {
+    const note = site.shelfAlternatives.nth(index);
+    await expect(note).toContainText(store);
+    await expect(note).toContainText(`Listed ${amount} for 24 × 500 mL`);
+    await expect(note).toContainText('Shelf price, confirm in store.');
+    await expect(note).toContainText('This store may charge a different price.');
+    await expect(note).toContainText('Checked on Dec 24, 2026');
+    await expect(site.shelfSource(index)).toHaveAccessibleName(new RegExp(store));
+    await expect(site.shelfSource(index)).toHaveAttribute('href', 'https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml');
+  }
+  await expect(site.ticketLines).toHaveCount(2);
+  await expect(site.ticketStubs).toContainText('$2.70');
+  expect(await site.overflow()).toBeLessThanOrEqual(0);
+  await site.removeTicketLine.first().press('Enter');
+  await expect(site.shelfAlternatives).toHaveCount(0);
+});

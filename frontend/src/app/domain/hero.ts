@@ -2,7 +2,7 @@
 import type { Catalog } from './catalog.ts';
 import { caseCents, pricePerLitre, type Rational } from './conversion.ts';
 import { kindOf } from './il-sorso.ts';
-import { isShelfPrice, listOffers, type Listed } from './leaderboard.ts';
+import { isShelfPrice, listOffers, offerCents, type Listed } from './leaderboard.ts';
 import { isCurrent } from './offer-status.ts';
 
 export interface Saving { percent: string; median: Rational }
@@ -66,6 +66,19 @@ export function selectHero(listed: Listed[]): HeroSelection | null {
   // Keep all qualifying shelf observations in case-price order, including a tie.
   const shelfPrices = all.filter((entry) => isShelfPrice(entry.offer) && caseCents(pricePerLitre(entry.offer)!) <= cents);
   return { hero, alsoAt, count: all.length, saving, shelfPrices, cheaperShelf: shelfPrices[0] ?? null };
+}
+
+export interface ShelfAlternative { entry: Listed; matches: boolean }
+
+/** The caveats belong beside the best buy wherever that flyer is shown (L2-035.5). */
+export function shelfAlternatives(listed: Listed[], ids: string[]): ShelfAlternative[] {
+  if (!ids.length) return [];
+  const pick = selectHero(listed);
+  if (!pick || ![pick.hero, ...pick.alsoAt].some(({ offer }) => ids.includes(offer.id))) return [];
+  return pick.shelfPrices.map(entry => ({
+    entry,
+    matches: offerCents(entry.offer) === offerCents(pick.hero.offer),
+  }));
 }
 
 /** With no deal today: the best buy of the day the catalog was checked, if it has since lapsed. */
