@@ -61,12 +61,12 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 020 | Epic · [Correct the distance and store filter choices](020-correct-the-distance-and-store-filter-choices.md) | J05 | 0.1 |  |
 | 021 | Epic · [List still and sparkling apart when sorted by score](021-list-still-and-sparkling-apart-when-sorted.md) | J05 | 0.225 |  |
 | 022 | Epic · [Offer pairs of filters to remove when nothing matches](022-offer-pairs-of-filters-to-remove-when.md) | J19 | 0.15 |  |
-| 023 | [Restyle the score dialog and say the kinds are scored apart](023-restyle-the-score-dialog-and-say-the.md) | J07 | 1 |  |
-| 024 | [Restyle the proof dialog](024-restyle-the-proof-dialog.md) | J15 | 1 |  |
-| 025 | [Restyle the store radar and list](025-restyle-the-store-radar-and-list.md) | J08 | 2 |  |
+| 023 | Epic · [Restyle the score dialog and say the kinds are scored apart](023-restyle-the-score-dialog-and-say-the.md) | J07 | 0.175 |  |
+| 024 | Epic · [Restyle the proof dialog](024-restyle-the-proof-dialog.md) | J15 | 0.175 |  |
+| 025 | Epic · [Restyle the store radar and list](025-restyle-the-store-radar-and-list.md) | J08 | 0.375 |  |
 | 026 | [Show a short store list on phones](026-show-a-short-store-list-on-phones.md) | J08 | 1 | Yes |
-| 027 | [Restyle the store dossier](027-restyle-the-store-dossier.md) | J09 | 2 |  |
-| 028 | [Turn the Truth Calculator into a sentence in the new look](028-turn-the-truth-calculator-into-a-sentence.md) | J06 | 3 |  |
+| 027 | Epic · [Restyle the store dossier](027-restyle-the-store-dossier.md) | J09 | 0.3 |  |
+| 028 | Epic · [Turn the Truth Calculator into a sentence in the new look](028-turn-the-truth-calculator-into-a-sentence.md) | J06 | 0.65 |  |
 | 029 | [Restyle the comparison page](029-restyle-the-comparison-page.md) | J11 | 2 |  |
 | 030 | Epic · [Add Undo and complete comparison suggestions](030-add-undo-and-complete-comparison-suggestions.md) | J11 | 0.425 |  |
 | 031 | Epic · [Give each kind of comparison its own verdict and show advertised prices](031-give-each-kind-of-comparison-its-own.md) | J11 | 0.475 |  |
@@ -317,3 +317,28 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 276 | [Add pack and radius to the sentence](276-add-pack-and-radius-to-the-sentence.md) | J05 | 0.075 |  |
 | 277 | [Complete the sentence with sort and all filters](277-complete-the-sentence-with-sort-and-all-filters.md) | J05 | 0.075 |  |
 | 278 | [Preserve the filter sentence across resize](278-preserve-the-filter-sentence-across-resize.md) | J05 | 0.05 |  |
+| 279 | [Explain separate scoring for each water kind](279-explain-separate-scoring-for-each-water-kind.md) | J07 | 0.05 |  |
+| 280 | [Style the score breakdown and bars](280-style-the-score-breakdown-and-bars.md) | J07 | 0.075 |  |
+| 281 | [Present the reason an offer has no score](281-present-the-reason-an-offer-has-no-score.md) | J07 | 0.05 |  |
+| 282 | [Show flyer proof as a receipt](282-show-flyer-proof-as-a-receipt.md) | J15 | 0.075 |  |
+| 283 | [Show shelf and unsized proof variants](283-show-shelf-and-unsized-proof-variants.md) | J15 | 0.05 |  |
+| 284 | [Verify receipt source destinations](284-verify-receipt-source-destinations.md) | J15 | 0.05 |  |
+| 285 | [Add a source to each priced store](285-add-a-source-to-each-priced-store.md) | J08 | 0.075 |  |
+| 286 | [Apply the radar rings and bearing layout](286-apply-the-radar-rings-and-bearing-layout.md) | J08 | 0.1 |  |
+| 287 | [Style pin selection and focus](287-style-pin-selection-and-focus.md) | J08 | 0.075 |  |
+| 288 | [Apply the nearby store row design](288-apply-the-nearby-store-row-design.md) | J08 | 0.075 |  |
+| 289 | [Explain radar rings and road distances](289-explain-radar-rings-and-road-distances.md) | J08 | 0.05 |  |
+| 290 | [Style the dossier drawer and phone sheet](290-style-the-dossier-drawer-and-phone-sheet.md) | J09 | 0.075 |  |
+| 291 | [Lay out dossier contact and hours facts](291-lay-out-dossier-contact-and-hours-facts.md) | J09 | 0.075 |  |
+| 292 | [Lay out dossier access and travel facts](292-lay-out-dossier-access-and-travel-facts.md) | J09 | 0.075 |  |
+| 293 | [Group the dossier offers by status](293-group-the-dossier-offers-by-status.md) | J09 | 0.075 |  |
+| 294 | [Start the calculator sentence with the price](294-start-the-calculator-sentence-with-the-price.md) | J06 | 0.075 |  |
+| 295 | [Switch between individual sizes and total volume](295-switch-between-individual-sizes-and-total-volume.md) | J06 | 0.075 |  |
+| 296 | [Show all unit amounts and the case difference](296-show-all-unit-amounts-and-the-case-difference.md) | J06 | 0.075 |  |
+| 297 | [Show the water level for a typed deal](297-show-the-water-level-for-a-typed-deal.md) | J06 | 0.075 |  |
+| 298 | [Attach evidence to calculator presets](298-attach-evidence-to-calculator-presets.md) | J06 | 0.05 |  |
+| 299 | [Reset the calculator within the form](299-reset-the-calculator-within-the-form.md) | J06 | 0.05 |  |
+| 300 | [Connect calculator errors to the affected fields](300-connect-calculator-errors-to-the-affected-fields.md) | J06 | 0.075 |  |
+| 301 | [Check calculator limits and literal markup](301-check-calculator-limits-and-literal-markup.md) | J06 | 0.05 |  |
+| 302 | [Check price updates without submitting](302-check-price-updates-without-submitting.md) | J06 | 0.05 |  |
+| 303 | [Keep the calculator sentence usable below 576px](303-keep-the-calculator-sentence-usable-below-576px.md) | J06 | 0.075 |  |

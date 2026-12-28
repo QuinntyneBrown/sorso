@@ -1,6 +1,6 @@
 # 028 — Turn the Truth Calculator into a sentence in the new look
 
-**Status:** Open · **Type:** Slice · **Journey:** J06 · **Effort:** 3 days
+**Status:** Open · **Type:** Epic · **Journey:** J06 · **Effort:** 0.65 days
 
 ## Goal
 
@@ -15,18 +15,20 @@ A shopper types a price into a sentence and reads the answer, with what one doll
 
 - [Unit prices and Truth Calculator](../detailed-designs/pricing/units-calculator/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [294 — Start the calculator sentence with the price](294-start-the-calculator-sentence-with-the-price.md)
+- [ ] [295 — Switch between individual sizes and total volume](295-switch-between-individual-sizes-and-total-volume.md)
+- [ ] [296 — Show all unit amounts and the case difference](296-show-all-unit-amounts-and-the-case-difference.md)
+- [ ] [297 — Show the water level for a typed deal](297-show-the-water-level-for-a-typed-deal.md)
+- [ ] [298 — Attach evidence to calculator presets](298-attach-evidence-to-calculator-presets.md)
+- [ ] [299 — Reset the calculator within the form](299-reset-the-calculator-within-the-form.md)
+- [ ] [300 — Connect calculator errors to the affected fields](300-connect-calculator-errors-to-the-affected-fields.md)
+- [ ] [301 — Check calculator limits and literal markup](301-check-calculator-limits-and-literal-markup.md)
+- [ ] [302 — Check price updates without submitting](302-check-price-updates-without-submitting.md)
+- [ ] [303 — Keep the calculator sentence usable below 576px](303-keep-the-calculator-sentence-usable-below-576px.md)
 
 ## Notes
 

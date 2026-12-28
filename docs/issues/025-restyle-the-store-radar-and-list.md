@@ -1,6 +1,6 @@
 # 025 — Restyle the store radar and list
 
-**Status:** Open · **Type:** Slice · **Journey:** J08 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J08 · **Effort:** 0.375 days
 
 ## Goal
 
@@ -15,21 +15,18 @@ The radar and store list take the new look, with a source link for each store.
 
 - [Store radar and store dossier](../detailed-designs/stores/radar-dossier/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [285 — Add a source to each priced store](285-add-a-source-to-each-priced-store.md)
+- [ ] [286 — Apply the radar rings and bearing layout](286-apply-the-radar-rings-and-bearing-layout.md)
+- [ ] [287 — Style pin selection and focus](287-style-pin-selection-and-focus.md)
+- [ ] [288 — Apply the nearby store row design](288-apply-the-nearby-store-row-design.md)
+- [ ] [289 — Explain radar rings and road distances](289-explain-radar-rings-and-road-distances.md)
 
 ## Notes
 
 - Take class names and layout from the [design system](../design-system/README.md) and the mocks; keep behaviour as it is (behaviour gaps have their own issues). Remove the old rules this view no longer uses.
 - Mocks: `pages/radar/`. The per-store "Source" link in the mocks is missing from the app.
-- Depends on 008, 003.
+- Use the checked store amounts from [003](003-show-each-stores-true-lowest-price-on.md). Carry the actions through the token work in [008](008-move-the-app-shell-to-the-design.md).

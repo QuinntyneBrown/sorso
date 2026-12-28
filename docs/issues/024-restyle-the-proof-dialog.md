@@ -1,6 +1,6 @@
 # 024 — Restyle the proof dialog
 
-**Status:** Open · **Type:** Slice · **Journey:** J15 · **Effort:** 1 day
+**Status:** Open · **Type:** Epic · **Journey:** J15 · **Effort:** 0.175 days
 
 ## Goal
 
@@ -14,18 +14,13 @@ The proof of a price shows as the designed receipt.
 
 - [Guide, provenance and stale warnings](../detailed-designs/trust/guide-provenance/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [282 — Show flyer proof as a receipt](282-show-flyer-proof-as-a-receipt.md)
+- [ ] [283 — Show shelf and unsized proof variants](283-show-shelf-and-unsized-proof-variants.md)
+- [ ] [284 — Verify receipt source destinations](284-verify-receipt-source-destinations.md)
 
 ## Notes
 

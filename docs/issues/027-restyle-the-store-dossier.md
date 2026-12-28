@@ -1,6 +1,6 @@
 # 027 — Restyle the store dossier
 
-**Status:** Open · **Type:** Slice · **Journey:** J09 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J09 · **Effort:** 0.3 days
 
 ## Goal
 
@@ -15,18 +15,14 @@ The dossier takes the new drawer and sheet, including offers in the new rows.
 
 - [Store radar and store dossier](../detailed-designs/stores/radar-dossier/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [290 — Style the dossier drawer and phone sheet](290-style-the-dossier-drawer-and-phone-sheet.md)
+- [ ] [291 — Lay out dossier contact and hours facts](291-lay-out-dossier-contact-and-hours-facts.md)
+- [ ] [292 — Lay out dossier access and travel facts](292-lay-out-dossier-access-and-travel-facts.md)
+- [ ] [293 — Group the dossier offers by status](293-group-the-dossier-offers-by-status.md)
 
 ## Notes
 

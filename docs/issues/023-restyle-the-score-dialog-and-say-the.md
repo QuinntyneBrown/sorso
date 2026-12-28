@@ -1,6 +1,6 @@
 # 023 — Restyle the score dialog and say the kinds are scored apart
 
-**Status:** Open · **Type:** Slice · **Journey:** J07 · **Effort:** 1 day
+**Status:** Open · **Type:** Epic · **Journey:** J07 · **Effort:** 0.175 days
 
 ## Goal
 
@@ -14,21 +14,16 @@
 
 - [Il Sorso score](../detailed-designs/pricing/il-sorso/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [279 — Explain separate scoring for each water kind](279-explain-separate-scoring-for-each-water-kind.md)
+- [ ] [280 — Style the score breakdown and bars](280-style-the-score-breakdown-and-bars.md)
+- [ ] [281 — Present the reason an offer has no score](281-present-the-reason-an-offer-has-no-score.md)
 
 ## Notes
 
 - Take class names and layout from the [design system](../design-system/README.md) and the mocks; keep behaviour as it is (behaviour gaps have their own issues). Remove the old rules this view no longer uses.
 - `score-dialog/score-dialog.html` never says it (L2-015.3). Mocks: `dialogs/score/`.
-- Depends on 008.
+- The current modal supports the explanation. Use the dialog tokens from [008](008-move-the-app-shell-to-the-design.md) as the styling lands.
