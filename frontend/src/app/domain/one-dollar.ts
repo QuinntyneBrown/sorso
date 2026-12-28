@@ -7,9 +7,37 @@ import { BOTTLE_ML, costOf, pricePerLitre, type Rational, wholeCents } from './c
 /** Divide 100 cents by the exact cost of one 500 mL bottle (L2-062.2). */
 export function bottlesPerDollar(offer: Offer): Rational | null {
   const price = pricePerLitre(offer);
-  if (!price) return null;
+  return price ? bottlesAt(price) : null;
+}
+
+function bottlesAt(price: Rational): Rational {
   const bottle = costOf(price, BOTTLE_ML);
   return { num: 100n * bottle.den, den: bottle.num };
+}
+
+export function stickerScale(listed: Listed[]): Rational | null {
+  let most: Rational | null = null;
+  for (const { offer, status } of listed) {
+    if (!isCurrent(status)) continue;
+    const count = bottlesPerDollar(offer);
+    if (count && (!most || count.num * most.den > most.num * count.den)) most = count;
+  }
+  return most;
+}
+
+/** Use the same exact count for the caption and the drawing. Only the drawing is bounded. */
+export function stickerWater(price: Rational, scale: Rational | null) {
+  const count = bottlesAt(price);
+  const ml = count.num * BigInt(BOTTLE_ML);
+  const rounded = (by: bigint) => wholeCents({ num: ml, den: count.den * by });
+  const litres = String(rounded(10n)).padStart(3, '0');
+  const volume = ml < count.den ? 'less than 1 mL'
+    : ml < count.den * 1000n ? String(rounded(1n)) + ' mL'
+    : ml >= count.den * 100_000n ? rounded(1000n).toLocaleString('en-CA') + ' L'
+    : litres.slice(0, -2) + '.' + litres.slice(-2) + ' L';
+  const reference = scale ?? { num: 2n, den: 1n };
+  const level = wholeCents({ num: count.num * reference.den * 9400n, den: count.den * reference.num });
+  return { volume, fill: Math.min(100, Math.max(3, Number(level) / 100)) };
 }
 
 export const bottleTenths = ({ num, den }: Rational) => Number(wholeCents({ num: num * 10n, den }));

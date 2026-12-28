@@ -1,0 +1,17 @@
+<div class="tank" aria-hidden="true" [style.--l]="level().fill" [style.--fit]="fit()">
+  <svg class="tank__bottle" viewBox="-70 -20 340 640">
+    <g transform="rotate(9 100 300)"><image href="art/bottle-tilted.webp" width="200" height="600" /></g>
+  </svg>
+  <p class="tank__num">{{ price() }}</p>
+  <div class="tank__water">
+    <svg class="tank__bottle" viewBox="-70 -20 340 640">
+      <g transform="rotate(9 100 300)"><image href="art/bottle-tilted.webp" width="200" height="600" /></g>
+    </svg>
+    <p class="tank__num">{{ price() }}</p>
+  </div>
+  @if (benchmark(); as best) {
+    <p class="tank__best" [style.bottom.%]="best.fill">
+      <span class="tank__best-label">{{ best.volume }}, the Best Buy</span>
+    </p>
+  }
+</div>

@@ -1,3 +1,5 @@
+import { CalculatorTank } from '../calculator-tank/calculator-tank';
+import { stickerScale, stickerWater } from '../domain/one-dollar';
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
@@ -18,7 +20,7 @@ const KINDS: Record<Name, FieldKind> = { price: 'price', count: 'count', ml: 'vo
 /** Any shelf price, turned into true cost as it is typed. Nothing typed here is stored or sent. */
 @Component({
   selector: 'app-truth-calculator',
-  imports: [FormField, NgTemplateOutlet],
+  imports: [CalculatorTank, FormField, NgTemplateOutlet],
   templateUrl: './truth-calculator.html',
   styleUrl: './truth-calculator.scss',
 })
@@ -32,6 +34,11 @@ export class TruthCalculator {
   protected readonly fields = form(this.model);
 
   protected readonly presets = computed(() => calculatorPresets(this.catalog(), this.time.asOf()));
+
+  private readonly scale = computed(() => {
+    const { offers, stores } = this.catalog();
+    return stickerScale(listOffers(offers, stores, this.time.asOf()));
+  });
 
   private readonly hero = computed(() => {
     const { offers, stores } = this.catalog();
@@ -69,6 +76,8 @@ export class TruthCalculator {
     const shown = formatCad(input.cents);
     return {
       ...calculate(input),
+      level: stickerWater(typedPerLitre(input), this.scale()),
+      benchmark: hero && stickerWater(hero.perLitre, this.scale()),
       working: this.basis() === 'bottles' ? `${shown} ÷ (${count.trim()} × ${ml.trim()} mL) × 1000` : `${shown} ÷ ${ml.trim()} mL × 1000`,
       versus: hero && { ...compareToHero(typedPerLitre(input), hero.perLitre), shown: hero.shown, store: hero.store, condition: hero.condition },
     };

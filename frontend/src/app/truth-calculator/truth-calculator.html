@@ -40,7 +40,9 @@
     <div class="calculator__out" aria-live="polite">
       @if (result(); as result) {
         <div class="calculator__words">
-          <p class="heading-small"><span data-testid="true-price">{{ result.perLitre }}/L</span></p>
+          <p class="heading-small"><span data-testid="true-price">{{ result.perLitre }}/L</span>.
+            <span data-testid="sticker-level">One dollar buys {{ result.level.volume }} here.</span>
+          </p>
           @if (result.versus; as versus) {
             <p class="lede" data-testid="versus-hero">
               <strong>{{ versus.delta }} ({{ versus.percent }}%) {{ versus.direction === 'the same' ? 'difference, the same as' : versus.direction + ' than' }}</strong>
@@ -65,6 +67,7 @@
             </p>
           }
         </div>
+        <app-calculator-tank [price]="result.perLitre" [level]="result.level" [benchmark]="result.benchmark" />
       } @else {
         <p class="lede" data-testid="waiting">{{ waiting() }}</p>
       }

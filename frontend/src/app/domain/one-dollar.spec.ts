@@ -1,7 +1,7 @@
 import fixture from '../../../e2e/fixtures/catalog.source.json';
 import { listOffers } from './leaderboard.ts';
 import type { Store, Offer } from './catalog.ts';
-import { bottlesPerDollar, bottleTenths, comparisonLevels, dollarComparison, waterLevels } from './one-dollar.ts';
+import { bottlesPerDollar, bottleTenths, comparisonLevels, dollarComparison, stickerWater, waterLevels } from './one-dollar.ts';
 
 const offers = fixture.offers as Offer[];
 const foodBasics = offers.find((offer) => offer.id === 'foodbasics-selection-spring-24x500-329')!;
@@ -57,4 +57,13 @@ it('measures comparison litres and bottle counts before rounding either one', ()
   expect(levels.get('nofrills-shelf-spring-24x500-298')).toEqual({ litres: '4.03', tenths: 81, fill: 94 });
   expect(levels.has('nofrills-perrier-699')).toBe(false);
   expect(comparisonLevels([]).size).toBe(0);
+});
+
+// Traces to: L2-062.2 (part), L2-010.3 (part)
+it('keeps the sticker volume exact even at either end of the drawing', () => {
+  const scale = bottlesPerDollar(foodBasics);
+  expect(stickerWater({ num: 539n, den: 20n }, scale)).toEqual({ volume: '3.71 L', fill: 95.63 });
+  expect(stickerWater({ num: 125n, den: 1n }, scale).volume).toBe('800 mL');
+  expect(stickerWater({ num: 1n, den: 10000n }, null)).toEqual({ volume: '1,000,000 L', fill: 100 });
+  expect(stickerWater({ num: 1000000000n, den: 1n }, null)).toEqual({ volume: 'less than 1 mL', fill: 3 });
 });

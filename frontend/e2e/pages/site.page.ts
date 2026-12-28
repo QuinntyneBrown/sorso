@@ -672,6 +672,10 @@ export class Site {
   get bottleCount() { return this.calculatorRegion.getByLabel('Bottles or cans in the pack'); }
   get eachVolume() { return this.calculatorRegion.getByLabel('Size of each one (mL)'); }
   get stickerMaths() { return this.calculatorRegion.getByRole('group', { name: 'The maths' }); }
+  get stickerTank() { return this.calculatorRegion.locator('.tank'); }
+  get stickerWater() { return this.stickerTank.locator('.tank__water'); }
+  get stickerLevel() { return this.calculatorRegion.getByTestId('sticker-level'); }
+  get stickerBenchmark() { return this.stickerTank.locator('.tank__best-label'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

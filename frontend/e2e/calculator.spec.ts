@@ -97,3 +97,24 @@ test('a sticker calculation without a current winner omits the comparison', asyn
   await expect(site.stickerVerdict).toHaveCount(0);
   await expect(site.calculatorRegion).toContainText('There is no current Best Buy to compare it with.', { timeout: 1500 });
 });
+
+
+// Traces to: L2-010.3 (part), L2-062.2 (part)
+test('a valid sticker moves the water and states the volume one dollar buys', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const site = new Site(page);
+  await site.open('/#calculator');
+  await site.revealCalculator();
+  await expect(site.stickerTank).toHaveCount(0);
+  await site.calculate('5.39', '40', '500');
+  await expect(site.stickerLevel).toContainText('One dollar buys 3.71 L here.', { timeout: 1500 });
+  await expect(site.stickerTank).toBeVisible();
+  await expect(site.stickerBenchmark).toHaveText('3.65 L, the Best Buy');
+  const before = (await site.stickerWater.boundingBox())!.height;
+  await site.calculate('1.25', '1', '1000');
+  await expect(site.stickerLevel).toContainText('One dollar buys 800 mL here.');
+  expect((await site.stickerWater.boundingBox())!.height).toBeLessThan(before / 3);
+  await site.stickerPrice.fill('0');
+  await expect(site.stickerTank).toHaveCount(0);
+  await expect(site.stickerLevel).toHaveCount(0);
+});
