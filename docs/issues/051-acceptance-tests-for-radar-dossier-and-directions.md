@@ -23,7 +23,7 @@ Markers, focus return, browser Back, unknown store, dossier facts and map links 
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [201 — Check the eight labelled radar pins](201-check-the-eight-labelled-radar-pins.md)
+- [x] [201 — Check the eight labelled radar pins](201-check-the-eight-labelled-radar-pins.md)
 - [ ] [202 — Check radar bearing and ring labels](202-check-radar-bearing-and-ring-labels.md)
 - [ ] [203 — Exercise small-screen store selection](203-exercise-small-screen-store-selection.md)
 - [ ] [204 — Check dossier focus containment and dismissal](204-check-dossier-focus-containment-and-dismissal.md)

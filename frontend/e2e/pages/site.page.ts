@@ -369,6 +369,11 @@ export class Site {
       return [...found].sort();
     });
   }
+  get radarMap() { return this.page.getByRole('group', { name: /^Map of stores checked/ }); }
+  get pins() { return this.radarMap.getByRole('button'); }
+  pinCircles = (i: number) => this.pins.nth(i).locator('circle');
+  pinDiamond = (i: number) => this.pins.nth(i).locator('path[stroke-dasharray]');
+  radarStore = (i: number) => this.radarRows.nth(i).getByRole('button');
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
