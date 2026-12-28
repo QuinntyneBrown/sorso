@@ -1,7 +1,7 @@
-<app-skip-link />
+<app-skip-link [target]="content" />
 <app-header />
 <app-notice-area />
-<main>
+<main #content id="main" tabindex="-1">
   <router-outlet />
 </main>
 <app-footer />

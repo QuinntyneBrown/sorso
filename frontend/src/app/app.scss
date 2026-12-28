@@ -1,0 +1,3 @@
+/* The 92px header is 12px taller than the document scroll padding. */
+@media (min-width: 768px) { main { scroll-margin-top: var(--space-3); } }
+main:focus-visible { outline-offset: -3px; }

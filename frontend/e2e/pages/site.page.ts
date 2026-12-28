@@ -461,6 +461,8 @@ export class Site {
   get footerMark() { return this.footer.locator('.footer__mark'); }
   get buildLine() { return this.footer.getByTestId('build-line'); }
   get buildRevision() { return this.page.locator('meta[name="build-revision"]'); }
+  get skipLink() { return this.page.getByRole('link', { name: 'Skip to the content' }); }
+  get mainContent() { return this.page.getByRole('main'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

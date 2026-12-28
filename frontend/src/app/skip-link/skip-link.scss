@@ -1,0 +1,2 @@
+a.skip-link { position: fixed; z-index:var(--z-tooltip); left: 16px; top: 12px; padding: var(--space-3) var(--space-5); border-radius: var(--radius-full); background: var(--color-accent); color: var(--color-fg-on-accent); font-weight: 600; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }

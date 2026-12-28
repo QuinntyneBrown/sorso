@@ -1,5 +1,4 @@
-import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-skip-link',
@@ -7,12 +6,12 @@ import { Router } from '@angular/router';
   styleUrl: './skip-link.scss',
 })
 export class SkipLink {
-  private readonly router = inject(Router);
+  readonly target = input.required<HTMLElement>();
 
-  /** The prices are on the home view, so go there first when the shopper is elsewhere. */
-  protected async skip(event: Event): Promise<void> {
+  protected skip(event: Event): void {
+    // The document base points home, even on a nested route.
     event.preventDefault();
-    if (!document.getElementById('prices')) await this.router.navigate(['/'], { fragment: 'prices' });
-    requestAnimationFrame(() => document.getElementById('prices')?.focus());
+    this.target().focus({ preventScroll: true });
+    this.target().scrollIntoView({ block: 'start' });
   }
 }

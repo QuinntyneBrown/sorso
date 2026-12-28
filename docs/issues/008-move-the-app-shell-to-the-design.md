@@ -1,6 +1,6 @@
 # 008 — Move the app shell to the design system
 
-**Status:** Open · **Type:** Epic · **Journey:** J20 · **Effort:** 0.7 days
+**Status:** Completed · **Type:** Epic · **Journey:** J20 · **Effort:** 0.7 days
 
 ## Goal
 
@@ -31,7 +31,7 @@ Header, navigation, unit switch, theme control, footer, skip link and base type 
 - [x] [311 — Check theme selection at first paint](311-check-theme-selection-at-first-paint.md)
 - [x] [312 — Use the sorso footer](312-use-the-sorso-footer.md)
 - [x] [313 — Check the build and data line](313-check-the-build-and-data-line.md)
-- [ ] [314 — Style the skip link](314-style-the-skip-link.md)
+- [x] [314 — Style the skip link](314-style-the-skip-link.md)
 
 ## Notes
 

@@ -24,7 +24,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 | `routes`, `appConfig` | `app.routes.ts`, `app.config.ts` | Pages, titles and start-up tasks |
 | `Header`, `TabBar` | `header/header.ts`, `tab-bar/tab-bar.ts` | The five destinations of `NAVIGATION`, with counts |
 | `Footer` | `footer/footer.ts` | Meaning of the name, privacy statement and build line |
-| `SkipLink` | `skip-link/skip-link.ts` | First focusable item; moves to the prices |
+| `SkipLink` | `skip-link/skip-link.ts` | First focusable item. Moves to the main content of this view |
 | `ThemeToggle`, `ThemeStore` | `theme-toggle/theme-toggle.ts`, `theme/theme-store.ts` | Theme choice and system preference |
 | `theme-init.js` | `frontend/public/` | Sets `data-theme` before the first paint |
 | `RouteFocus` | `route-focus.ts` | Moves focus to the heading after a route change |
@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- The skip link is the first Tab stop. Show it above the header on focus. Activate it to focus the main landmark on this page without changing the route. Keep its top edge below the bar.
 - Show only the build revision until a catalog loads. Read the edition, schema and check date from that same catalog on every route, including unknown pages.
 - The footer contains the decorative waterline mark, the meaning of sorso, the last catalog check when available, the privacy statement and a separate build line. Let the bar reserve its own safe area. The footer must remain readable at the page end.
 - While no theme is stored, follow changes to the device preference. Once the shopper picks a theme, keep it even on a fresh document. Hold the application script to sample the initial canvas and watch the applied theme on each frame through the first render of the theme control.

@@ -301,3 +301,30 @@ test('the footer identifies only the available build if the catalog fails', asyn
   await expect(site.buildLine).toHaveText('Build ' + await site.buildRevision.getAttribute('content') + '.', { timeout: 1500 });
   await expect(site.footer).not.toContainText('Checked on');
 });
+
+// Traces to: L2-047.3 (part), L2-047.2 (part), L2-050.2 (part)
+test('the first Tab shows a skip link to this page below the header', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.emulateMedia({ colorScheme: width === 360 ? 'dark' : 'light' });
+    for (const route of ['/', '/guide']) {
+      await page.goto(route);
+      await expect(site.heading).toBeVisible();
+      await expect(site.skipLink).toBeAttached({ timeout: 1200 });
+      await expect(site.skipLink).not.toBeInViewport();
+      await page.keyboard.press('Tab');
+      await expect(site.skipLink).toBeFocused();
+      await expect(site.skipLink).toBeInViewport({ ratio: 1 });
+      await expect(site.skipLink).toHaveCSS('position', 'fixed');
+      await expect(site.skipLink).toHaveCSS('outline-width', '3px');
+      await page.keyboard.press('Enter');
+      await expect(site.mainContent).toBeFocused();
+      expect(new URL(page.url()).pathname).toBe(route);
+      const header = (await site.headerBar.boundingBox())!;
+      expect((await site.mainContent.boundingBox())!.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
+      await expect(site.skipLink).not.toBeInViewport();
+    }
+  }
+});

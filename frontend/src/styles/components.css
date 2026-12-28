@@ -23,9 +23,6 @@ a { color: inherit; }
 :is(.ledger__verified, .ledger__serving, .ledger__branch, .ledger__sold, .unpriced__reason, .board__count, .dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source, .ledger__detail-facts) { color: var(--color-muted); }
 :is(.ledger__branch, .ledger__sold, .unpriced__reason, .dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source, .score-card__formula) { font-size: var(--font-size-13_5); }
 .visually-hidden { clip-path: inset(50%); white-space: nowrap; width: var(--size-1); height: var(--size-1); position: absolute; overflow: hidden; }
-.skip-link { left: var(--space-3); z-index: var(--z-modal); background: var(--color-action); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); position: absolute; top: calc(-1 * var(--size-80)); }
-.app a.skip-link { color: var(--color-on-action); }
-.skip-link:focus, .skip-link[data-state="focus"] { top: var(--space-2); }
 .container { width: 100%; max-width: calc(var(--layout-page-max) + 2 * var(--layout-page-gutter)); margin-inline: auto; padding-inline: var(--layout-page-gutter); }
 html { scroll-padding: var(--size-80) 0; }
 .region { padding-block: var(--space-12); scroll-margin-top: var(--size-76); }
