@@ -1,6 +1,6 @@
 # 055 — Test the browser assistant tools
 
-**Status:** Open · **Type:** Slice · **Journey:** J18 · **Effort:** 1.5 days
+**Status:** Open · **Type:** Epic · **Journey:** J18 · **Effort:** 0.5 days
 
 ## Goal
 
@@ -14,18 +14,19 @@ Discovery, search, compare and approved save are proven with a stub assistant in
 
 - [Tools for browser assistants](../detailed-designs/discovery/webmcp/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [180 — Exercise discovery of the three water tools](180-exercise-discovery-of-the-three-water-tools.md)
+- [ ] [181 — Verify assistant search filters and ordering](181-verify-assistant-search-filters-and-ordering.md)
+- [ ] [182 — Verify the evidence on assistant results](182-verify-the-evidence-on-assistant-results.md)
+- [ ] [183 — Check assistant comparisons including ties](183-check-assistant-comparisons-including-ties.md)
+- [ ] [184 — Reject malformed assistant arguments](184-reject-malformed-assistant-arguments.md)
+- [ ] [185 — Recover assistant queries after catalog retry](185-recover-assistant-queries-after-catalog-retry.md)
+- [ ] [186 — Require explicit approval for an assistant save](186-require-explicit-approval-for-an-assistant-save.md)
+- [ ] [187 — Recheck expiry while approval is pending](187-recheck-expiry-while-approval-is-pending.md)
+- [ ] [188 — Refuse duplicate and over-limit assistant saves](188-refuse-duplicate-and-over-limit-assistant-saves.md)
 
 ## Notes
 

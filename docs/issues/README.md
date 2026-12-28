@@ -92,8 +92,8 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 051 | [Acceptance tests for radar, dossier and directions](051-acceptance-tests-for-radar-dossier-and-directions.md) | J09 | 2 |  |
 | 052 | [Acceptance tests for comparison, list and deal card](052-acceptance-tests-for-comparison-list-and-deal.md) | J12 | 2 |  |
 | 053 | [Acceptance tests for storage, loading, offline and unit](053-acceptance-tests-for-storage-loading-offline-and.md) | J19 | 2 |  |
-| 054 | [Acceptance tests for direct paths, security and privacy](054-acceptance-tests-for-direct-paths-security-and.md) | J22 | 1.5 |  |
-| 055 | [Test the browser assistant tools](055-test-the-browser-assistant-tools.md) | J18 | 1.5 |  |
+| 054 | Epic · [Acceptance tests for direct paths, security and privacy](054-acceptance-tests-for-direct-paths-security-and.md) | J22 | 0.575 |  |
+| 055 | Epic · [Test the browser assistant tools](055-test-the-browser-assistant-tools.md) | J18 | 0.5 |  |
 | 056 | [Cover the state matrix in both themes](056-cover-the-state-matrix-in-both-themes.md) | J20 | 3 |  |
 | 057 | [Measure load and interaction performance](057-measure-load-and-interaction-performance.md) | J22 | 3 | Yes |
 | 058 | [Fail the build on an untested acceptance criterion](058-fail-the-build-on-an-untested-acceptance.md) | J22 | 1.5 |  |
@@ -208,3 +208,22 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 167 | [Retain the question on a recoverable failure](167-retain-the-question-on-a-recoverable-failure.md) | J17 | 0.05 |  |
 | 168 | [Treat model output and chat input as plain data](168-treat-model-output-and-chat-input-as-plain.md) | J17 | 0.075 |  |
 | 169 | [Keep questions off the network and out of storage](169-keep-questions-off-the-network-and-out-of.md) | J17 | 0.05 |  |
+| 170 | [Verify the static build has no server bundle](170-verify-the-static-build-has-no-server-bundle.md) | J22 | 0.05 |  |
+| 171 | [Check the built catalog, images and fonts](171-check-the-built-catalog-images-and-fonts.md) | J22 | 0.075 |  |
+| 172 | [Check every direct path on a plain host](172-check-every-direct-path-on-a-plain-host.md) | J22 | 0.075 |  |
+| 173 | [Check the fallback page on an unknown path](173-check-the-fallback-page-on-an-unknown-path.md) | J22 | 0.05 |  |
+| 174 | [Keep the anonymous build free of CNAME](174-keep-the-anonymous-build-free-of-cname.md) | J22 | 0.05 |  |
+| 175 | [Check secrets scanning covers the built files](175-check-secrets-scanning-covers-the-built-files.md) | J22 | 0.05 |  |
+| 176 | [Check outbound links on each kind of page](176-check-outbound-links-on-each-kind-of-page.md) | J22 | 0.075 |  |
+| 177 | [Render catalog markup as plain text](177-render-catalog-markup-as-plain-text.md) | J22 | 0.05 |  |
+| 178 | [Handle invalid route and saved IDs](178-handle-invalid-route-and-saved-ids.md) | J22 | 0.05 |  |
+| 179 | [Refuse non-HTTPS catalog links](179-refuse-non-https-catalog-links.md) | J22 | 0.05 |  |
+| 180 | [Exercise discovery of the three water tools](180-exercise-discovery-of-the-three-water-tools.md) | J18 | 0.05 |  |
+| 181 | [Verify assistant search filters and ordering](181-verify-assistant-search-filters-and-ordering.md) | J18 | 0.075 |  |
+| 182 | [Verify the evidence on assistant results](182-verify-the-evidence-on-assistant-results.md) | J18 | 0.05 |  |
+| 183 | [Check assistant comparisons including ties](183-check-assistant-comparisons-including-ties.md) | J18 | 0.05 |  |
+| 184 | [Reject malformed assistant arguments](184-reject-malformed-assistant-arguments.md) | J18 | 0.05 |  |
+| 185 | [Recover assistant queries after catalog retry](185-recover-assistant-queries-after-catalog-retry.md) | J18 | 0.075 |  |
+| 186 | [Require explicit approval for an assistant save](186-require-explicit-approval-for-an-assistant-save.md) | J18 | 0.05 |  |
+| 187 | [Recheck expiry while approval is pending](187-recheck-expiry-while-approval-is-pending.md) | J18 | 0.05 |  |
+| 188 | [Refuse duplicate and over-limit assistant saves](188-refuse-duplicate-and-over-limit-assistant-saves.md) | J18 | 0.05 |  |

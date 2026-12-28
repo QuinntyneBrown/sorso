@@ -1,6 +1,6 @@
 # 054 — Acceptance tests for direct paths, security and privacy
 
-**Status:** Open · **Type:** Slice · **Journey:** J22 · **Effort:** 1.5 days
+**Status:** Open · **Type:** Epic · **Journey:** J22 · **Effort:** 0.575 days
 
 ## Goal
 
@@ -19,18 +19,20 @@ Every direct path renders from a plain server, and hostile text, routes and link
 - [Static build, performance, security](../detailed-designs/delivery/static-build/README.md)
 - [State verification and traceability](../detailed-designs/delivery/verification/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [170 — Verify the static build has no server bundle](170-verify-the-static-build-has-no-server-bundle.md)
+- [ ] [171 — Check the built catalog, images and fonts](171-check-the-built-catalog-images-and-fonts.md)
+- [ ] [172 — Check every direct path on a plain host](172-check-every-direct-path-on-a-plain-host.md)
+- [ ] [173 — Check the fallback page on an unknown path](173-check-the-fallback-page-on-an-unknown-path.md)
+- [ ] [174 — Keep the anonymous build free of CNAME](174-keep-the-anonymous-build-free-of-cname.md)
+- [ ] [175 — Check secrets scanning covers the built files](175-check-secrets-scanning-covers-the-built-files.md)
+- [ ] [176 — Check outbound links on each kind of page](176-check-outbound-links-on-each-kind-of-page.md)
+- [ ] [177 — Render catalog markup as plain text](177-render-catalog-markup-as-plain-text.md)
+- [ ] [178 — Handle invalid route and saved IDs](178-handle-invalid-route-and-saved-ids.md)
+- [ ] [179 — Refuse non-HTTPS catalog links](179-refuse-non-https-catalog-links.md)
 
 ## Notes
 
