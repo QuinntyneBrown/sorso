@@ -339,6 +339,8 @@ export class Site {
   get newChat() { return this.page.getByRole('button', { name: 'New chat' }); }
   get chatQuestions() { return this.page.getByRole('log', { name: 'Conversation' }).locator('.chat__question'); }
   get stopQuestion() { return this.page.getByRole('button', { name: 'Stop', exact: true }); }
+  get retryQuestion() { return this.page.getByRole('button', { name: 'Try again' }); }
+  get useBasic() { return this.page.getByRole('button', { name: 'Use basic search' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

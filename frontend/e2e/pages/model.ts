@@ -33,6 +33,7 @@ export class Model {
 
   pending = () => this.page.evaluate(() => window.sorsoPrompts.length);
   stopped = (i: number) => this.page.evaluate(i => window.sorsoPrompts[i].signal.aborted, i);
+  fail = (i: number) => this.page.evaluate(i => window.sorsoPrompts[i].fail(), i);
   reply = (i: number, output = JSON.stringify({
     intent: 'price', brand: 'keep', pack: 'keep', kind: 'keep', label: 'keep', topic: 'none', bottles: 0, maxKm: 0,
   })) => this.page.evaluate(({ i, output }) => window.sorsoPrompts[i].finish(output), { i, output });

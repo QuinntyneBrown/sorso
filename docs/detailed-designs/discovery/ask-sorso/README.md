@@ -75,6 +75,8 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Test strategy
 
+Reject a request without turning the failed submission into a conversation entry. Retry with the exact question, then require one answer and a focused, empty composer.
+
 Control a separate model session per question. Stop and Escape must both abort and release the first session. A late reply arriving during the next question must not replace it.
 
 The keyboard check uses the labelled composer, Enter, Shift+Enter and the New chat action. Verify the focused control after sending and resetting, and retain no earlier log entries.

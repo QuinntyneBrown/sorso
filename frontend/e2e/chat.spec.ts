@@ -429,3 +429,31 @@ for (const method of ['Stop', 'Escape'] as const) {
     expect(await model.released()).toBe(2);
   });
 }
+
+// Traces to: L2-061.12
+test('a failed model question keeps the wording and retries without duplicating the turn', async ({ page }) => {
+  const site = new Site(page);
+  const model = new Model(page);
+  await model.install('available');
+  await site.open('/chat');
+  const question = 'How much for 3 cases of Eska?';
+  await site.ask(question);
+  await expect.poll(() => model.pending()).toBe(1);
+  await model.fail(0);
+  await expect(site.alert).toContainText('Gemini Nano couldn’t read that');
+  await expect(site.questionBox).toHaveValue(question, { timeout: 1600 });
+  await expect(site.questionBox).toBeFocused();
+  await expect(site.useBasic).toBeVisible();
+  await expect(site.answer).toHaveCount(0);
+  await site.retryQuestion.press('Enter');
+  await expect.poll(() => model.pending()).toBe(2);
+  await model.reply(1);
+  await expect(site.chatQuestions).toHaveText([question]);
+  await expect(site.answer).toHaveCount(1);
+  await expect(site.answer).toContainText('$17.97 total');
+  await expect(site.chatPriceSource).toHaveAttribute('href', /73529641/);
+  await expect(site.alert).toHaveCount(0);
+  await expect(site.questionBox).toHaveValue('');
+  await expect(site.questionBox).toBeFocused();
+  expect(await model.released()).toBe(2);
+});
