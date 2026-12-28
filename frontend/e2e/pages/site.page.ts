@@ -678,6 +678,7 @@ export class Site {
   get stickerBenchmark() { return this.stickerTank.locator('.tank__best-label'); }
   get stickerExamples() { return this.calculatorRegion.getByRole('group', { name: 'Try a real one' }).getByRole('button'); }
   get resetSticker() { return this.calculatorRegion.getByRole('button', { name: 'Reset calculator' }); }
+  get stickerMarkup() { return this.page.locator('[data-sticker-probe]'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

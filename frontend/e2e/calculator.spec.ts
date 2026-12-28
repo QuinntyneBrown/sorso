@@ -198,3 +198,59 @@ test('each invalid sticker field describes only its own range until corrected', 
   await expect(site.calculatorErrors).toHaveCount(0);
   await expect(site.truePrice).toHaveText('$0.27/L');
 });
+
+
+// Traces to: L2-011.1, L2-011.3, L2-011.4
+test('the calculator accepts the exact limits and rejects neighbouring values', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/#calculator');
+  await site.calculate('1.25', '1', '1000');
+  const bounds = [
+    [site.stickerPrice, '0.01', '10000.00', ['0', '10000.01', '1.001', '1,25', '-2', 'abc']],
+    [site.bottleCount, '1', '100', ['0', '101', '2.5', '1.0', '-1', 'cans']],
+    [site.eachVolume, '1', '100000', ['0.99', '100000.01', '0', '1,5', '-1', 'mL']],
+  ] as const;
+  for (const [field, low, high, invalid] of bounds) {
+    for (const valid of [low, high]) {
+      await field.fill(valid);
+      await expect(site.truePrice).toBeVisible({ timeout: 1600 });
+      await expect(site.calculatorErrors).toHaveCount(0);
+    }
+    for (const value of invalid) {
+      await field.fill(value);
+      await expect(field).toHaveAttribute('aria-invalid', 'true');
+      await expect(site.calculatorErrors).toHaveCount(1);
+      await expect(site.truePrice).toHaveCount(0);
+      await expect(site.stickerTank).toHaveCount(0);
+    }
+    await field.fill(low);
+    await expect(site.truePrice).toBeVisible();
+  }
+  await site.calculate('  $1.25  ', '1', '1000');
+  await expect(site.truePrice).toHaveText('$1.25/L');
+  await site.stickerBasis.click();
+  await site.packVolume.fill('100000.01');
+  await expect(site.packVolume).toHaveAttribute('aria-invalid', 'true');
+  await expect(site.truePrice).toHaveCount(0);
+  await site.packVolume.fill('100000');
+  await expect(site.truePrice).toHaveText('$0.01/L');
+});
+
+// Traces to: L2-011.5
+test('pasted markup stays literal in each calculator input', async ({ page }) => {
+  const site = new Site(page);
+  const markup = '<img data-sticker-probe src="data:," onerror="document.body.dataset.stickerProbe=1">';
+  await site.open('/#calculator');
+  await site.calculate('3.29', '24', '500');
+  for (const field of [site.stickerPrice, site.bottleCount, site.eachVolume]) {
+    const previous = await field.inputValue();
+    await field.fill(markup);
+    await expect(field).toHaveValue(markup);
+    await expect(field).toHaveAttribute('aria-invalid', 'true');
+    await expect(site.truePrice).toHaveCount(0);
+    await expect(site.stickerMarkup).toHaveCount(0);
+    await field.fill(previous);
+    await expect(site.truePrice).toHaveText('$0.27/L');
+  }
+  await expect(site.stickerMarkup).toHaveCount(0);
+});
