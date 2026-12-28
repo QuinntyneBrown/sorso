@@ -71,3 +71,41 @@ test('a quota refusal keeps the ticket and the next edit persists both offers', 
   await expect(site.ticketLines).toHaveCount(2);
   expect(await site.ticketIds()).toEqual([food, metro]);
 });
+
+const wrap = (value: unknown) => JSON.stringify({ v: 1, value });
+const valid = {
+  'sorso.v1.unit': wrap('case'),
+  'sorso.v1.theme': wrap('dark'),
+  'sorso.v1.compare': wrap([metro]),
+  'sorso.v1.lista': wrap([{ id: food, addedAt: '2026-12-27T17:00:00.000Z' }]),
+};
+
+for (const [problem, key, broken, fallback, reason] of [
+  ['bad JSON', 'unit', '{', 'L', 'Your price unit could not be read'],
+  ['unknown unit', 'unit', wrap('tub'), 'L', 'Your price unit could not be read'],
+  ['unknown theme', 'theme', wrap('green'), null, 'Your theme could not be read'],
+  ['old version', 'compare', JSON.stringify({ v: 0, value: [food] }), [], 'Your comparison selection could not be read'],
+  ['wrong type', 'lista', wrap({ id: food }), [], 'Your La Mia Lista could not be read'],
+] as const) {
+  // Traces to: L2-041.1, L2-041.2, L2-041.4
+  test('isolated storage repair for ' + problem + ' warns only once', async ({ page }) => {
+    const site = new Site(page);
+    const name = 'sorso.v1.' + key;
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.addInitScript(data => {
+      if (localStorage.length === 0) {
+        for (const [key, value] of Object.entries(data)) localStorage.setItem(key, value);
+      }
+    }, { ...valid, [name]: broken });
+    await site.open();
+    await expect(site.storageReset).toContainText(reason);
+    if (key !== 'lista') await expect(site.storageReset).toContainText('Your list is unchanged.');
+    const repaired = { ...valid, [name]: wrap(fallback) };
+    expect(await page.evaluate(() => ({ ...localStorage }))).toEqual(repaired);
+    await page.reload();
+    await expect(site.heroPrice).toHaveText(key === 'unit' ? '$0.27' : '$3.29');
+    await expect(site.documentRoot).toHaveAttribute('data-theme', key === 'theme' ? 'light' : 'dark');
+    await expect(site.storageReset).toHaveCount(0);
+    expect(await page.evaluate(() => ({ ...localStorage }))).toEqual(repaired);
+  });
+}

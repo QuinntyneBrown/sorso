@@ -70,6 +70,8 @@ Stored text is untrusted. Only shapes that a codec accepts reach a store, and an
 
 ### Test strategy
 
+Seed one unusable stored value alongside three valid values. Compare the full serialized data after repair. Check the named notice, reload with the repaired version and verify that the same notice does not recur.
+
 Reject the first ticket write with QuotaExceededError, restore the original storage method immediately and verify the next edit writes the entire in-memory ticket. Check the order again after a reload.
 
 Make access to localStorage throw before the theme script runs. The four device choices stay usable in memory. Count one non-sensitive console diagnostic, dismiss the one notice and continue navigating in the same tab.
