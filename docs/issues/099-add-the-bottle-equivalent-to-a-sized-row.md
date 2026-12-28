@@ -20,7 +20,7 @@ Draw the row water level from the exact bottles per dollar calculation. Provide 
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [325 — Calculate the common water scale for the current board](325-calculate-the-common-water-scale-for-the-current.md)
+- [x] [325 — Calculate the common water scale for the current board](325-calculate-the-common-water-scale-for-the-current.md)
 - [ ] [326 — Show the water and its bottle count on each priced row](326-show-the-water-and-its-bottle-count-on.md)
 - [ ] [327 — Rescale the water when filtering out the leader](327-rescale-the-water-when-filtering-out-the-leader.md)
 

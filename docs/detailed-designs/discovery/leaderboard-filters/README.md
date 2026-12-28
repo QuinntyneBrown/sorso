@@ -23,6 +23,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 | Building block | Location | Role |
 |---|---|---|
 | `Leaderboard` | `leaderboard/leaderboard.ts` | Holds `filters`, `sort`, `showLapsed` and `showUpcoming`; derives every list |
+| `waterLevels` | `domain/one-dollar.ts` | Bottle tenths and fill percentages, keyed by offer id |
 | `OfferRow` | `offer-row/offer-row.ts` | One offer with an expandable detail |
 | `offerView` | `offer-row/offer-view.ts` | Builds the text of one offer from the catalog |
 | `FilterRibbon` | `filter-ribbon/filter-ribbon.ts` | The six filters with counts |
@@ -37,6 +38,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- Current sized rows share a water scale independent of rank. The largest exact count of 500 mL bottles per dollar fills 94% of its channel, even when that price is a shelf observation. Round the ratio to a whole percentage only after division. Round the count separately from the same fraction.
 - An unsized row keeps the advertised amount and “as sold” in all three unit modes. The missing size stays visible. It gets no converted amount, rank or numeric score.
 - Keep the shelf warning, the listing’s own caveat and the range used for the price visible before expansion. The price uses the smaller volume. Expanding the row leaves the note in place without repeating it.
 - One selected amount and unit feed the visible row label, the same label read aloud, expanded details and the dossier. Keep the price as sold unchanged and avoid a second case equivalent in case mode.

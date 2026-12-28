@@ -1,7 +1,7 @@
 import fixture from '../../../e2e/fixtures/catalog.source.json';
 import { listOffers } from './leaderboard.ts';
 import type { Store, Offer } from './catalog.ts';
-import { bottlesPerDollar, bottleTenths, dollarComparison } from './one-dollar.ts';
+import { bottlesPerDollar, bottleTenths, dollarComparison, waterLevels } from './one-dollar.ts';
 
 const offers = fixture.offers as Offer[];
 const foodBasics = offers.find((offer) => offer.id === 'foodbasics-selection-spring-24x500-329')!;
@@ -33,4 +33,18 @@ it('omits the difference with one flyer and the comparison with none', () => {
   const one = listed.filter(({ offer }) => offer.id !== metro.id);
   expect(dollarComparison(one)).toMatchObject({ best: { tenths: 73 }, next: null, extra: null });
   expect(dollarComparison(one.filter(({ offer }) => offer.id !== foodBasics.id))).toBeNull();
+});
+
+// Traces to: L2-006.10 (part), L2-062.2 (part)
+it('measures current water levels against the most water without changing flyer ranks', () => {
+  const levels = waterLevels([...listed].reverse());
+  expect(levels.size).toBe(14);
+  expect(levels.get('nofrills-shelf-spring-24x500-298')).toEqual({ tenths: 81, fill: 94 });
+  expect(levels.get(foodBasics.id)).toEqual({ tenths: 73, fill: 85 });
+  expect(levels.get(metro.id)).toEqual({ tenths: 40, fill: 47 });
+  expect(levels.get('rcss-perrier-750')).toEqual({ tenths: 7, fill: 8 });
+  expect(levels.has('nofrills-perrier-699')).toBe(false);
+  expect(waterLevels([]).size).toBe(0);
+  const past = listOffers(offers, fixture.stores as Store[], Date.parse('2026-12-31T00:00:00-05:00'));
+  expect(waterLevels(past).has(foodBasics.id)).toBe(false);
 });

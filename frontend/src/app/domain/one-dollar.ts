@@ -1,3 +1,4 @@
+import { isCurrent } from './offer-status.ts';
 import { stillWater } from './hero.ts';
 import type { Listed } from './leaderboard.ts';
 import type { Offer } from './catalog.ts';
@@ -23,4 +24,26 @@ export function dollarComparison(listed: Listed[]) {
   const b = bottlesPerDollar(second.offer)!;
   const extra = bottleTenths({ num: a.num * b.den - b.num * a.den, den: a.den * b.den });
   return { best, next: { entry: second, tenths: bottleTenths(b) }, extra };
+}
+
+export interface WaterLevel { tenths: number; fill: number }
+
+/** Row levels include current shelf observations. Ranking and the two-flyer comparison do not. */
+export function waterLevels(listed: Listed[]): Map<string, WaterLevel> {
+  const counts = new Map<string, Rational>();
+  let most: Rational | undefined;
+  for (const { offer, status } of listed) {
+    if (!isCurrent(status)) continue;
+    const count = bottlesPerDollar(offer);
+    if (!count) continue;
+    counts.set(offer.id, count);
+    if (!most || count.num * most.den > most.num * count.den) most = count;
+  }
+  const levels = new Map<string, WaterLevel>();
+  if (!most) return levels;
+  for (const [id, count] of counts) {
+    const fill = wholeCents({ num: 94n * count.num * most.den, den: count.den * most.num });
+    levels.set(id, { tenths: bottleTenths(count), fill: Number(fill) });
+  }
+  return levels;
 }
