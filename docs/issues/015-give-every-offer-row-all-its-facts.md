@@ -23,7 +23,7 @@ On a phone and in the dossier, a row shows the advertised price, the drive estim
 - [x] [094 — Keep the advertised pack price visible on phones](094-keep-the-advertised-pack-price-visible-on-phones.md)
 - [x] [095 — Give expanded rows their drive estimate](095-give-expanded-rows-their-drive-estimate.md)
 - [x] [096 — Use the selected unit in every row label](096-use-the-selected-unit-in-every-row-label.md)
-- [ ] [097 — Explain shelf and range prices before expansion](097-explain-shelf-and-range-prices-before-expansion.md)
+- [x] [097 — Explain shelf and range prices before expansion](097-explain-shelf-and-range-prices-before-expansion.md)
 - [ ] [098 — Check the unsized row as sold](098-check-the-unsized-row-as-sold.md)
 - [ ] [099 — Add the bottle equivalent to a sized row](099-add-the-bottle-equivalent-to-a-sized-row.md)
 

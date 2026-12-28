@@ -58,3 +58,20 @@ test('the row and store details use the unit beside the visible price', async ({
     await site.closeDialog.click();
   }
 });
+
+// Traces to: L2-006.4, L2-006.8
+test('collapsed rows explain both the chain price and the priced end of a pack range', async ({ page }) => {
+  const site = new Site(page);
+  const shelf = 'nofrills-shelf-spring-24x500-298';
+  const range = 'rcss-perrier-750';
+  await site.open();
+  await expect(site.offerRow(shelf)).toContainText('Shelf price, confirm in store');
+  await expect(site.offerRow(shelf)).toContainText("Seen online for the chain's Toronto stores on Dec 24, 2026.", { timeout: 1500 });
+  await expect(site.offerRow(shelf)).toContainText('This store may charge a different price.');
+  await expect(site.rowScore(shelf)).toHaveCount(0);
+  await expect(site.rowRank(shelf)).toHaveText('Unranked');
+  await site.chip(/^Perrier/).click();
+  await expect(site.rowAmount(range)).toHaveText('$2.84');
+  await expect(site.offerRow(range)).toContainText('The pack holds 2.64 to 3 L. We price it by the smaller one.');
+  await expect(site.rowDetails).toHaveCount(0);
+});

@@ -37,6 +37,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- Keep the shelf warning, the listing’s own caveat and the range used for the price visible before expansion. The price uses the smaller volume. Expanding the row leaves the note in place without repeating it.
 - One selected amount and unit feed the visible row label, the same label read aloud, expanded details and the dossier. Keep the price as sold unchanged and avoid a second case equivalent in case mode.
 - In expanded details use the same store’s published minimum and maximum drive minutes with its road distance. Label the range as an estimate. A missing range fails the store check in `parseCatalog` and removes its offers before ranking.
 - Put the advertised amount and its exact pack description on the pack line with the brand and kind, even on a collapsed phone row. Keep the selected unit price independent. A larger screen may add the case equivalent when it differs from the advertised pack.

@@ -78,17 +78,17 @@
     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
   </button>
 </div>
+@if (offer().packRange || offer().caveat) {
+  <div class="offer-row__note">
+    @if (offer().packRange) { <p>{{ offer().packRange }}</p> }
+    @if (offer().caveat) { <p>{{ offer().caveat }}</p> }
+  </div>
+}
 @if (open()) {
   <div class="ledger__detail" data-testid="detail" [id]="detailId()">
     <p><strong>{{ offer().product }}</strong></p>
     <p>{{ offer().facts }}</p>
     <p class="ledger__detail-facts">{{ offer().detailFacts }}</p>
-    @if (offer().packRange) {
-      <p>{{ offer().packRange }}</p>
-    }
-    @if (offer().caveat) {
-      <p>{{ offer().caveat }}</p>
-    }
     <div class="deal__acts">
       <app-save-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
       <app-compare-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />

@@ -127,6 +127,10 @@ export class Site {
   get leadingPrice() { return this.rankedRows.first().getByTestId('price'); }
   leadingUnit = (name: string) => this.leadingPrice.getByText(name, { exact: true });
   get dossierWinner() { return this.dialog.getByRole('listitem').filter({ hasText: 'Selection Spring Water' }); }
+  offerRow = (id: string) => this.page.locator(`app-leaderboard [data-offer="${id}"]`);
+  rowAmount = (id: string) => this.offerRow(id).getByTestId('amount');
+  rowRank = (id: string) => this.offerRow(id).getByTestId('rank');
+  rowScore = (id: string) => this.offerRow(id).getByTestId('score');
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

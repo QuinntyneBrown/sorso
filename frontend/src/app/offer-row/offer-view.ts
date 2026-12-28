@@ -106,7 +106,7 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
     per,
     sized: !!units,
     condition: offer.memberCondition ?? null,
-    packRange: volume && volume.min !== volume.max ? `Pack holds ${litres(volume.min)} to ${litres(volume.max)}; priced by the smaller` : null,
+    packRange: volume && volume.min !== volume.max ? `The pack holds ${volume.min / 1000} to ${litres(volume.max)}. We price it by the smaller one.` : null,
     caveat: offer.caveat ?? null,
   };
 }

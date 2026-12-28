@@ -14,6 +14,18 @@
 
 :host(.ledger__row--lead) .offer-row__unit { color: inherit; }
 
+.offer-row__note {
+  grid-area: detail;
+  margin-top: var(--space-2);
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-sm);
+}
+
+.offer-row__note + .ledger__detail {
+  grid-row: auto;
+  grid-column: 2 / -1;
+}
+
 .ledger__store {
   justify-self: start;
   color: inherit;
