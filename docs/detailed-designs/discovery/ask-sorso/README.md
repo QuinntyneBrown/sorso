@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- Read one explicit spending amount from the question, independently of kilometres and bottle counts. Use the calculator’s decimal price rules to get integer cents. A typed price for a particular pack is a deal question. An invalid or ambiguous budget needs clarification.
 - For an end-date question use the selected current flyer and its source. If only an unranked match exists, use its own window or explicitly say that the shelf observation has no end date. Keep check dates separate from end dates and retain the caveat.
 - For a distance question, give kilometres by road from L5A 4E6. Label the recorded low and high driving minutes an estimate. Keep the referenced branch and its check date even when the shopper asks without repeating its name.
 - Use the literal branch address or phone from the requested store. A phone follow-up uses that same branch. A new named chain replaces it. Show the existing check date, listing and details action for either fact.
