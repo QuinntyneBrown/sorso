@@ -36,6 +36,7 @@ class Query {
   +kind?: Kind
   +maxKm?: number
   +bottles?: number
+  +cases?: number
   +budgetCents?: number
   +invalidBudget?: boolean
   +topic?: string

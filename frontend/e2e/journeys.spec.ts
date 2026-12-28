@@ -81,7 +81,9 @@ test('answers a question about cases', async ({ page }) => {
   const site = new Site(page);
   await site.open('/chat');
   await site.ask('How much for 3 cases of Eska?');
-  await expect(site.answer).toContainText('72 × 500 mL come to about $17.97');
+  await expect(site.answer).toContainText('3 packs of Eska Spring Water at Metro');
+  await expect(site.answer).toContainText('72 × 500 mL');
+  await expect(site.answer).toContainText('$17.97 total');
 });
 
 // Traces to: L2-061.9

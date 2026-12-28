@@ -42,3 +42,10 @@ function purchase(offer: PackPrice, packs: number) {
 export function withinBudget(offer: PackPrice, cents: number) {
   return purchase(offer, Number(BigInt(cents) / centsOf(offer)));
 }
+
+/** Buy enough sealed packs to meet the request, even if the last is only partly needed. */
+export function forQuantity(offer: PackPrice, request: { cases?: number; bottles?: number }) {
+  const each = perPack(offer);
+  const packs = request.cases ?? (request.bottles && each && offer.pack !== 'cans' ? Math.ceil(request.bottles / each) : 0);
+  return packs ? purchase(offer, packs) : null;
+}

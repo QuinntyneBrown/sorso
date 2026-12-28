@@ -106,3 +106,22 @@ test('a budget in chat buys whole packs at the sticker price or asks for clarifi
   await expect(site.answer).toContainText('$1.25 total');
   await expect(site.answer).not.toContainText('Irresistible');
 });
+
+// Traces to: L2-061.4, L2-061.7 (part), L2-035.1 (part)
+test('requested bottles use whole packs, including the last partly needed pack', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  await site.ask('How much for 25 bottles of Eska?');
+  await expect(site.answer).toContainText('2 packs of Eska Spring Water at Metro', { timeout: 1800 });
+  await expect(site.answer).toContainText('48 × 500 mL');
+  await expect(site.answer).toContainText('$11.98 total');
+  await site.ask('How much for 7 bottles of Irresistible?');
+  await expect(site.answer.nth(1)).toContainText('12 × 1 L');
+  await expect(site.answer.nth(1)).toContainText('$8.88 total');
+  await site.ask('How much for 2 cases of Irresistible?');
+  await expect(site.answer.nth(2)).toContainText('12 × 1 L');
+  await expect(site.answer.nth(2)).toContainText('$8.88 total');
+  await site.ask('How much for 10 bottles of Perrier?');
+  await expect(site.answer.nth(3)).toContainText('one bottle count');
+  await expect(site.answer.nth(3)).not.toContainText('total');
+});

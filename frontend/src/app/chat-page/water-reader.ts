@@ -32,7 +32,7 @@ export class WaterReader {
   }
 
   async read(query: Query, signal: AbortSignal): Promise<Result> {
-    const { intent, bottles, budgetCents, invalidBudget, topic, unheld, ...filters } = query;
+    const { intent, bottles, cases, budgetCents, invalidBudget, topic, unheld, ...filters } = query;
     // Nothing is read for a name the catalog lacks, so no other offer can stand in for it.
     if (invalidBudget || intent === 'store' || intent === 'guide' || intent === 'scope' || unheld) return { ids: [], stale: false, total: 0 };
     const input = { ...filters, limit: 2, order: intent === 'closest' ? 'drive' : 'price' };

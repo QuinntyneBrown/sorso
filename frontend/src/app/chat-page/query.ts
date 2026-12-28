@@ -12,7 +12,8 @@ export interface Query {
   label?: LabelChoice;
   kind?: Kind;
   maxKm?: number;
-  /** How much water was asked for, in 500 mL bottles. */
+  /** Whole cases and individual bottles are separate requests. */
+  cases?: number;
   bottles?: number;
   budgetCents?: number;
   invalidBudget?: boolean;
@@ -80,11 +81,12 @@ export function parsePlan(raw: string): Plan {
 const numbers = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const amount = new RegExp('\\b(\\d+|a|' + numbers.join('|') + ')\\s+(cases?|bottles?)\\b');
 
-function bottlesIn(words: string): number | undefined {
+function quantityIn(words: string): { cases?: number; bottles?: number } | undefined {
   const [, count, unit] = words.match(amount) ?? [];
   if (!count) return undefined;
-  const total = (count === 'a' ? 1 : Number(count) || numbers.indexOf(count)) * (unit.startsWith('case') ? 24 : 1);
-  return total > 0 && total <= MOST_BOTTLES ? total : undefined;
+  const total = count === 'a' ? 1 : Number(count) || numbers.indexOf(count);
+  if (total <= 0 || total > MOST_BOTTLES) return undefined;
+  return unit.startsWith('case') ? { cases: total } : { bottles: total };
 }
 
 const clean = (s: string) => s.toLowerCase().replace(/['’]/g, '');
@@ -154,10 +156,10 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   const kind = mentioned(words, kindTerms);
   const label = mentioned(words, labelTerms);
   const store = namedStore(words, stores);
-  const bottles = bottlesIn(words);
+  const quantity = quantityIn(words);
   const budget = budgetIn(words);
   const radius = words.match(/\b(\d+(?:\.\d+)?|[a-z]+)\s*(?:km|kilomet(?:er|re)s?)\b/)?.[1];
-  const product = brand || pack || kind || label || store || bottles;
+  const product = brand || pack || kind || label || store || quantity;
   const buying = /\b(price|prices|cost|buy|shop|deal|cheap|cheapest|best|bargain|offers?|sale|how much|affordable|inexpensive|economical|budget|discount(s|ed)?|coupons?|flyer)\b/.test(words);
   const guide = /\b(what is|what['’]s|difference|mean|taste|tastes)\b/.test(words);
   const supported = product || (/\b(water|bottles?|cases?)\b/.test(words) && (buying || asking.test(words)));
@@ -167,16 +169,17 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   if (budget === 'invalid') return { intent: 'price', invalidBudget: true };
   if (budget !== undefined) {
     query.budgetCents = budget;
+    delete query.cases;
     delete query.bottles;
     query.intent = 'price';
-  } else if (bottles || /\b(no budget|any price|no limit)\b/.test(words)) {
+  } else if (quantity || /\b(no budget|any price|no limit)\b/.test(words)) {
     delete query.budgetCents;
   }
   delete query.storeFact;
   if (query.intent === 'store') query.intent = supported ? 'price' : 'scope';
   delete query.topic;
   delete query.unheld;
-  if (tapWater.test(words) && !(brand || pack || store || bottles)) return { ...query, intent: 'guide', topic: 'home' };
+  if (tapWater.test(words) && !(brand || pack || store || quantity)) return { ...query, intent: 'guide', topic: 'home' };
   if (household.test(words) && !(brand || pack || kind || store)) return { ...query, intent: 'scope' };
 
   const found = unheldNames(words, heldNames(stores));
@@ -206,6 +209,7 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   if (deadline && (buying || supported || previous) && !/\b(bottle|water) expires?\b/.test(words)) {
     query.intent = 'end';
     delete query.bottles;
+    delete query.cases;
   }
   if (words === 'try any brand' || words === 'check again') query.intent = 'price';
   if ((missing.product || missing.store) && (query.intent === 'scope' || query.intent === 'guide')) query.intent = 'price';
@@ -230,7 +234,11 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
     delete query.water;
   }
   if (label) query.label = label;
-  if (bottles && budget === undefined) query.bottles = bottles;
+  if (quantity && budget === undefined && query.intent !== 'end') {
+    delete query.bottles;
+    delete query.cases;
+    Object.assign(query, quantity);
+  }
   if (radius) {
     const km = /^\d/.test(radius) ? Number(radius) : numbers.indexOf(radius);
     if (km >= 0) query.maxKm = km;

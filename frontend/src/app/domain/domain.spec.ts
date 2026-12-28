@@ -149,7 +149,7 @@ describe('Ask sorso', () => {
 
   // Traces to: L2-061.5 (part), L2-061.7 (part), L2-061.9 (part)
   it.each([
-    ['How much for 3 cases of Eska?', { intent: 'price', brand: 'eska', bottles: 72 }],
+    ['How much for 3 cases of Eska?', { intent: 'price', brand: 'eska', cases: 3 }],
     ['Any sparkling water within 5 km?', { intent: 'price', kind: 'sparkling', maxKm: 5 }],
     ['cheapest cans at No Frills', { intent: 'price', pack: 'cans', storeId: 'nf' }],
     ['can I get cheap water', { intent: 'price' }],

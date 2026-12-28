@@ -1,5 +1,5 @@
 import type { Catalog, Store } from '../domain/catalog';
-import { BOTTLE_ML, CASE_ML, costOf, formatCad, pricePerLitre } from '../domain/conversion';
+import { CASE_ML, costOf, formatCad, pricePerLitre } from '../domain/conversion';
 import { BRAND_CHOICES } from '../domain/filters';
 import { kindOf } from '../domain/il-sorso';
 import { board, listOffers, type Listed, type Ranked } from '../domain/leaderboard';
@@ -7,7 +7,7 @@ import { isCatalogStale } from '../domain/offer-status';
 import { TOPICS } from '../guide-page/guide.content';
 import { kilometres, longDate, offerView } from '../offer-row/offer-view';
 import type { Unit } from '../units/unit-store';
-import { withinBudget } from './budget';
+import { forQuantity, withinBudget } from './budget';
 import type { Query } from './query';
 import type { Unheld } from './unheld';
 import type { Result } from './water-reader';
@@ -52,6 +52,17 @@ function storeAnswer(store: Store, fact: Query['storeFact']): string {
   return store.name;
 }
 
+function quantityAnswer(entry: Ranked, query: Query): string {
+  const { offer } = entry;
+  const result = forQuantity(offer, query);
+  if (!result) return `The listing for ${offer.productName} does not specify one bottle count. Check the pack in store.`;
+  const { packs, units, total } = result;
+  const cost = formatCad({ num: total, den: 1n });
+  const size = offer.advertisedUnit.replace(/^\d+\s*[×x]\s*/, '');
+  const supplied = units === null ? '' : ` ${packs === 1 ? 'supplies' : 'supply'} ${units} × ${size}`;
+  return `${packs} pack${packs === 1 ? '' : 's'} of ${offer.productName} at ${offerView(entry, 'L').store}${supplied} for ${cost} total.`;
+}
+
 function budgetAnswer(entry: Ranked | undefined, cents: number): string {
   const limit = formatCad({ num: BigInt(cents), den: 1n });
   if (!entry) return `No whole pack fits your ${limit} budget with these choices.`;
@@ -78,7 +89,6 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
   const { ranked, unranked } = board(listOffers(catalog.offers, catalog.stores, time));
   const byId = new Map(ranked.map(entry => [entry.offer.id, entry]));
   return turns.map(({ question, query, result }) => {
-    const ml = query.bottles ? query.bottles * BOTTLE_ML : CASE_ML;
     const entries = result.ids.map(id => byId.get(id)).filter((entry): entry is Ranked => !!entry);
     // A name we lack has no price to be stale or expired.
     const lacked = query.unheld;
@@ -90,7 +100,7 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
     const shopping = !query.invalidBudget && query.intent !== 'store' && !lacked && query.intent !== 'guide' && query.intent !== 'scope';
     const stale = shopping && (catalogStale || result.stale);
     const expired = entries.length !== result.ids.length;
-    const cards = stale || expired ? [] : entries.map(e => offerCard(e, unit, ml));
+    const cards = stale || expired ? [] : entries.map(e => offerCard(e, unit, CASE_ML));
     const found = query.topic === AT_HOME_ANSWER.id ? AT_HOME_ANSWER : TOPICS.find(item => item.id === query.topic);
     const topic = query.intent !== 'guide' || !found ? undefined
       : { id: found.id, intro: found.intro, link: 'link' in found ? found.link : `${found.heading} in the buyer’s guide` };
@@ -102,6 +112,8 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
       : `${proof.product} at ${proof.store} is a chain shelf price with no published end date. ${proof.caveat ?? ''}`);
     const missing = !ending && shopping && !stale && !expired && !cards.length;
     const compare = result.total > 1 && cards.length === 1 && query.intent === 'price';
+    const purchase = cards.length === 1 && (query.bottles || query.cases)
+      ? quantityAnswer(entries[0], query) : undefined;
     const spending = shopping && query.budgetCents && query.intent !== 'compare'
       ? budgetAnswer(entries[0], query.budgetCents) : undefined;
     const lead = query.invalidBudget ? 'Give me one budget in dollars, with up to two decimal places.'
@@ -109,10 +121,10 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, unit: Uni
       : lacked ? notHeld(lacked)
       : stale ? 'These prices need checking. I can’t recommend a current price.'
       : expired ? 'This offer has expired. Check again for a current price.'
-      : deadline ?? spending ?? topic?.intro ?? introduction(query, result, cards);
+      : deadline ?? spending ?? purchase ?? topic?.intro ?? introduction(query, result, cards);
     const next = stale ? null : expired ? 'Check again' : compare ? 'Compare the top two'
       : missing && query.brand ? 'Try any brand' : null;
-    return { question, lead, shop, endProof: cards.length ? undefined : proof, cards, asked: !!query.bottles, amount: `${query.bottles ?? 24} × 500 mL`, topic, next, missing: missing || !!lacked, stale };
+    return { question, lead, shop, endProof: cards.length ? undefined : proof, cards, amount: '24 × 500 mL', topic, next, missing: missing || !!lacked, stale };
   });
 }
 

@@ -22,11 +22,7 @@
           <div class="chat__reply">
             <ng-container *ngTemplateOutlet="drop" />
             <div class="chat__answer" role="group" aria-label="sorso answer">
-              <p>{{ turn.lead }}
-                @if (turn.asked && turn.cards.length === 1) {
-                  {{ turn.amount }} come to about <strong>{{ turn.cards[0].estimate }}</strong> at that price.
-                }
-              </p>
+              <p>{{ turn.lead }}</p>
               @if (turn.endProof; as proof) {
                 <p class="chat__proof">
                   @if (proof.sourceUrl; as url) {

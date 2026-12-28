@@ -45,7 +45,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 - A question that only mentions water, such as one about a water bill, gets the `scope` reply. One about tap water gets the guide's advice for water at home.
 - `WaterReader` asks for at most two offers. It compares the returned ids with `searchPage` and fails on any mismatch.
 - A tool obtained from the browser is used only when it is read-only and has the origin and window of the page. Otherwise the page calls `waterReads` directly.
-- An amount is a count of 500 mL bottles, up to 2400. A case is 24 bottles. `costOf` scales the exact price once.
+- A bottle request takes up to 2400 bottles. For a case request use the number of advertised packs. Round bottle counts up to whole packs and show the actual quantity supplied. Use advertised cents for the total. A range or unknown count cannot support a bottle total. Keep comparable water volumes separate from this purchase.
 - `answers` runs again when the clock, unit or catalog changes. An answer about a lapsed offer then states that the offer has expired.
 - A `guide` answer shows the introduction of a topic and links to it.
 
@@ -73,7 +73,6 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Not built
 
-- **Whole packs (`L2-061`).** The total covers whole packs at the advertised price. Today an amount is scaled by the litre.
 - **Exclusions (`L2-061`).** The design adds `exclude`, a set of brands, packs and kinds. Today a question that rules out cans is read as a request for cans.
 - **Typed deals (`L2-061`).** A typed price and pack go to `calculate`, and the reply compares them with the best buy.
 - **Lower shelf price (`L2-061`, `L2-035`).** An answer that presents the best buy also names `cheaperShelf` from `selectHero`.
