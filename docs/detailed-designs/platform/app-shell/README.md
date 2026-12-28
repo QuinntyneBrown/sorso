@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- Reduced motion also covers the root scroller and decorative pseudo-elements. The count starts at its final value, and sheets and drawers open without their entry animation.
 - Give the best buy, each shelf warning, a saved selection, stale prices and loading errors readable labels. A line marks the active page independently of its colour.
 - Keep inline source links at least 24px in both dimensions. The main action, filter sheet controls and close buttons have a 44px minimum on phones.
 - With increased spacing, the bottle count can move its label to a new line. Reserve room for unit labels and let the phone sort columns size to their words.

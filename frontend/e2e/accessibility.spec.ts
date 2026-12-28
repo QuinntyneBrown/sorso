@@ -139,3 +139,30 @@ test('a failed catalog explains its state without colour', async ({ page, guard 
   await expect(site.loadAlert).toContainText('The price list failed to load.', { timeout: 1500 });
   await expect(site.retryLoad).toBeVisible();
 });
+
+// Traces to: L2-049.1
+test('reduced motion leaves no moving header, drawer, filters or water', async ({ page }) => {
+  const site = new Site(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await site.open();
+  const still = async () => {
+    await expect(site.documentRoot).toHaveCSS('scroll-behavior', 'auto');
+    expect(await site.headerBar.evaluate(el => getComputedStyle(el, '::before').transitionDuration)).toBe('0s');
+    expect(await page.evaluate(() => document.getAnimations().map(a => a.playState))).toEqual([]);
+  };
+  await expect(site.dollarNumber).toHaveText('7.3');
+  await expect(site.pendingBottles).toHaveCount(0);
+  await site.bottleRow.scrollIntoViewIfNeeded();
+  await expect(site.bottles.first()).toHaveCSS('transition-duration', '0s');
+  await still();
+  await site.openFilters.click();
+  await expect(site.dialog).toBeVisible();
+  await still();
+  await page.keyboard.press('Escape');
+  await expect(site.dialog).toHaveCount(0);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await site.heroDossier.click();
+  await expect(site.dossierTitle).toBeVisible();
+  await still();
+});

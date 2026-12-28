@@ -299,9 +299,6 @@ html { scroll-padding: var(--size-80) 0; }
   .slab { padding: var(--space-8) var(--space-12) var(--space-12); }
   .ticketfacts { align-self: start; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .app * { scroll-behavior: auto !important; transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
-}
 .slab__go { display: none; }
 @media (width <= 767px) {
   .slab__go { align-items: center; gap: var(--space-3); margin-top: var(--space-3); display: flex; }
