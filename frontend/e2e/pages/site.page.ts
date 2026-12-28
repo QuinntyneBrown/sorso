@@ -160,6 +160,7 @@ export class Site {
   rowCompare = (id: string) => this.offerRow(id).getByRole('button', { name: /^Compare/ });
   rowDeal = (id: string) => this.offerRow(id).getByRole('link', { name: /^Deal card/ });
   rowExplain = (id: string) => this.offerRow(id).getByRole('button', { name: /how this is scored/i });
+  get labelFilter() { return this.page.getByRole('combobox', { name: 'Whose brand' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

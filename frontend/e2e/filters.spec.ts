@@ -88,3 +88,33 @@ test('two brands combine before the pack narrows the visible prices', async ({ p
   await expect(site.visibleOffers).toHaveCount(1);
   expect(await site.visibleIds()).toEqual(['rcss-pc-sparkling-1l-125']);
 });
+
+// Traces to: L2-016.4, L2-016.5
+test('empty choices show zero and unnamed offers require an explicit label', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/', '2026-12-31T12:00:00-05:00');
+  await expect(site.chip(/^Eska 0$/)).toBeDisabled();
+  await expect(site.chip(/^Size not given 0$/)).toBeDisabled();
+  await site.labelFilter.selectOption('store');
+  await expect(site.visibleOffers).toHaveCount(2, { timeout: 1600 });
+  expect(await site.visibleIds()).toEqual([
+    'metro-irresistible-sparkling-6x1l-549', 'metro-selection-sparkling-12x355-649',
+  ]);
+  await site.labelFilter.selectOption('national');
+  await expect(site.visibleOffers).toHaveCount(1);
+  expect(await site.visibleIds()).toEqual(['freshco-shelf-aquafina-24x500-999']);
+  await site.labelFilter.selectOption('any');
+  await site.chip(/^Brand not named/).click();
+  await expect(site.visibleOffers).toHaveCount(3);
+
+  const unnamed = 'rcss-shelf-spring-24x500-329';
+  await page.route('**/data/catalog.*.json', async (route) => {
+    const json = await (await route.fetch()).json();
+    json.offers.find((offer: { id: string }) => offer.id === unnamed).label = 'store';
+    await route.fulfill({ json });
+  });
+  await page.reload();
+  await site.labelFilter.selectOption('store');
+  await expect(site.visibleOffers).toHaveCount(3);
+  expect(await site.visibleIds()).toContain(unnamed);
+});
