@@ -23,6 +23,7 @@ class HeroSelection {
   +alsoAt: Listed[]
   +count: number
   +saving: Saving | null
+  +shelfPrices: Listed[]
   +cheaperShelf: Listed | null
 }
 class Saving {

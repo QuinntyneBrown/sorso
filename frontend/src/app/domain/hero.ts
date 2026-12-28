@@ -6,7 +6,7 @@ import { isShelfPrice, listOffers, type Listed } from './leaderboard.ts';
 import { isCurrent } from './offer-status.ts';
 
 export interface Saving { percent: string; median: Rational }
-export interface HeroSelection { hero: Listed; alsoAt: Listed[]; count: number; saving: Saving | null; cheaperShelf: Listed | null }
+export interface HeroSelection { hero: Listed; alsoAt: Listed[]; count: number; saving: Saving | null; shelfPrices: Listed[]; cheaperShelf: Listed | null }
 
 /** Still water with a known volume, at an open store in Mississauga, whatever its flyer says today. */
 const isStill = ({ offer, store }: Listed) =>
@@ -63,9 +63,9 @@ export function selectHero(listed: Listed[]): HeroSelection | null {
     const percent = savingPercent(pricePerLitre(hero.offer)!, middle);
     if (percent !== '0.0') saving = { percent, median: middle };
   }
-  // A lower shelf price is never hidden: it is pointed out, to be confirmed in store.
-  const cheaperShelf = all.find((entry) => isShelfPrice(entry.offer) && caseCents(pricePerLitre(entry.offer)!) < cents) ?? null;
-  return { hero, alsoAt, count: all.length, saving, cheaperShelf };
+  // Keep all qualifying shelf observations in case-price order, including a tie.
+  const shelfPrices = all.filter((entry) => isShelfPrice(entry.offer) && caseCents(pricePerLitre(entry.offer)!) <= cents);
+  return { hero, alsoAt, count: all.length, saving, shelfPrices, cheaperShelf: shelfPrices[0] ?? null };
 }
 
 /** With no deal today: the best buy of the day the catalog was checked, if it has since lapsed. */

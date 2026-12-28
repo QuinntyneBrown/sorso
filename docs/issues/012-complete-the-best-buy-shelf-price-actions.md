@@ -22,7 +22,7 @@ A shopper can call or open the store with the lower shelf price, see the score, 
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [085 — Keep an equal shelf price beside the winner](085-keep-an-equal-shelf-price-beside-the-winner.md)
+- [x] [085 — Keep an equal shelf price beside the winner](085-keep-an-equal-shelf-price-beside-the-winner.md)
 - [ ] [086 — Show the actual shelf caveat and proof](086-show-the-actual-shelf-caveat-and-proof.md)
 - [ ] [087 — Call the store from the shelf note](087-call-the-store-from-the-shelf-note.md)
 - [ ] [088 — Open the shelf store from the best buy](088-open-the-shelf-store-from-the-best-buy.md)

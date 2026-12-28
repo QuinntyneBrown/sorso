@@ -10,7 +10,7 @@ The home page opens with one answer: the lowest still water price on a current f
 
 **saving** — gap between the usual price and the best buy, as a percentage of the usual price
 
-**cheaper shelf price** — current shelf price below the best buy, which is stated and never selected
+**qualifying shelf price** — current still shelf price at or below the best buy in whole cents for 12 L, stated separately and never ranked
 
 When no flyer price applies, the section states that there is no current deal and shows the last best buy struck through.
 
@@ -22,7 +22,7 @@ When no flyer price applies, the section states that there is no current deal an
 |---|---|---|
 | `Hero` | `hero/hero.ts` | Renders the `deal` or `lapsed` view |
 | `Countdown` | `countdown/countdown.ts` | Shows the time left; the only part that changes each minute |
-| `selectHero` | `domain/hero.ts` | Selects the best buy, ties, saving and cheaper shelf price |
+| `selectHero` | `domain/hero.ts` | Selects the best buy, ties, saving and qualifying shelf prices |
 | `stillWater` | `domain/hero.ts` | Current still flyer prices, cheapest first |
 | `OneDollarBuys` | `one-dollar-buys/one-dollar-buys.ts` | Shows the flyer counts, dated sources and difference below the best buy |
 | `dollarComparison` | `domain/one-dollar.ts` | The first two eligible still flyers, with their counts and the difference in tenths |
@@ -34,6 +34,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Rules
 
+- `shelfPrices` keeps every current, eligible shelf price at or below the winner in case cents. The cheapest is first, with the same stable ordering as the flyer comparison. It never enters `alsoAt` or changes the flyer winner.
 - `selectHero` admits an offer only when it is still water with a volume, is current, is on a flyer, and is sold at an open Mississauga store.
 - `order` compares whole cents for 24 × 500 mL, then driving distance, store id and offer id. The input order of the catalog has no effect.
 - `saving` is `null` with fewer than 3 prices in the median, or when the percentage prints as `0.0`.
@@ -62,7 +63,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 - **Shelf price actions (`L2-002`).** The shelf note is text only. The design adds a telephone link built from `Store.phone` and a control that opens the dossier through `injectOpenDossier`.
 - **Score control (`L2-002`).** The best buy has no control for its score. The design adds one that opens `ScoreDialog`.
-- **Equal shelf price (`L2-001`).** `selectHero` finds a shelf price strictly below the best buy. The requirement also covers an equal one, so the comparison shall become less than or equal.
+- **Equal shelf price (`L2-001`).** The selection includes equal prices. The shelf note still needs to show every match together with its own proof.
 
 ## Requirements
 
