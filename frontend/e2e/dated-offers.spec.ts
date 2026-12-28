@@ -109,3 +109,23 @@ test('an older Metro flyer keeps its check date and rank through its last day', 
   await expect(site.offerRow(id)).toContainText('Checked Dec 27, 2026 · 10 days ago');
   await expect(site.rowRank(id)).toHaveText('Rank 1');
 });
+
+for (const timezoneId of ['America/Toronto', 'Asia/Tokyo', 'UTC', 'America/Vancouver']) {
+  test.describe(timezoneId, () => {
+    test.use({ timezoneId });
+
+    // Traces to: L2-032.4, L2-014.2, L2-014.4 (part)
+    test('the Toronto market at one instant is independent of the device zone', async ({ page }) => {
+      const site = new Site(page);
+      await page.clock.setFixedTime(new Date('2026-12-31T04:59:30Z'));
+      await page.goto('/');
+      await expect(site.heroStore).toContainText('Food Basics', { timeout: 1700 });
+      await expect(site.heroCountdown).toHaveText('Ends tonight · 1 min left');
+      await expect(site.heroSaving).toContainText('5.5% below the usual $3.48');
+      await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');
+      await expect(site.offerRow('foodbasics-selection-spring-24x500-329')).toContainText('Ends tonight');
+      await expect(site.rowScore('foodbasics-selection-spring-24x500-329')).toHaveText('91');
+      await expect(site.rowScore('metro-eska-spring-24x500-599')).toHaveText('29');
+    });
+  });
+}

@@ -55,7 +55,7 @@ An offer that is expired, stale, upcoming, a shelf price or unsized has no score
 
 ### Test strategy
 
-`domain.spec.ts` covers separate cohorts and one worked score.
+`domain.spec.ts` covers separate cohorts and one worked score. `dated-offers.spec.ts` compares both still scores on Dec 30 across four browser time zones.
 
 ### Not built
 

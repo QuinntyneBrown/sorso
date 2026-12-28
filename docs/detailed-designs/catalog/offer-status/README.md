@@ -64,9 +64,7 @@ The functions accept only offers that passed validation, so they define no error
 
 `domain.spec.ts` covers the instant at which the best buy lapses. `journeys.spec.ts` covers a lapsed flyer at `2026-12-31` and the notice at `2027-01-05`.
 
-### Not built
-
-Check the four browser time zones from `L2-032`.
+`dated-offers.spec.ts` checks one instant during the final minute of Dec 30 in browsers set to Toronto, Tokyo, UTC and Vancouver. It compares the same status, savings, countdown and winner to the fixture expectations in every zone.
 
 ## Requirements
 
