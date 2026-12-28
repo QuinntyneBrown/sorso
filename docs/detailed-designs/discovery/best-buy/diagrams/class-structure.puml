@@ -1,0 +1,59 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Best Buy of the Week
+
+class Hero {
+  +catalog: Catalog
+  +revealLapsed: output
+  +checkSticker: output
+  #deal: Signal
+  #lapsed: Signal
+}
+class HeroSelection {
+  +hero: Listed
+  +alsoAt: Listed[]
+  +count: number
+  +saving: Saving | null
+  +cheaperShelf: Listed | null
+}
+class Saving {
+  +percent: string
+  +median: Rational
+}
+class Listed {
+  +offer: Offer
+  +store: Store
+  +status: OfferStatus
+}
+class Remaining {
+  +days: number
+  +hours: number
+  +minutes: number
+  +total: number
+}
+class Countdown {
+  +end: string | null
+  +expiresAt: number
+  +lastDay: boolean
+  +checkedAt: number
+}
+class OneDollarBuys <<Not built>> {
+  +catalog: Catalog
+  +bottlesPerDollar(offer): string
+}
+Hero ..> HeroSelection : selectHero
+Hero *-- Countdown
+HeroSelection --> Listed
+HeroSelection --> Saving
+Countdown ..> Remaining
+OneDollarBuys ..> Listed : stillWater
+@enduml

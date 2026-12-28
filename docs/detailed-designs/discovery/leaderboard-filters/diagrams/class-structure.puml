@@ -1,0 +1,77 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Leaderboard, filters and sorting
+
+class Leaderboard {
+  +catalog: Catalog
+  +coverage: string
+  +complete: Signal<boolean>
+  #filters: Signal<Filters>
+  #sort: Signal<Sort>
+  #showLapsed: Signal<boolean>
+  #ways: Signal<Way[]>
+  +revealLapsed(): void
+  +focusHeading(): void
+}
+class Filters {
+  +brand: Set<Brand>
+  +pack: Set<Pack>
+  +label: LabelChoice | null
+  +kind: Kind | null
+  +maxKm: number | null
+  +store: string | null
+}
+enum Sort {
+  price
+  value
+  drive
+}
+class Board {
+  +ranked: Ranked[]
+  +unranked: Listed[]
+  +lapsed: Listed[]
+  +upcoming: Listed[]
+}
+class Listed {
+  +offer: Offer
+  +store: Store
+  +status: OfferStatus
+}
+class Ranked {
+  +rank: number
+}
+class Placed {
+  +shown: boolean
+  +rank: number | null
+}
+class ActiveFilter {
+  +key: string
+  +label: string
+  +without: Filters
+}
+class Way {
+  +drop: string
+  +without: Filters
+  +amount: string
+}
+Listed <|-- Ranked
+Listed <|-- Placed
+Board o-- Ranked
+Board o-- Listed
+Leaderboard --> Filters
+Leaderboard --> Sort
+Leaderboard ..> Board
+Leaderboard ..> Placed
+Leaderboard ..> Way
+ActiveFilter --> Filters
+Way --> Filters
+@enduml

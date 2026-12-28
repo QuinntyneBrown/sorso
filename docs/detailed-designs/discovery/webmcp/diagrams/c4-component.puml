@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Tools for browser assistants
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(reg, "registerWaterTools", "App initializer", "Declares three tools")
+  Component(rd, "waterReads", "Functions", "Search and compare")
+  Component(sp, "searchPage", "Function", "Checked, ordered page")
+  Component(repo, "CatalogRepository", "Signal service", "Catalog state")
+  Component(sl, "ShortlistStore", "Signal service", "La Mia Lista")
+  Component(cmp, "buildComparison", "Pure function", "Lowest and ties")
+  Component(brd, "board", "Pure function", "Ranked offers")
+}
+System_Ext(mc, "Browser assistant", "Uses the tools of the page")
+Rel(mc, rd, "Calls read tools")
+Rel(mc, reg, "Discovers tools from")
+Rel(reg, rd, "Registers")
+Rel(rd, sp, "Calls")
+Rel(rd, cmp, "Calls")
+Rel(sp, repo, "Reads")
+Rel(sp, brd, "Calls")
+Rel(reg, sl, "Adds an approved offer to")
+@enduml

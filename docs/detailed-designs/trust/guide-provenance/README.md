@@ -1,0 +1,107 @@
+# Buyer's guide, provenance and stale warnings
+
+## Overview
+
+A shopper acts on a price only when its origin is clear. This feature shows when and where each price was checked, warns when prices are old, and explains kinds of water and pack sizes in a short guide.
+
+**proof** — dialog that shows the advertised price, the sum behind the unit price, the check date and the source
+
+**provenance** — check date and source link of an offer
+
+**stale catalog** — catalog that holds no current offer, or whose last check is more than 7 days old
+
+**topic** — headed part of the guide with its own address fragment
+
+The guide makes no promise about stock. A line about prices always has the date of the check.
+
+## Description
+
+### Components
+
+| Building block | Location | Role |
+|---|---|---|
+| `PriceSourceStore` | `price-source/price-source-store.ts` | Holds the offer whose proof is open |
+| `ProofButton` | `proof-button/proof-button.ts` | Opens the proof from any view |
+| `PriceSource` | `price-source/price-source.ts` | The proof dialog, one for the whole site |
+| `NoticeArea` | `notice-area/notice-area.ts` | Persistent notice for a stale catalog |
+| `GuidePage` | `guide-page/guide-page.ts` | Topics, availability lines and pack prices |
+| `TOPICS`, `AT_HOME` | `guide-page/guide.content.ts` | Original copy with named sources |
+| `PackChart` | `pack-chart/pack-chart.ts` | Lowest flyer price for each kind of pack |
+
+### Rules
+
+- Every offer view has `verifiedOn`, a source link and a `ProofButton`. A missing source reads "No source link".
+- The proof shows the caveat of a shelf price and states when the pack size was not given.
+- `isCatalogStale` decides the persistent notice. The notice has no dismiss control, following decision D-04.
+- The leaderboard keeps lapsed offers behind a control that states their number. Each shows an icon, a text badge and no score.
+- A `Statement` about health, storage or regulation has a `Source` with a name and an address.
+- `PackChart` uses current flyer prices in Mississauga only, and shows "No current price" for a kind without one.
+
+### Data and state
+
+`PriceSourceStore.offerId` is the only state. `App` loads `PriceSource` when the id is first set, so no route waits for it. Availability lines are derived from the catalog, the clock and the unit.
+
+### Failure handling
+
+When the catalog fails to load, the guide text still renders and a retry is offered. A topic link such as `/guide#sizes` moves focus once the prices above it have taken their room.
+
+### Dependencies
+
+[Offer status](../../catalog/offer-status/README.md) decides what is lapsed. The [leaderboard](../../discovery/leaderboard-filters/README.md) lists expired and stale offers.
+
+### Test strategy
+
+`journeys.spec.ts` covers the notice at `2027-01-05`, its absence at `2026-12-31`, and an accessibility scan of the guide.
+
+### Not built
+
+- **Folding topics (`L2-028`).** Below 768px each topic becomes a folding heading, and a topic link unfolds its topic. The design uses the `details` element, as `UnpricedStores` does.
+- **Two topics outside the list (`L2-028`).** "Once it is home" and "How we check" are missing from the list of topics, and `TOPICS` does not hold them. A link to either does not move focus. The design adds both with the ids `home` and `verify`.
+
+## Requirements
+
+The feature realizes the following level-2 (L2) requirements. Each refines the level-1 (L1) requirement named beside it. The text is quoted from the [L2 requirements](../../../specs/L2.md), which also hold the acceptance criteria.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-028` | `L1-008` | An original guide at `/guide` with these topics: Spring water, Purified water, Sparkling water, Store brands, Read the pack size, Once it is home, How we check. |
+| `L2-029` | `L1-008` | Provenance on every offer. [L2.md](../../../specs/L2.md) states this requirement only as acceptance criteria. |
+| `L2-030` | `L1-008` | Stale and expired warnings. [L2.md](../../../specs/L2.md) states this requirement only as acceptance criteria. |
+
+## Diagrams
+
+### System context
+
+Source links lead to the listings that the maintainer read, and guide statements link to public bodies.
+
+![C4 system context for sorso](../../diagrams/c4-context.png)
+
+### Containers
+
+Proof and guide text are part of the application; no external content is embedded.
+
+![C4 container view for sorso](../../diagrams/c4-container.png)
+
+### Components
+
+Any view opens a proof through `PriceSourceStore`, and `App` shows the single dialog.
+
+![C4 component view for the guide and provenance](diagrams/c4-component.png)
+
+### Class structure
+
+`Topic` and `Statement` keep each factual sentence beside its source.
+
+![Class diagram for the guide and provenance](diagrams/class-structure.png)
+
+### Behaviour — open the proof of a price
+
+One store and one dialog serve every view, and closing returns focus to the control that opened it.
+
+![Sequence diagram: open the proof of a price](diagrams/sequence-proof.png)
+
+### Behaviour — warn about an old check
+
+The notice follows the clock and the catalog, so it appears and leaves without a reload.
+
+![Sequence diagram: warn about an old check](diagrams/sequence-stale.png)

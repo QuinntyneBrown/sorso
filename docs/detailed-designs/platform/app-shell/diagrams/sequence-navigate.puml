@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — Move to another page
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "Header or TabBar" as h
+  participant "Page" as p
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "RouteFocus" as f
+end box
+box "Browser platform" #FFF4E5
+  participant "Router" as r
+end box
+u -> h : Choose Guide
+h -> r : /guide
+r -> p : Load the page on demand
+r -> r : Set the document title (L2-047)
+r --> f : NavigationEnd
+alt a dossier opens or closes, or the target is #prices
+  f -> f : Leave focus alone
+else another page
+  f -> p : Focus the h1 (L2-047)
+end
+r --> h : aria-current moves (L2-063)
+h --> u : Current page marked
+@enduml

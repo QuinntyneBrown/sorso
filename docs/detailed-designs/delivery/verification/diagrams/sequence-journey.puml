@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — Verify one state
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+box "Test tools — Playwright and Vitest" #D1FADF
+  participant "journeys.spec.ts" as t
+  participant "Site" as p
+end box
+box "Build tools — Node" #E0F2FE
+  participant "serve.ts" as s
+end box
+box "Frontend UI — sorso application" #E0F2FE
+  participant "sorso application" as a
+end box
+t -> p : open(path, now)
+p -> a : Install the test clock (L2-057)
+p -> s : GET path
+s --> a : Production build
+t -> p : settle()
+p --> t : Deferred parts present, animations finished
+t -> p : Locator for the outcome
+p --> t : Element
+t -> t : Assert what the shopper sees
+t -> p : violations()
+p --> t : Axe findings, none expected
+t -> p : overflow()
+p --> t : Zero or less
+@enduml

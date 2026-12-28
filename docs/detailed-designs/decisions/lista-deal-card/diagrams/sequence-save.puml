@@ -1,0 +1,45 @@
+@startuml
+title UML sequence behaviour — Save, remove and undo
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "SaveButton" as b
+  participant "ListaPage" as p
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "ShortlistStore" as s
+  participant "DeviceStorage" as d
+  participant "ToastStore" as t
+end box
+u -> b : Add to La Mia Lista
+b -> s : add(id)
+alt 30 offers are saved
+  s -> t : Refusal that states the limit (L2-026)
+else room left
+  s -> d : write(listaCodec, entries)
+  s -> t : Added, with a link to /lista
+end
+u -> p : Remove one line
+p -> s : remove(id)
+s -> d : write(listaCodec, entries)
+p --> u : Removal announced, focus on Undo
+opt Undo before the next change
+  u -> p : Undo
+  p -> s : undo()
+  s -> d : write(listaCodec, entries)
+  p --> u : Line returns in its place (L2-026)
+end
+@enduml

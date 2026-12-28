@@ -1,0 +1,110 @@
+# Best Buy of the Week
+
+## Overview
+
+The home page opens with one answer: the lowest still water price on a current flyer in Mississauga. The answer carries its store, drive time, end date and source. It also names a lower shelf price when one exists.
+
+**best buy** — current flyer price for still water with the lowest whole-cent price for 24 × 500 mL
+
+**usual price** — median price per litre of all current still water with a known volume in Mississauga, shelf prices included
+
+**saving** — gap between the usual price and the best buy, as a percentage of the usual price
+
+**cheaper shelf price** — current shelf price below the best buy, which is stated and never selected
+
+When no flyer price applies, the section states that there is no current deal and shows the last best buy struck through.
+
+## Description
+
+### Components
+
+| Building block | Location | Role |
+|---|---|---|
+| `Hero` | `hero/hero.ts` | Renders the `deal` or `lapsed` view |
+| `Countdown` | `countdown/countdown.ts` | Shows the time left; the only part that changes each minute |
+| `selectHero` | `domain/hero.ts` | Selects the best buy, ties, saving and cheaper shelf price |
+| `stillWater` | `domain/hero.ts` | Current still flyer prices, cheapest first |
+| `savingPercent` | `domain/hero.ts` | Saving to one decimal, rounded half up from exact fractions |
+| `lastBest` | `domain/hero.ts` | Best buy on the day of the check, when it has since lapsed |
+| `remaining` | `domain/countdown.ts` | Days, hours and minutes, never below one minute |
+| `directionsUrls` | `domain/directions.ts` | Map links from `L5A 4E6` to the street address |
+
+### Rules
+
+- `selectHero` admits an offer only when it is still water with a volume, is current, is on a flyer, and is sold at an open Mississauga store.
+- `order` compares whole cents for 24 × 500 mL, then driving distance, store id and offer id. The input order of the catalog has no effect.
+- `saving` is `null` with fewer than 3 prices in the median, or when the percentage prints as `0.0`.
+- The other stores at the same whole-cent price appear in `alsoAt`.
+
+### Data and state
+
+`Hero` holds no state. It derives its views from the `catalog` input, `TimeStore.asOf` and `UnitStore.unit`. `Countdown` alone reads `TimeStore.now`.
+
+### Failure handling
+
+`lapsed` replaces `deal` when `selectHero` returns `null`. Its controls emit `revealLapsed` and `checkSticker`, and `Home` opens the lapsed list or the calculator. An unexpected error stays inside the `@boundary` block around the section, which then shows `SectionError`.
+
+### Dependencies
+
+[Offer status](../../catalog/offer-status/README.md), [units](../../pricing/units-calculator/README.md) and [Il Sorso](../../pricing/il-sorso/README.md) supply status, exact prices and the still or sparkling kind.
+
+### Test strategy
+
+`domain.spec.ts` covers selection, the shelf price and the lapse. `journeys.spec.ts` covers the visible best buy, its shelf note and the state with no deal.
+
+### Not built
+
+- **One dollar buys (`L2-062`).** The design introduces a component `OneDollarBuys` and a pure function `bottlesPerDollar`. The function divides the volume by 500 mL and by the price, on exact fractions, and rounds half up to one decimal. `OneDollarBuys` takes the first two entries of `stillWater`. It draws whole bottles and one part-filled bottle, shows both sources, and states that the counts come from flyer prices.
+- **Shelf price actions (`L2-002`).** The shelf note is text only. The design adds a telephone link built from `Store.phone` and a control that opens the dossier through `injectOpenDossier`.
+- **Score control (`L2-002`).** The best buy has no control for its score. The design adds one that opens `ScoreDialog`.
+- **Equal shelf price (`L2-001`).** `selectHero` finds a shelf price strictly below the best buy. The requirement also covers an equal one, so the comparison shall become less than or equal.
+
+## Requirements
+
+The feature realizes the following level-2 (L2) requirements. Each refines the level-1 (L1) requirement named beside it. The text is quoted from the [L2 requirements](../../../specs/L2.md), which also hold the acceptance criteria.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-001` | `L1-001` | The best buy is the rankable still water offer, at an open Mississauga store, with the lowest price for 24 × 500 mL in whole cents. Ties break by shortest driving distance, then store id, then offer id, ascending by code point (A-01). |
+| `L2-002` | `L1-001` | Best buy content. [L2.md](../../../specs/L2.md) states this requirement only as acceptance criteria. |
+| `L2-003` | `L1-001` | The saving is `(median − best buy) ÷ median × 100`. The median covers every current still water offer with a known volume in Mississauga, shelf prices included (A-02). With an even count it is the mean of the two middle values. It is rounded half-up to one decimal only for display. |
+| `L2-004` | `L1-001` | Flyer countdown. [L2.md](../../../specs/L2.md) states this requirement only as acceptance criteria. |
+| `L2-062` | `L1-001` | A comparison of how many 500 mL bottles one dollar buys at the best buy and at the next still water flyer price. |
+
+## Diagrams
+
+### System context
+
+The best buy answers the first question of the shopper and links out only to its source and to directions.
+
+![C4 system context for sorso](../../diagrams/c4-context.png)
+
+### Containers
+
+The section reads the catalog that the static host serves; no other container takes part.
+
+![C4 container view for sorso](../../diagrams/c4-container.png)
+
+### Components
+
+`Home` passes the catalog to `Hero`, which calls the pure selection functions. `OneDollarBuys` is part of the design and is not built.
+
+![C4 component view for Best Buy of the Week](diagrams/c4-component.png)
+
+### Class structure
+
+`HeroSelection` groups `Listed` entries with an optional `Saving`. The stereotype marks the parts that are not built.
+
+![Class diagram for Best Buy of the Week](diagrams/class-structure.png)
+
+### Behaviour — show the best buy
+
+`selectHero` separates the ranked choice from the shelf price that is only pointed out.
+
+![Sequence diagram: show the best buy](diagrams/sequence-select.png)
+
+### Behaviour — show what one dollar buys (not built)
+
+The section uses flyer prices only, and it is absent when no still offer is rankable.
+
+![Sequence diagram: show what one dollar buys (not built)](diagrams/sequence-one-dollar.png)

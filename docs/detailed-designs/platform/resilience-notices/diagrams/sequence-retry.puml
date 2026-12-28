@@ -1,0 +1,49 @@
+@startuml
+title UML sequence behaviour — Fail, retry and recover
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "Home" as h
+  participant "LoadError" as e
+  participant "StickerSum" as s
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "CatalogRepository" as r
+end box
+box "Browser platform" #FFF4E5
+  participant "fetch" as f
+  participant "window" as w
+end box
+r -> f : GET CATALOG_URL
+f --> r : 500, invalid JSON or no answer in 10 s
+r --> h : error, with a reason
+h -> e : reason
+e --> u : No price shown, Retry (L2-046)
+opt work out a price now
+  u -> s : Type a sticker price
+  s --> u : Price per litre (L2-046)
+end
+alt the shopper retries
+  u -> e : Retry
+  e -> r : reload()
+else the reason was offline
+  w --> r : online, tried once (L2-046)
+end
+r -> f : GET CATALOG_URL
+f --> r : Catalog
+r --> h : ready
+h --> u : Prices, focus on the heading
+@enduml

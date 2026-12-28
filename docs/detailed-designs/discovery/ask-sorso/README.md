@@ -1,0 +1,114 @@
+# Ask sorso
+
+## Overview
+
+Ask sorso is a chat page at `/chat`. A shopper asks about water prices in plain words, and the answer comes only from the catalog. No question leaves the device.
+
+**query** — closed record of what was asked: an intent and optional brand, pack, kind, label, distance, amount and store
+
+**basic search** — pattern matching that turns a question into a query without a model
+
+**Gemini Nano** — language model that some browsers run on the device through the Prompt API
+
+**plan** — query proposed by the model and accepted only after validation
+
+The model never writes an answer. It may propose a plan, and the page writes every sentence and price itself.
+
+## Description
+
+### Components
+
+| Building block | Location | Role |
+|---|---|---|
+| `ChatPage` | `chat-page/chat-page.ts` | Conversation, draft, pending question, failures and download |
+| `shoppingQuery` | `chat-page/query.ts` | Builds a `Query` from the words, the previous query and an optional plan |
+| `parsePlan` | `chat-page/query.ts` | Rejects any model output outside the closed shape |
+| `LocalModel` | `chat-page/local-model.ts` | Availability, download and one session for each question |
+| `WaterReader` | `chat-page/water-reader.ts` | Calls the two read tools and verifies the result |
+| `answers` | `chat-page/answer.ts` | Turns each `Turn` into text and offer cards |
+
+### Rules
+
+- `intent` is `price`, `closest`, `compare`, `guide` or `scope`. Only words of the shopper add a constraint, and a follow-up keeps the earlier ones.
+- `WaterReader` asks for at most two offers. It compares the returned ids with `searchPage` and fails on any mismatch.
+- A tool obtained from the browser is used only when it is read-only and has the origin and window of the page. Otherwise the page calls `waterReads` directly.
+- An amount is a count of 500 mL bottles, up to 2400. A case is 24 bottles. `costOf` scales the exact price once.
+- `answers` runs again when the clock, unit or catalog changes. An answer about a lapsed offer then states that the offer has expired.
+- A `guide` answer shows the introduction of a topic and links to it.
+
+### Data and state
+
+The conversation, draft and model state are signals of `ChatPage`. They end with the page, and no question enters a URL, a log or storage. `Mode` is `checking`, `nano`, `download` or `basic`.
+
+### Failure handling
+
+A failure sets `failure` to `model` or `search`, restores the question to the box and offers another try. A model failure also offers basic search. `stop` aborts the request, so no late reply appears. A failed catalog load offers a retry inside the page.
+
+A download starts only from its button, reports progress and can be stopped.
+
+### Security
+
+The question reaches the model as data with fixed `instructions` and a response constraint. `parsePlan` validates the reply again. The chat calls read tools only, so it cannot change the list.
+
+### Dependencies
+
+[WebMCP tools](../webmcp/README.md) supply the reads. The [guide](../../trust/guide-provenance/README.md) supplies `TOPICS`.
+
+### Test strategy
+
+`domain.spec.ts` covers `shoppingQuery`. `journeys.spec.ts` covers the price of three cases.
+
+### Not built
+
+- **Store facts (`L2-061`).** The design adds the intent `store`. The reply gives hours, address, phone or distance from `Store`, with the check date, and never states that a store is open now. Today a question about hours returns a price.
+- **Budgets and whole packs (`L2-061`).** The design adds `budgetCents` to `Query`. The total covers whole packs at the advertised price. Today an amount is scaled by the litre.
+- **Exclusions (`L2-061`).** The design adds `exclude`, a set of brands, packs and kinds. Today a question that rules out cans is read as a request for cans.
+- **End dates and typed deals (`L2-061`).** A question about when a price ends returns the window. A typed price and pack go to `calculate`, and the reply compares them with the best buy.
+- **Unknown names (`L2-061`).** A brand or store that the catalog does not hold is ignored today, and the reply names another offer. The design returns a reply that the catalog does not hold it.
+- **Lower shelf price (`L2-061`, `L2-035`).** An answer that presents the best buy also names `cheaperShelf` from `selectHero`.
+
+## Requirements
+
+The feature realizes the following level-2 (L2) requirements. Each refines the level-1 (L1) requirement named beside it. The text is quoted from the [L2 requirements](../../../specs/L2.md), which also hold the acceptance criteria.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-061` | `L1-019` | A chat at `/chat` that answers water price questions on the device, from the catalog only. It uses basic search, or Gemini Nano through the browser's Prompt API when the shopper has it. |
+
+## Diagrams
+
+### System context
+
+The question stays between the shopper and the device; sorso has no service that could receive it.
+
+![C4 system context for sorso](../../diagrams/c4-context.png)
+
+### Containers
+
+The page uses the loaded catalog. A model download, when the shopper starts one, belongs to the browser and not to sorso.
+
+![C4 container view for sorso](../../diagrams/c4-container.png)
+
+### Components
+
+`ChatPage` runs three steps for each question: interpret, read and answer. The model takes part only in the first.
+
+![C4 component view for Ask sorso](diagrams/c4-component.png)
+
+### Class structure
+
+A `Turn` joins the question, its `Query` and the `Result`. Prices are absent from it, because `answers` computes them at display.
+
+![Class diagram for Ask sorso](diagrams/class-structure.png)
+
+### Behaviour — ask and answer
+
+The words of the shopper decide the constraints, and the reader verifies each id before the page writes a price.
+
+![Sequence diagram: ask and answer](diagrams/sequence-ask.png)
+
+### Behaviour — download the model
+
+The shopper starts the download, can stop it, and keeps basic search throughout.
+
+![Sequence diagram: download the model](diagrams/sequence-download.png)

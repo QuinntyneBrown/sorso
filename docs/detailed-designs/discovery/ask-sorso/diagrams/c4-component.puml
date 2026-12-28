@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Ask sorso
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(pg, "ChatPage", "Angular component", "Conversation and controls")
+  Component(q, "shoppingQuery", "Pure function", "Question to query")
+  Component(pp, "parsePlan", "Pure function", "Validates model output")
+  Component(lm, "LocalModel", "Class", "Prompt API sessions")
+  Component(wr, "WaterReader", "Class", "Verified reads")
+  Component(an, "answers", "Function", "Text and cards")
+  Component(rd, "waterReads", "Functions", "Search and compare")
+}
+System_Ext(nano, "Gemini Nano", "On-device model of the browser")
+Rel(pg, lm, "Interprets with")
+Rel(lm, pp, "Validates with")
+Rel(lm, nano, "Prompts")
+Rel(pg, q, "Builds query with")
+Rel(pg, wr, "Reads with")
+Rel(wr, rd, "Calls")
+Rel(pg, an, "Writes with")
+@enduml

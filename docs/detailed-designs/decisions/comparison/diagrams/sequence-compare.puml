@@ -1,0 +1,52 @@
+@startuml
+title UML sequence behaviour — Select and compare
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "CompareButton" as b
+  participant "ComparePage" as p
+  participant "Verdict" as v
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "CompareStore" as s
+  participant "ToastStore" as t
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "compare.ts" as c
+end box
+u -> b : Compare
+b -> s : toggle(id)
+alt three are already selected
+  s -> t : Refusal that stays (L2-024)
+  t --> u : Remove one first
+else room left
+  s -> s : Save the ids
+  s -> t : Added, with a link to /compare
+end
+u -> p : Open /compare
+p -> s : ids()
+p -> c : buildComparison(chosen)
+c --> p : Lowest cost and every offer at it (L2-025)
+p -> c : call(chosen)
+alt two current flyer prices with a volume
+  c --> p : Winner, next and difference
+  p -> v : Call
+  v --> u : Which to take and why
+else fewer
+  c --> p : null
+  v --> u : No call to make
+end
+@enduml

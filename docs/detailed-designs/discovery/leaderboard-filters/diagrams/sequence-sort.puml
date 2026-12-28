@@ -1,0 +1,37 @@
+@startuml
+title UML sequence behaviour — Change the order
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "Leaderboard" as l
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "scoreAll" as s
+  participant "sortRanked" as o
+  participant "tiedUnder" as t
+  participant "place" as p
+end box
+u -> l : Choose closest drive
+l -> s : scoreAll(listed)
+s --> l : Scores, unaffected by filters
+l -> o : sortRanked(ranked, sort, scores) (L2-017)
+o --> l : Ordered offers
+l -> t : tiedUnder(sort, scores)
+t --> l : Rule for shared ranks
+l -> p : place(ordered, keep, tied)
+p --> l : Ranked rows
+l --> u : New order, change announced once
+@enduml

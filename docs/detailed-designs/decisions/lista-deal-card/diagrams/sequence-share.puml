@@ -1,0 +1,53 @@
+@startuml
+title UML sequence behaviour — Share a deal
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "DealPage" as p
+  participant "ManualCopy" as m
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "buildShareData" as b
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "ShareService" as s
+  participant "ToastStore" as t
+end box
+box "Browser platform" #FFF4E5
+  participant "navigator" as n
+end box
+u -> p : Share
+p -> b : Offer facts and card address
+b --> p : Title, text, url (L2-027)
+p -> s : share(data)
+opt Web Share is available
+  s -> n : share(data)
+  n --> s : Shared, cancelled or failed
+end
+alt shared or cancelled
+  s --> p : shared or cancelled
+else absent or failed
+  s -> n : clipboard.writeText(text)
+  alt written
+    s --> p : copied
+    p -> t : Copied.
+  else refused
+    s --> p : manual
+    p -> m : text
+    m --> u : Dialog with the text selected (L2-027)
+  end
+end
+@enduml

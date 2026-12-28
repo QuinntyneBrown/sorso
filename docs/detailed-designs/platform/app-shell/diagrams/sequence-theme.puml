@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — Apply and change the theme
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "theme-init.js" as ini
+  participant "ThemeToggle" as t
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "ThemeStore" as s
+  participant "DeviceStorage" as d
+end box
+box "Browser platform" #FFF4E5
+  database "localStorage" as dbl
+end box
+u -> ini : Open any page
+ini -> dbl : Read sorso.v1.theme
+dbl --> ini : light, dark or nothing
+ini -> ini : Set data-theme, else the system theme (L2-042)
+ini --> u : First paint in that theme
+u -> t : Switch theme
+t -> s : choose(theme)
+s -> s : Set data-theme
+s -> d : write(themeCodec, theme)
+d -> dbl : Save
+t --> u : New name states the theme and the action
+@enduml

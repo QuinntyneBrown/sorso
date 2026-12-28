@@ -1,0 +1,60 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Device state, notices and recovery
+
+class DeviceStorage {
+  +reset: Codec[]
+  +unavailable: Signal<boolean>
+  +read(codec): T
+  +write(codec, value): boolean
+  +watch(codec, changed): void
+  +holds(codec): boolean
+}
+class "Codec<T>" as cd {
+  +key: string
+  +name: string
+  +reset: string
+  +fallback: T
+  +decode(value): T | undefined
+}
+class ToastStore {
+  +toasts: Signal<Toast[]>
+  +outlet: Signal
+  +show(toast): void
+  +dismiss(text): void
+  +register(outlet)
+  +clear(): void
+}
+class "Toast message" as tm {
+  +text: string
+  +tone: 'good' | 'warn'
+  +link?: label, path
+}
+class ConnectivityStore {
+  +online: Signal<boolean>
+}
+class NoticeArea {
+  #offline: Signal<boolean>
+  #unsaved: Signal<boolean>
+  #staleSince: Signal<string | null>
+  #dropped: Signal<number>
+}
+class LoadError {
+  +reason: 'load' | 'version' | 'offline'
+  +retry: output
+}
+DeviceStorage o-- cd
+NoticeArea --> DeviceStorage
+NoticeArea --> ConnectivityStore
+NoticeArea ..> ToastStore : back online
+ToastStore o-- tm
+@enduml

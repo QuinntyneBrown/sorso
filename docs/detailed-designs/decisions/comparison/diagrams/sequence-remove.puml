@@ -1,0 +1,36 @@
+@startuml
+title UML sequence behaviour — Remove and undo (undo not built)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "ComparePage" as p
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "CompareStore" as s
+  participant "DeviceStorage" as d
+end box
+u -> p : Remove one offer
+p -> s : remove(id)
+s -> d : write(compareCodec, ids)
+p --> u : Change announced, focus on the next control (L2-024)
+p --> u : Undo offered (not built)
+opt Undo before the next change
+  u -> p : Undo (not built)
+  p -> s : undo() (not built)
+  s -> d : write(compareCodec, ids)
+  p --> u : Offer returns in its place
+end
+@enduml

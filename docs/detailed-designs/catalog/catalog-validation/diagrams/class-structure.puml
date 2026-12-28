@@ -1,0 +1,63 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Catalog validation and delivery
+
+class Catalog {
+  +metadata: edition, schemaVersion, verifiedDate
+  +anchor: postalCode, lat, lon
+  +notes: id, storeName, storeId, text
+}
+class Store {
+  +id: string
+  +chain: string
+  +status: string
+  +inMississauga: boolean
+  +hours: string | null
+  +drivingKm: number
+  +auditNote: string
+}
+class Offer {
+  +id: string
+  +storeId: string
+  +price: number
+  +basis: 'pack' | 'unsized'
+  +volumeMl: Range | null
+  +window: from, to | null
+  +verification: string
+  +verifiedAt: string
+  +sourceUrl: string | null
+  +caveat?: string
+  +memberCondition?: string
+}
+class CatalogRepository {
+  +state: Signal<CatalogState>
+  +soon: Promise<void>
+  +reload(): Promise<void>
+}
+class CatalogState {
+  +kind: 'loading' | 'ready' | 'error'
+  +catalog: Catalog
+  +rejected: string[]
+  +reason: 'load' | 'version' | 'offline'
+}
+class Failure {
+  +record: string
+  +field: string
+  +message: string
+}
+Catalog "1" *-- "*" Store
+Catalog "1" *-- "*" Offer
+Offer --> Store : storeId
+CatalogRepository --> CatalogState : publishes
+CatalogState o-- Catalog
+Failure ..> Offer : names
+@enduml

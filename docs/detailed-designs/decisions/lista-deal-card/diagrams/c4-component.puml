@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — La Mia Lista and deal card
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(sb, "SaveButton", "Angular component", "Adds an offer")
+  Component(sl, "ShortlistStore", "Signal service", "List and undo")
+  Component(lp, "ListaPage", "Angular component", "Ticket")
+  Component(dv, "DeviceStorage", "Service", "Guards localStorage")
+  Component(dp, "DealPage", "Angular component", "One offer")
+  Component(sd, "buildShareData", "Pure function", "Text to share")
+  Component(ss, "ShareService", "Service", "Share, copy or manual")
+  Component(mc, "ManualCopy", "Angular component", "Selected text")
+}
+Rel(sb, sl, "Adds to")
+Rel(lp, sl, "Reads, removes, undoes")
+Rel(sl, dv, "Reads and writes")
+Rel(dp, sd, "Builds with")
+Rel(dp, ss, "Shares with")
+Rel(dp, mc, "Shows when needed")
+Rel(lp, dp, "Links to")
+@enduml

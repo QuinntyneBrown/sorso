@@ -1,0 +1,64 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — La Mia Lista and deal card
+
+class ShortlistStore {
+  +entries: Signal<ListaEntry[]>
+  +count: Signal<number>
+  +undoable: Signal<string | null>
+  +has(id): boolean
+  +add(id): 'added' | 'present' | 'full'
+  +remove(id): void
+  +undo(): void
+}
+class ListaEntry {
+  +id: string
+  +addedAt: string
+}
+class Removed {
+  +entry: ListaEntry
+  +at: number
+}
+class ListaPage {
+  #lines: Signal
+  #stub: Signal
+  #remove(id, name): void
+  #undo(): void
+}
+class DealPage {
+  #deal: Signal
+  #manual: Signal<string>
+  #share(): Promise<void>
+}
+class SharedOffer {
+  +product: string
+  +store: string
+  +price: string
+  +validity: string
+  +verifiedOn: string
+}
+class ShareData {
+  +title: string
+  +text: string
+  +url: string
+}
+class ShareService {
+  +share(data): Promise<ShareOutcome>
+}
+ShortlistStore o-- ListaEntry
+ShortlistStore --> Removed : held
+ListaPage --> ShortlistStore
+DealPage ..> SharedOffer
+SharedOffer ..> ShareData : buildShareData
+DealPage --> ShareService
+ShareService ..> ShareData
+@enduml

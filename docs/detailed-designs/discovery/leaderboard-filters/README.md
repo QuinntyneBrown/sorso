@@ -1,0 +1,122 @@
+# Water price leaderboard, filters and sorting
+
+## Overview
+
+The leaderboard lists every water offer in the catalog so that a shopper can look past the best buy. It ranks the offers that can be compared fairly and states why the others have no rank.
+
+**ranked offer** — current flyer price with a known volume
+
+**unranked offer** — current offer that is a shelf price or has no volume
+
+**lapsed offer** — expired or stale offer, hidden until the shopper asks for it
+
+**competition ranking** — ranking in which equal prices share a rank and the next rank skips by the number tied
+
+**quick filter** — one-tap shortcut to an ordinary filter on a narrow screen
+
+Stores with no current price appear in their own list with the reason, so a gap in the data is visible.
+
+## Description
+
+### Components
+
+| Building block | Location | Role |
+|---|---|---|
+| `Leaderboard` | `leaderboard/leaderboard.ts` | Holds `filters`, `sort`, `showLapsed` and `showUpcoming`; derives every list |
+| `OfferRow` | `offer-row/offer-row.ts` | One offer with an expandable detail |
+| `offerView` | `offer-row/offer-view.ts` | Builds the text of one offer from the catalog |
+| `FilterRibbon` | `filter-ribbon/filter-ribbon.ts` | The six filters with counts |
+| `FilterDock` | `filter-dock/filter-dock.ts` | Quick filters, sort and the way into the sheet below 768px |
+| `FilterSheet` | `filter-sheet/filter-sheet.ts` | Modal dialog holding the same `FilterRibbon` |
+| `ActiveFilters` | `active-filters/active-filters.ts` | One removable chip for each filter that is on |
+| `NoMatches` | `no-matches/no-matches.ts` | Names the filters and offers ways back |
+| `UnpricedStores` | `unpriced-stores/unpriced-stores.ts` | Checked stores without a current price |
+| `board`, `place`, `unpricedStores`, `storeCounts` | `domain/leaderboard.ts` | Split, rank and count |
+| `matches`, `applyFilters`, `activeFilters`, `optionCounts` | `domain/filters.ts` | Filter rules and counts |
+| `sortRanked`, `tiedUnder` | `domain/sort.ts` | The three orders and their ties |
+
+### Rules
+
+- `board` ranks by whole cents for 24 × 500 mL through `caseCents`. `isShelfPrice` offers and unsized offers go to `unranked`.
+- `Filters` holds sets for `brand` and `pack`, and one value each for `label`, `kind`, `maxKm` and `store`. Choices within a set combine with OR, and filters combine with AND.
+- An offer with label `unspecified` matches neither the store brand choice nor the national brand choice.
+- `Sort` is `price`, `value` or `drive`. `sortRanked` compares exact prices, and unranked offers follow in every order.
+- `optionCounts` counts current offers for each choice. A count of zero disables the choice.
+
+### Data and state
+
+Filters and sort live in signals of `Leaderboard` and are never stored. `everything` sorts once. A filter hides rows instead of removing them, so no row is drawn again when a filter changes.
+
+Rows are drawn two at a time after the best buy is painted. `complete` turns true once all are present. A list of more than 100 ranked offers marks its later rows with `ledger__row--far`.
+
+### Failure handling
+
+`noMatches` turns true when filters leave no offer. `ways` lists each filter whose removal alone brings offers back, with their number and the lowest price. `Clear filters` restores all offers and moves focus to the results heading.
+
+### Dependencies
+
+[Offer status](../../catalog/offer-status/README.md), [units](../../pricing/units-calculator/README.md) and [Il Sorso](../../pricing/il-sorso/README.md) feed each row. The dossier belongs to the [radar and dossier](../../stores/radar-dossier/README.md) design.
+
+### Test strategy
+
+`domain.spec.ts` covers ranking, ties and filters. `journeys.spec.ts` covers counts, filtering to no match and recovery. The 100 ms limit of `L2-016` has no automated test.
+
+### Not built
+
+- **Filter sentence (`L2-018`).** The design introduces a component `FilterSentence` that reads and writes the same `filters` and `sort` models as `FilterRibbon`. From 768px it replaces the ribbon in the page. Its `All filters` control opens `FilterSheet` as a centred dialog.
+- **Short lists (`L2-006`).** With no filter on, the ranked list shows 5 offers and the unranked list shows 2. A control named with the full count reveals the rest. Every shelf price at or below the best buy stays visible.
+- **Separate score lists (`L2-017`).** Under `value`, the ranked list splits by `kindOf` into two labelled lists, each ranked from 1.
+- **Distance choices (`L2-016`).** `DISTANCES` holds 2, 5, 8, 10 and 15. Decision D-02 requires 2, 5 and 10, so the design removes 8 and 15.
+- **Drive estimate (`L2-006`).** The expanded row shows the driving distance without the drive minutes. `offerView` gains the estimate from `Store.driveMin`.
+- **Pairs of filters (`L2-044`).** `ways` tries single removals only. The design tries pairs when no single removal brings an offer back.
+
+## Requirements
+
+The feature realizes the following level-2 (L2) requirements. Each refines the level-1 (L1) requirement named beside it. The text is quoted from the [L2 requirements](../../../specs/L2.md), which also hold the acceptance criteria.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-005` | `L1-002` | Leaderboard coverage and stores with no price. [L2.md](../../../specs/L2.md) states this requirement only as acceptance criteria. |
+| `L2-006` | `L1-002` | Rankable offers are ranked by price for 24 × 500 mL in whole cents. Equal prices share a rank and the next rank skips by the number tied (A-05). Shelf prices and unsized offers follow under "Listed, not ranked". |
+| `L2-007` | `L1-002` | Store list integrity. [L2.md](../../../specs/L2.md) states this requirement only as acceptance criteria. |
+| `L2-016` | `L1-005` | Choices within brand or pack combine with OR. Different filters combine with AND. ([L2.md](../../../specs/L2.md) holds the table that goes with this text.) |
+| `L2-017` | `L1-005` | Choices: **cheapest first** (default), **best score first** (L2-015) and **closest first** (driving distance, then price, then offer id). |
+| `L2-018` | `L1-005` | The leaderboard states the main filters as a sentence: "Show [every water] from [any brand] in [any pack] within [any distance], [cheapest first]." "All filters" opens the full set. |
+
+## Diagrams
+
+### System context
+
+The shopper narrows the list, and each row links to the listing that its price came from.
+
+![C4 system context for sorso](../../diagrams/c4-context.png)
+
+### Containers
+
+Filtering and sorting run in the application on the loaded catalog, with no request.
+
+![C4 container view for sorso](../../diagrams/c4-container.png)
+
+### Components
+
+`Leaderboard` owns the state; the filter components change it through two-way models, and the pure functions derive the rows.
+
+![C4 component view for the leaderboard and filters](diagrams/c4-component.png)
+
+### Class structure
+
+A `Placed` row keeps its place in the list when a filter hides it, and its rank is then `null`.
+
+![Class diagram for the leaderboard and filters](diagrams/class-structure.png)
+
+### Behaviour — filter to no match and recover
+
+A change of filter hides rows and updates one announced count. Letting one filter go moves focus to the results heading.
+
+![Sequence diagram: filter to no match and recover](diagrams/sequence-filter.png)
+
+### Behaviour — change the order
+
+Sorting reorders ranked offers only, and the unranked list keeps its place after them.
+
+![Sequence diagram: change the order](diagrams/sequence-sort.png)

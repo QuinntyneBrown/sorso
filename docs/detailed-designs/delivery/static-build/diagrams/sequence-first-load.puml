@@ -1,0 +1,43 @@
+@startuml
+title UML sequence behaviour — Load the home page
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "Home" as h
+  participant "Hero" as x
+  participant "Leaderboard" as l
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "CatalogRepository" as r
+end box
+box "Static host" #F2F4F7
+  participant "Static host" as s
+end box
+u -> s : GET /
+s --> u : HTML with policy and preload tags (L2-056)
+u -> s : GET scripts, styles, fonts and catalog together
+s --> r : Catalog
+r --> h : ready
+h -> x : catalog
+x --> u : Best buy painted first (L2-052)
+h -> s : Leaderboard chunk
+s --> h : Chunk
+h -> l : catalog
+l --> u : Rows in small steps (L2-053)
+opt near the radar or idle
+  h -> s : Radar and calculator chunks
+end
+@enduml

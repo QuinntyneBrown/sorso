@@ -1,0 +1,70 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Units and Truth Calculator
+
+class Rational {
+  +num: bigint
+  +den: bigint
+}
+class UnitPrices {
+  +perLitre: string
+  +perBottle: string
+  +perCase: string
+}
+class "conversion.ts" as cv <<functions>> {
+  +pricePerLitre(offer): Rational | null
+  +inUnit(perLitre, unit): Rational
+  +convert(perLitre): UnitPrices
+  +caseCents(perLitre): bigint
+  +formatCad(amount): string
+}
+class UnitStore {
+  +unit: Signal<Unit>
+  +set(unit): void
+}
+enum Unit {
+  L
+  bottle
+  case
+}
+class TruthCalculator {
+  +catalog: Catalog
+  #errors: Signal
+  #result: Signal
+  +focusPrice(): void
+  #use(preset): void
+  #reset(): void
+}
+class CalcInput {
+  +cents: Rational
+  +basis: CalcBasis
+  +ml: Rational
+  +count?: Rational
+}
+class HeroComparison {
+  +direction: 'more' | 'less' | 'the same'
+  +delta: string
+  +percent: string
+}
+class Preset {
+  +price: string
+  +ml: string
+  +source: string
+}
+cv ..> Rational
+cv ..> UnitPrices
+UnitStore --> Unit
+TruthCalculator ..> CalcInput
+TruthCalculator ..> HeroComparison
+TruthCalculator o-- Preset
+CalcInput --> Rational
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+title UML sequence behaviour — Draw the radar
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "Home" as h
+  participant "Radar" as r
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "geo.ts" as g
+  participant "board" as b
+end box
+u -> h : Scroll near the radar
+h -> r : catalog
+r -> g : project(anchor, coordinates) for each store
+g --> r : Bearing and straight-line distance (L2-019)
+r -> g : place, then spread
+g --> r : Marker positions
+r -> b : board(offers of the store)
+b --> r : Lowest price or none
+r --> u : Rings, markers and list by road distance (L2-023)
+@enduml

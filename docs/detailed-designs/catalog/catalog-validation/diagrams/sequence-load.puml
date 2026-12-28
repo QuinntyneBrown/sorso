@@ -1,0 +1,44 @@
+@startuml
+title UML sequence behaviour — Load and guard the catalog
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend services — signal stores" #D1FADF
+  participant "CatalogRepository" as r
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "parseCatalog" as p
+  participant "priceError" as e
+end box
+box "Browser platform" #FFF4E5
+  participant "fetch" as f
+end box
+u -> r : Open any page
+r -> f : GET CATALOG_URL
+f --> r : JSON
+r -> p : parseCatalog(json)
+alt major version is not 1
+  p --> r : version
+  r --> u : Error state, no offer shown (L2-038)
+else supported
+  loop each offer
+    p -> p : Check shape and store id (L2-045)
+    p -> e : priceError(offer)
+    e --> p : Reason or null
+  end
+  p --> r : Kept catalog and rejected ids
+  r --> u : Ready state; count of rejected offers
+end
+@enduml

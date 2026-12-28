@@ -1,0 +1,38 @@
+@startuml
+title UML sequence behaviour — Show what one dollar buys (not built)
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "Home" as h
+  participant "OneDollarBuys (not built)" as o
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "stillWater" as s
+  participant "bottlesPerDollar (not built)" as b
+end box
+h -> o : catalog
+o -> s : stillWater(listed)
+s --> o : Flyer prices, cheapest first
+alt no offer
+  o --> u : Nothing rendered (L2-062)
+else one or more
+  loop the first two offers at most
+    o -> b : volume ÷ 500 ÷ price, exact
+    b --> o : Count to one decimal
+  end
+  o --> u : Counts, bottles, sources and difference (L2-062)
+end
+@enduml

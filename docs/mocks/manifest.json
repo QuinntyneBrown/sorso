@@ -1,0 +1,556 @@
+{
+  "project": "sorso",
+  "no_mock": {
+    "L2-031": "Catalog schema: a data contract with no interface.",
+    "L2-034": "Build and validation of the catalog: command line only.",
+    "L2-036": "Static production build: checked on the build output.",
+    "L2-052": "Load performance: measured on the running app.",
+    "L2-053": "Interaction performance: measured on the running app.",
+    "L2-054": "No accounts or secrets: an absence, checked by scans.",
+    "L2-057": "Test coverage of the states drawn here; the README lists its groups.",
+    "L2-058": "A rule for the repository.",
+    "L2-060": "Tools for browser assistants use the browser’s own approval and the screens above."
+  },
+  "screens": [
+    {
+      "id": "home",
+      "kind": "page",
+      "title": "Best Buy of the Week",
+      "route": "/",
+      "requirements": [
+        "L2-001",
+        "L2-002",
+        "L2-003",
+        "L2-004",
+        "L2-008",
+        "L2-009",
+        "L2-022",
+        "L2-023",
+        "L2-029",
+        "L2-032",
+        "L2-033",
+        "L2-035",
+        "L2-038",
+        "L2-040",
+        "L2-041",
+        "L2-042",
+        "L2-043",
+        "L2-044",
+        "L2-045",
+        "L2-046",
+        "L2-047",
+        "L2-048",
+        "L2-049",
+        "L2-050",
+        "L2-051",
+        "L2-059",
+        "L2-063",
+        "L2-064"
+      ],
+      "states": [
+        "default",
+        "unit-bottle",
+        "unit-case",
+        "last-day",
+        "last-hour",
+        "no-current-deal",
+        "empty",
+        "loading",
+        "error",
+        "error-sticker",
+        "error-invalid",
+        "offline-at-load",
+        "version-changed",
+        "section-error"
+      ],
+      "not_applicable": {
+        "no-results": "The best buy has no search or filter of its own; the no-match state is on the leaderboard.",
+        "partial": "section-error shows it.",
+        "forbidden": "There are no accounts or permissions.",
+        "read-only": "There are no accounts or permissions."
+      }
+    },
+    {
+      "id": "one-dollar",
+      "kind": "page",
+      "title": "One dollar buys",
+      "route": "/#why",
+      "requirements": [
+        "L2-002",
+        "L2-009",
+        "L2-029",
+        "L2-049",
+        "L2-062"
+      ],
+      "states": [
+        "default",
+        "counting",
+        "one-offer"
+      ],
+      "not_applicable": {
+        "loading": "The whole page waits for one price list; see home / loading.",
+        "empty": "With no current best buy the section is left out; see home / no-current-deal.",
+        "error": "It fails with the page; see home / error."
+      }
+    },
+    {
+      "id": "leaderboard",
+      "kind": "page",
+      "title": "Water price leaderboard",
+      "route": "/#leaderboard",
+      "requirements": [
+        "L2-005",
+        "L2-006",
+        "L2-007",
+        "L2-008",
+        "L2-009",
+        "L2-015",
+        "L2-016",
+        "L2-017",
+        "L2-018",
+        "L2-029",
+        "L2-030",
+        "L2-032",
+        "L2-033",
+        "L2-035",
+        "L2-044",
+        "L2-045"
+      ],
+      "states": [
+        "default",
+        "unit-bottle",
+        "unit-case",
+        "sort-score",
+        "sort-near",
+        "filtered",
+        "no-results",
+        "no-results-two",
+        "row-open",
+        "shelf-row-open",
+        "all-shown",
+        "lapsed-hidden",
+        "lapsed-shown",
+        "starting-soon",
+        "loading",
+        "empty",
+        "empty-lapsed-shown",
+        "error",
+        "focus-rings"
+      ],
+      "not_applicable": {}
+    },
+    {
+      "id": "radar",
+      "kind": "page",
+      "title": "Store radar",
+      "route": "/#radar",
+      "requirements": [
+        "L2-007",
+        "L2-019",
+        "L2-022",
+        "L2-023",
+        "L2-029",
+        "L2-035",
+        "L2-047"
+      ],
+      "states": [
+        "default",
+        "unit-bottle",
+        "unit-case",
+        "all-stores",
+        "how-to-read",
+        "pin-selected",
+        "no-current-deal",
+        "loading",
+        "error",
+        "focus-rings"
+      ],
+      "not_applicable": {
+        "empty": "The eight stores are always there; one with no price says so."
+      }
+    },
+    {
+      "id": "calculator",
+      "kind": "page",
+      "title": "Truth Calculator",
+      "route": "/#calculator",
+      "requirements": [
+        "L2-009",
+        "L2-010",
+        "L2-011"
+      ],
+      "states": [
+        "default",
+        "result-more",
+        "result-less",
+        "result-same",
+        "result-cans",
+        "total-volume",
+        "invalid",
+        "invalid-comma",
+        "no-current-deal",
+        "error"
+      ],
+      "not_applicable": {
+        "loading": "It needs no price list to do the sum; while the list loads, the sticker sum on home / loading stands in.",
+        "empty": "default is the empty state.",
+        "submitting": "The answer changes as you type."
+      }
+    },
+    {
+      "id": "compare",
+      "kind": "page",
+      "title": "Compare deals",
+      "route": "/compare",
+      "requirements": [
+        "L2-024",
+        "L2-025",
+        "L2-029",
+        "L2-030",
+        "L2-041",
+        "L2-043",
+        "L2-044",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "two",
+        "one",
+        "empty",
+        "shelf-price",
+        "mixed",
+        "no-size",
+        "no-winner",
+        "expired",
+        "removed",
+        "cleared",
+        "unit-bottle",
+        "unit-case",
+        "loading",
+        "error"
+      ],
+      "not_applicable": {}
+    },
+    {
+      "id": "lista",
+      "kind": "page",
+      "title": "La Mia Lista",
+      "route": "/lista",
+      "requirements": [
+        "L2-008",
+        "L2-026",
+        "L2-030",
+        "L2-039",
+        "L2-040",
+        "L2-041",
+        "L2-043",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "unit-bottle",
+        "unit-case",
+        "empty",
+        "removed",
+        "lapsed",
+        "unlisted",
+        "loading",
+        "error"
+      ],
+      "not_applicable": {}
+    },
+    {
+      "id": "deal",
+      "kind": "page",
+      "title": "Deal card",
+      "route": "/deal/:offerId",
+      "requirements": [
+        "L2-008",
+        "L2-022",
+        "L2-027",
+        "L2-029",
+        "L2-030",
+        "L2-037",
+        "L2-043",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "unit-bottle",
+        "unit-case",
+        "sparkling-cans",
+        "shelf-price",
+        "no-size",
+        "expired",
+        "stale",
+        "loading",
+        "error"
+      ],
+      "not_applicable": {
+        "empty": "An address with no such offer is not-found / offer."
+      }
+    },
+    {
+      "id": "guide",
+      "kind": "page",
+      "title": "Guide",
+      "route": "/guide",
+      "requirements": [
+        "L2-028",
+        "L2-029",
+        "L2-043",
+        "L2-046",
+        "L2-049"
+      ],
+      "states": [
+        "default",
+        "unit-bottle",
+        "unit-case",
+        "topic-open",
+        "no-current-deal",
+        "loading",
+        "error"
+      ],
+      "not_applicable": {
+        "empty": "The topics are written into the page."
+      }
+    },
+    {
+      "id": "chat",
+      "kind": "page",
+      "title": "Ask sorso",
+      "route": "/chat",
+      "requirements": [
+        "L2-029",
+        "L2-033",
+        "L2-046",
+        "L2-055",
+        "L2-061"
+      ],
+      "states": [
+        "default",
+        "draft",
+        "thinking",
+        "answered",
+        "compared",
+        "cases",
+        "sparkling",
+        "nothing-found",
+        "store-hours",
+        "guide-answer",
+        "judged",
+        "excluded",
+        "shelf-price",
+        "conversation",
+        "unit-case",
+        "no-current-deal",
+        "checking",
+        "downloading",
+        "download-stopped",
+        "on-device",
+        "unavailable",
+        "model-error",
+        "error",
+        "loading",
+        "catalog-error"
+      ],
+      "not_applicable": {
+        "empty": "default is the empty state."
+      }
+    },
+    {
+      "id": "not-found",
+      "kind": "page",
+      "title": "Not found",
+      "route": "/**",
+      "requirements": [
+        "L2-020",
+        "L2-027",
+        "L2-037",
+        "L2-056"
+      ],
+      "states": [
+        "default",
+        "store",
+        "offer"
+      ],
+      "not_applicable": {
+        "loading": "It is drawn with no data.",
+        "empty": "It has no collection.",
+        "error": "It is the error."
+      }
+    },
+    {
+      "id": "filters",
+      "kind": "dialog",
+      "title": "Filters",
+      "opens_from": "leaderboard",
+      "requirements": [
+        "L2-016",
+        "L2-018",
+        "L2-047",
+        "L2-051"
+      ],
+      "states": [
+        "default",
+        "selected",
+        "no-results"
+      ],
+      "not_applicable": {
+        "busy": "Filters apply at once on the device.",
+        "invalid": "Every choice is a valid one; no-results covers a pair that finds nothing."
+      }
+    },
+    {
+      "id": "score",
+      "kind": "dialog",
+      "title": "How this is scored",
+      "opens_from": "leaderboard",
+      "requirements": [
+        "L2-012",
+        "L2-013",
+        "L2-014",
+        "L2-015"
+      ],
+      "states": [
+        "default",
+        "sparkling",
+        "not-rated",
+        "no-size",
+        "expired",
+        "last-day"
+      ],
+      "not_applicable": {
+        "busy": "It reads what the page already holds.",
+        "invalid": "It has no fields."
+      }
+    },
+    {
+      "id": "dossier",
+      "kind": "dialog",
+      "title": "Store details",
+      "opens_from": "radar",
+      "requirements": [
+        "L2-020",
+        "L2-021",
+        "L2-022",
+        "L2-023",
+        "L2-029",
+        "L2-033",
+        "L2-035"
+      ],
+      "states": [
+        "default",
+        "freshco",
+        "metro",
+        "loblaws",
+        "no-frills",
+        "superstore",
+        "walmart",
+        "no-price",
+        "lapsed",
+        "unit-case"
+      ],
+      "not_applicable": {
+        "busy": "It reads what the page already holds.",
+        "invalid": "It has no fields. An unknown store is not-found / store."
+      }
+    },
+    {
+      "id": "proof",
+      "kind": "dialog",
+      "title": "Where this price came from",
+      "opens_from": "leaderboard",
+      "requirements": [
+        "L2-009",
+        "L2-029",
+        "L2-030",
+        "L2-033",
+        "L2-035"
+      ],
+      "states": [
+        "default",
+        "shelf-price",
+        "no-size",
+        "size-range",
+        "flyer-dates",
+        "expired"
+      ],
+      "not_applicable": {
+        "busy": "It reads what the page already holds.",
+        "invalid": "It has no fields."
+      }
+    },
+    {
+      "id": "copy-deal",
+      "kind": "dialog",
+      "title": "Copy this deal",
+      "opens_from": "deal",
+      "requirements": [
+        "L2-027",
+        "L2-029"
+      ],
+      "states": [
+        "default",
+        "shelf-price",
+        "failed"
+      ],
+      "not_applicable": {
+        "busy": "Copying is immediate.",
+        "invalid": "The text is read-only."
+      }
+    },
+    {
+      "id": "toast",
+      "kind": "notification",
+      "title": "Toasts",
+      "opens_from": "leaderboard",
+      "requirements": [
+        "L2-024",
+        "L2-026",
+        "L2-027",
+        "L2-046",
+        "L2-064"
+      ],
+      "states": [
+        "info",
+        "success",
+        "compare-added",
+        "copied",
+        "undo",
+        "warning",
+        "list-full"
+      ],
+      "not_applicable": {
+        "danger": "A failure stays on the page beside what failed, with a way to try again; see the error states."
+      }
+    },
+    {
+      "id": "banner",
+      "kind": "notification",
+      "title": "Page notices",
+      "opens_from": "home",
+      "requirements": [
+        "L2-030",
+        "L2-040",
+        "L2-041",
+        "L2-045",
+        "L2-046",
+        "L2-064"
+      ],
+      "states": [
+        "info",
+        "warning",
+        "unsaved",
+        "storage-reset",
+        "dropped-offer",
+        "invalid-record",
+        "stacked"
+      ],
+      "not_applicable": {
+        "success": "Good news is a toast.",
+        "danger": "A failure replaces the part that failed; see home / error."
+      }
+    }
+  ]
+}

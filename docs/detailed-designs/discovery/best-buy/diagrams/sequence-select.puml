@@ -1,0 +1,48 @@
+@startuml
+title UML sequence behaviour — Show the best buy
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "Home" as h
+  participant "Hero" as x
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "listOffers" as l
+  participant "selectHero" as s
+  participant "lastBest" as b
+end box
+u -> h : Open /
+h -> x : catalog
+x -> l : Offers with status at asOf
+l --> x : Listed entries
+x -> s : selectHero(listed)
+s -> s : Keep current still flyer prices, order by cents (L2-001)
+s -> s : Median of still prices, saving (L2-003)
+alt a flyer price applies
+  s --> x : HeroSelection
+  x --> u : Price, store, drive, source, countdown (L2-002, L2-004)
+  opt cheaperShelf exists
+    x --> u : Lower shelf price, to be confirmed
+  end
+else none applies
+  s --> x : null
+  x -> b : lastBest(catalog, listed)
+  b --> x : Lapsed best buy or null
+  x --> u : No current still water deal, last price struck through
+  u -> x : Show expired and stale offers
+  x -> h : revealLapsed
+end
+@enduml

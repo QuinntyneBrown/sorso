@@ -1,0 +1,59 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Il Sorso score
+
+class Score {
+  +total: number
+  +p: Rational
+  +d: Rational
+  +f: Rational
+  +cohort: Cohort
+}
+class Cohort {
+  +n: number
+  +higher: number
+  +equal: number
+}
+enum Kind {
+  still
+  sparkling
+}
+enum NotRated {
+  expired
+  stale
+  upcoming
+  size not published
+  shelf price
+}
+class "il-sorso.ts" as il <<functions>> {
+  +scoreAll(listed): Map<string, Score>
+  +notRatedReason(entry): NotRated | null
+  +kindOf(offer): Kind
+  +compareByValue(scores)
+}
+class ScoreSubject {
+  +entry: Listed
+  +score?: Score
+}
+class ScoreDialog {
+  +subject: ScoreSubject
+  +closed: output
+  #breakdown: Signal
+  #reason: Signal
+}
+il ..> Score : creates
+il ..> NotRated
+il ..> Kind
+Score *-- Cohort
+ScoreDialog --> ScoreSubject
+ScoreSubject o-- Score
+@enduml

@@ -1,0 +1,48 @@
+@startuml
+title UML sequence behaviour — Repair or lose storage
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "NoticeArea" as n
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "Store" as t
+  participant "DeviceStorage" as d
+end box
+box "Browser platform" #FFF4E5
+  database "localStorage" as dbl
+end box
+d -> dbl : getItem for each codec
+alt readable
+  dbl --> d : Text
+  d -> d : decode(codec, raw)
+  opt invalid value or entries
+    d -> dbl : Write the default or the kept entries (L2-041)
+    d --> n : reset names the value
+  end
+else throws
+  d -> d : unavailable = true, keep in memory (L2-040)
+end
+u -> t : Change a choice
+t -> d : write(codec, value)
+d -> dbl : setItem
+alt refused
+  d --> n : unavailable
+  n --> u : Choices are not saved, everything works
+else kept
+  dbl --> d : Saved
+end
+@enduml

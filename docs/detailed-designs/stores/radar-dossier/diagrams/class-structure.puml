@@ -1,0 +1,61 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Store radar and dossier
+
+class Radar {
+  +catalog: Catalog
+  #rings: Signal
+  #stores: Signal
+  #banco: Signal
+  #excluded: Signal
+  +focusHeading(): void
+}
+class "Dossier component" as dc {
+  +catalog: Catalog
+  +id: string
+  #view: Signal
+  #close(): void
+  #leave(): void
+  #trap(event): void
+}
+class "Dossier value" as dv {
+  +store: Store
+  +current: Listed[]
+  +upcoming: Listed[]
+  +lapsed: Listed[]
+  +unpriced: Unpriced | null
+  +notes: StoreNote[]
+}
+class StoreNote {
+  +id: string
+  +title: string
+  +text: string
+}
+class Bearing {
+  +bearing: number
+  +km: number
+}
+class Point {
+  +x: number
+  +y: number
+}
+class Directions {
+  +name: string
+  +address: string
+  #urls: Signal
+}
+dc ..> dv : dossierFor
+dv o-- StoreNote
+dc *-- Directions
+Radar ..> Bearing : project
+Bearing ..> Point : place
+@enduml

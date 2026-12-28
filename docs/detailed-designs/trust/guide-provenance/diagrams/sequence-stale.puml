@@ -1,0 +1,39 @@
+@startuml
+title UML sequence behaviour — Warn about an old check
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "NoticeArea" as n
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "TimeStore" as t
+  participant "CatalogRepository" as r
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "isCatalogStale" as old
+end box
+r --> n : Catalog ready
+t --> n : asOf
+n -> old : isCatalogStale(verifiedDate, offers, asOf)
+old -> old : Age over 7 days, or nothing current (L2-030)
+alt stale
+  old --> n : true
+  n --> u : Date of the last check, confirm in store
+else fresh
+  old --> n : false
+  n --> u : No notice
+end
+@enduml

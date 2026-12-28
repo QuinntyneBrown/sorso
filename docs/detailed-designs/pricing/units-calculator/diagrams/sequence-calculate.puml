@@ -1,0 +1,42 @@
+@startuml
+title UML sequence behaviour — Work out a typed price
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "TruthCalculator" as t
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "parseCalculatorField" as p
+  participant "calculate" as c
+  participant "compareToHero" as h
+end box
+u -> t : Type a price, count and size
+loop each field
+  t -> p : parseCalculatorField(kind, text)
+  p --> t : Exact value or message
+end
+alt any field invalid
+  t --> u : Message on the edited field, no result (L2-011)
+else all valid
+  t -> c : calculate(input)
+  c --> t : Three unit prices
+  opt a best buy exists
+    t -> h : compareToHero(perLitre, hero)
+    h --> t : More, less or the same
+  end
+  t --> u : Result, sum and difference (L2-010)
+end
+@enduml

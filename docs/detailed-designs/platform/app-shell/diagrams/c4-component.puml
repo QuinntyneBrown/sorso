@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — App shell
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(app, "App", "Angular component", "Shell")
+  Component(hd, "Header", "Angular component", "Logo, links, unit, theme")
+  Component(tb, "TabBar", "Angular component", "Links below 768px")
+  Component(ft, "Footer", "Angular component", "Build line")
+  Component(sk, "SkipLink", "Angular component", "To the prices")
+  Component(tt, "ThemeToggle", "Angular component", "Switches theme")
+  Component(th, "ThemeStore", "Signal service", "Chosen or system theme")
+  Component(rf, "RouteFocus", "Service", "Focus after navigation")
+  Component(nf, "NotFound", "Angular component", "Unknown address")
+  Component(ti, "theme-init.js", "Script", "Theme before first paint")
+}
+Rel(app, sk, "Shows")
+Rel(app, hd, "Shows")
+Rel(app, tb, "Shows")
+Rel(app, ft, "Shows")
+Rel(app, nf, "Routes unknown paths to")
+Rel(hd, tt, "Shows")
+Rel(tt, th, "Chooses with")
+Rel(ti, th, "Applies the choice stored by")
+Rel(rf, app, "Focuses the heading in")
+@enduml

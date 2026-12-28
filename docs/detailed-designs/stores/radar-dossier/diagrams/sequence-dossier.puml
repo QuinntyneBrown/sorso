@@ -1,0 +1,46 @@
+@startuml
+title UML sequence behaviour — Open and close a dossier
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "Radar" as r
+  participant "Home" as h
+  participant "Dossier" as d
+  participant "StoreNotFound" as n
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "dossierFor" as f
+end box
+box "Browser platform" #FFF4E5
+  participant "Router and history" as w
+end box
+u -> r : Activate a marker or list item
+r -> w : navigate to /store/:id
+w --> h : Store id
+alt the catalog holds the store
+  h -> d : catalog, id
+  d -> f : dossierFor(catalog, listed, id)
+  f --> d : Facts and offers (L2-021)
+  d --> u : Modal dialog, focus on its heading (L2-020)
+  u -> d : Escape, Close or backdrop
+  d -> w : Back, or / when opened directly
+  w --> h : No store id
+  d --> u : Focus returns to the opener
+else unknown id
+  h -> n : Show
+  n --> u : Store not found, link to all stores
+end
+@enduml

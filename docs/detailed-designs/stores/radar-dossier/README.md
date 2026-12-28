@@ -1,0 +1,116 @@
+# Store radar and store dossier
+
+## Overview
+
+A low price helps only when the store is near. The radar shows where each checked store lies relative to `L5A 4E6`, and the dossier holds what the catalog knows about one store.
+
+**anchor** — point at the centre of the radar, `43.571173, -79.602794`
+
+**bearing** — direction from the anchor to a store, clockwise from north
+
+**dossier** — modal view of one store at `/store/<store id>`
+
+**leader** — line from a moved marker to the true position of its store
+
+The radar uses no map service. A list beside it has the same stores and actions, and serves shoppers who do not use the drawing.
+
+## Description
+
+### Components
+
+| Building block | Location | Role |
+|---|---|---|
+| `Radar` | `radar/radar.ts` | Drawing and list of all stores |
+| `project`, `place`, `radiusFor`, `spread` | `domain/geo.ts` | Position, scale and separation of markers |
+| `Dossier` | `dossier/dossier.ts` | Drawer from 768px and bottom sheet below it |
+| `DossierOffer` | `dossier-offer/dossier-offer.ts` | One offer inside the dossier |
+| `dossierFor`, `notesFor` | `domain/dossier.ts` | Facts, offers and notes of one store |
+| `Directions` | `directions/directions.ts` | Google Maps and Apple Maps links |
+| `directionsUrls` | `domain/directions.ts` | Builds both addresses |
+| `StoreNotFound` | `store-not-found/store-not-found.ts` | View for an unknown store id |
+| `injectOpenDossier` | `core/open-dossier.ts` | Goes to the store address and keeps the opener focused |
+
+### Rules
+
+- `project` gives the great-circle distance and the bearing. `radiusFor` uses a square-root scale, so the crowded centre receives more room.
+- `spread` moves markers apart until they no longer overlap. The same input always gives the same drawing, and a moved marker keeps a leader.
+- Stores are numbered by driving distance. The best buy has two rings, and a store with no price is a dashed diamond.
+- `dossierFor` separates `current`, `upcoming` and `lapsed` offers. A store without a price shows its `auditNote`.
+- While the dossier is open, a style rule on the page body stops the page behind it from scrolling.
+- Hours recorded as `null` read as not published. No view claims that a store is open.
+- Drive and transit times are catalog ranges with the word estimate. Distances have two decimals and are by road. Ring labels are straight-line.
+
+### Data and state
+
+The open store is the `:id` part of the address, a child route of `Home`. The prices page therefore stays in place behind the dossier. `Home.storeId` follows the router.
+
+### Failure handling
+
+`Home.unknownStore` shows `StoreNotFound` for an id that the catalog does not hold. Closing uses browser history when the dossier was opened inside the site, and otherwise goes to `/`. Focus returns to the opener, or to the page heading when the opener is gone.
+
+### Security
+
+The store id from the address is only compared with catalog ids. External links have `rel="noopener noreferrer"` and hold no visitor data. The site never requests the device location.
+
+### Dependencies
+
+[Leaderboard](../../discovery/leaderboard-filters/README.md) supplies `board` and `offerView`, and [Il Sorso](../../pricing/il-sorso/README.md) supplies scores.
+
+### Test strategy
+
+`journeys.spec.ts` opens the Costco dossier directly and checks its audit note.
+
+### Not built
+
+- **Short store list (`L2-019`).** The list shows all 8 stores at every width. Below 768px the design shows a short list and a control that reveals the rest. The number of stores in the short list is `<TO SUPPLY>`.
+- Browser tests shall cover marker activation by keyboard, focus return, browser Back and an unknown store.
+
+## Requirements
+
+The feature realizes the following level-2 (L2) requirements. Each refines the level-1 (L1) requirement named beside it. The text is quoted from the [L2 requirements](../../../specs/L2.md), which also hold the acceptance criteria.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-019` | `L1-006` | The radar plots stores by bearing and straight-line distance from `43.571173, -79.602794`, north up, with labelled rings. It uses no third-party map. A list with the same stores and actions is its accessible equivalent. |
+| `L2-020` | `L1-006` | A side drawer from 768px and a bottom sheet below it, at `/store/<store id>`. |
+| `L2-021` | `L1-006` | Dossier content. [L2.md](../../../specs/L2.md) states this requirement only as acceptance criteria. |
+| `L2-022` | `L1-006` | Directions. [L2.md](../../../specs/L2.md) states this requirement only as acceptance criteria. |
+| `L2-023` | `L1-006` | Distance and travel-time labels. [L2.md](../../../specs/L2.md) states this requirement only as acceptance criteria. |
+
+## Diagrams
+
+### System context
+
+Directions open in a map service that the shopper chooses; sorso sends that service only the postal code and the store address.
+
+![C4 system context for sorso](../../diagrams/c4-context.png)
+
+### Containers
+
+The radar and dossier load on demand from the static host and draw from the catalog already in memory.
+
+![C4 container view for sorso](../../diagrams/c4-container.png)
+
+### Components
+
+`Home` hosts both views. Each opens a store through the router, so a dossier has its own address.
+
+![C4 component view for the store radar and dossier](diagrams/c4-component.png)
+
+### Class structure
+
+`Dossier` in `domain/dossier.ts` is a value; the component of the same name renders it.
+
+![Class diagram for the store radar and dossier](diagrams/class-structure.png)
+
+### Behaviour — draw the radar
+
+Positions depend only on the catalog, so a change of unit rewrites labels and moves no marker.
+
+![Sequence diagram: draw the radar](diagrams/sequence-plot.png)
+
+### Behaviour — open and close a dossier
+
+The address changes first and the dossier follows it, so browser Back closes the dossier as well.
+
+![Sequence diagram: open and close a dossier](diagrams/sequence-dossier.png)

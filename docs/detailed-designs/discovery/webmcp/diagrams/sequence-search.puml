@@ -1,0 +1,48 @@
+@startuml
+title UML sequence behaviour — Search the ranked offers
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Browser platform" #FFF4E5
+  participant "Browser assistant" as m
+end box
+box "Frontend UI — sorso application" #E0F2FE
+  participant "search_water_offers" as s
+  participant "searchPage" as p
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "CatalogRepository" as r
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "board" as b
+end box
+u -> m : Ask for cans within 5 km
+m -> s : pack, maxKm
+s -> p : searchPage(input)
+alt malformed arguments
+  p --> m : invalid, nothing changed (L2-060)
+else valid
+  p -> r : state()
+  alt not ready
+    r --> m : loading or error
+  else ready
+    p -> b : board(listOffers(offers, stores, now))
+    b --> p : Ranked offers
+    p --> s : Ordered page and total
+    s --> m : ok, described offers, catalogStale
+  end
+end
+m --> u : Answer with sources
+@enduml

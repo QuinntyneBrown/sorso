@@ -1,0 +1,105 @@
+# Side-by-side comparison
+
+## Overview
+
+A shopper who hesitates between two or three offers can place them side by side at `/compare`. The page lists the same facts for each offer and states which one costs less for the same amount of water.
+
+**selection** — up to three offer ids marked for comparison, in the order they were marked
+
+**call** — current flyer offer with the lowest cost for 24 × 500 mL, set against the next one
+
+**suggestion** — unselected offer proposed on the page while there is room
+
+The page never recommends a lapsed price or a shelf price. It may still show either, with its label.
+
+## Description
+
+### Components
+
+| Building block | Location | Role |
+|---|---|---|
+| `CompareStore` | `compare/compare-store.ts` | Holds the selection and enforces its limit |
+| `CompareButton` | `compare-button/compare-button.ts` | Adds or removes one offer from any list |
+| `ComparePage` | `compare-page/compare-page.ts` | Builds columns, call and suggestions |
+| `ComparisonTable` | `comparison-table/comparison-table.ts` | One column for each offer and one row for each fact |
+| `Verdict` | `verdict/verdict.ts` | Shows the call, or that no call is possible |
+| `buildComparison`, `casePrice` | `domain/compare.ts` | Lowest cost and every offer at that cost |
+| `call` | `domain/compare.ts` | Offer to take and the one it beats |
+
+### Rules
+
+- `COMPARE_LIMIT` is 3. `add` returns `added`, `present` or `full`, and a refusal shows a toast that stays.
+- `buildComparison` marks every offer at the lowest whole-cent cost. A mark on a lapsed or unconfirmed price has that word beside it.
+- `call` considers only current flyer prices with a volume. Equal costs go to the nearer store.
+- `Not like for like` appears when the two offers differ in water or pack.
+- Each value has its own row, so the values of three offers align by attribute at 360px.
+
+### Data and state
+
+`CompareStore` keeps ids only, under `sorso.v1.compare`. An effect drops ids that a loaded catalog does not hold and counts them in `dropped`, which `NoticeArea` reports. A failed load keeps the selection.
+
+### Failure handling
+
+No selection shows "Nothing to compare yet". One selected offer asks for one more. A failed catalog load shows `LoadError`. After a removal, focus moves to the control that takes its place.
+
+### Dependencies
+
+[Il Sorso](../../pricing/il-sorso/README.md) scores the columns, and [device state](../../platform/resilience-notices/README.md) restores the selection. The [WebMCP](../../discovery/webmcp/README.md) tools reuse `buildComparison`.
+
+### Test strategy
+
+`domain.spec.ts` covers `call`. `journeys.spec.ts` covers the pair of `L2-025` and its difference.
+
+### Not built
+
+- **Undo (`L2-024`).** `CompareStore` gains the pair `undoable` and `undo`, in the form that `ShortlistStore` already has. It holds the ids and positions of the last removal or clearing until the next change.
+- **Separate verdicts (`L2-025`).** `Verdict` receives one of four outcomes: a call, two kinds of water, a lower shelf price, or an unknown pack size. Mixed kinds name no winner. A lower shelf price tells the shopper to call that store first.
+- **Suggestions (`L2-024`).** The page proposes at most 3 offers, and all are flyer prices. The design proposes up to 5 and includes a shelf price below the best buy.
+- **Refusal text (`L2-024`).** The toast in `compare-store.ts` differs from the required wording. The design uses the wording of the requirement.
+
+## Requirements
+
+The feature realizes the following level-2 (L2) requirements. Each refines the level-1 (L1) requirement named beside it. The text is quoted from the [L2 requirements](../../../specs/L2.md), which also hold the acceptance criteria.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-024` | `L1-007` | Comparison selection. [L2.md](../../../specs/L2.md) states this requirement only as acceptance criteria. |
+| `L2-025` | `L1-007` | Comparison content. [L2.md](../../../specs/L2.md) states this requirement only as acceptance criteria. |
+
+## Diagrams
+
+### System context
+
+The comparison helps the shopper decide before the trip; each column links to its source.
+
+![C4 system context for sorso](../../diagrams/c4-context.png)
+
+### Containers
+
+The selection is kept in device storage as ids, and all facts come from the catalog.
+
+![C4 container view for sorso](../../diagrams/c4-container.png)
+
+### Components
+
+Any list changes `CompareStore` through `CompareButton`, and `ComparePage` turns the ids into columns.
+
+![C4 component view for the comparison](diagrams/c4-component.png)
+
+### Class structure
+
+`Column` holds text that is ready to show, so `ComparisonTable` makes no decision.
+
+![Class diagram for the comparison](diagrams/class-structure.png)
+
+### Behaviour — select and compare
+
+The store enforces the limit, and the page names a call only between current flyer prices.
+
+![Sequence diagram: select and compare](diagrams/sequence-compare.png)
+
+### Behaviour — remove and undo (undo not built)
+
+The removal is held in the store, and undo returns each offer to its earlier place.
+
+![Sequence diagram: remove and undo (undo not built)](diagrams/sequence-remove.png)

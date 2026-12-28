@@ -1,0 +1,44 @@
+@startuml
+title UML sequence behaviour — Score and explain
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "Leaderboard" as l
+  participant "ScoreDialog" as d
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "scoreAll" as s
+  participant "notRatedReason" as n
+end box
+l -> s : scoreAll(listed)
+loop each rankable offer
+  s -> s : Cohort of the same kind (L2-012)
+  s -> s : P, D and F as exact fractions (L2-013)
+  s -> s : Weighted sum, rounded once (L2-014)
+end
+s --> l : Score by offer id
+u -> l : How this is scored
+l -> d : subject
+alt the offer has a score
+  d --> u : Total, weights and components (L2-015)
+else no score
+  d -> n : notRatedReason(entry)
+  n --> d : Reason
+  d --> u : Not rated, with the reason
+end
+u -> d : Done
+d --> l : closed, focus returns to the control
+@enduml

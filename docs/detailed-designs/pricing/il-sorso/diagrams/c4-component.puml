@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Il Sorso score
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(led, "Leaderboard", "Angular component", "Shows scores")
+  Component(ds, "Dossier", "Angular component", "Shows scores")
+  Component(cp, "ComparePage", "Angular component", "Shows scores")
+  Component(dp, "DealPage", "Angular component", "Shows one score")
+  Component(sd, "ScoreDialog", "Angular component", "Explains a score")
+  Component(sa, "scoreAll", "Pure function", "Scores each cohort")
+  Component(nr, "notRatedReason", "Pure function", "Why there is no score")
+}
+Container_Boundary(catalogtoolsnode, "Catalog tools (Node)") {
+  Component(v, "validate.ts", "Command", "Checks every score")
+}
+Rel(led, sa, "Calls")
+Rel(ds, sa, "Calls")
+Rel(cp, sa, "Calls")
+Rel(dp, sa, "Calls")
+Rel(v, sa, "Calls")
+Rel(sa, nr, "Excludes with")
+Rel(led, sd, "Opens")
+Rel(sd, nr, "Calls")
+@enduml

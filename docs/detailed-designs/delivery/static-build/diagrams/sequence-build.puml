@@ -1,0 +1,39 @@
+@startuml
+title UML sequence behaviour — Build the site
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Maintainer" as u
+box "Build tools — Node" #E0F2FE
+  participant "npm run build" as n
+  participant "catalog/build.ts" as c
+  participant "ng build" as a
+  participant "postbuild.ts" as p
+end box
+box "Repository files" #FFF4E5
+  database "dist/" as dbo
+end box
+u -> n : Start
+n -> c : Validate and hash the catalog
+c --> n : CATALOG_URL written
+n -> a : Compile the application (L2-036)
+a -> dbo : Hashed scripts, styles and assets
+n -> p : Complete the site
+p -> dbo : Preload tags and build revision
+p -> dbo : 404.html (L2-037)
+loop each store and offer
+  p -> dbo : Copy index.html to the direct path (L2-037)
+end
+p --> u : Static files, no server bundle
+@enduml

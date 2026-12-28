@@ -1,0 +1,45 @@
+@startuml
+title UML sequence behaviour — Filter to no match and recover
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "FilterRibbon" as r
+  participant "Leaderboard" as l
+  participant "NoMatches" as n
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "filters.ts" as f
+  participant "place" as p
+  participant "board" as b
+end box
+u -> r : Choose a brand and a pack
+r -> l : filters
+l -> f : matches(entry, filters) for each offer (L2-016)
+f --> l : Kept or left out
+l -> p : place(ordered, keep, tied)
+p --> l : Rows with new ranks (L2-006)
+l --> u : Announced count of offers
+opt no row is shown
+  l -> f : applyFilters without each filter
+  l -> b : board(rest)
+  b --> l : Number of offers and the lowest
+  l -> n : summary and ways
+  n --> u : Active filters and ways back
+  u -> n : Take one way back
+  n -> l : taken
+  l --> u : Offers return, focus on the results heading
+end
+@enduml

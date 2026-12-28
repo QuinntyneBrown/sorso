@@ -1,0 +1,25 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Guide, provenance and warnings
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(app, "App", "Angular component", "Shell")
+  Component(pb, "ProofButton", "Angular component", "Asks for a proof")
+  Component(ps, "PriceSourceStore", "Signal service", "Offer whose proof is open")
+  Component(pd, "PriceSource", "Angular component", "Proof dialog")
+  Component(na, "NoticeArea", "Angular component", "Stale notice")
+  Component(gp, "GuidePage", "Angular component", "Guide")
+  Component(pc, "PackChart", "Angular component", "Price by pack")
+  Component(gc, "guide.content.ts", "Constants", "Copy and sources")
+  Component(os, "isCatalogStale", "Pure function", "Age of the check")
+}
+Rel(pb, ps, "Opens")
+Rel(app, ps, "Reads")
+Rel(app, pd, "Defers")
+Rel(app, na, "Shows")
+Rel(pd, ps, "Closes")
+Rel(na, os, "Calls")
+Rel(gp, gc, "Reads")
+Rel(gp, pc, "Passes prices to")
+@enduml

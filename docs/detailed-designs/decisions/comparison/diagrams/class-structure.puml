@@ -1,0 +1,60 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Side-by-side comparison
+
+class CompareStore {
+  +ids: Signal<string[]>
+  +count: Signal<number>
+  +dropped: Signal<number>
+  +has(id): boolean
+  +toggle(id): void
+  +add(id): 'added' | 'full' | 'present'
+  +remove(id): void
+  +clear(): void
+}
+class "CompareStore additions" as ca <<Not built>> {
+  +undoable: Signal
+  +undo(): void
+}
+class ComparePage {
+  #columns: Signal<Column[]>
+  #verdict: Signal<Call | 'none' | null>
+  #suggestions: Signal
+  #remove(id): void
+  #add(id, at): void
+}
+class Column {
+  +heading: string
+  +product: string
+  +status: Badge | null
+  +inCase: amount, cheapest, verdict | null
+  +unit: amount, more | null
+  +score: string
+  +validity: string
+  +verifiedOn: string
+}
+class Comparison {
+  +lowest: bigint | null
+  +cheapestIds: Set<string>
+}
+class Call {
+  +store: string
+  +pack: string
+  +price: string
+  +why: string
+}
+CompareStore <.. ca : extends
+ComparePage --> CompareStore
+ComparePage o-- Column
+ComparePage ..> Comparison : buildComparison
+ComparePage ..> Call
+@enduml

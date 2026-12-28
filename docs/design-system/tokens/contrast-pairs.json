@@ -1,0 +1,461 @@
+{
+  "$comment": "Foreground and background pairs the components rely on, checked in both themes by check_contrast.py. 4.5:1 is WCAG 2.2 AA for text (1.4.3); 3:1 is AA for control edges, focus rings and graphics (1.4.11).",
+  "pairs": [
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "body text; questions in the chat; the vessel figure"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "body text; questions in the chat; the vessel figure"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-bg-surface-raised",
+      "min": 4.5,
+      "note": "body text; questions in the chat; the vessel figure"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-bg-surface-sunken",
+      "min": 4.5,
+      "note": "body text; questions in the chat; the vessel figure"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-bg-subtle",
+      "min": 4.5,
+      "note": "body text; questions in the chat; the vessel figure"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-bg-subtle-hover",
+      "min": 4.5,
+      "note": "body text; questions in the chat; the vessel figure"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-shallow",
+      "min": 4.5,
+      "note": "body text; questions in the chat; the vessel figure"
+    },
+    {
+      "fg": "--color-fg-default",
+      "bg": "--color-shallow-strong",
+      "min": 4.5,
+      "note": "body text; questions in the chat; the vessel figure"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "secondary text and fine print"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "secondary text and fine print"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-bg-surface-raised",
+      "min": 4.5,
+      "note": "secondary text and fine print"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-bg-surface-sunken",
+      "min": 4.5,
+      "note": "secondary text and fine print"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-bg-subtle",
+      "min": 4.5,
+      "note": "secondary text and fine print"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-bg-subtle-hover",
+      "min": 4.5,
+      "note": "secondary text and fine print"
+    },
+    {
+      "fg": "--color-fg-muted",
+      "bg": "--color-shallow",
+      "min": 4.5,
+      "note": "secondary text and fine print"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "overlines"
+    },
+    {
+      "fg": "--color-fg-subtle",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "overlines"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "links, and words you can change in a sentence"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "links, and words you can change in a sentence"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-shallow",
+      "min": 4.5,
+      "note": "links, and words you can change in a sentence"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "kickers and current navigation"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "kickers and current navigation"
+    },
+    {
+      "fg": "--color-fg-accent",
+      "bg": "--color-accent-subtle",
+      "min": 4.5,
+      "note": "kickers and current navigation"
+    },
+    {
+      "fg": "--color-fg-on-accent",
+      "bg": "--color-accent",
+      "min": 4.5,
+      "note": "button label, every pointer state"
+    },
+    {
+      "fg": "--color-fg-on-accent",
+      "bg": "--color-accent-hover",
+      "min": 4.5,
+      "note": "button label, every pointer state"
+    },
+    {
+      "fg": "--color-fg-on-accent",
+      "bg": "--color-accent-active",
+      "min": 4.5,
+      "note": "button label, every pointer state"
+    },
+    {
+      "fg": "--color-fg-inverse",
+      "bg": "--color-bg-inverse",
+      "min": 4.5,
+      "note": "text on the inverse surface"
+    },
+    {
+      "fg": "--color-bg-canvas",
+      "bg": "--color-fg-default",
+      "min": 4.5,
+      "note": "notice, toast and selected unit: the canvas colour on ink"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-bg-canvas",
+      "min": 4.5,
+      "note": "errors"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-bg-surface",
+      "min": 4.5,
+      "note": "errors"
+    },
+    {
+      "fg": "--color-danger-fg",
+      "bg": "--color-danger-bg",
+      "min": 4.5,
+      "note": "errors"
+    },
+    {
+      "fg": "--color-warning-fg",
+      "bg": "--color-warning-bg",
+      "min": 4.5,
+      "note": "warnings in the docs"
+    },
+    {
+      "fg": "--color-success-fg",
+      "bg": "--color-success-bg",
+      "min": 4.5,
+      "note": "passes in the docs"
+    },
+    {
+      "fg": "--color-info-fg",
+      "bg": "--color-info-bg",
+      "min": 4.5,
+      "note": "information"
+    },
+    {
+      "fg": "--color-border-strong",
+      "bg": "--color-bg-canvas",
+      "min": 3,
+      "note": "control edges, dashed flags, the ring of a checkbox"
+    },
+    {
+      "fg": "--color-border-strong",
+      "bg": "--color-bg-surface",
+      "min": 3,
+      "note": "control edges, dashed flags, the ring of a checkbox"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-bg-canvas",
+      "min": 3,
+      "note": "focus ring"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-bg-surface",
+      "min": 3,
+      "note": "focus ring"
+    },
+    {
+      "fg": "--color-focus-ring",
+      "bg": "--color-shallow",
+      "min": 3,
+      "note": "focus ring"
+    },
+    {
+      "fg": "--color-focus-ring-offset",
+      "bg": "--color-accent",
+      "min": 3,
+      "note": "gap between a button and its ring"
+    },
+    {
+      "fg": "--color-meter",
+      "bg": "--color-shallow",
+      "min": 3,
+      "note": "score meter on its track"
+    },
+    {
+      "fg": "--color-meter",
+      "bg": "--color-bg-surface",
+      "min": 3,
+      "note": "score meter on its track"
+    },
+    {
+      "fg": "--color-accent",
+      "bg": "--color-bg-canvas",
+      "min": 3,
+      "note": "button edge against the page"
+    },
+    {
+      "fg": "--color-accent",
+      "bg": "--color-bg-surface",
+      "min": 3,
+      "note": "button edge against the page"
+    },
+    {
+      "fg": "--color-fg-link",
+      "bg": "--color-shallow-strong",
+      "min": 3,
+      "note": "download bar on its track"
+    },
+    {
+      "fg": "--color-foam",
+      "bg": "--color-water",
+      "min": 4.5,
+      "note": "text under water, at both ends of the gradient"
+    },
+    {
+      "fg": "--color-foam",
+      "bg": "--color-water-deep",
+      "min": 4.5,
+      "note": "text under water, at both ends of the gradient"
+    },
+    {
+      "fg": "--color-foam",
+      "bg": "--color-water-deep-fixed",
+      "min": 4.5,
+      "note": "text under water, at both ends of the gradient"
+    },
+    {
+      "fg": "--color-foam",
+      "bg": "--color-scene-top",
+      "min": 4.5,
+      "note": "text under water, at both ends of the gradient"
+    },
+    {
+      "fg": "--color-foam",
+      "bg": "--color-scene-foot",
+      "min": 4.5,
+      "note": "text under water, at both ends of the gradient"
+    },
+    {
+      "fg": "--color-foam",
+      "bg": "--color-glow-mid",
+      "min": 4.5,
+      "note": "text under water, at both ends of the gradient"
+    },
+    {
+      "fg": "--color-foam-muted",
+      "bg": "--color-water",
+      "min": 4.5,
+      "note": "secondary text under water"
+    },
+    {
+      "fg": "--color-foam-muted",
+      "bg": "--color-water-deep",
+      "min": 4.5,
+      "note": "secondary text under water"
+    },
+    {
+      "fg": "--color-foam-soft",
+      "bg": "--color-water",
+      "min": 3,
+      "note": "control edges under water"
+    },
+    {
+      "fg": "--color-foam-soft",
+      "bg": "--color-water-deep",
+      "min": 3,
+      "note": "control edges under water"
+    },
+    {
+      "fg": "--color-water-deep-fixed",
+      "bg": "--color-foam",
+      "min": 4.5,
+      "note": "button label under water; links on the pin colour"
+    },
+    {
+      "fg": "--color-white-fixed",
+      "bg": "--color-water",
+      "min": 3,
+      "note": "focus ring under water"
+    },
+    {
+      "fg": "--color-white-fixed",
+      "bg": "--color-water-deep",
+      "min": 3,
+      "note": "focus ring under water"
+    },
+    {
+      "fg": "--color-on-winner",
+      "bg": "--color-winner",
+      "min": 4.5,
+      "note": "text on the lemon"
+    },
+    {
+      "fg": "--color-ink-fixed",
+      "bg": "--color-paper",
+      "min": 4.5,
+      "note": "text on paper, poster and options"
+    },
+    {
+      "fg": "--color-ink-fixed",
+      "bg": "--color-paper-ticket",
+      "min": 4.5,
+      "note": "text on paper, poster and options"
+    },
+    {
+      "fg": "--color-ink-fixed",
+      "bg": "--color-winner",
+      "min": 4.5,
+      "note": "text on paper, poster and options"
+    },
+    {
+      "fg": "--color-ink-fixed",
+      "bg": "--color-poster-air",
+      "min": 4.5,
+      "note": "text on paper, poster and options"
+    },
+    {
+      "fg": "--color-ink-fixed",
+      "bg": "--color-white-fixed",
+      "min": 4.5,
+      "note": "text on paper, poster and options"
+    },
+    {
+      "fg": "--color-paper-muted",
+      "bg": "--color-paper",
+      "min": 4.5,
+      "note": "fine print on paper"
+    },
+    {
+      "fg": "--color-paper-muted",
+      "bg": "--color-paper-ticket",
+      "min": 4.5,
+      "note": "fine print on paper"
+    },
+    {
+      "fg": "--color-paper-danger",
+      "bg": "--color-paper",
+      "min": 4.5,
+      "note": "lapsed on paper"
+    },
+    {
+      "fg": "--color-paper-danger",
+      "bg": "--color-paper-ticket",
+      "min": 4.5,
+      "note": "lapsed on paper"
+    },
+    {
+      "fg": "--color-paper-edge",
+      "bg": "--color-paper",
+      "min": 3,
+      "note": "control edges on paper"
+    },
+    {
+      "fg": "--color-paper-edge",
+      "bg": "--color-paper-ticket",
+      "min": 3,
+      "note": "control edges on paper"
+    },
+    {
+      "fg": "--color-paper-focus",
+      "bg": "--color-paper",
+      "min": 3,
+      "note": "focus ring on paper"
+    },
+    {
+      "fg": "--color-paper-focus",
+      "bg": "--color-paper-ticket",
+      "min": 3,
+      "note": "focus ring on paper"
+    },
+    {
+      "fg": "--color-water-deep-fixed",
+      "bg": "--color-paper",
+      "min": 4.5,
+      "note": "links on paper"
+    },
+    {
+      "fg": "--color-water-deep-fixed",
+      "bg": "--color-paper-ticket",
+      "min": 4.5,
+      "note": "links on paper"
+    },
+    {
+      "fg": "--color-foam",
+      "bg": "--color-poster-sea",
+      "min": 4.5,
+      "note": "poster foot"
+    },
+    {
+      "fg": "--color-poster-ink",
+      "bg": "--color-poster-air",
+      "min": 4.5,
+      "note": "poster price above the surface"
+    }
+  ]
+}

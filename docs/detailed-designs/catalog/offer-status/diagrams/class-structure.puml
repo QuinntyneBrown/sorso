@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Offer status
+
+enum StatusKind {
+  upcoming
+  active
+  endsToday
+  expired
+  stale
+}
+class OfferStatus {
+  +kind: StatusKind
+  +expiresAt: number
+  +ageDays: number
+}
+class Dated {
+  +window: from, to | null
+  +verifiedAt: string
+}
+class "offer-status.ts" as fn <<functions>> {
+  +offerStatus(offer, deviceNow): OfferStatus
+  +isCurrent(status): boolean
+  +statusCounts(offers, now)
+  +isCatalogStale(verifiedDate, offers, now): boolean
+  +torontoDate(instant): string
+  +torontoInstant(date, hour): number
+}
+class TimeStore {
+  +now: Signal<number>
+  +asOf: Signal<number>
+  -boundary: number
+  -tick(): void
+}
+interface Clock {
+  +now(): number
+}
+fn ..> Dated : reads
+fn ..> OfferStatus : creates
+OfferStatus --> StatusKind
+TimeStore --> Clock
+TimeStore ..> fn : nextMidnight
+@enduml

@@ -1,0 +1,107 @@
+# La Mia Lista and deal card
+
+## Overview
+
+A shopper needs the chosen offers at the store and may want to send one to someone else. La Mia Lista keeps offers on the device as a store ticket, and the deal card gives each offer its own address and a way to share it.
+
+**La Mia Lista** — shopping list of at most 30 offers at `/lista`
+
+**ticket stub** — line on the list that states the gap between its dearest and cheapest comparable prices
+
+**deal card** — page for one offer at `/deal/<offer id>`
+
+**manual copy** — dialog with selected text, used when a browser can neither share nor copy
+
+The list stores ids and not prices, so a saved offer always shows its present status.
+
+## Description
+
+### Components
+
+| Building block | Location | Role |
+|---|---|---|
+| `ShortlistStore` | `shortlist/shortlist-store.ts` | Holds the list, its limit and the last removal |
+| `SaveButton` | `save-button/save-button.ts` | Adds one offer and shows that it is saved |
+| `ListaPage` | `lista-page/lista-page.ts` | Ticket, stub, removal and undo |
+| `DealPage` | `deal-page/deal-page.ts` | One offer, its sum, its status and sharing |
+| `buildShareData` | `share/share-data.ts` | Title, text and address to share |
+| `ShareService` | `share/share-service.ts` | Share sheet, then clipboard, then manual copy |
+| `ManualCopy` | `manual-copy/manual-copy.ts` | Dialog with the text selected |
+
+### Rules
+
+- `LISTA_LIMIT` is 30, following decision D-01. `add` returns `added`, `present` or `full`.
+- `remove` keeps the entry and its position in `held`. `undo` puts it back, and any other change ends that chance.
+- A saved id that the catalog no longer holds shows "No longer listed" with a remove control.
+- `buildShareData` receives offer facts only. Validity is written as dates, because a message may be read on another day.
+- The shared address is `deal/<offer id>` on the base address of the site, without the query of the visitor.
+- `ShareOutcome` is `shared`, `cancelled`, `copied` or `manual`. A cancelled share sheet shows no message.
+
+### Data and state
+
+Each `ListaEntry` has an `id` and `addedAt`, stored under `sorso.v1.lista`. Another tab updates the list through `DeviceStorage.watch`. The deal card keeps no state beyond its open dialogs.
+
+### Failure handling
+
+An unknown offer id shows "Offer not found" with a link to current offers. A lapsed card states when the price ended or when it was last checked. A failed catalog load shows `LoadError`.
+
+### Security
+
+The offer id from the address is only compared with catalog ids. Shared text holds nothing about the visitor.
+
+### Dependencies
+
+[Device state](../../platform/resilience-notices/README.md) stores the list, and [provenance](../../trust/guide-provenance/README.md) opens the proof of each offer. [Static build](../../delivery/static-build/README.md) writes a page for each deal address.
+
+### Not built
+
+- **Stub for one kind (`L2-026`).** `ListaPage` compares all current flyer prices together and only notes that packs differ. The design groups costs by `kindOf` and writes one stub for each kind that has two or more prices.
+- **Lower shelf price when sharing (`L2-027`, `L2-035`).** `buildShareData` has no field for it. The design adds `cheaperShelf` to `SharedOffer` when the shared offer is the best buy.
+- The repository holds no test for this feature beyond accessibility scans of both pages. Tests shall cover the limit, undo, a missing offer, each `ShareOutcome` and an unknown card.
+
+## Requirements
+
+The feature realizes the following level-2 (L2) requirements. Each refines the level-1 (L1) requirement named beside it. The text is quoted from the [L2 requirements](../../../specs/L2.md), which also hold the acceptance criteria.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-026` | `L1-007` | A shopping list styled as a store ticket, at `/lista`, holding at most 30 offers on the device (D-01). |
+| `L2-027` | `L1-007` | Each offer has a card at `/deal/<offer id>` with store, address, product, price in the selected unit, advertised price, status, any caveat or condition, date checked and source. |
+
+## Diagrams
+
+### System context
+
+A shared card leaves the site through the share sheet or clipboard of the device, on the action of the shopper.
+
+![C4 system context for sorso](../../diagrams/c4-context.png)
+
+### Containers
+
+The list lives in device storage, and the static host serves each deal address directly.
+
+![C4 container view for sorso](../../diagrams/c4-container.png)
+
+### Components
+
+`ShortlistStore` serves the save control and the ticket. The deal page prepares the text and hands it to `ShareService`.
+
+![C4 component view for La Mia Lista and the deal card](diagrams/c4-component.png)
+
+### Class structure
+
+`ListaEntry` is the only stored type. `ShareData` is built for one share and then discarded.
+
+![Class diagram for La Mia Lista and the deal card](diagrams/class-structure.png)
+
+### Behaviour — save, remove and undo
+
+The store holds the last removal with its position, so undo restores the order of the ticket.
+
+![Sequence diagram: save, remove and undo](diagrams/sequence-save.png)
+
+### Behaviour — share a deal
+
+Each fallback runs only when the one before it is absent or fails, and a cancelled sheet ends the flow.
+
+![Sequence diagram: share a deal](diagrams/sequence-share.png)

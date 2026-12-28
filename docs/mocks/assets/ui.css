@@ -1,0 +1,2 @@
+/* The mocks read the design system's components. Change a rule there, not here. */
+@import url("../../design-system/assets/components.css");

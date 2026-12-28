@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — sorso
+
+Person(shopper, "Shopper", "Looks for bottled water near L5A 4E6")
+Person(maintainer, "Maintainer", "Checks prices by hand")
+System(sorso, "sorso", "Static website of bottled water prices")
+System_Ext(sources, "Flyer and price listings", "Pages where each price was seen")
+System_Ext(maps, "Google and Apple Maps", "Directions")
+
+Rel(shopper, sorso, "Reads prices and keeps a list on", "HTTPS")
+Rel(shopper, sources, "Follows source links to")
+Rel(shopper, maps, "Follows directions links to")
+Rel(maintainer, sources, "Reads prices in")
+Rel(maintainer, sorso, "Records checked facts in", "Git")
+@enduml

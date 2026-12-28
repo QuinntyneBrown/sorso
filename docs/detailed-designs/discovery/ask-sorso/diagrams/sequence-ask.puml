@@ -1,0 +1,50 @@
+@startuml
+title UML sequence behaviour — Ask and answer
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "ChatPage" as p
+  participant "LocalModel" as m
+  participant "WaterReader" as w
+  participant "answers" as a
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "shoppingQuery" as q
+end box
+u -> p : Send a question
+opt mode is nano
+  p -> m : interpret(question, previous, signal)
+  m -> m : parsePlan(raw) (L2-061)
+  m --> p : Plan
+end
+p -> q : shoppingQuery(text, stores, previous, plan)
+q --> p : Query
+p -> w : read(query, signal)
+w -> w : Call read tool, compare ids with searchPage
+alt valid
+  w --> p : Result
+  p -> a : answers(turns, catalog, time, unit)
+  a --> p : Lead and offer cards
+  p --> u : Answer with price, check date and source
+else failure
+  w --> p : Error
+  p --> u : Failure message, question kept, try again
+end
+opt Stop or Escape while pending
+  u -> p : stop()
+  p -> p : Abort, restore the draft
+end
+@enduml

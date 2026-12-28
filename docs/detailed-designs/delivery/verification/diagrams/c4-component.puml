@@ -1,0 +1,25 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Verification and traceability
+
+Container_Boundary(testtools, "Test tools") {
+  Component(js, "journeys.spec.ts", "Playwright spec", "Assertions")
+  Component(po, "Site", "Page object", "Locators and actions")
+  Component(un, "domain.spec.ts", "Vitest spec", "Domain functions")
+  Component(tr, "check-traces.ts", "Not built", "Criteria without a test")
+}
+Container_Boundary(buildtoolsnode, "Build tools (Node)") {
+  Component(sv, "serve.ts", "Command", "Local static host")
+  ComponentDb(db_out, "dist/", "Static files", "Production build")
+}
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(dm, "domain/", "Pure functions", "Rules under test")
+}
+Rel(js, po, "Acts through")
+Rel(po, sv, "Opens pages from")
+Rel(sv, db_out, "Serves")
+Rel(un, dm, "Calls")
+Rel(tr, js, "Scans")
+Rel(tr, un, "Scans")
+@enduml

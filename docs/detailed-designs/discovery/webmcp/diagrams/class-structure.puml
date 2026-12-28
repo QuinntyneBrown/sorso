@@ -1,0 +1,54 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Tools for browser assistants
+
+class "water-tools.ts" as wt <<functions>> {
+  +registerWaterTools(): void
+  +searchPage(input)
+  +waterReads: search_water_offers, compare_water_offers
+  -currentOffers()
+  -describe(entry)
+  -save(input, signal)
+}
+class "Search result" as sr {
+  +status: string
+  +catalogStale: boolean
+  +total: number
+  +offers: "Described offer"[]
+}
+class "Comparison result" as cr {
+  +status: string
+  +catalogStale: boolean
+  +offers: "Described offer"[]
+  +cheapestIds: string[]
+}
+class "Described offer" as d {
+  +offerId: string
+  +storeId: string
+  +product: string
+  +prices: UnitPrices
+  +advertised: string
+  +condition: string | null
+  +caveat: string | null
+  +verifiedOn: string
+  +sourceUrl: string | null
+  +expiresAt: string
+}
+class ShortlistStore {
+  +add(id): 'added' | 'present' | 'full'
+}
+wt ..> sr : returns
+wt ..> cr : returns
+sr o-- d
+cr o-- d
+wt --> ShortlistStore : after approval
+@enduml

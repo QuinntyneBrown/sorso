@@ -1,0 +1,38 @@
+@startuml
+title UML sequence behaviour — Decide one status
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+box "Frontend UI — sorso application" #E0F2FE
+  participant "Leaderboard" as c
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "listOffers" as l
+  participant "offerStatus" as s
+  participant "torontoDate" as t
+end box
+c -> l : listOffers(offers, stores, asOf)
+loop each offer
+  l -> s : offerStatus(offer, now)
+  s -> s : now = later of device clock and verifiedAt (L2-032)
+  s -> t : Toronto day of now and of verifiedAt
+  t --> s : Calendar days
+  alt no window
+    s --> l : active up to age 7, then stale (L2-033)
+  else window
+    s --> l : upcoming, active, endsToday or expired (L2-032)
+  end
+end
+l --> c : Listed entries
+@enduml

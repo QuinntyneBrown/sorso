@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Units and Truth Calculator
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(sw, "UnitSwitcher", "Angular component", "Chooses the unit")
+  Component(uns, "UnitStore", "Signal service", "Selected unit")
+  Component(ds, "DeviceStorage", "Service", "Guards localStorage")
+  Component(tc, "TruthCalculator", "Angular component", "Form and result")
+  Component(ss, "StickerSum", "Angular component", "Sum without a catalog")
+  Component(pf, "parseCalculatorField", "Pure function", "Checks a typed field")
+  Component(ca, "calculator.ts", "Pure functions", "Result and difference")
+  Component(co, "conversion.ts", "Pure functions", "Exact prices")
+}
+Rel(sw, uns, "Sets")
+Rel(uns, ds, "Reads and writes")
+Rel(tc, pf, "Checks with")
+Rel(ss, pf, "Checks with")
+Rel(tc, ca, "Calculates with")
+Rel(ca, co, "Converts with")
+Rel(ss, co, "Converts with")
+@enduml

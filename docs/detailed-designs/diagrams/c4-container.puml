@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — sorso
+
+Person(shopper, "Shopper", "Phone or desktop browser")
+Person(maintainer, "Maintainer", "Checks prices by hand")
+System_Boundary(sorso, "sorso") {
+  Container(spa, "sorso application", "Angular", "Runs in the browser")
+  ContainerDb(store, "Device storage", "localStorage", "Unit, theme, comparison, La Mia Lista")
+  Container(host, "Static host", "Static files", "Pages, scripts, fonts, published catalog")
+  Container(tools, "Catalog and build tools", "Node, TypeScript", "Check the data and write the static files")
+  ContainerDb(source, "Source catalog and schema", "JSON in Git", "Hand-checked facts")
+}
+Rel(shopper, spa, "Uses")
+Rel(spa, store, "Reads and writes")
+Rel(spa, host, "Gets files from", "HTTPS GET")
+Rel(tools, host, "Write files for")
+Rel(tools, source, "Read")
+Rel(maintainer, source, "Edits")
+@enduml

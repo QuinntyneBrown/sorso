@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Leaderboard, filters and sorting
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(led, "Leaderboard", "Angular component", "State and derived lists")
+  Component(row, "OfferRow", "Angular component", "One offer")
+  Component(rib, "FilterRibbon", "Angular component", "Six filters")
+  Component(dock, "FilterDock", "Angular component", "Quick filters and sort")
+  Component(sheet, "FilterSheet", "Angular component", "Filters in a dialog")
+  Component(sen, "FilterSentence", "Not built", "Filters as a sentence")
+  Component(nom, "NoMatches", "Angular component", "Ways back")
+  Component(unp, "UnpricedStores", "Angular component", "Stores with no price")
+  Component(brd, "board and place", "Pure functions", "Split and rank")
+  Component(fil, "filters.ts", "Pure functions", "Match and count")
+  Component(srt, "sortRanked", "Pure function", "Three orders")
+}
+Rel(led, rib, "Shares filters with")
+Rel(led, dock, "Shares filters and sort with")
+Rel(led, sheet, "Opens")
+Rel(led, sen, "Shares filters and sort with")
+Rel(led, row, "Repeats")
+Rel(led, nom, "Shows")
+Rel(led, unp, "Shows")
+Rel(led, brd, "Calls")
+Rel(led, fil, "Calls")
+Rel(led, srt, "Calls")
+@enduml

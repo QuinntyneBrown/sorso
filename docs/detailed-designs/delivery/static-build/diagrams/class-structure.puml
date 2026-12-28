@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Static build
+
+class "dist/" as dist {
+  +index.html
+  +404.html
+  +theme-init.js
+  +data/catalog.sha8.json
+}
+class "Direct page" as page {
+  +guide, lista, compare, chat
+  +store/id
+  +deal/id
+}
+class "postbuild.ts" as pb <<command>> {
+  -revision(): string
+}
+class "budgets.ts" as bg <<command>> {
+  -limits: Record<string, number>
+  -DEFERRED: string[]
+  -size(file): number
+}
+class "secrets.ts" as sc <<command>> {
+  -rules: name, pattern
+  -targets(): string[]
+}
+class "serve.ts" as sv <<command>> {
+  +port
+  +catalog
+  -compressed(file, encoding): Buffer
+}
+dist "1" *-- "*" page
+pb ..> dist : completes
+pb ..> page : copies index.html
+bg ..> dist : measures
+sc ..> dist : scans
+sv ..> dist : serves
+@enduml

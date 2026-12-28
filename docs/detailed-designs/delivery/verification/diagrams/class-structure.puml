@@ -1,0 +1,41 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Verification and traceability
+
+class Site {
+  +page: Page
+  +open(path, now): Promise<void>
+  +unit(name): Locator
+  +chip(name): Locator
+  +calculate(price, count, ml): Promise<void>
+  +ask(question): Promise<void>
+  +settle(): Promise<void>
+  +violations(): Promise<string[]>
+  +overflow(): Promise<number>
+}
+class "journeys.spec.ts" as js <<spec>> {
+  +journeys
+  +PAGES by theme and width
+}
+class "domain.spec.ts" as ds <<spec>> {
+  +price per litre
+  +best buy of the week
+  +leaderboard and score
+}
+class "Trace check" as tc <<Not built>> {
+  +criteria: string[]
+  +missing(): string[]
+}
+js --> Site : uses
+tc ..> js : reads comments
+tc ..> ds : reads comments
+@enduml

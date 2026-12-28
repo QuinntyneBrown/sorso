@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Best Buy of the Week
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(home, "Home", "Angular component", "Hosts the section")
+  Component(hero, "Hero", "Angular component", "Deal or lapsed view")
+  Component(cd, "Countdown", "Angular component", "Time left")
+  Component(odb, "OneDollarBuys", "Not built", "Bottles per dollar")
+  Component(sel, "selectHero", "Pure function", "Best buy, saving, shelf price")
+  Component(last, "lastBest", "Pure function", "Lapsed best buy")
+  Component(dir, "directionsUrls", "Pure function", "Map links")
+  Component(time, "TimeStore", "Signal service", "now and asOf")
+  Component(unit, "UnitStore", "Signal service", "Selected unit")
+}
+Rel(home, hero, "Passes catalog to")
+Rel(home, odb, "Passes catalog to")
+Rel(hero, cd, "Shows")
+Rel(hero, sel, "Calls")
+Rel(hero, last, "Calls")
+Rel(hero, dir, "Calls")
+Rel(hero, unit, "Reads")
+Rel(hero, time, "Reads asOf")
+Rel(cd, time, "Reads now")
+Rel(odb, sel, "Shares rules with")
+@enduml

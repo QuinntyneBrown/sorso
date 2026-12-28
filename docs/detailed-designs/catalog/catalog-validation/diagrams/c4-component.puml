@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Catalog validation and delivery
+
+Container_Boundary(catalogtoolsnode, "Catalog tools (Node)") {
+  Component(chk, "check", "Function", "Schema and cross-record rules")
+  Component(bld, "build.ts", "Command", "Writes hashed file and manifest")
+  Component(val, "validate.ts", "Command", "Reports status and scores")
+}
+Container_Boundary(repositorydata, "Repository data") {
+  ComponentDb(db_src, "catalog.source.json", "JSON", "Hand-checked facts")
+  ComponentDb(db_sch, "catalog.schema.json", "JSON Schema", "Shape and value lists")
+}
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(repo, "CatalogRepository", "Signal service", "Loads and publishes the catalog")
+  Component(par, "parseCatalog", "Pure function", "Keeps valid records")
+  Component(conv, "priceError", "Pure function", "Refuses an unusable price")
+}
+Rel(bld, chk, "Calls")
+Rel(val, chk, "Calls")
+Rel(chk, db_sch, "Validates with")
+Rel(bld, db_src, "Reads")
+Rel(val, db_src, "Reads")
+Rel(chk, conv, "Calls")
+Rel(repo, bld, "Fetches output of")
+Rel(repo, par, "Calls")
+Rel(par, conv, "Calls")
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Device state, notices and recovery
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(ds, "DeviceStorage", "Service", "Guards localStorage")
+  Component(cx, "CODECS", "Constants", "Allowed values")
+  Component(st, "Unit, theme, compare and list stores", "Signal services", "Saved choices")
+  Component(repo, "CatalogRepository", "Signal service", "Load and retry")
+  Component(cn, "ConnectivityStore", "Signal service", "Online state")
+  Component(na, "NoticeArea", "Angular component", "Lasting conditions")
+  Component(ts, "ToastStore", "Signal service", "Messages")
+  Component(to, "Toasts", "Angular component", "One live region")
+  Component(le, "LoadError", "Angular component", "Failure view")
+  Component(ls, "LoadingSkeleton", "Angular component", "Placeholder")
+}
+Rel(st, ds, "Read and write")
+Rel(ds, cx, "Decodes with")
+Rel(st, ts, "Confirm through")
+Rel(na, ds, "Reads unavailable and reset")
+Rel(na, repo, "Reads state")
+Rel(na, cn, "Reads online")
+Rel(to, ts, "Shows")
+Rel(le, repo, "Retries")
+Rel(ls, repo, "Shown while loading")
+@enduml

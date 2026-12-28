@@ -1,0 +1,64 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Guide, provenance and warnings
+
+class PriceSourceStore {
+  +offerId: Signal<string | null>
+  +open(offerId): void
+  +close(): void
+}
+class PriceSource {
+  #view: Signal
+  #close(): void
+}
+class ProofButton {
+  +offerId: string
+  +subject: string
+}
+class NoticeArea {
+  #staleSince: Signal<string | null>
+}
+class GuidePage {
+  #packs: Signal<PackPrice[]>
+  #availability: Signal
+  #follow(id, event): void
+  -reveal(id): void
+}
+class Topic {
+  +id: string
+  +heading: string
+  +intro: string
+  +check: string
+  +facts?: Statement[]
+  +offers?(offer): boolean
+}
+class Statement {
+  +text: string
+  +source: Source
+}
+class Source {
+  +name: string
+  +url: string
+}
+class PackPrice {
+  +name: string
+  +amount: string | null
+  +note: string
+  +sourceUrl: string | null
+}
+ProofButton --> PriceSourceStore
+PriceSource --> PriceSourceStore
+GuidePage o-- Topic
+GuidePage o-- PackPrice
+Topic o-- Statement
+Statement --> Source
+@enduml

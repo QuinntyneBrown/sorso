@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — App shell
+
+class App {
+  #priceSource: PriceSourceStore
+}
+class Header {
+  #items: NavigationItem[]
+  #compared: Signal<number>
+  #saved: Signal<number>
+}
+class TabBar {
+  #items: NavigationItem[]
+  #compared: Signal<number>
+  #saved: Signal<number>
+}
+class Footer {
+  -revision: string
+  #buildLine: Signal<string>
+}
+class NavigationItem {
+  +path: string
+  +label: string
+  +lang: string | null
+}
+class ThemeStore {
+  +theme: Signal<Theme>
+  -system: Signal<Theme>
+  -chosen: Signal<Theme | null>
+  +choose(theme): void
+  -apply(): void
+}
+class ThemeToggle {
+  #label: Signal<string>
+  #toggle(): void
+}
+class RouteFocus {
+  +navigatedInApp(): boolean
+  +start(): void
+}
+App *-- Header
+App *-- TabBar
+App *-- Footer
+Header o-- NavigationItem
+TabBar o-- NavigationItem
+Header *-- ThemeToggle
+ThemeToggle --> ThemeStore
+@enduml

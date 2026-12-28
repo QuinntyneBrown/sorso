@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Offer status
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(ts, "TimeStore", "Signal service", "now and asOf signals")
+  Component(ck, "CLOCK", "Injection token", "Source of the time")
+  Component(st, "offerStatus", "Pure function", "Status at one instant")
+  Component(td, "torontoInstant", "Pure function", "Toronto day to instant")
+  Component(lo, "listOffers", "Pure function", "Joins offer, store and status")
+  Component(cd, "Countdown", "Angular component", "Time left on the best buy")
+}
+Container_Boundary(catalogtoolsnode, "Catalog tools (Node)") {
+  Component(v, "validate.ts", "Command", "Counts by status")
+}
+Rel(ts, ck, "Reads")
+Rel(ts, td, "Finds midnight with")
+Rel(lo, st, "Calls")
+Rel(st, td, "Calls")
+Rel(cd, ts, "Reads now from")
+Rel(v, st, "Counts with")
+@enduml

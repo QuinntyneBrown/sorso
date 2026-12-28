@@ -1,0 +1,2 @@
+/* The mocks read the design system's tokens. Change a value there, not here. */
+@import url("../../design-system/tokens/tokens.css");

@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Store radar and dossier
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(home, "Home", "Angular component", "Follows the route")
+  Component(rad, "Radar", "Angular component", "Drawing and list")
+  Component(dos, "Dossier", "Angular component", "Drawer or sheet")
+  Component(dof, "DossierOffer", "Angular component", "One offer")
+  Component(dir, "Directions", "Angular component", "Map links")
+  Component(snf, "StoreNotFound", "Angular component", "Unknown store")
+  Component(geo, "geo.ts", "Pure functions", "Positions")
+  Component(df, "dossierFor", "Pure function", "Store facts")
+  Component(od, "injectOpenDossier", "Function", "Navigates to a store")
+}
+System_Ext(maps, "Google and Apple Maps", "Directions")
+Rel(home, rad, "Defers")
+Rel(home, dos, "Shows for a store address")
+Rel(home, snf, "Shows for an unknown id")
+Rel(rad, geo, "Places with")
+Rel(rad, od, "Opens with")
+Rel(dos, df, "Reads with")
+Rel(dos, dof, "Repeats")
+Rel(dos, dir, "Shows")
+Rel(dir, maps, "Links to")
+@enduml

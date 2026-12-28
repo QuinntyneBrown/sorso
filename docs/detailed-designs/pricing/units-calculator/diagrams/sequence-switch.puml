@@ -1,0 +1,37 @@
+@startuml
+title UML sequence behaviour — Switch the unit
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "UnitSwitcher" as s
+  participant "Views with prices" as v
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "UnitStore" as t
+  participant "DeviceStorage" as d
+end box
+box "Frontend domain — pure TypeScript" #ECFDF3
+  participant "convert" as c
+end box
+u -> s : Press the arrow key or choose 24-pack
+s -> t : set(unit)
+t -> d : write(unitCodec, unit)
+t --> v : unit changed
+v -> c : Exact price per litre
+c --> v : Each unit rounded once (L2-009)
+v --> u : All prices in the new unit (L2-008)
+s --> u : Unit announced
+@enduml

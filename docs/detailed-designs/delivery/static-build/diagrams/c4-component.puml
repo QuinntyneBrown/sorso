@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Static build
+
+Container_Boundary(buildtoolsnode, "Build tools (Node)") {
+  Component(cb, "catalog/build.ts", "Command", "Hashed catalog")
+  Component(ng, "ng build", "Angular CLI", "Scripts and styles")
+  Component(pb, "postbuild.ts", "Command", "Direct paths and 404")
+  Component(sv, "serve.ts", "Command", "Plain static host")
+  Component(bg, "budgets.ts", "Command", "Size limits")
+  Component(sc, "secrets.ts", "Command", "Secret scan")
+}
+Container_Boundary(output, "Output") {
+  ComponentDb(db_out, "dist/", "Static files", "Pages, scripts, fonts, catalog")
+}
+Rel(cb, ng, "Runs before")
+Rel(ng, pb, "Runs before")
+Rel(ng, db_out, "Writes")
+Rel(pb, db_out, "Completes")
+Rel(sv, db_out, "Serves")
+Rel(bg, db_out, "Measures")
+Rel(sc, db_out, "Scans")
+@enduml

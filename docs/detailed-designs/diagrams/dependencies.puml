@@ -1,0 +1,53 @@
+@startuml
+title Dependencies between the feature designs
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+left to right direction
+[Catalog validation] as cat
+[Offer status] as st
+[Units and calculator] as un
+[Il Sorso] as il
+[Best buy] as bb
+[Leaderboard and filters] as led
+[Browser assistant tools] as mcp
+[Ask sorso] as ask
+[Radar and dossier] as rd
+[Comparison] as cmp
+[La Mia Lista and deal card] as ls
+[Guide and provenance] as gd
+[App shell] as sh
+[Device state and notices] as rs
+[Static build] as sb
+[Verification] as vf
+cat --> un
+cat --> st
+cat --> il
+il --> st
+il --> un
+bb --> st
+bb --> un
+bb --> il
+led --> st
+led --> un
+led --> il
+mcp --> led
+mcp --> cmp
+mcp --> ls
+ask --> mcp
+ask --> gd
+rd --> led
+rd --> il
+rd --> bb
+cmp --> il
+cmp --> rs
+ls --> il
+ls --> rs
+gd --> st
+gd --> led
+sh --> rs
+rs --> cat
+sb --> cat
+vf --> sb
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Side-by-side comparison
+
+Container_Boundary(sorsoapplicationangular, "sorso application (Angular)") {
+  Component(btn, "CompareButton", "Angular component", "Marks an offer")
+  Component(st, "CompareStore", "Signal service", "Selection of ids")
+  Component(pg, "ComparePage", "Angular component", "Columns and call")
+  Component(tb, "ComparisonTable", "Angular component", "Rows by attribute")
+  Component(vd, "Verdict", "Angular component", "Which to take")
+  Component(cm, "compare.ts", "Pure functions", "Lowest and call")
+  Component(dv, "DeviceStorage", "Service", "Guards localStorage")
+  Component(ts, "ToastStore", "Signal service", "Confirms or refuses")
+}
+Rel(btn, st, "Toggles")
+Rel(pg, st, "Reads and changes")
+Rel(st, dv, "Reads and writes")
+Rel(st, ts, "Reports to")
+Rel(pg, cm, "Calls")
+Rel(pg, tb, "Passes columns to")
+Rel(pg, vd, "Passes call to")
+@enduml

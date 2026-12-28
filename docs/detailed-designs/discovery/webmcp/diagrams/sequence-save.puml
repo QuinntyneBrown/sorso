@@ -1,0 +1,46 @@
+@startuml
+title UML sequence behaviour — Save with approval
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Browser platform" #FFF4E5
+  participant "Browser assistant" as m
+  participant "window.confirm" as c
+end box
+box "Frontend UI — sorso application" #E0F2FE
+  participant "save_water_offer" as s
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "ShortlistStore" as l
+end box
+m -> s : offerId
+s -> s : Find the ranked offer
+alt not ranked now
+  s --> m : unavailable
+else ranked
+  s -> c : Product, store, price, conditions
+  c -> u : Ask
+  alt refused or aborted
+    c --> s : false
+    s --> m : cancelled, nothing added (L2-060)
+  else approved
+    c --> s : true
+    s -> s : Judge the offer again
+    s -> l : add(id)
+    l --> s : added, present or full
+    s --> m : status
+  end
+end
+@enduml

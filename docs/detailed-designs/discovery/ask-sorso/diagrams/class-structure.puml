@@ -1,0 +1,68 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Ask sorso
+
+class ChatPage {
+  #pending: Signal<string>
+  #draft: Signal<string>
+  #failure: Signal<'model' | 'search' | null>
+  #mode: Signal<Mode>
+  #progress: Signal<number | null>
+  #conversation: Signal
+  #send(text): Promise<void>
+  #stop(): void
+  #reset(): void
+  #download(): Promise<void>
+}
+class Turn {
+  +question: string
+  +query: Query
+  +result: Result
+}
+class Query {
+  +intent: string
+  +brand?: Brand
+  +pack?: Pack
+  +label?: LabelChoice
+  +kind?: Kind
+  +maxKm?: number
+  +bottles?: number
+  +topic?: string
+  +storeId?: string
+}
+class "Query additions" as qa <<Not built>> {
+  +budgetCents?: number
+  +exclude?: Set
+}
+class Result {
+  +ids: string[]
+  +stale: boolean
+  +total: number
+  +cheapestIds?: string[]
+}
+class LocalModel {
+  +availability(): Promise<Mode>
+  +download(signal, report): Promise<void>
+  +interpret(question, previous, signal): Promise<Plan>
+}
+class WaterReader {
+  +read(query, signal): Promise<Result>
+}
+ChatPage o-- Turn
+Turn --> Query
+Turn --> Result
+Query <.. qa : extends
+ChatPage --> LocalModel
+ChatPage --> WaterReader
+WaterReader ..> Result
+LocalModel ..> Query : Plan
+@enduml

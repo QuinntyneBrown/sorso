@@ -1,0 +1,41 @@
+@startuml
+title UML sequence behaviour — Confirm or refuse an action
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Shopper" as u
+box "Frontend UI — sorso application" #E0F2FE
+  participant "SaveButton" as b
+  participant "Toasts" as o
+  participant "Toast" as m
+end box
+box "Frontend services — signal stores" #D1FADF
+  participant "ShortlistStore" as s
+  participant "ToastStore" as t
+end box
+u -> b : Add to La Mia Lista
+b -> s : add(id)
+s -> t : show(message)
+t -> t : Replace an equal text, keep three at most
+t --> o : toasts()
+o -> m : Message
+alt tone is good
+  m --> u : Announced politely, with a link (L2-064)
+  m -> t : dismiss after its time, unless focused
+else tone is warn
+  m --> u : Alert that stays (L2-064)
+  u -> m : Dismiss
+  m -> t : dismiss(text)
+end
+@enduml

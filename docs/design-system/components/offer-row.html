@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offer row — sorso design system</title>
+<meta name="description" content="One offer in the leaderboard: rank, store, pack, price, and a channel that fills to what a dollar buys.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to the content</a>
+<div class="ds-shell">
+<nav class="ds-nav" aria-label="Design system"><div class="ds-nav__brand"><a href="../index.html">sorso design system</a><button class="ds-theme-toggle" type="button" aria-pressed="false">Dark</button></div>
+<details open><summary>Foundations</summary><ul><li><a href="../foundations/color.html">Colour</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/layout.html">Layout</a></li><li><a href="../foundations/elevation.html">Elevation</a></li><li><a href="../foundations/shape.html">Shape</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/iconography.html">Iconography</a></li><li><a href="../foundations/theming.html">Theming</a></li><li><a href="../foundations/responsive.html">Responsive</a></li><li><a href="../foundations/accessibility.html">Accessibility</a></li><li><a href="../foundations/content.html">Content</a></li></ul></details>
+<details open><summary>Actions</summary><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/icon-button.html">Icon button</a></li><li><a href="../components/action.html">Action</a></li><li><a href="../components/link.html">Link</a></li><li><a href="../components/menu.html">Menu</a></li></ul></details>
+<details open><summary>Inputs</summary><ul><li><a href="../components/text-field.html">Number field</a></li><li><a href="../components/textarea.html">Text area</a></li><li><a href="../components/select.html">Select</a></li><li><a href="../components/checkbox.html">Checkbox group</a></li><li><a href="../components/unit-switch.html">Unit switch</a></li><li><a href="../components/switch.html">Switch</a></li><li><a href="../components/form-field.html">Form field</a></li><li><a href="../components/form-layout.html">Form layout</a></li><li><a href="../components/sentence.html">Filter sentence</a></li><li><a href="../components/composer.html">Composer</a></li></ul></details>
+<details open><summary>Navigation</summary><ul><li><a href="../components/top-bar.html">Top bar</a></li><li><a href="../components/tab-bar.html">Tab bar</a></li><li><a href="../components/sidebar-navigation.html">Guide contents</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/pagination.html">Pagination</a></li><li><a href="../components/skip-link.html">Skip link</a></li><li><a href="../components/footer.html">Footer</a></li></ul></details>
+<details open><summary>Containers</summary><ul><li><a href="../components/container.html">Container, region and water</a></li><li><a href="../components/card.html">Card</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/drawer.html">Drawer</a></li><li><a href="../components/disclosure.html">Disclosure</a></li><li><a href="../components/tooltip.html">Tooltip</a></li><li><a href="../components/divider.html">Divider</a></li><li><a href="../components/receipt.html">Paper and receipt</a></li></ul></details>
+<details open><summary>Prices and offers</summary><ul><li><a href="../components/hero.html">Hero: price at the waterline</a></li><li><a href="../components/depth.html">Best buy facts</a></li><li><a href="../components/dollar.html">One dollar buys</a></li><li><a href="../components/offer-row.html">Offer row</a></li><li><a href="../components/versus.html">Comparison table</a></li><li><a href="../components/vessel.html">Vessel</a></li><li><a href="../components/calculator.html">Truth Calculator</a></li><li><a href="../components/radar.html">Store radar</a></li><li><a href="../components/store-list.html">Store list</a></li><li><a href="../components/ticket.html">Lista ticket</a></li><li><a href="../components/poster.html">Deal card</a></li><li><a href="../components/packs.html">Packs and cases</a></li></ul></details>
+<details open><summary>Data display</summary><ul><li><a href="../components/figure.html">Figure and headings</a></li><li><a href="../components/table.html">Data table</a></li><li><a href="../components/list.html">List</a></li><li><a href="../components/description-list.html">Facts</a></li><li><a href="../components/avatar.html">Store initial</a></li><li><a href="../components/flag.html">Flag</a></li><li><a href="../components/chip.html">Chip</a></li><li><a href="../components/conversation.html">Conversation</a></li></ul></details>
+<details open><summary>Feedback</summary><ul><li><a href="../components/toast.html">Toast</a></li><li><a href="../components/notice.html">Notice</a></li><li><a href="../components/inline-message.html">Inline message</a></li><li><a href="../components/progress-bar.html">Meter and progress</a></li><li><a href="../components/spinner.html">Drops</a></li><li><a href="../components/skeleton.html">Skeleton</a></li><li><a href="../components/empty-state.html">Empty state</a></li><li><a href="../components/error-page.html">Not found</a></li><li><a href="../components/section-error.html">Section error</a></li></ul></details>
+<details open><summary>Patterns</summary><ul><li><a href="../patterns/forms.html">Forms</a></li><li><a href="../patterns/feedback.html">Feedback and loading</a></li><li><a href="../patterns/empty-states.html">Empty and error states</a></li><li><a href="../patterns/navigation.html">Navigation and page structure</a></li><li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li><li><a href="../patterns/tables.html">Tables and lists</a></li><li><a href="../patterns/notifications.html">Notifications</a></li><li><a href="../patterns/content.html">Content and tone</a></li></ul></details></nav>
+<main id="main" class="ds-main">
+<header class="ds-header"><p class="ds-kicker">Component · Prices and offers</p><h1>Offer row</h1><p class="ds-lead">One offer in the leaderboard: rank, store, pack, price, and a channel that fills to what a dollar buys.</p><div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">In 50 mocks</span></div><ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive behaviour</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don’t</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul></header>
+<section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2><p>Use it for ranked offers, and unranked for shelf prices.</p></section><section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2><div class="ds-anatomy ds-anatomy--wide"><div class="ds-anatomy__plate"><div class="ds-stage app "><ol class="offer-rows"><li class="offer-row offer-row--win" style="--fill: 85%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>1</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x360-more-fb-selection" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Food Basics &amp; Pharmacy<span class="visually-hidden">, Hurontario &amp; Dundas</span>
+</button>
+</h3>
+<p class="offer-row__pack">Selection, $3.29 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Hurontario &amp; Dundas, </i>1.77 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Selection Spring Water at Food Basics &amp; Pharmacy" class="link" href="https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.27</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x360-more-fb-selection">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$3.29 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">3.65 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">4–6 min, 1.77 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Selection Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Selection Spring Water at Food Basics &amp; Pharmacy" class="link" href="https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Selection Spring Water at Food Basics &amp; Pharmacy" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>98 of 100</span> <span>among still waters</span><span class="visually-hidden">, Selection Spring Water at Food Basics &amp; Pharmacy</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Food Basics &amp; Pharmacy</span>
+</button>
+</div>
+</div>
+</li><li class="offer-row" style="--fill: 47%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>2</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x361-more-metro-eska" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Metro<span class="visually-hidden">, Iona Plaza / Mississauga Valley</span>
+</button>
+</h3>
+<p class="offer-row__pack">Eska, $5.99 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Iona Plaza / Mississauga Valley, </i>3.51 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.50</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x361-more-metro-eska">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$5.99 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">2.00 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">6–9 min, 3.51 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Eska Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Eska Spring Water at Metro" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Eska Spring Water at Metro</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Eska Spring Water at Metro</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Eska Spring Water at Metro</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>36 of 100</span> <span>among still waters</span><span class="visually-hidden">, Eska Spring Water at Metro</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Metro</span>
+</button>
+</div>
+</div>
+</li></ol></div></div><ol class="ds-anatomy__list"><li><div><b>Rank</b><small><code>.offer-row__rank</code> A lemon disc for the first</small></div></li><li><div><b>Store and pack</b><small><code>.offer-row__what</code> The store name is the toggle</small></div></li><li><div><b>Side</b><small><code>.offer-row__side</code> Distance, dates, score, source</small></div></li><li><div><b>Price</b><small><code>.offer-row__amount</code> In the chosen unit</small></div></li><li><div><b>Channel</b><small><code>.offer-row__track</code> Longer means more water for a dollar</small></div></li><li><div><b>More</b><small><code>.offer-row__more</code> Facts and actions, folded</small></div></li></ol></div></section><section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2><p>First, other, shelf price (flagged and unranked) and lapsed (struck through, no channel).</p><div class="ds-example"><div class="ds-stage app "><ol class="offer-rows"><li class="offer-row offer-row--win" style="--fill: 85%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>1</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x362-more-fb-selection" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Food Basics &amp; Pharmacy<span class="visually-hidden">, Hurontario &amp; Dundas</span>
+</button>
+</h3>
+<p class="offer-row__pack">Selection, $3.29 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Hurontario &amp; Dundas, </i>1.77 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Selection Spring Water at Food Basics &amp; Pharmacy" class="link" href="https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.27</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x362-more-fb-selection">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$3.29 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">3.65 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">4–6 min, 1.77 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Selection Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Selection Spring Water at Food Basics &amp; Pharmacy" class="link" href="https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Selection Spring Water at Food Basics &amp; Pharmacy" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>98 of 100</span> <span>among still waters</span><span class="visually-hidden">, Selection Spring Water at Food Basics &amp; Pharmacy</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Food Basics &amp; Pharmacy</span>
+</button>
+</div>
+</div>
+</li><li class="offer-row" style="--fill: 47%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>2</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x363-more-metro-eska" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Metro<span class="visually-hidden">, Iona Plaza / Mississauga Valley</span>
+</button>
+</h3>
+<p class="offer-row__pack">Eska, $5.99 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Iona Plaza / Mississauga Valley, </i>3.51 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.50</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x363-more-metro-eska">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$5.99 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">2.00 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">6–9 min, 3.51 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Eska Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Eska Spring Water at Metro" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Eska Spring Water at Metro</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Eska Spring Water at Metro</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Eska Spring Water at Metro</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>36 of 100</span> <span>among still waters</span><span class="visually-hidden">, Eska Spring Water at Metro</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Metro</span>
+</button>
+</div>
+</div>
+</li></ol></div><div class="ds-example__caption"><span>Best and next</span><a href="../../mocks/pages/leaderboard/default.html">pages/leaderboard/default</a></div></div><div class="ds-example"><div class="ds-stage app "><ol class="offer-rows"><li class="offer-row offer-row--win offer-row--open" style="--fill: 85%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>1</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x364-more-fb-selection" aria-expanded="true" class="offer-row__toggle" type="button">
+                        Food Basics &amp; Pharmacy<span class="visually-hidden">, Hurontario &amp; Dundas</span>
+</button>
+</h3>
+<p class="offer-row__pack">Selection, $3.29 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Hurontario &amp; Dundas, </i>1.77 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Selection Spring Water at Food Basics &amp; Pharmacy" class="link" href="https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.27</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" id="x364-more-fb-selection">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$3.29 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">3.65 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">4–6 min, 1.77 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Selection Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Selection Spring Water at Food Basics &amp; Pharmacy" class="link" href="https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Selection Spring Water at Food Basics &amp; Pharmacy" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>98 of 100</span> <span>among still waters</span><span class="visually-hidden">, Selection Spring Water at Food Basics &amp; Pharmacy</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Food Basics &amp; Pharmacy</span>
+</button>
+</div>
+</div>
+</li></ol></div><div class="ds-example__caption"><span>Open</span><a href="../../mocks/pages/leaderboard/row-open.html">pages/leaderboard/row-open</a></div></div><div class="ds-example"><div class="ds-stage app "><ol class="offer-rows"><li class="offer-row" style="--fill: 94%">
+<div class="offer-row__main">
+<span class="offer-row__rank"></span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x365-more-nf-shelf" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Vito’s No Frills<span class="visually-hidden">, Silver Creek</span>
+</button>
+</h3>
+<p class="offer-row__pack">Brand not named, $2.98 for 24 × 500 mL, spring water</p>
+<span class="flag">Shelf price seen Dec 24, confirm in store</span>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Silver Creek, </i>4.17 km<i class="offer-row__stop offer-row__extra">. </i></span><span class="offer-row__side-line"><a aria-label="Source for Natural Spring Water (24-pack) at Vito’s No Frills" class="link" href="https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.25</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x365-more-nf-shelf">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Listed</dt>
+<dd class="facts__value">$2.98 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">4.03 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">7–10 min, 4.17 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Natural Spring Water (24-pack)</strong></p>
+<p class="fine-print">Seen online for the chain’s Toronto stores on Dec 24, 2026. This store may charge a different price.</p>
+<p class="fine-print">
+                      Checked Dec 24.
+                      <a aria-label="Source for Natural Spring Water (24-pack) at Vito’s No Frills" class="link" href="https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Natural Spring Water (24-pack) at Vito’s No Frills" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="false" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></svg>Add to list<span class="visually-hidden">: Natural Spring Water (24-pack) at Vito’s No Frills</span></button><button aria-pressed="false" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M12 3v18"></path>
+<path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path>
+<path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path>
+<path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path>
+<path d="M7 21h10"></path></svg>Compare<span class="visually-hidden">: Natural Spring Water (24-pack) at Vito’s No Frills</span></button><a class="action" href="../../mocks/pages/deal/shelf-price.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Natural Spring Water (24-pack) at Vito’s No Frills</span></a><button aria-haspopup="dialog" class="action" type="button">
+                      Not rated: why<span class="visually-hidden">, Natural Spring Water (24-pack) at Vito’s No Frills</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Vito’s No Frills</span>
+</button>
+</div>
+</div>
+</li><li class="offer-row" style="--fill: 85%">
+<div class="offer-row__main">
+<span class="offer-row__rank"></span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x366-more-rcss-shelf" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Real Canadian Superstore<span class="visually-hidden">, Mavis &amp; Dundas</span>
+</button>
+</h3>
+<p class="offer-row__pack">Brand not named, $3.29 for 24 × 500 mL, spring water</p>
+<span class="flag">Shelf price seen Dec 24, confirm in store</span>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Mavis &amp; Dundas, </i>4.66 km<i class="offer-row__stop offer-row__extra">. </i></span><span class="offer-row__side-line"><a aria-label="Source for Natural Spring Water (24-pack) at Real Canadian Superstore" class="link" href="https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.27</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x366-more-rcss-shelf">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Listed</dt>
+<dd class="facts__value">$3.29 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">3.65 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">7–11 min, 4.66 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Natural Spring Water (24-pack)</strong></p>
+<p class="fine-print">Seen online for the chain’s Toronto stores on Dec 24, 2026. This store may charge a different price.</p>
+<p class="fine-print">
+                      Checked Dec 24.
+                      <a aria-label="Source for Natural Spring Water (24-pack) at Real Canadian Superstore" class="link" href="https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Natural Spring Water (24-pack) at Real Canadian Superstore" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="false" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></svg>Add to list<span class="visually-hidden">: Natural Spring Water (24-pack) at Real Canadian Superstore</span></button><button aria-pressed="false" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M12 3v18"></path>
+<path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path>
+<path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path>
+<path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path>
+<path d="M7 21h10"></path></svg>Compare<span class="visually-hidden">: Natural Spring Water (24-pack) at Real Canadian Superstore</span></button><a class="action" href="../../mocks/pages/deal/shelf-price.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Natural Spring Water (24-pack) at Real Canadian Superstore</span></a><button aria-haspopup="dialog" class="action" type="button">
+                      Not rated: why<span class="visually-hidden">, Natural Spring Water (24-pack) at Real Canadian Superstore</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Real Canadian Superstore</span>
+</button>
+</div>
+</div>
+</li></ol></div><div class="ds-example__caption"><span>A shelf price</span><a href="../../mocks/pages/leaderboard/default.html">pages/leaderboard/default</a></div></div><div class="ds-example"><div class="ds-stage app "><ol class="offer-rows"><li class="offer-row offer-row--lapsed" style="--fill: 85%">
+<div class="offer-row__main">
+<span class="offer-row__rank"></span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x367-more-fb-selection" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Food Basics &amp; Pharmacy<span class="visually-hidden">, Hurontario &amp; Dundas</span>
+</button>
+</h3>
+<p class="offer-row__pack">Selection, $3.29 for 24 × 500 mL, spring water</p>
+<span class="flag flag--lapsed"><svg aria-hidden="true" class="icon" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15">
+<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+<path d="M12 9v4"></path>
+<path d="M12 17h.01"></path></svg>Expired Dec 30</span>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Hurontario &amp; Dundas, </i>1.77 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ended Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Selection Spring Water at Food Basics &amp; Pharmacy" class="link" href="https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price">
+<b class="offer-row__amount"><s><span class="visually-hidden offer-row__unit">Not a current price: </span>$0.27</s></b><span class="offer-row__per offer-row__unit">per L</span>
+</div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x367-more-fb-selection">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$3.29 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">3.65 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">4–6 min, 1.77 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Selection Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Selection Spring Water at Food Basics &amp; Pharmacy" class="link" href="https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Selection Spring Water at Food Basics &amp; Pharmacy" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></button><button aria-pressed="false" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M12 3v18"></path>
+<path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path>
+<path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path>
+<path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path>
+<path d="M7 21h10"></path></svg>Compare<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></button><a class="action" href="../../mocks/pages/deal/expired.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></a><button aria-haspopup="dialog" class="action" type="button">
+                      Not rated: why<span class="visually-hidden">, Selection Spring Water at Food Basics &amp; Pharmacy</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Food Basics &amp; Pharmacy</span>
+</button>
+</div>
+</div>
+</li><li class="offer-row offer-row--lapsed" style="--fill: 47%">
+<div class="offer-row__main">
+<span class="offer-row__rank"></span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x368-more-metro-eska" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Metro<span class="visually-hidden">, Iona Plaza / Mississauga Valley</span>
+</button>
+</h3>
+<p class="offer-row__pack">Eska, $5.99 for 24 × 500 mL, spring water</p>
+<span class="flag flag--lapsed"><svg aria-hidden="true" class="icon" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15">
+<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+<path d="M12 9v4"></path>
+<path d="M12 17h.01"></path></svg>Expired Dec 30</span>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Iona Plaza / Mississauga Valley, </i>3.51 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ended Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price">
+<b class="offer-row__amount"><s><span class="visually-hidden offer-row__unit">Not a current price: </span>$0.50</s></b><span class="offer-row__per offer-row__unit">per L</span>
+</div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x368-more-metro-eska">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$5.99 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">2.00 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">6–9 min, 3.51 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Eska Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Eska Spring Water at Metro" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Eska Spring Water at Metro</span></button><button aria-pressed="false" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M12 3v18"></path>
+<path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path>
+<path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path>
+<path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path>
+<path d="M7 21h10"></path></svg>Compare<span class="visually-hidden">: Eska Spring Water at Metro</span></button><a class="action" href="../../mocks/pages/deal/expired.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Eska Spring Water at Metro</span></a><button aria-haspopup="dialog" class="action" type="button">
+                      Not rated: why<span class="visually-hidden">, Eska Spring Water at Metro</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Metro</span>
+</button>
+</div>
+</div>
+</li></ol></div><div class="ds-example__caption"><span>Lapsed</span><a href="../../mocks/pages/leaderboard/lapsed-shown.html">pages/leaderboard/lapsed-shown</a></div></div></section><section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2><p>54px prices down to 32px on a phone.</p></section><section class="ds-section" id="states"><h2><a href="#states">States</a></h2><p>Pointing at a row deepens its water. Focus rings the row. An open row shows its facts; see Variants.</p><div class="ds-themes ds-themes--stack"><div data-theme="light"><p class="ds-state-label">Default</p><ol class="offer-rows app ds-inline"><li class="offer-row" style="--fill: 47%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>2</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x369-more-metro-eska" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Metro<span class="visually-hidden">, Iona Plaza / Mississauga Valley</span>
+</button>
+</h3>
+<p class="offer-row__pack">Eska, $5.99 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Iona Plaza / Mississauga Valley, </i>3.51 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.50</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x369-more-metro-eska">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$5.99 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">2.00 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">6–9 min, 3.51 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Eska Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Eska Spring Water at Metro" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Eska Spring Water at Metro</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Eska Spring Water at Metro</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Eska Spring Water at Metro</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>36 of 100</span> <span>among still waters</span><span class="visually-hidden">, Eska Spring Water at Metro</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Metro</span>
+</button>
+</div>
+</div>
+</li></ol><p class="ds-state-label">Hover</p><ol class="offer-rows app ds-inline"><li class="offer-row" data-state="hover" style="--fill: 47%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>2</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x370-more-metro-eska" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Metro<span class="visually-hidden">, Iona Plaza / Mississauga Valley</span>
+</button>
+</h3>
+<p class="offer-row__pack">Eska, $5.99 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Iona Plaza / Mississauga Valley, </i>3.51 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.50</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x370-more-metro-eska">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$5.99 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">2.00 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">6–9 min, 3.51 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Eska Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Eska Spring Water at Metro" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Eska Spring Water at Metro</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Eska Spring Water at Metro</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Eska Spring Water at Metro</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>36 of 100</span> <span>among still waters</span><span class="visually-hidden">, Eska Spring Water at Metro</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Metro</span>
+</button>
+</div>
+</div>
+</li></ol><p class="ds-state-label">Focus</p><ol class="offer-rows app ds-inline"><li class="offer-row" style="--fill: 47%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>2</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x371-more-metro-eska" aria-expanded="false" class="offer-row__toggle" data-state="focus" type="button">
+                        Metro<span class="visually-hidden">, Iona Plaza / Mississauga Valley</span>
+</button>
+</h3>
+<p class="offer-row__pack">Eska, $5.99 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Iona Plaza / Mississauga Valley, </i>3.51 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.50</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x371-more-metro-eska">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$5.99 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">2.00 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">6–9 min, 3.51 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Eska Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Eska Spring Water at Metro" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Eska Spring Water at Metro</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Eska Spring Water at Metro</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Eska Spring Water at Metro</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>36 of 100</span> <span>among still waters</span><span class="visually-hidden">, Eska Spring Water at Metro</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Metro</span>
+</button>
+</div>
+</div>
+</li></ol></div><div data-theme="dark"><p class="ds-state-label">Default</p><ol class="offer-rows app ds-inline"><li class="offer-row" style="--fill: 47%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>2</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x372-more-metro-eska" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Metro<span class="visually-hidden">, Iona Plaza / Mississauga Valley</span>
+</button>
+</h3>
+<p class="offer-row__pack">Eska, $5.99 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Iona Plaza / Mississauga Valley, </i>3.51 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.50</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x372-more-metro-eska">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$5.99 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">2.00 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">6–9 min, 3.51 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Eska Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Eska Spring Water at Metro" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Eska Spring Water at Metro</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Eska Spring Water at Metro</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Eska Spring Water at Metro</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>36 of 100</span> <span>among still waters</span><span class="visually-hidden">, Eska Spring Water at Metro</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Metro</span>
+</button>
+</div>
+</div>
+</li></ol><p class="ds-state-label">Hover</p><ol class="offer-rows app ds-inline"><li class="offer-row" data-state="hover" style="--fill: 47%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>2</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x373-more-metro-eska" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Metro<span class="visually-hidden">, Iona Plaza / Mississauga Valley</span>
+</button>
+</h3>
+<p class="offer-row__pack">Eska, $5.99 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Iona Plaza / Mississauga Valley, </i>3.51 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.50</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x373-more-metro-eska">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$5.99 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">2.00 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">6–9 min, 3.51 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Eska Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Eska Spring Water at Metro" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Eska Spring Water at Metro</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Eska Spring Water at Metro</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Eska Spring Water at Metro</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>36 of 100</span> <span>among still waters</span><span class="visually-hidden">, Eska Spring Water at Metro</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Metro</span>
+</button>
+</div>
+</div>
+</li></ol><p class="ds-state-label">Focus</p><ol class="offer-rows app ds-inline"><li class="offer-row" style="--fill: 47%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>2</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x374-more-metro-eska" aria-expanded="false" class="offer-row__toggle" data-state="focus" type="button">
+                        Metro<span class="visually-hidden">, Iona Plaza / Mississauga Valley</span>
+</button>
+</h3>
+<p class="offer-row__pack">Eska, $5.99 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Iona Plaza / Mississauga Valley, </i>3.51 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.50</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x374-more-metro-eska">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$5.99 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">2.00 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">6–9 min, 3.51 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Eska Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Eska Spring Water at Metro" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Eska Spring Water at Metro</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Eska Spring Water at Metro</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Eska Spring Water at Metro</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>36 of 100</span> <span>among still waters</span><span class="visually-hidden">, Eska Spring Water at Metro</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Metro</span>
+</button>
+</div>
+</div>
+</li></ol></div></div></section><section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2><div class="ds-table-wrap"><table class="ds-table"><thead><tr><th>Window</th><th>What changes</th></tr></thead><tbody><tr><td>Up to 991px wide</td><td><code>.offer-row__main</code> grid-template-columns, gap; <code>.offer-row__more</code> padding</td></tr><tr><td>Up to 767px wide</td><td><code>.subheading</code> margin-top, margin-bottom; <code>.offer-rows--short</code> display; <code>.offer-rows</code> gap; <code>.offer-row__track</code> height; <code>.offer-row__main</code> grid-template-columns, gap, padding, column-gap; <code>.offer-row__what</code> display, grid-area, justify-self, margin; <code>.offer-row__rank</code> grid-area, font-size, width, height, margin; <code>.offer-row__name</code> grid-area, font-size; <code>.offer-row__toggle</code> min-height; <code>.offer-row__pack</code> grid-area, font-size; <code>.offer-row__side</code> grid-area, font-size, padding-right; <code>.offer-row__branch</code> display; <code>.offer-row__side-line</code> display; <code>.offer-row__stop</code> display; <code>.offer-row__price</code> grid-area; <code>.offer-row__amount</code> font-size; <code>.offer-row__chev</code> grid-area, align-self; <code>.offer-row__more</code> grid-template-columns, padding, gap</td></tr></tbody></table></div></section><section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2><p>It reads semantic tokens only, so both themes come from <a href="../foundations/theming.html">Theming</a>. </p><div class="ds-themes ds-themes--stack"><div data-theme="light"><div class="ds-stage app "><ol class="offer-rows"><li class="offer-row offer-row--win" style="--fill: 85%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>1</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x375-more-fb-selection" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Food Basics &amp; Pharmacy<span class="visually-hidden">, Hurontario &amp; Dundas</span>
+</button>
+</h3>
+<p class="offer-row__pack">Selection, $3.29 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Hurontario &amp; Dundas, </i>1.77 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Selection Spring Water at Food Basics &amp; Pharmacy" class="link" href="https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.27</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x375-more-fb-selection">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$3.29 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">3.65 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">4–6 min, 1.77 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Selection Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Selection Spring Water at Food Basics &amp; Pharmacy" class="link" href="https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Selection Spring Water at Food Basics &amp; Pharmacy" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>98 of 100</span> <span>among still waters</span><span class="visually-hidden">, Selection Spring Water at Food Basics &amp; Pharmacy</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Food Basics &amp; Pharmacy</span>
+</button>
+</div>
+</div>
+</li><li class="offer-row" style="--fill: 47%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>2</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x376-more-metro-eska" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Metro<span class="visually-hidden">, Iona Plaza / Mississauga Valley</span>
+</button>
+</h3>
+<p class="offer-row__pack">Eska, $5.99 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Iona Plaza / Mississauga Valley, </i>3.51 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.50</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x376-more-metro-eska">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$5.99 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">2.00 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">6–9 min, 3.51 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Eska Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Eska Spring Water at Metro" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Eska Spring Water at Metro</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Eska Spring Water at Metro</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Eska Spring Water at Metro</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>36 of 100</span> <span>among still waters</span><span class="visually-hidden">, Eska Spring Water at Metro</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Metro</span>
+</button>
+</div>
+</div>
+</li></ol></div></div><div data-theme="dark"><div class="ds-stage app "><ol class="offer-rows"><li class="offer-row offer-row--win" style="--fill: 85%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>1</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x377-more-fb-selection" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Food Basics &amp; Pharmacy<span class="visually-hidden">, Hurontario &amp; Dundas</span>
+</button>
+</h3>
+<p class="offer-row__pack">Selection, $3.29 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Hurontario &amp; Dundas, </i>1.77 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Selection Spring Water at Food Basics &amp; Pharmacy" class="link" href="https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.27</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x377-more-fb-selection">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$3.29 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">3.65 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">4–6 min, 1.77 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Selection Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Selection Spring Water at Food Basics &amp; Pharmacy" class="link" href="https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Selection Spring Water at Food Basics &amp; Pharmacy" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Selection Spring Water at Food Basics &amp; Pharmacy</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>98 of 100</span> <span>among still waters</span><span class="visually-hidden">, Selection Spring Water at Food Basics &amp; Pharmacy</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Food Basics &amp; Pharmacy</span>
+</button>
+</div>
+</div>
+</li><li class="offer-row" style="--fill: 47%">
+<div class="offer-row__main">
+<span class="offer-row__rank"><span class="visually-hidden">Rank </span>2</span>
+<div class="offer-row__what">
+<h3 class="offer-row__name">
+<button aria-controls="x378-more-metro-eska" aria-expanded="false" class="offer-row__toggle" type="button">
+                        Metro<span class="visually-hidden">, Iona Plaza / Mississauga Valley</span>
+</button>
+</h3>
+<p class="offer-row__pack">Eska, $5.99 for 24 × 500 mL, spring water</p>
+</div>
+<div class="offer-row__side">
+<span class="offer-row__side-line"><i class="offer-row__branch offer-row__extra">Iona Plaza / Mississauga Valley, </i>3.51 km<i class="offer-row__stop offer-row__extra">.
+                      </i></span><span class="offer-row__side-line">Ends Dec 30. <i class="offer-row__extra">Checked Dec 27. </i><a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a></span>
+</div>
+<div class="offer-row__price"><b class="offer-row__amount">$0.50</b><span class="offer-row__per offer-row__unit">per L</span></div>
+<svg aria-hidden="true" class="offer-row__chev icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="m6 9 6 6 6-6"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="offer-row__track"><div class="offer-row__water"></div></div>
+<div class="offer-row__more" hidden="" id="x378-more-metro-eska">
+<dl class="facts">
+<div class="facts__row">
+<dt class="facts__name">Advertised</dt>
+<dd class="facts__value">$5.99 for 24 × 500 mL</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">One dollar buys</dt>
+<dd class="facts__value">2.00 L</dd>
+</div>
+<div class="facts__row">
+<dt class="facts__name">Drive (estimate)</dt>
+<dd class="facts__value">6–9 min, 3.51 km</dd>
+</div>
+</dl>
+<div>
+<p><strong>Eska Spring Water</strong></p>
+<p class="fine-print">
+                      Checked Dec 27.
+                      <a aria-label="Source for Eska Spring Water at Metro" class="link" href="https://www.flyerdeals.ca/stores/metro/specials/eska-spring-water-offer-73529641/" rel="noopener noreferrer" target="_blank">Source</a><button aria-haspopup="dialog" aria-label="Proof of the price of Eska Spring Water at Metro" class="link" type="button">
+                        Proof
+                      </button>
+</p>
+</div>
+<div class="actions">
+<button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>On your list<span class="visually-hidden">: Eska Spring Water at Metro</span></button><button aria-pressed="true" class="action" type="button">
+<svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M20 6 9 17l-5-5"></path></svg>Comparing<span class="visually-hidden">: Eska Spring Water at Metro</span></button><a class="action" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="action__icon icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+<path d="M13 5v2"></path>
+<path d="M13 17v2"></path>
+<path d="M13 11v2"></path></svg>Deal card<span class="visually-hidden">: Eska Spring Water at Metro</span></a><button aria-haspopup="dialog" class="action" type="button">
+<span lang="it">Il Sorso</span> <span>36 of 100</span> <span>among still waters</span><span class="visually-hidden">, Eska Spring Water at Metro</span></button><button class="action" type="button">
+                      Store details<span class="visually-hidden">: Metro</span>
+</button>
+</div>
+</div>
+</li></ol></div></div></div></section><section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2><h3>Role and pattern</h3><p>Items of an ordered list. The store name is a button with <code>aria-expanded</code> and covers the row.</p><h3>Keyboard</h3><div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody><tr><td><kbd>Tab</kbd></td><td>Moves to the store name, then the links in the row</td></tr><tr><td><kbd>Enter or Space</kbd></td><td>Opens or folds the row</td></tr></tbody></table></div><h3>Focus</h3><p>The ring goes round the whole row.</p><h3>Labelling</h3><p>“Rank 1”, then the store with its branch.</p><h3>Contrast</h3><div class="ds-themes"><div data-theme="light"><div class="ds-pairs"><div class="ds-pair"><span>fg muted on bg canvas</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><span>on winner on winner</span><span class="ds-pair__ratio" data-contrast="--color-on-winner|--color-winner" data-min="4.5"></span></div><div class="ds-pair ds-pair--graphic"><span>border strong on bg canvas</span><span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-canvas" data-min="3"></span></div></div></div><div data-theme="dark"><div class="ds-pairs"><div class="ds-pair"><span>fg muted on bg canvas</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-canvas" data-min="4.5"></span></div><div class="ds-pair"><span>on winner on winner</span><span class="ds-pair__ratio" data-contrast="--color-on-winner|--color-winner" data-min="4.5"></span></div><div class="ds-pair ds-pair--graphic"><span>border strong on bg canvas</span><span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-canvas" data-min="3"></span></div></div></div></div><h3>Motion</h3><p>The channel fills over 700ms the first time it is seen.</p><h3>Touch</h3><p>At 360px wide the smallest target drawn in the mocks is 195 by 24px (<code>.offer-row__toggle</code>). At 1280px wide the smallest target drawn in the mocks is 241 by 26px (<code>.offer-row__toggle</code>).</p></section><section class="ds-section" id="content"><h2><a href="#content">Content</a></h2><p>Store, then pack, then price. Dates as “Ends Dec 30”.</p></section><section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don’t</a></h2><div class="ds-dodont"><figure class="ds-do"><figcaption>Leave shelf prices unranked, with a dashed flag.</figcaption></figure><figure class="ds-dont"><figcaption>Give one a rank because it is low.</figcaption></figure></div><div class="ds-dodont"><figure class="ds-do"><figcaption>Show “No size given” when a listing has none.</figcaption></figure><figure class="ds-dont"><figcaption>Work out a unit price from a guessed size.</figcaption></figure></div></section><section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2><div class="ds-table-wrap"><table class="ds-table"><thead><tr><th>Used for</th><th>Token</th><th>Light</th><th>Dark</th></tr></thead><tbody><tr><td>background, color</td><td><code>--color-fg-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-default" data-swatch></i><span data-token="--color-fg-default"></span></span></td></tr><tr><td>background</td><td><code>--color-level</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-level" data-swatch></i><span data-token="--color-level"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-level" data-swatch></i><span data-token="--color-level"></span></span></td></tr><tr><td>background</td><td><code>--color-water</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-water" data-swatch></i><span data-token="--color-water"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-water" data-swatch></i><span data-token="--color-water"></span></span></td></tr><tr><td>color</td><td><code>--color-fg-muted</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-muted" data-swatch></i><span data-token="--color-fg-muted"></span></span></td></tr><tr><td>background</td><td><code>--color-winner</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-winner" data-swatch></i><span data-token="--color-winner"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-winner" data-swatch></i><span data-token="--color-winner"></span></span></td></tr><tr><td>color</td><td><code>--color-on-winner</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-on-winner" data-swatch></i><span data-token="--color-on-winner"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-on-winner" data-swatch></i><span data-token="--color-on-winner"></span></span></td></tr><tr><td>outline</td><td><code>--color-focus-ring</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-focus-ring" data-swatch></i><span data-token="--color-focus-ring"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-focus-ring" data-swatch></i><span data-token="--color-focus-ring"></span></span></td></tr><tr><td>border-radius</td><td><code>--radius-xs</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--radius-xs"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--radius-xs"></span></span></td></tr><tr><td>border-radius</td><td><code>--radius-full</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--radius-full"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--radius-full"></span></span></td></tr><tr><td>transition</td><td><code>--duration-water</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--duration-water"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--duration-water"></span></span></td></tr><tr><td>transition</td><td><code>--ease-settle</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--ease-settle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--ease-settle"></span></span></td></tr><tr><td>transition</td><td><code>--duration-press</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--duration-press"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--duration-press"></span></span></td></tr><tr><td>transition</td><td><code>--ease-standard</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--ease-standard"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--ease-standard"></span></span></td></tr><tr><td>gap</td><td><code>--space-5</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-5"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-5"></span></span></td></tr><tr><td>padding</td><td><code>--space-6</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-6"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-6"></span></span></td></tr><tr><td>font</td><td><code>--font-size-2xl</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--font-size-2xl"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--font-size-2xl"></span></span></td></tr><tr><td>font</td><td><code>--font-family-display</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--font-family-display"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--font-family-display"></span></span></td></tr><tr><td>font</td><td><code>--font-size-xl</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--font-size-xl"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--font-size-xl"></span></span></td></tr><tr><td>font</td><td><code>--font-family-text</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--font-family-text"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--font-family-text"></span></span></td></tr><tr><td>outline</td><td><code>--focus-ring-width</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--focus-ring-width"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--focus-ring-width"></span></span></td></tr><tr><td>border-radius</td><td><code>--radius-md</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--radius-md"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--radius-md"></span></span></td></tr><tr><td>z-index</td><td><code>--z-raised</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--z-raised"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--z-raised"></span></span></td></tr><tr><td>font-size</td><td><code>--font-size-md</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--font-size-md"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--font-size-md"></span></span></td></tr><tr><td>margin-top, gap, column-gap</td><td><code>--space-2</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-2"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-2"></span></span></td></tr><tr><td>font-size</td><td><code>--text-size-fine-print</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--text-size-fine-print"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--text-size-fine-print"></span></span></td></tr><tr><td>padding, gap</td><td><code>--space-0-5</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-0-5"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-0-5"></span></span></td></tr><tr><td>font-size</td><td><code>--font-size-sm</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--font-size-sm"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--font-size-sm"></span></span></td></tr><tr><td>transition</td><td><code>--duration-turn</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--duration-turn"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--duration-turn"></span></span></td></tr><tr><td>gap, padding, padding-right</td><td><code>--space-7</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-7"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-7"></span></span></td></tr><tr><td>gap, padding</td><td><code>--space-8</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-8"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-8"></span></span></td></tr><tr><td>gap, margin-top</td><td><code>--space-24</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-24"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-24"></span></span></td></tr><tr><td>padding</td><td><code>--space-11</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-11"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-11"></span></span></td></tr><tr><td>padding, margin-top</td><td><code>--space-18</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-18"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-18"></span></span></td></tr><tr><td>gap, padding</td><td><code>--space-3</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-3"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-3"></span></span></td></tr><tr><td>margin-top</td><td><code>--space-14</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-14"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-14"></span></span></td></tr><tr><td>margin-top</td><td><code>--space-20</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-20"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-20"></span></span></td></tr><tr><td>margin-top</td><td><code>--space-10</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-10"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-10"></span></span></td></tr><tr><td>padding</td><td><code>--space-9</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-9"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-9"></span></span></td></tr><tr><td>font-size</td><td><code>--font-size-body</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--font-size-body"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--font-size-body"></span></span></td></tr><tr><td>font-size</td><td><code>--font-size-fine</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--font-size-fine"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--font-size-fine"></span></span></td></tr><tr><td>margin</td><td><code>--space-1</code></td><td><span class="ds-swatch-cell" data-theme="light"><span data-token="--space-1"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><span data-token="--space-1"></span></span></td></tr></tbody></table></div></section><section class="ds-section" id="code"><h2><a href="#code">Code</a></h2><pre tabindex="0"><code>&lt;ol class=&quot;offer-rows&quot;&gt;
+  &lt;li class=&quot;offer-row offer-row--win&quot; style=&quot;--fill: 85%&quot;&gt;
+    &lt;div class=&quot;offer-row__main&quot;&gt; &lt;span class=&quot;offer-row__rank&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Rank &lt;/span&gt;1&lt;/span&gt;
+      &lt;div class=&quot;offer-row__what&quot;&gt;
+        &lt;h3 class=&quot;offer-row__name&quot;&gt; &lt;button aria-controls=&quot;more-fb-selection&quot; aria-expanded=&quot;false&quot; class=&quot;offer-row__toggle&quot; type=&quot;button&quot;&gt; Food Basics &amp;amp; Pharmacy&lt;span class=&quot;visually-hidden&quot;&gt;, Hurontario &amp;amp; Dundas&lt;/span&gt; &lt;/button&gt;
+        &lt;/h3&gt;
+        &lt;p class=&quot;offer-row__pack&quot;&gt;Selection, $3.29 for 24 × 500 mL, spring water
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;offer-row__side&quot;&gt; &lt;span class=&quot;offer-row__side-line&quot;&gt;&lt;i class=&quot;offer-row__branch offer-row__extra&quot;&gt;Hurontario &amp;amp; Dundas, &lt;/i&gt;1.77 km&lt;i class=&quot;offer-row__stop offer-row__extra&quot;&gt;. &lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;offer-row__side-line&quot;&gt;Ends Dec 30. &lt;i class=&quot;offer-row__extra&quot;&gt;Checked Dec 27. &lt;/i&gt;&lt;a aria-label=&quot;Source for Selection Spring Water at Food Basics &amp;amp; Pharmacy&quot; class=&quot;link&quot; href=&quot;https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Source&lt;/a&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;offer-row__price&quot;&gt;&lt;b class=&quot;offer-row__amount&quot;&gt;$0.27&lt;/b&gt;&lt;span class=&quot;offer-row__per offer-row__unit&quot;&gt;per L&lt;/span&gt;
+      &lt;/div&gt; &lt;svg aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div aria-hidden=&quot;true&quot; class=&quot;offer-row__track&quot;&gt;
+      &lt;div class=&quot;offer-row__water&quot;&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;offer-row__more&quot; hidden=&quot;&quot; id=&quot;more-fb-selection&quot;&gt;
+      &lt;dl class=&quot;facts&quot;&gt;
+        &lt;div class=&quot;facts__row&quot;&gt;
+          &lt;dt class=&quot;facts__name&quot;&gt;Advertised
+          &lt;/dt&gt;
+          &lt;dd class=&quot;facts__value&quot;&gt;$3.29 for 24 × 500 mL
+          &lt;/dd&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;facts__row&quot;&gt;
+          &lt;dt class=&quot;facts__name&quot;&gt;One dollar buys
+          &lt;/dt&gt;
+          &lt;dd class=&quot;facts__value&quot;&gt;3.65 L
+          &lt;/dd&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;facts__row&quot;&gt;
+          &lt;dt class=&quot;facts__name&quot;&gt;Drive (estimate)
+          &lt;/dt&gt;
+          &lt;dd class=&quot;facts__value&quot;&gt;4–6 min, 1.77 km
+          &lt;/dd&gt;
+        &lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;div&gt;
+        &lt;p&gt;&lt;strong&gt;Selection Spring Water&lt;/strong&gt;
+        &lt;/p&gt;
+  … the rest follows the same shape; see the source mock</code></pre><div class="ds-table-wrap"><table class="ds-table"><thead><tr><th>Class</th><th>Kind</th><th>Mocks that use it</th></tr></thead><tbody><tr><td><code>.offer-rows__all</code></td><td>Element</td><td>47</td></tr><tr><td><code>.offer-rows</code></td><td>Block</td><td>49</td></tr><tr><td><code>.offer-row</code></td><td>Block</td><td>49</td></tr><tr><td><code>.offer-row__track</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__water</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row--win</code></td><td>Modifier</td><td>38</td></tr><tr><td><code>.offer-row__main</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__rank</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__name</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__toggle</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__pack</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__what</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__side</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__extra</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__price</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__amount</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__unit</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__chev</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row--open</code></td><td>Modifier</td><td>2</td></tr><tr><td><code>.offer-row__more</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-rows__kind</code></td><td>Element</td><td>1</td></tr><tr><td><code>.offer-row__score</code></td><td>Element</td><td>1</td></tr><tr><td><code>.subheading</code></td><td>Block</td><td>45</td></tr><tr><td><code>.unpriced</code></td><td>Block</td><td>48</td></tr><tr><td><code>.offer-row__stop</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row__side-line</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-rows--short</code></td><td>Modifier</td><td>36</td></tr><tr><td><code>.offer-row__branch</code></td><td>Element</td><td>49</td></tr><tr><td><code>.offer-row--lapsed</code></td><td>Modifier</td><td>4</td></tr></tbody></table></div></section><section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2><p>Found in 50 mocks, among them:</p><ul><li><a href="../../mocks/dialogs/filters/default.html">dialogs/filters/default</a></li><li><a href="../../mocks/dialogs/proof/default.html">dialogs/proof/default</a></li><li><a href="../../mocks/dialogs/score/default.html">dialogs/score/default</a></li><li><a href="../../mocks/pages/home/default.html">pages/home/default</a></li><li><a href="../../mocks/pages/leaderboard/default.html">pages/leaderboard/default</a></li></ul><p>Drift fixed: <code>.offer-row__track</code> corner radius 3px 999px 999px 3px is now 2px 999px 999px 2px.</p></section>
+<footer class="ds-footer"><span>sorso design system, extracted from <a href="../../mocks/index.html">docs/mocks</a>. Prices and dates in examples come from the mocks and are not live.</span><a href="#top">Back to top</a></footer>
+</main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

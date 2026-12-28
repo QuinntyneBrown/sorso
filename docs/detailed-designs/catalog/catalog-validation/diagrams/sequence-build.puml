@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — Build the published catalog
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Maintainer" as u
+box "Build tools — Node" #E0F2FE
+  participant "build.ts" as b
+  participant "check" as c
+end box
+box "Repository files" #FFF4E5
+  database "catalog.source.json" as dbs
+  database "frontend/public/data" as dbo
+  database "catalog-manifest.ts" as dbm
+end box
+u -> b : npm run catalog:build
+b -> dbs : Read source
+dbs --> b : JSON
+b -> c : Check schema and records (L2-031, L2-034)
+c --> b : Failures
+alt any failure
+  b --> u : FAIL lines, exit 1, nothing written
+else valid
+  b -> b : Order keys and records, hash the bytes
+  b -> dbo : Remove old file, write catalog.<sha8>.json
+  b -> dbm : Write CATALOG_URL (L2-038)
+  b --> u : Name, store count, offer count
+end
+@enduml
