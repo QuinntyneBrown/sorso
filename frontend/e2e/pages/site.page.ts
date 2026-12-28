@@ -350,6 +350,8 @@ export class Site {
     })));
   get catalogMarkup() { return this.page.locator('[data-fixture-label]'); }
   get allStoresFromMissing() { return this.page.getByRole('link', { name: 'See all stores', exact: true }); }
+  get chatCardEvidence() { return this.chatOffers.locator('.chat__proof a'); }
+  get dossierSources() { return this.dialog.getByRole('link', { name: /^Store source/ }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

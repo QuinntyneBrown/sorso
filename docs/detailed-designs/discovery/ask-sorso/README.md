@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- For a card without an HTTPS source, show its check date followed by “No source link” in the existing proof line. Omit the arrow and the anchor.
 - For a ranking question about a named store, read its current chain observation directly. Explain that a chain observation cannot establish the branch price. Use its caveat, check date and source, never a ranked result or another chain.
 - Use the shared shelf notes whenever an answer presents the best buy or a tied winner, including a typed-deal verdict. Keep every current lower or equal observation with its own price, advertised pack, caveat, check date and listing. Never count it as a ranked answer.
 - Route a typed pack directly to the calculator before model interpretation. Keep its inputs on the turn, outside the model and read tools. Ask for the missing value and accept a size reply. Compute the selected unit and the case-price verdict against the current best buy. Without a current reference only state the shopper’s own unit price.

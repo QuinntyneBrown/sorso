@@ -30,6 +30,7 @@ No accounts, forms, cookies or analytics exist, so there is nothing to sign in t
 
 ### Rules
 
+- Reject non-HTTPS store and offer sources at build time. For an already loaded damaged file, keep the usable facts and check date. Drop invalid anchors, including links on chat offer cards.
 - Invalid store and offer IDs show a recoverable not-found view and never change saved choices. Reject malformed IDs before applying storage limits. Discard unknown comparison IDs after loading. A formerly valid saved offer retains a removable “No longer listed” place on the ticket.
 - Exercise untrusted text using harmless tagged fixture labels. The hero, board and deal card must preserve every character. The browser must create no elements from the label.
 - For each page type, compare outbound URLs with the exact published sources, guide references and mapping URLs built only from the fixed origin and verified store addresses. Web links open in a new tab with `noopener noreferrer`. Telephone actions use only the store number.

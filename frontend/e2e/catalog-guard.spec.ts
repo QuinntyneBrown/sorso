@@ -104,3 +104,26 @@ test('catalog markup appears literally in the winner, row and card', async ({ pa
   await expect(site.dealCard).toContainText(label);
   await expect(site.catalogMarkup).toHaveCount(0);
 });
+
+// Traces to: L2-056.4
+test('non-HTTPS catalog sources leave the check date and no outbound link', async ({ page }) => {
+  const site = new Site(page);
+  await serveChanged(page, catalog => {
+    const offer = winner(catalog);
+    offer.sourceUrl = 'http://example.test/price';
+    catalog.stores.find((store: { id: string }) => store.id === offer.storeId).sourceUrls = ['ftp://example.test/store'];
+  });
+  await site.open();
+  await expect(site.heroPrice).toHaveText('$0.27');
+  await expect(site.hero).toContainText('No source link');
+  await expect(site.heroSource).toHaveCount(0);
+  await page.goto('/store/foodbasics-hurontario');
+  await expect(site.dialog).toHaveAccessibleName('Food Basics & Pharmacy');
+  await expect(site.dossierSources).toHaveCount(0);
+  await page.goto('/chat');
+  await site.ask("Where's the cheapest still water?");
+  await expect(site.chatOffers).toHaveCount(1);
+  await expect(site.chatCardEvidence).toHaveCount(0);
+  await expect(site.chatOffers).toContainText('Checked on Dec 27, 2026. No source link');
+  expect((await site.outboundLinks()).every(link => !link.href.includes('example.test'))).toBe(true);
+});

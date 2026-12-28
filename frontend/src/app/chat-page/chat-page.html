@@ -69,7 +69,11 @@
                     <p class="chat__detail">{{ badge.text }}</p>
                   }
                   <div class="chat__proof">
-                    <a [href]="card.sourceUrl" target="_blank" rel="noopener noreferrer">{{ card.verifiedOn }} ↗</a>
+                    @if (card.sourceUrl; as url) {
+                      <a [href]="url" target="_blank" rel="noopener noreferrer">{{ card.verifiedOn }} ↗</a>
+                    } @else {
+                      <span>{{ card.verifiedOn }}. No source link</span>
+                    }
                     <span>{{ card.badges[0].text }}</span>
                   </div>
                 </div>
