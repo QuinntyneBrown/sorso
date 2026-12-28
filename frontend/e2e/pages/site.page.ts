@@ -126,6 +126,17 @@ export class Site {
   get rowDetails() { return this.visibleOffers.getByTestId('detail'); }
   moreForRank = (index: number) => this.rankedRows.nth(index).getByRole('button', { name: /^More/ });
   get rejectedNotice() { return this.page.getByText(/offers? could not be shown/); }
+  get catalogPreload() { return this.page.locator('head link[rel="preload"][as="fetch"]'); }
+  /** Every figure the home page derives from the catalog: the winner, the dollar, the board and the radar. */
+  async homeFigures() {
+    await this.settle();
+    await this.showAllRanked.click();
+    await this.showAllUnranked.click();
+    await this.revealRadar();
+    await this.settle();
+    const parts = [this.hero, this.dollar, this.page.locator('#prices'), this.page.locator('#radar')];
+    return Promise.all(parts.map((part) => part.innerText()));
+  }
   get leadingPrice() { return this.rankedRows.first().getByTestId('price'); }
   leadingUnit = (name: string) => this.leadingPrice.getByText(name, { exact: true });
   get dossierWinner() { return this.dialog.getByRole('listitem').filter({ hasText: 'Selection Spring Water' }); }

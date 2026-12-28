@@ -32,8 +32,12 @@ const OFFER: Record<string, Check> = {
   id: text, storeId: text, productName: text, brand: oneOf(...BRANDS), label: oneOf('store', 'national', 'unspecified'),
   water: oneOf(...WATERS), pack: oneOf(...PACKS), price: positive, basis: oneOf('pack', 'unsized'), advertisedUnit: text,
   volumeMl: orNull(range), window: orNull((v) => record(v) && date(v.from) && date(v.to) && v.from <= v.to),
-  verification: text, verifiedAt: instant,
+  verification: oneOf('flyer_listing', 'chain_shelf_price'), verifiedAt: instant,
 };
+
+/** The rules that tie one field of an offer to another (L2-031.3, L2-031.4). */
+const consistent = (offer: Offer) =>
+  (offer.verification !== 'flyer_listing' || offer.window !== null) && (offer.basis !== 'unsized' || offer.volumeMl === null) && hasShelfCaveat(offer) && !priceError(offer);
 
 /** An address that is not https is never linked. */
 const safeUrl = (url: unknown) => (typeof url === 'string' && url.startsWith('https://') ? url : null);
@@ -54,9 +58,13 @@ export function parseCatalog(json: unknown): Parsed {
   const storeIds = new Set(kept.map((store) => store.id));
   const accepted: Offer[] = [];
   const rejected: string[] = [];
+  // A repeated id would be counted twice, so only the first record to use it is read.
+  const offerIds = new Set<string>();
   offers.forEach((offer: any, index: number) => {
-    if (passes(offer, OFFER) && storeIds.has(offer.storeId) && hasShelfCaveat(offer) && !priceError(offer)) accepted.push({ ...offer, sourceUrl: safeUrl(offer.sourceUrl) });
-    else rejected.push(String(offer?.id ?? `offer ${index + 1}`));
+    if (passes(offer, OFFER) && !offerIds.has(offer.id) && storeIds.has(offer.storeId) && consistent(offer)) {
+      offerIds.add(offer.id);
+      accepted.push({ ...offer, sourceUrl: safeUrl(offer.sourceUrl) });
+    } else rejected.push(String(offer?.id ?? `offer ${index + 1}`));
   });
   return { kind: 'ok', catalog: { metadata, anchor, stores: kept, offers: accepted, notes: Array.isArray(notes) ? notes : [] } as Catalog, rejected };
 }

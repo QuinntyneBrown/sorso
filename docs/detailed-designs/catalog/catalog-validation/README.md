@@ -35,7 +35,9 @@ An unknown value stays unknown. The schema holds `null` where a listing is silen
 
 - The build and the browser share `priceError` from `domain/conversion.ts`. A price of zero or less, or a `pack` offer without a positive volume, is refused in both places.
 - `check` refuses a duplicate id, an unknown store, a window that ends before it starts, and a shelf price without a caveat. Both `check` and `parseCatalog` call `hasShelfCaveat` to require a shelf caveat with at least one non-whitespace character.
-- `build.ts` sorts stores, offers and notes by id and writes keys in schema order. Equal sources therefore produce equal bytes, and the name `catalog.<sha8>.json` changes only with the data.
+- An entry that is not an object is reported by its place, such as `offers[16]`, and the other records are still checked.
+- `parseCatalog` also refuses an unknown verification, a flyer listing with no window, an `unsized` offer with a volume, and a record that repeats the id of an earlier offer. The first record with that id is kept.
+- `build.ts` sorts stores, offers and notes by id and writes keys in schema order, including the keys inside a value that may also be `null`. Equal sources therefore produce equal bytes, and the name `catalog.<sha8>.json` changes only with the data.
 - `parseCatalog` accepts any minor version of major version 1. Another major version gives the `version` result, and no offer is shown.
 - `safeUrl` replaces a source address that is not `https://` with `null`, so no template can link it.
 
@@ -61,7 +63,11 @@ Catalog text is untrusted. Angular interpolation renders it as text, and `parseC
 
 - The lower shelf price that `L2-035` requires beside the best buy is absent from the deal card, the comparison suggestions and the chat answer. The [La Mia Lista](../../decisions/lista-deal-card/README.md), [comparison](../../decisions/comparison/README.md) and [Ask sorso](../../discovery/ask-sorso/README.md) designs describe the change.
 - The best buy states that a shelf price was seen in Toronto stores. That phrase is fixed text in `hero.html`, and the Walmart entry has a different origin. The design renders the caveat of the shelf offer instead.
-- `tools/catalog/` has no tests of its own. A script test shall cover a repeated build, each failing rule, and the counts for `--date 2026-12-31`.
+- The notice that offers could not be shown appears on the home page only. [Issue 321](../../../issues/321-show-invalid-record-notices-on-direct-routes.md) moves it to the shared notice area.
+
+## Verification
+
+`tools/catalog/catalog.test.ts` runs the commands on copies of the fixture catalog, with the network made to fail: a repeated and a reordered build, each failing rule, and the counts for `--date 2026-12-31`. `npm test` runs it as `test:tools`. `parse-catalog.spec.ts` and `e2e/catalog-guard.spec.ts` cover the browser guard and the schema versions. No catalog that passes the schema can fail the score check, so only its passing result is tested.
 
 ## Requirements
 

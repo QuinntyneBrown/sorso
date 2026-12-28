@@ -36,9 +36,11 @@ function duplicates(list: { id?: string }[], field: string): Failure[] {
 }
 
 function crossFailures(catalog: Catalog): Failure[] {
-  const stores = Array.isArray(catalog?.stores) ? catalog.stores : [];
-  const offers = Array.isArray(catalog?.offers) ? catalog.offers : [];
-  const ids = new Set(stores.map((store) => store?.id));
+  // The schema names an entry that is not a record; the checks across records pass over it.
+  const records = <T>(list: T[]) => (Array.isArray(list) ? list.filter((item) => item && typeof item === 'object') : []);
+  const stores = records(catalog?.stores);
+  const offers = records(catalog?.offers);
+  const ids = new Set(stores.map((store) => store.id));
   const failures = [...duplicates(stores, 'store'), ...duplicates(offers, 'offer')];
   for (const offer of offers) {
     const fail = (field: string, message: string) => failures.push({ record: offer.id, field, message });

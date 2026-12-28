@@ -19,8 +19,8 @@ const schema = JSON.parse(readFileSync(path.join(root, 'data/catalog.schema.json
 
 /** The value with its keys in the order the schema declares them. */
 function ordered(value: any, node: any): any {
-  if (node?.$ref) node = schema.$defs[node.$ref.split('/').pop()];
   if (node?.anyOf) node = node.anyOf[0];
+  if (node?.$ref) node = schema.$defs[node.$ref.split('/').pop()];
   if (Array.isArray(value)) return value.map((item) => ordered(item, node?.items));
   if (!value || typeof value !== 'object' || !node?.properties) return value;
   return Object.fromEntries(Object.keys(node.properties).filter((key) => key in value).map((key) => [key, ordered(value[key], node.properties[key])]));
