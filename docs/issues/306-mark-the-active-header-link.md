@@ -1,6 +1,6 @@
 # 306 — Mark the active header link
 
-**Status:** Open · **Type:** Slice · **Journey:** J20 · **Effort:** 0.075 days
+**Status:** Completed · **Type:** Slice · **Journey:** J20 · **Effort:** 0.075 days
 
 **Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
 
@@ -20,16 +20,20 @@ Use the five desktop destinations from 768px. Indicate the current one visually 
 
 See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Part of [008](008-move-the-app-shell-to-the-design.md). Check L2-063.2.
 - Depends on [002](002-pin-browser-tests-to-a-fixture-catalog.md), [305](305-place-the-sorso-home-mark-in-the-header.md).
+
+## Done
+
+Exercised all five destinations at the tablet breakpoint. Verified one navigation, its current link, the visible underline and full-width fit. The old header exposed no links at 768px.

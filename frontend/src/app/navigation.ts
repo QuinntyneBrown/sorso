@@ -1,3 +1,9 @@
+import type { IsActiveMatchOptions } from '@angular/router';
+
+export const CURRENT_VIEW: IsActiveMatchOptions = {
+  paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored',
+};
+
 export interface NavigationItem {
   readonly path: string;
   readonly label: string;

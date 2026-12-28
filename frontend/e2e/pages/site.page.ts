@@ -447,6 +447,11 @@ export class Site {
   get headerBar() { return this.header.locator('.header__in'); }
   get homeLink() { return this.header.getByRole('link', { name: 'sorso home' }); }
   get wordmark() { return this.homeLink.locator('svg'); }
+  get mainNavigation() { return this.page.getByRole('navigation', { name: /^Main/ }); }
+  get mainLinks() { return this.mainNavigation.getByRole('link'); }
+  get headerLinks() { return this.header.getByRole('navigation', { name: 'Main' }).getByRole('link'); }
+  get activeDestination() { return this.mainNavigation.locator('a[aria-current="page"]'); }
+  activeUnderline = () => this.activeDestination.evaluate(link => getComputedStyle(link, '::after').transform);
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

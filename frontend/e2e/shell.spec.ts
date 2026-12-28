@@ -45,3 +45,28 @@ test('the sorso home mark fits the header and stays usable after scrolling', asy
   await expect(page).toHaveURL('/');
   await expect(site.heroPrice).toBeVisible();
 });
+
+
+const destinations = ['Prices', 'Compare', 'La Mia Lista', 'Guide', 'Chat'];
+
+// Traces to: L2-063.2
+test('desktop navigation marks one current view from the tablet breakpoint', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 768, height: 800 });
+  await site.open('/guide?from=home');
+  await expect(site.headerLinks).toHaveText(destinations, { timeout: 1400 });
+  await expect(site.mainNavigation).toHaveCount(1);
+  await expect(site.activeDestination).toHaveText('Guide');
+  for (const [index, label] of destinations.entries()) {
+    const link = site.headerLinks.nth(index);
+    await link.press('Enter');
+    await expect(site.activeDestination).toHaveText(label);
+    await expect(site.activeDestination).toHaveAttribute('aria-current', 'page');
+    await expect.poll(site.activeUnderline).toBe('matrix(1, 0, 0, 1, 0, 0)');
+    await expect(link).toBeInViewport({ ratio: 1 });
+    expect(await site.overflow()).toBeLessThanOrEqual(0);
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(site.headerLinks).toHaveText(destinations);
+  await expect(site.activeDestination).toHaveText('Chat');
+});

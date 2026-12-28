@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- At 768px and up use the five named header links. Mark the current route with aria-current and a solid underline. Query strings and fragments do not change the selected page. Expose just one main navigation at the breakpoint.
 - Use the shared sorso drawing in the home link. Reserve the unscrolled header height and shrink the sticky bar from 92 to 68px after 24px of scrolling. On phones the header starts at 72px. Give the link one accessible name.
 - The app takes its canvas and default text from the design system in each theme. Use the 17px Archivo body style and a shared container with 20px minimum gutters, five percent of the viewport up to 96px, and a 1360px content limit. Earlier component styles may only supply tokens absent from the design system.
 - Dismissal restores the control that opened a store overlay on the prices page, including a restored fragment. Following a deal card or navigating to another page transfers focus to the destination heading.
