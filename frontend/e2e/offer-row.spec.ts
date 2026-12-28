@@ -75,3 +75,21 @@ test('collapsed rows explain both the chain price and the priced end of a pack r
   await expect(site.offerRow(range)).toContainText('The pack holds 2.64 to 3 L. We price it by the smaller one.');
   await expect(site.rowDetails).toHaveCount(0);
 });
+
+// Traces to: L2-006.5, L2-035.1 (part)
+test('unsized rows keep the exact sticker in every unit mode', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await site.chip(/^Perrier/).click();
+  for (const choice of ['$/L', '500 mL', '24-pack']) {
+    await site.unit(choice).click();
+    for (const [id, sticker] of [['nofrills-perrier-699', '$6.99'], ['foodbasics-sanpellegrino-perrier-899', '$8.99']]) {
+      await expect(site.offerRow(id)).toContainText('Pack size not given', { timeout: 1500 });
+      await expect(site.rowAmount(id)).toHaveText(sticker);
+      await expect(site.offerRow(id)).toContainText('as sold');
+      await expect(site.offerRow(id)).not.toContainText(/per (L|500 mL|24 × 500 mL)/);
+      await expect(site.rowRank(id)).toHaveText('Unranked');
+      await expect(site.rowScore(id)).toHaveCount(0);
+    }
+  }
+});
