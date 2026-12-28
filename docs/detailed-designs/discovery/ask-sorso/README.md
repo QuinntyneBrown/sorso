@@ -30,6 +30,7 @@ The model never writes an answer. It may propose a plan, and the page writes eve
 
 ### Rules
 
+- Use the literal branch address or phone from the requested store. A phone follow-up uses that same branch. A new named chain replaces it. Show the existing check date, listing and details action for either fact.
 - Quote the stored schedule and holiday note as checked, even for “open now”. Give the branch, store check date, first available listing link and details action. A missing schedule reads “Hours not published”. A store answer does not claim live opening status.
 - Resolve a store fact from the shopper’s wording and a catalog branch. A local model can classify a store question but cannot choose a branch, supply a fact or trigger a write. A follow-up can refer to the last named store. A new, unknown name must never fall back to that store.
 - `intent` is `price`, `closest`, `compare`, `store`, `guide` or `scope`. Only words of the shopper add a constraint, and a follow-up keeps the earlier ones.

@@ -27,3 +27,21 @@ test('chat quotes stored hours and holiday advice without inferring open status'
   await expect(site.answer).not.toContainText(/AM|PM|\bnull\b/);
   await expect(site.chatStoreDetails).toHaveAttribute('href', '/store/metro-iona');
 });
+
+// Traces to: L2-061.8 (part), L2-035.2 (part)
+test('chat preserves the branch address and phone and switches only when asked', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  await site.ask('Where is Metro?');
+  await expect(site.answer).toContainText('1585 Mississauga Valley Blvd, Mississauga, ON L5A 3W9', { timeout: 1800 });
+  await expect(site.chatStoreSource).toHaveAttribute('href', /water\/metro$/);
+  await site.ask('What is their phone number?');
+  await expect(site.answer.nth(1)).toContainText('(905) 279-8872');
+  await expect(site.answer.nth(1)).toContainText('Checked Dec 24, 2026');
+  await expect(site.chatStoreDetails).toHaveAttribute('href', '/store/metro-iona');
+  await site.ask('Phone for Food Basics?');
+  await expect(site.answer.nth(2)).toContainText('(905) 275-1848');
+  await expect(site.chatStoreSource).toHaveAttribute('href', /water\/food-basics$/);
+  await expect(site.chatStoreDetails).toHaveAttribute('href', '/store/foodbasics-hurontario');
+  await expect(site.chatPrices).toHaveCount(0);
+});
