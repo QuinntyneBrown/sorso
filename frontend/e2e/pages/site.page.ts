@@ -380,6 +380,7 @@ export class Site {
     const { e, f } = (pin as SVGGElement).transform.baseVal.getItem(0).matrix;
     return { x: e, y: f };
   }));
+  get radarHeading() { return this.page.getByRole('heading', { name: 'Store radar' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

@@ -99,7 +99,7 @@
 @if (summary(); as summary) {
   @if (storeId() && !unknownStore()) {
     @defer (on immediate) {
-      <app-dossier [catalog]="summary.catalog" [id]="storeId()!" />
+      <app-dossier #dossier [catalog]="summary.catalog" [id]="storeId()!" />
     }
   }
 }

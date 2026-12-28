@@ -46,3 +46,30 @@ test('radar plots north above the origin and east to the right with straight-lin
     await expect(site.radarStore(i)).toContainText(store.drivingKm.toFixed(2) + ' km');
   }
 });
+
+for (const action of ['click', 'Enter', 'Space']) {
+  // Traces to: L2-019.3, L2-019.6, L2-020.2 (part)
+  test('phone radar supports ' + action + ' from the map and the list', async ({ page }) => {
+    const site = new Site(page);
+    await page.setViewportSize({ width: 360, height: 800 });
+    await site.open('/#radar');
+    await expect(site.radarHeading).toBeFocused();
+    await expect(site.pins).toHaveCount(8);
+    await expect(site.radarRows).toHaveCount(8);
+    for (const [i, store] of nearby.entries()) {
+      await expect(site.radarStore(i)).toBeVisible();
+      await expect(site.radarStore(i)).toBeEnabled();
+      await expect(site.radarStore(i)).toContainText(nameOf(store));
+    }
+    const i = action === 'click' ? 0 : action === 'Enter' ? 1 : 7;
+    for (const control of [site.pins.nth(i), site.radarStore(i)]) {
+      if (action === 'click') await control.click();
+      else await control.press(action);
+      await expect(site.dialog).toHaveAccessibleName(nameOf(nearby[i]));
+      await expect(page).toHaveURL('/store/' + nearby[i].id);
+      await site.closeDialog.click();
+      await expect(page).toHaveURL('/#radar');
+      await expect(control).toBeFocused();
+    }
+  });
+}

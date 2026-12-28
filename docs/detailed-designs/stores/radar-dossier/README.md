@@ -32,6 +32,7 @@ The radar uses no map service. A list beside it has the same stores and actions,
 
 ### Rules
 
+- A restored fragment such as `#radar` or `#leaderboard` must not take keyboard focus from the opener after a dossier closes. Home ignores fragment focus requests while the outgoing dossier is still mounted. Direct links and the recovery link from an unknown store still focus their destination.
 - `project` gives the great-circle distance and the bearing. `radiusFor` uses a square-root scale, so the crowded centre receives more room.
 - `spread` moves markers apart until they no longer overlap. The same input always gives the same drawing, and a moved marker keeps a leader.
 - Each store shows the lowest price per litre current there, from `lowestOffer`, whether flyer or shelf. A flyer price wins a tie, and a price with no size shows only when the store has no other. A shelf price says so in the list and in the marker's name.
@@ -59,6 +60,8 @@ The store id from the address is only compared with catalog ids. External links 
 [Leaderboard](../../discovery/leaderboard-filters/README.md) supplies `board`, `lowestOffer` and `offerView`, and [Il Sorso](../../pricing/il-sorso/README.md) supplies scores.
 
 ### Test strategy
+
+At 360px, verify the accessible list button for every pin and open the same store from the map and the list by pointer, Enter and Space. Wait for navigation back to the radar before starting the next action.
 
 Compare the sign of each SVG translation with the store coordinates relative to the fixture origin. Verify the 2 km and 5 km ring text separately from the road-distance explanation.
 

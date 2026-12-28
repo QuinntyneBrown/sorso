@@ -38,6 +38,7 @@ alt the catalog holds the store
   u -> d : Escape, Close or backdrop
   d -> w : Back, or / when opened directly
   w --> h : No store id
+  h -> h : Skip restored fragment focus while closing
   d --> u : Focus returns to the opener
 else unknown id
   h -> n : Show

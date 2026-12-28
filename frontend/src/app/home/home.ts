@@ -35,6 +35,7 @@ export class Home {
   private readonly leaderboard = viewChild<Leaderboard>('board');
   private readonly calculator = viewChild<TruthCalculator>('calculator');
   private readonly radar = viewChild<Radar>('radarView');
+  private readonly dossier = viewChild<Dossier>('dossier');
 
   /** An address ending in #radar asks for the store list before it has been scrolled to. */
   protected readonly radarWanted = signal(false);
@@ -128,7 +129,10 @@ export class Home {
     wantsRadar(router.url);
     router.events
       .pipe(filter((event) => event instanceof NavigationEnd), takeUntilDestroyed())
-      .subscribe((event) => wantsRadar(event.urlAfterRedirects));
+      .subscribe((event) => {
+        // A closing dossier restores the opener, even when Back also restores a section fragment.
+        if (!this.dossier()) wantsRadar(event.urlAfterRedirects);
+      });
     // The list above is still arriving, so the radar is scrolled to once it has its final place.
     afterRenderEffect(() => {
       const radar = this.radar();
