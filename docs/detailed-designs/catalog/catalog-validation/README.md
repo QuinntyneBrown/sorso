@@ -33,6 +33,7 @@ An unknown value stays unknown. The schema holds `null` where a listing is silen
 
 ### Rules
 
+- Track the same qualifying shelf observation through the winner, suggestions, saved ticket, deal and local chat answer. The ticket also states the advertised pack, caveat, check date and source.
 - A membership condition travels with the same offer id on the leaderboard, deal card, comparison and saved ticket. Do not apply the condition to a neighbouring offer.
 - After removing the two least expensive shelf offers in the fixture, compare the visible count, median and saving with the five remaining still prices. Reload to prove the previous values are gone.
 - The build and the browser share `priceError` from `domain/conversion.ts`. A price of zero or less, or a `pack` offer without a positive volume, is refused in both places.

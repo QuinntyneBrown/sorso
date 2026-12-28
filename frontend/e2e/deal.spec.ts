@@ -247,3 +247,29 @@ test('reopening the shared URL shows the same offer with its new expiry status',
   await expect(site.dealWarning).toContainText('Dec 30, 2026');
   await expect(site.shelfAlternatives).toHaveCount(0);
 });
+
+
+// Traces to: L2-035.5
+test('the lower shelf observation follows one best buy through five views', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.shelfTip).toContainText('No Frills lists 24 × 500 mL at $2.98');
+  await site.saveBest.click();
+  await expect(site.saveBest).toHaveAccessibleName(/^Saved to/);
+  await page.goto('/compare');
+  await expect(site.suggestion(food)).toBeVisible();
+  await expect(site.suggestionItem(shelf)).toContainText('No Frills');
+  await expect(site.suggestionItem(shelf)).toContainText('Listed $2.98 for 24 × 500 mL');
+
+  for (const path of ['/lista', '/deal/' + food, '/chat']) {
+    await page.goto(path);
+    if (path === '/chat') await site.ask("Where's the cheapest still water?");
+    const lower = site.shelfAlternatives.first();
+    await expect(lower).toContainText('No Frills may be lower');
+    await expect(lower).toContainText('Listed $2.98 for 24 × 500 mL');
+    await expect(lower).toContainText('confirm in store');
+    await expect(lower).toContainText('This store may charge a different price.');
+    await expect(lower).toContainText('Checked on Dec 24, 2026');
+    await expect(site.shelfSource(0)).toHaveAttribute('href', 'https://grocerypulse.ca/city/toronto/product/bottled-water-24-pack-500ml');
+  }
+});
