@@ -36,3 +36,36 @@ it('claims no saving when the flyer is at or above the usual price', () => {
     expect(pick.saving).toBeNull();
   }
 });
+
+const winner = listed.find(({ offer }) => offer.id === 'foodbasics-selection-spring-24x500-329')!;
+const next = listed.find(({ offer }) => offer.id === 'metro-eska-spring-24x500-599')!;
+
+// Traces to: L2-001.1, L2-001.2
+it('passes over cheaper offers that cannot win', () => {
+  expect(selectHero([...listed].reverse())!.hero).toBe(winner);
+  const { offer, store, status } = winner;
+  const ineligible: typeof listed = [
+    { ...winner, offer: { ...offer, water: 'sparkling' } },
+    { ...winner, offer: { ...offer, basis: 'unsized', volumeMl: null } },
+    ...atStores('nofrills-vitos').filter(({ offer }) => offer.verification === 'chain_shelf_price'),
+    { ...winner, store: { ...store, inMississauga: false } },
+    // The schema excludes closed stores. Even an unvalidated one must not win.
+    { ...winner, store: { ...store, status: 'closed' as Store['status'] } },
+    ...(['stale', 'expired', 'upcoming'] as const).map((kind) => ({ ...winner, status: { ...status, kind } })),
+  ];
+  expect(ineligible).toHaveLength(8);
+  for (const cheaper of ineligible) expect(selectHero([cheaper, next])!.hero).toBe(next);
+});
+
+// Traces to: L2-001.3
+it('breaks equal-price, equal-distance ties independently of catalog order', () => {
+  const other = {
+    ...next, offer: { ...next.offer, price: winner.offer.price },
+    store: { ...next.store, drivingKm: winner.store.drivingKm },
+  };
+  for (const input of [[winner, other], [other, winner]]) {
+    const pick = selectHero(input)!;
+    expect(pick.hero).toBe(winner);
+    expect(pick.alsoAt).toEqual([other]);
+  }
+});

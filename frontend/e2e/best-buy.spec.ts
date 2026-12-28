@@ -98,3 +98,16 @@ test('the usual case price and selected equivalent come from seven still prices'
   await site.unit('24-pack').click();
   await expect(site.heroSaving).toContainText('$3.48 for 24 × 500 mL ($0.29/L)');
 });
+
+// Traces to: L2-001.4
+test('the winning store names the other tied flyer', async ({ page }) => {
+  const site = new Site(page);
+  await page.route('**/data/catalog.*.json', async (route) => {
+    const json = await (await route.fetch()).json();
+    const offer = (id: string) => json.offers.find((entry: { id: string }) => entry.id === id);
+    offer('metro-eska-spring-24x500-599').price = offer('foodbasics-selection-spring-24x500-329').price;
+    await route.fulfill({ json });
+  });
+  await site.open();
+  await expect(site.hero).toContainText('Also at this price: Metro', { timeout: 2000 });
+});
