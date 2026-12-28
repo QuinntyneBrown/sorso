@@ -32,6 +32,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- The blank ticket explains how to save an offer and links directly to the leaderboard. One save has one polite announcement. Repeated activation keeps the original saved entry.
 - Missing ids count toward the 30-offer limit. Refusing a new id leaves the saved order, timestamps and unsaved button state intact.
 - Do not prune a saved id when the refreshed catalog lacks it. Keep the original position but omit its price, source and contribution to savings until the shopper removes it.
 - Preserve the order added across reloads. A second removal supersedes the first Undo. Focus moves to Undo when a row is removed and returns to the restored row on activation.

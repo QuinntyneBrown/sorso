@@ -25,7 +25,7 @@ Limits, restore, undo, lapsed and unlisted offers are proven.
 
 - [x] [210 — Verify empty, single and complete comparison states](210-verify-empty-single-and-complete-comparison-states.md)
 - [x] [211 — Check three comparison columns at phone width](211-check-three-comparison-columns-at-phone-width.md)
-- [ ] [212 — Verify ticket entry and the empty return link](212-verify-ticket-entry-and-the-empty-return-link.md)
+- [x] [212 — Verify ticket entry and the empty return link](212-verify-ticket-entry-and-the-empty-return-link.md)
 - [ ] [213 — Check a reopened deal card after sharing](213-check-a-reopened-deal-card-after-sharing.md)
 
 ## Notes

@@ -269,6 +269,9 @@ export class Site {
   savedTicket = () => this.page.evaluate(() =>
     JSON.parse(localStorage.getItem('sorso.v1.lista')!).value as { id: string; addedAt: string }[],
   );
+  get browseFromTicket() { return this.emptyTicket.getByRole('link', { name: 'Browse the leaderboard' }); }
+  get addedToTicket() { return this.page.getByRole('status').filter({ hasText: 'Added to La Mia Lista.' }); }
+  get alreadyOnTicket() { return this.page.getByRole('status').filter({ hasText: 'Already on La Mia Lista.' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

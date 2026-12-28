@@ -156,3 +156,27 @@ test('the thirtieth saved offer fills the ticket without displacing an earlier o
   await expect(site.ticketLines).toHaveCount(30);
   expect(await site.ticketIds()).toEqual([...entries, food]);
 });
+
+// Traces to: L2-026.1, L2-026.7, L2-047.4 (part)
+test('a blank ticket leads to the board and saving the same offer twice adds one line', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/lista');
+  await expect(site.emptyTicket).toContainText('Your ticket is blank', { timeout: 1550 });
+  await expect(site.emptyTicket).toContainText('Add to La Mia Lista');
+  await expect(site.browseFromTicket).toHaveAttribute('href', '/#leaderboard');
+  await site.browseFromTicket.press('Enter');
+  await expect(page).toHaveURL(/\/#leaderboard$/);
+  await site.moreForRank(0).press('Enter');
+  await site.rowSave(food).press('Enter');
+  await expect(site.addedToTicket).toHaveCount(1);
+  await expect(site.rowSave(food)).toHaveAccessibleName(/^Saved to La Mia Lista/);
+  const first = await site.savedTicket();
+  expect(first.map(line => line.id)).toEqual([food]);
+  await site.rowSave(food).press('Enter');
+  await expect(site.alreadyOnTicket).toHaveCount(1);
+  await expect(site.addedToTicket).toHaveCount(1);
+  expect(await site.savedTicket()).toEqual(first);
+  await page.goto('/lista');
+  await expect(site.ticketLines).toHaveCount(1);
+  await expect(site.ticketStore).toHaveText('Food Basics & Pharmacy');
+});
