@@ -46,3 +46,19 @@ test('each shelf note calls its own store and skips a missing phone', async ({ p
   await expect(site.shelfCalls).toHaveCount(1);
   await expect(site.shelfCalls).toHaveAttribute('href', 'tel:9052734900');
 });
+
+// Traces to: L2-002.5, L2-020.2 (part)
+test('the shelf store opens its own dossier and takes focus back', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.shelfStores).toHaveCount(2, { timeout: 1800 });
+  for (const [index, store] of ["Vito's No Frills", 'Real Canadian Superstore'].entries()) {
+    const control = site.shelfStores.nth(index);
+    await expect(control).toHaveAccessibleName(`About the store, ${store}`);
+    await control.click();
+    await expect(site.dialog).toHaveAccessibleName(store);
+    await site.closeDialog.click();
+    await expect(site.dialog).toHaveCount(0);
+    await expect(control).toBeFocused();
+  }
+});

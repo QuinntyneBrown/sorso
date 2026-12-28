@@ -102,6 +102,10 @@
                   Call {{ shelf.phone }}
                 </a>
               }
+              <button class="action" type="button" aria-haspopup="dialog" [attr.aria-label]="'About the store, ' + shelf.store"
+                (click)="openDossier(shelf.storeId, $event)">
+                About the store
+              </button>
             </div>
           </div>
         }
