@@ -160,8 +160,7 @@ for (const theme of ['light', 'dark'] as const) {
         await site.settle();
         if (path === '/') {
           // Include the calculator and radar even though they load below the fold.
-          await site.radarRegion.scrollIntoViewIfNeeded();
-          await expect(site.radarRows.first()).toBeVisible();
+          await site.revealRadar();
           await site.revealCalculator();
           await site.heading.scrollIntoViewIfNeeded();
           await site.settle();

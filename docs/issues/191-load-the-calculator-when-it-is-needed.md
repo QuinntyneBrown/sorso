@@ -39,3 +39,5 @@ See [the definition of done](../definition-of-done.md). Mark steps that don't ap
 ## Done
 
 The browser initially found the form bundle before scrolling. It now verifies no initial calculator request, a working calculation after scrolling and price focus on a direct link. Initial compressed JavaScript fell from 149.5 KB to 130.5 KB. Both themes and widths still scan the loaded calculator.
+
+A repeat run caught the calculator placeholder being replaced while Playwright waited for its position to settle. The page object now scrolls in a single DOM operation and waits for the real control. The same check covers the radar placeholder.

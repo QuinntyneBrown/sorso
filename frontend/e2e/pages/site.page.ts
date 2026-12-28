@@ -92,10 +92,14 @@ export class Site {
   get calculatorRegion() { return this.page.locator('#calculator'); }
   get stickerPrice() { return this.page.getByLabel('Price ($)'); }
   async revealCalculator() {
-    await this.calculatorRegion.scrollIntoViewIfNeeded();
+    // Angular can replace the placeholder as soon as it intersects. Scroll in one DOM operation.
+    await this.calculatorRegion.evaluate((region) => region.scrollIntoView({ block: 'start', behavior: 'instant' }));
     await this.stickerPrice.waitFor({ state: 'visible' });
   }
-  get radarRegion() { return this.page.locator('#radar'); }
+  async revealRadar() {
+    await this.page.locator('#radar').evaluate((region) => region.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    await this.radarRows.first().waitFor({ state: 'visible' });
+  }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
