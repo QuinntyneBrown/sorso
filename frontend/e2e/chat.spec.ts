@@ -273,3 +273,26 @@ test('model download starts only on request and exposes real progress', async ({
   await expect(site.questionBox).toBeFocused();
   expect(await model.released()).toBe(1);
 });
+
+// Traces to: L2-061.2 (part)
+test('stopping a model download ignores late events and keeps basic search usable', async ({ page }) => {
+  const site = new Site(page);
+  const model = new Model(page);
+  await model.install('downloadable');
+  await site.open('/chat');
+  await site.downloadModel.press('Enter');
+  await expect(site.stopDownload).toBeVisible();
+  await model.progress(0.12);
+  await expect(site.downloadProgress).toHaveAttribute('value', '12');
+  await site.stopDownload.press('Enter');
+  await expect(site.downloadModel).toBeFocused();
+  expect(await model.aborted()).toBe(1);
+  await model.progress(0.95);
+  await model.finish();
+  await expect.poll(() => model.released()).toBe(1);
+  await expect(site.downloadProgress).toHaveCount(0);
+  await expect(site.chatPrivacy).toContainText('Basic search');
+  await site.ask('How much for 3 cases of Eska?');
+  await expect(site.answer).toContainText('$17.97 total');
+  expect(await model.started()).toBe(1);
+});

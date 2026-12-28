@@ -17,6 +17,7 @@ export class Model {
   constructor(private readonly page: Page) {}
 
   started = () => this.page.evaluate(() => window.sorsoDownload.started);
+  aborted = () => this.page.evaluate(() => window.sorsoDownload.aborted);
   released = () => this.page.evaluate(() => window.sorsoDownload.released);
   progress = (loaded: number) => this.page.evaluate(n => window.sorsoDownload.progress(n), loaded);
   finish = () => this.page.evaluate(() => window.sorsoDownload.finish());

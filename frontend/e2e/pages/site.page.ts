@@ -332,6 +332,7 @@ export class Site {
   get chatPrivacy() { return this.page.locator('app-chat-page form').getByRole('status'); }
   get downloadModel() { return this.page.getByRole('button', { name: 'Download Gemini Nano' }); }
   get downloadProgress() { return this.page.getByRole('progressbar', { name: 'Gemini Nano download' }); }
+  get stopDownload() { return this.page.getByRole('button', { name: 'Stop download' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

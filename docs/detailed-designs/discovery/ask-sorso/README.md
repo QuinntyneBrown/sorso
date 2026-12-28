@@ -75,6 +75,8 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Test strategy
 
+A cancelled download may still report progress or return a session. Check that the signal is aborted, a late session is released, the download button regains focus and basic search still works.
+
 Control the download promise and progress from the test page. Count starts and released sessions at the Prompt API boundary. Ordinary searches must work before the shopper opts in.
 
 The browser stub removes the model or reports it unavailable. Both paths must answer through the same dated local search without creating a model session.
