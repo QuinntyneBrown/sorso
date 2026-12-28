@@ -96,6 +96,13 @@
               } @else { No source link }
               · <app-proof-button [offerId]="shelf.id" [subject]="shelf.subject" />
             </p>
+            <div class="actions">
+              @if (shelf.digits) {
+                <a class="action" [href]="'tel:' + shelf.digits" [attr.aria-label]="'Call ' + shelf.store + ' at ' + shelf.phone">
+                  Call {{ shelf.phone }}
+                </a>
+              }
+            </div>
           </div>
         }
       </div>

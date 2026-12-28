@@ -34,6 +34,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Rules
 
+- A shelf call link displays `Store.phone` as published. Its `tel:` URL uses those digits alone. Omit the action if the field has no digits.
 - The best buy repeats a note for each qualifying shelf offer, naming the store, advertised pack, price, actual caveat and checked date. Its source and proof are the shelf offer’s own.
 - `shelfPrices` keeps every current, eligible shelf price at or below the winner in case cents. The cheapest is first, with the same stable ordering as the flyer comparison. It never enters `alsoAt` or changes the flyer winner.
 - `selectHero` admits an offer only when it is still water with a volume, is current, is on a flyer, and is sold at an open Mississauga store.
@@ -62,7 +63,7 @@ When no flyer price applies, the section states that there is no current deal an
 
 ### Not built
 
-- **Shelf price actions (`L2-002`).** The shelf note is text only. The design adds a telephone link built from `Store.phone` and a control that opens the dossier through `injectOpenDossier`.
+- **Shelf price actions (`L2-002`).** The shelf note still needs a store control wired to `injectOpenDossier`.
 - **Score control (`L2-002`).** The best buy has no control for its score. The design adds one that opens `ScoreDialog`.
 
 ## Requirements

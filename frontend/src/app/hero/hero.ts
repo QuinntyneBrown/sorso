@@ -76,6 +76,7 @@ export class Hero {
       saving: saving && { percent: saving.percent, median: `${convert(saving.median)[IN_UNIT[unit]]}${UNIT_NAMES[unit].slash}`, count },
       shelves: shelfPrices.map(({ offer, store }) => ({
         id: offer.id, storeId: store.id, store: storeName(store).name,
+        phone: store.phone, digits: typeof store.phone === 'string' ? store.phone.replace(/\D/g, '') : '',
         price: dollars(offer.price), what: offer.advertisedUnit,
         caveat: offer.caveat, condition: offer.memberCondition,
         verified: shortDate(torontoDate(Date.parse(offer.verifiedAt))),

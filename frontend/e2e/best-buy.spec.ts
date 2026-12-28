@@ -28,3 +28,21 @@ test('a different winning flyer brings the national shelf caveat into view', asy
   await expect(site.shelfTip).toContainText('A national middle price for the chain, collected Dec 23, 2026');
   await expect(site.shelfTip).toContainText('Checked Dec 23');
 });
+
+// Traces to: L2-002.5 (part), L2-035.1 (part)
+test('each shelf note calls its own store and skips a missing phone', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.shelfCalls).toHaveCount(2, { timeout: 1800 });
+  await expect(site.shelfCalls.first()).toHaveAccessibleName("Call Vito's No Frills at (905) 279-1449");
+  await expect(site.shelfCalls.first()).toHaveAttribute('href', 'tel:9052791449');
+  await expect(site.shelfCalls.last()).toHaveAttribute('href', 'tel:9052734900');
+  await page.route('**/data/catalog.*.json', async (route) => {
+    const json = await (await route.fetch()).json();
+    json.stores.find((store: { id: string }) => store.id === 'nofrills-vitos').phone = '';
+    await route.fulfill({ json });
+  });
+  await page.reload();
+  await expect(site.shelfCalls).toHaveCount(1);
+  await expect(site.shelfCalls).toHaveAttribute('href', 'tel:9052734900');
+});
