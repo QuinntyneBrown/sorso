@@ -399,3 +399,33 @@ test('chat keyboard skips blank questions, adds a line, sends once and starts ov
   await expect(site.questionBox).toBeFocused();
   await expect(site.chatExamples).toHaveCount(3);
 });
+
+// Traces to: L2-061.11 (part)
+for (const method of ['Stop', 'Escape'] as const) {
+  test(`stopping a chat prompt with ${method} ignores a late reply even during another question`, async ({ page }) => {
+    const site = new Site(page);
+    const model = new Model(page);
+    await model.install('available');
+    await site.open('/chat');
+    await expect(site.chatPrivacy).toHaveText('Private on this device · Gemini Nano');
+    await site.ask('Cheapest Eska?');
+    await expect.poll(() => model.pending()).toBe(1);
+    await expect(site.stopQuestion).toBeVisible();
+    if (method === 'Stop') await site.stopQuestion.press('Enter');
+    else await page.keyboard.press('Escape');
+    await expect(site.questionBox).toBeFocused();
+    await expect(site.questionBox).toHaveValue('Cheapest Eska?');
+    expect(await model.stopped(0)).toBe(true);
+    expect(await model.released()).toBe(1);
+    await site.ask('Cheapest sparkling water?');
+    await expect.poll(() => model.pending()).toBe(2);
+    await model.reply(0);
+    await expect(site.stopQuestion).toBeVisible();
+    await model.reply(1);
+    await expect(site.chatQuestions).toHaveText(['Cheapest sparkling water?']);
+    await expect(site.answer).toHaveCount(1);
+    await expect(site.answer).toContainText('Irresistible');
+    await expect(site.answer).not.toContainText('Eska');
+    expect(await model.released()).toBe(2);
+  });
+}

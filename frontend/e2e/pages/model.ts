@@ -8,8 +8,17 @@ interface Download {
   finish(): void;
 }
 
+interface PendingPrompt {
+  signal: AbortSignal;
+  finish(output: string): void;
+  fail(): void;
+}
+
 declare global {
-  interface Window { sorsoDownload: Download }
+  interface Window {
+    sorsoDownload: Download;
+    sorsoPrompts: PendingPrompt[];
+  }
 }
 
 /** Exercise the local-model boundary without downloading a model or using a network service. */
@@ -22,8 +31,15 @@ export class Model {
   progress = (loaded: number) => this.page.evaluate(n => window.sorsoDownload.progress(n), loaded);
   finish = () => this.page.evaluate(() => window.sorsoDownload.finish());
 
-  async install(state: 'absent' | 'unavailable' | 'downloadable') {
+  pending = () => this.page.evaluate(() => window.sorsoPrompts.length);
+  stopped = (i: number) => this.page.evaluate(i => window.sorsoPrompts[i].signal.aborted, i);
+  reply = (i: number, output = JSON.stringify({
+    intent: 'price', brand: 'keep', pack: 'keep', kind: 'keep', label: 'keep', topic: 'none', bottles: 0, maxKm: 0,
+  })) => this.page.evaluate(({ i, output }) => window.sorsoPrompts[i].finish(output), { i, output });
+
+  async install(state: 'absent' | 'unavailable' | 'downloadable' | 'available') {
     await this.page.addInitScript((state) => {
+      window.sorsoPrompts = [];
       const events = new EventTarget();
       const download: Download = {
         started: 0, released: 0, aborted: 0,
@@ -35,6 +51,14 @@ export class Model {
         availability: async () => state,
         create: ({ signal, monitor }: { signal: AbortSignal; monitor: (target: EventTarget) => void }) => {
           download.started++;
+          if (state === 'available') {
+            return Promise.resolve({
+              destroy: () => download.released++,
+              prompt: () => new Promise<string>((resolve, reject) => window.sorsoPrompts.push({
+                signal, finish: resolve, fail: () => reject(new Error('Model unavailable')),
+              })),
+            });
+          }
           if (state !== 'downloadable') throw new Error('Unexpected model session');
           monitor(events);
           signal.addEventListener('abort', () => download.aborted++, { once: true });

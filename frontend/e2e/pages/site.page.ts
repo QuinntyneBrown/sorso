@@ -338,6 +338,7 @@ export class Site {
   get sendQuestion() { return this.page.getByRole('button', { name: 'Send question' }); }
   get newChat() { return this.page.getByRole('button', { name: 'New chat' }); }
   get chatQuestions() { return this.page.getByRole('log', { name: 'Conversation' }).locator('.chat__question'); }
+  get stopQuestion() { return this.page.getByRole('button', { name: 'Stop', exact: true }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
