@@ -1,6 +1,6 @@
 # 047 — Prove the layout from 320px to 1440px
 
-**Status:** Open · **Type:** Slice · **Journey:** J20 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J20 · **Effort:** 0.5 days
 
 ## Goal
 
@@ -16,18 +16,19 @@ Every view fits at every listed width, at 200% zoom and through rotation.
 - [App shell, theming and accessibility](../detailed-designs/platform/app-shell/README.md)
 - [State verification and traceability](../detailed-designs/delivery/verification/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [238 — Check phone pages at the 320px minimum](238-check-phone-pages-at-the-320px-minimum.md)
+- [ ] [239 — Check two-hundred-percent text resizing](239-check-two-hundred-percent-text-resizing.md)
+- [ ] [240 — Exercise the specified width grid](240-exercise-the-specified-width-grid.md)
+- [ ] [241 — Verify phone sheets and single columns](241-verify-phone-sheets-and-single-columns.md)
+- [ ] [242 — Verify tablet navigation and drawer placement](242-verify-tablet-navigation-and-drawer-placement.md)
+- [ ] [243 — Verify adjacent panels on a laptop](243-verify-adjacent-panels-on-a-laptop.md)
+- [ ] [244 — Check wide containers and guide line length](244-check-wide-containers-and-guide-line-length.md)
+- [ ] [245 — Rotate a phone with a dialog open](245-rotate-a-phone-with-a-dialog-open.md)
+- [ ] [246 — Check the safe edges of fixed bars](246-check-the-safe-edges-of-fixed-bars.md)
 
 ## Notes
 

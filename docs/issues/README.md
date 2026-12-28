@@ -82,11 +82,11 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 041 | Epic · [Judge a typed deal and name the lower shelf price](041-judge-a-typed-deal-and-name-the.md) | J17 | 0.25 |  |
 | 042 | Epic · [Verify the rest of Ask sorso](042-verify-the-rest-of-ask-sorso.md) | J17 | 0.65 |  |
 | 043 | [Restyle loading, failure and not-found states](043-restyle-loading-failure-and-not-found-states.md) | J19 | 3 |  |
-| 044 | [Name not-found views correctly and keep focus after the dossier](044-name-not-found-views-correctly-and-keep.md) | J20 | 1 |  |
+| 044 | Epic · [Name not-found views correctly and keep focus after the dossier](044-name-not-found-views-correctly-and-keep.md) | J20 | 0.15 |  |
 | 045 | [Remove the old stylesheets](045-remove-the-old-stylesheets.md) | J20 | 1 |  |
-| 046 | [Support forced colours, short windows and text spacing](046-support-forced-colours-short-windows-and-text.md) | J20 | 2 |  |
-| 047 | [Prove the layout from 320px to 1440px](047-prove-the-layout-from-320px-to-1440px.md) | J20 | 2 |  |
-| 048 | [Prove every journey by keyboard with announcements](048-prove-every-journey-by-keyboard-with-announcements.md) | J20 | 2 |  |
+| 046 | Epic · [Support forced colours, short windows and text spacing](046-support-forced-colours-short-windows-and-text.md) | J20 | 0.5 |  |
+| 047 | Epic · [Prove the layout from 320px to 1440px](047-prove-the-layout-from-320px-to-1440px.md) | J20 | 0.5 |  |
+| 048 | Epic · [Prove every journey by keyboard with announcements](048-prove-every-journey-by-keyboard-with-announcements.md) | J20 | 0.425 |  |
 | 049 | [Record the originality and licence review](049-record-the-originality-and-licence-review.md) | J22 | 0.5 | Yes |
 | 050 | Epic · [Acceptance tests for the best buy and leaderboard](050-acceptance-tests-for-the-best-buy-and.md) | J01 | 0.45 |  |
 | 051 | Epic · [Acceptance tests for radar, dossier and directions](051-acceptance-tests-for-radar-dossier-and-directions.md) | J09 | 0.5 |  |
@@ -265,3 +265,31 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 224 | [Recover after reconnecting without a reload](224-recover-after-reconnecting-without-a-reload.md) | J19 | 0.05 |  |
 | 225 | [Contain and retry a failed section](225-contain-and-retry-a-failed-section.md) | J19 | 0.05 |  |
 | 226 | [Calculate after a failed load](226-calculate-after-a-failed-load.md) | J19 | 0.05 |  |
+| 227 | [Name a missing store in the document title](227-name-a-missing-store-in-the-document-title.md) | J20 | 0.05 |  |
+| 228 | [Name a missing offer in the document title](228-name-a-missing-offer-in-the-document-title.md) | J20 | 0.05 |  |
+| 229 | [Focus the destination after leaving a dossier](229-focus-the-destination-after-leaving-a-dossier.md) | J20 | 0.05 |  |
+| 230 | [Keep selected controls distinct in forced colours](230-keep-selected-controls-distinct-in-forced-colours.md) | J20 | 0.075 |  |
+| 231 | [Release the bars in a short viewport](231-release-the-bars-in-a-short-viewport.md) | J20 | 0.075 |  |
+| 232 | [Apply the text-spacing overrides](232-apply-the-text-spacing-overrides.md) | J20 | 0.05 |  |
+| 233 | [Check the target size of primary actions](233-check-the-target-size-of-primary-actions.md) | J20 | 0.075 |  |
+| 234 | [Make each status understandable without colour](234-make-each-status-understandable-without-colour.md) | J20 | 0.05 |  |
+| 235 | [Stop motion in reduced-motion mode](235-stop-motion-in-reduced-motion-mode.md) | J20 | 0.075 |  |
+| 236 | [Check continuous motion and flash limits](236-check-continuous-motion-and-flash-limits.md) | J20 | 0.05 |  |
+| 237 | [Check English and Italian language markup](237-check-english-and-italian-language-markup.md) | J20 | 0.05 |  |
+| 238 | [Check phone pages at the 320px minimum](238-check-phone-pages-at-the-320px-minimum.md) | J20 | 0.05 |  |
+| 239 | [Check two-hundred-percent text resizing](239-check-two-hundred-percent-text-resizing.md) | J20 | 0.05 |  |
+| 240 | [Exercise the specified width grid](240-exercise-the-specified-width-grid.md) | J20 | 0.075 |  |
+| 241 | [Verify phone sheets and single columns](241-verify-phone-sheets-and-single-columns.md) | J20 | 0.05 |  |
+| 242 | [Verify tablet navigation and drawer placement](242-verify-tablet-navigation-and-drawer-placement.md) | J20 | 0.05 |  |
+| 243 | [Verify adjacent panels on a laptop](243-verify-adjacent-panels-on-a-laptop.md) | J20 | 0.05 |  |
+| 244 | [Check wide containers and guide line length](244-check-wide-containers-and-guide-line-length.md) | J20 | 0.05 |  |
+| 245 | [Rotate a phone with a dialog open](245-rotate-a-phone-with-a-dialog-open.md) | J20 | 0.075 |  |
+| 246 | [Check the safe edges of fixed bars](246-check-the-safe-edges-of-fixed-bars.md) | J20 | 0.05 |  |
+| 247 | [Verify the landmarks and skip link first](247-verify-the-landmarks-and-skip-link-first.md) | J20 | 0.05 |  |
+| 248 | [Shop the prices and calculator by keyboard](248-shop-the-prices-and-calculator-by-keyboard.md) | J20 | 0.05 |  |
+| 249 | [Reach store actions by keyboard](249-reach-store-actions-by-keyboard.md) | J20 | 0.05 |  |
+| 250 | [Complete a comparison and ticket by keyboard](250-complete-a-comparison-and-ticket-by-keyboard.md) | J20 | 0.05 |  |
+| 251 | [Read and ask using only the keyboard](251-read-and-ask-using-only-the-keyboard.md) | J20 | 0.05 |  |
+| 252 | [Measure focus thickness and contrast](252-measure-focus-thickness-and-contrast.md) | J20 | 0.075 |  |
+| 253 | [Check a single announcement for each change](253-check-a-single-announcement-for-each-change.md) | J20 | 0.05 |  |
+| 254 | [Check graphic and icon equivalents](254-check-graphic-and-icon-equivalents.md) | J20 | 0.05 |  |

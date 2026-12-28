@@ -1,6 +1,6 @@
 # 048 — Prove every journey by keyboard with announcements
 
-**Status:** Open · **Type:** Slice · **Journey:** J20 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J20 · **Effort:** 0.425 days
 
 ## Goal
 
@@ -15,18 +15,18 @@ Each journey completes by keyboard with a visible focus and one announcement per
 - [App shell, theming and accessibility](../detailed-designs/platform/app-shell/README.md)
 - [State verification and traceability](../detailed-designs/delivery/verification/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [247 — Verify the landmarks and skip link first](247-verify-the-landmarks-and-skip-link-first.md)
+- [ ] [248 — Shop the prices and calculator by keyboard](248-shop-the-prices-and-calculator-by-keyboard.md)
+- [ ] [249 — Reach store actions by keyboard](249-reach-store-actions-by-keyboard.md)
+- [ ] [250 — Complete a comparison and ticket by keyboard](250-complete-a-comparison-and-ticket-by-keyboard.md)
+- [ ] [251 — Read and ask using only the keyboard](251-read-and-ask-using-only-the-keyboard.md)
+- [ ] [252 — Measure focus thickness and contrast](252-measure-focus-thickness-and-contrast.md)
+- [ ] [253 — Check a single announcement for each change](253-check-a-single-announcement-for-each-change.md)
+- [ ] [254 — Check graphic and icon equivalents](254-check-graphic-and-icon-equivalents.md)
 
 ## Notes
 

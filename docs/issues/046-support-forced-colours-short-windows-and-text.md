@@ -1,6 +1,6 @@
 # 046 — Support forced colours, short windows and text spacing
 
-**Status:** Open · **Type:** Slice · **Journey:** J20 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J20 · **Effort:** 0.5 days
 
 ## Goal
 
@@ -15,20 +15,20 @@ Chosen controls stay distinct in forced colours, sticky bars release in short wi
 
 - [App shell, theming and accessibility](../detailed-designs/platform/app-shell/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [230 — Keep selected controls distinct in forced colours](230-keep-selected-controls-distinct-in-forced-colours.md)
+- [ ] [231 — Release the bars in a short viewport](231-release-the-bars-in-a-short-viewport.md)
+- [ ] [232 — Apply the text-spacing overrides](232-apply-the-text-spacing-overrides.md)
+- [ ] [233 — Check the target size of primary actions](233-check-the-target-size-of-primary-actions.md)
+- [ ] [234 — Make each status understandable without colour](234-make-each-status-understandable-without-colour.md)
+- [ ] [235 — Stop motion in reduced-motion mode](235-stop-motion-in-reduced-motion-mode.md)
+- [ ] [236 — Check continuous motion and flash limits](236-check-continuous-motion-and-flash-limits.md)
+- [ ] [237 — Check English and Italian language markup](237-check-english-and-italian-language-markup.md)
 
 ## Notes
 
 - No rule handles `forced-colors` or a height of 500px or less (L2-048.7-8). Test L2-048.5, target sizes and motion (L2-048.3, L2-049).
-- Depends on 045.
+- Check each state as it is implemented and repeat the checks after [045](045-remove-the-old-stylesheets.md).

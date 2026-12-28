@@ -1,6 +1,6 @@
 # 044 — Name not-found views correctly and keep focus after the dossier
 
-**Status:** Open · **Type:** Slice · **Journey:** J20 · **Effort:** 1 day
+**Status:** Open · **Type:** Epic · **Journey:** J20 · **Effort:** 0.15 days
 
 ## Goal
 
@@ -14,21 +14,16 @@ The document title and focus match the view a shopper lands on.
 
 - [App shell, theming and accessibility](../detailed-designs/platform/app-shell/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [227 — Name a missing store in the document title](227-name-a-missing-store-in-the-document-title.md)
+- [ ] [228 — Name a missing offer in the document title](228-name-a-missing-offer-in-the-document-title.md)
+- [ ] [229 — Focus the destination after leaving a dossier](229-focus-the-destination-after-leaving-a-dossier.md)
 
 ## Notes
 
 - An unknown store keeps the title "Best Buy of the Week"; an unknown offer keeps "Deal card" (L2-047.6).
 - `route-focus.ts` skips every move away from `/store/...`; check that "Deal card" from the dossier focuses the new heading.
-- Depends on 043.
+- Check the current error routes and preserve the titles through [043](043-restyle-loading-failure-and-not-found-states.md).
