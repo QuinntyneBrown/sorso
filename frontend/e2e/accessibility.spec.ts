@@ -111,3 +111,31 @@ test('phone targets have room for a pointer including sources and dialog actions
     expect(await site.smallTargets(), path).toEqual([]);
   }
 });
+
+// Traces to: L2-048.6
+test('shoppers can read the price and selection state without colour', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await site.open();
+  await page.addStyleTag({ content: 'html { filter: grayscale(1); }' });
+  await expect(site.heading).toHaveText('Best Buy of the Week');
+  await expect(site.shelfTip).toContainText('Shelf price, confirm in store.');
+  await expect(site.activeDestination).toHaveAccessibleName('Prices');
+  expect(await site.activeTabMark()).toBe('3px');
+  await site.saveBest.click();
+  await expect(site.saveBest).toContainText('Saved to');
+  await page.clock.fastForward(11 * 24 * 60 * 60 * 1000);
+  await expect(site.staleNotice).toBeVisible();
+  await expect(site.noCurrent).toContainText('Last checked Dec 27, 2026.');
+});
+
+// Traces to: L2-048.6
+test('a failed catalog explains its state without colour', async ({ page, guard }) => {
+  const site = new Site(page);
+  guard.allow(/^console warning: sorso: the price catalog did not load \(/);
+  await page.route('**/data/catalog.*.json', route => route.fulfill({ json: {} }));
+  await site.open();
+  await page.addStyleTag({ content: 'html { filter: grayscale(1); }' });
+  await expect(site.loadAlert).toContainText('The price list failed to load.', { timeout: 1500 });
+  await expect(site.retryLoad).toBeVisible();
+});
