@@ -535,7 +535,7 @@ export class Site {
     return {
       id: row.getAttribute('data-offer'), top: top + scrollY, bottom: bottom + scrollY,
       store: read('[data-testid="store"]'), pack: read('.offer-row__pack'), rank: read('[data-testid="rank"]'),
-      price: read('[data-testid="price"]'), side: read('.offer-row__side'),
+      price: read('[data-testid="price"]'), side: read('.offer-row__side'), flag: read('.offer-row__notes .flag'),
       source: row.querySelector<HTMLAnchorElement>('.offer-row__side a')?.href,
       proof: row.querySelector('app-proof-button button')?.checkVisibility(),
     };
@@ -548,6 +548,8 @@ export class Site {
     document.querySelector<HTMLDialogElement>('dialog[open]')!.close();
     button.focus();
   });
+  rowFlags = (id: string) => this.offerRow(id).locator('.offer-row__notes .flag');
+  get unrankedKey() { return this.page.getByTestId('unranked-key'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

@@ -2,11 +2,6 @@
   display: block;
 }
 
-/* The design system sizes the minor heading on an h2; here it sits under the board's own h2. */
-.board__minor {
-  font-size: var(--font-size-21);
-}
-
 /* The design system sets these as flex or grid boxes, which would otherwise win over `hidden`. */
 [hidden] {
   display: none !important;

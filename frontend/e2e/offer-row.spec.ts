@@ -243,8 +243,9 @@ test('every collapsed phone offer keeps its product, pack and proof in a single 
       const end = offer.window && new Date(offer.window.to).toLocaleDateString('en-CA', {
         timeZone: 'UTC', month: 'short', day: 'numeric',
       });
-      expect(row.side).toContain(end ? 'Ends ' + end : 'Shelf price, confirm in store');
-      expect(row.side).toContain('Checked Dec');
+      const evidence = end ? row.side : row.flag;
+      expect(evidence).toContain(end ? 'Ends ' + end : 'Shelf price, confirm in store');
+      expect(evidence).toContain('Checked Dec');
       expect(row.source).toBe(offer.sourceUrl);
       expect(row.proof).toBe(true);
     }
@@ -298,4 +299,24 @@ test('store navigation does not take focus back from the next row action', async
   await expect(site.rowSave(id)).toBeFocused({ timeout: 1000 });
   await page.keyboard.press('Enter');
   await expect(site.rowSave(id)).toHaveAccessibleName(/^Saved to/);
+});
+
+// Traces to: L2-006.4, L2-006.5
+test('shelf and unsized flags explain distinct omissions in the unranked list', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  const shelf = 'nofrills-shelf-spring-24x500-298';
+  const unsized = 'nofrills-perrier-699';
+  await expect(site.unrankedKey).toContainText('A shelf price', { timeout: 1200 });
+  await expect(site.unrankedKey).toContainText('A pack with no size has no price per litre');
+  await expect(site.rowFlags(shelf)).toHaveText('Shelf price, confirm in store. Checked Dec 24.');
+  await expect(site.rowRank(shelf)).toHaveText('Unranked');
+  await expect(site.rowAmount(shelf)).toHaveText('$0.25');
+  await expect(site.rowScore(shelf)).toHaveCount(0);
+  await site.showAllUnranked.click();
+  await expect(site.rowFlags(unsized)).toHaveText('Pack size not given');
+  await expect(site.rowRank(unsized)).toHaveText('Unranked');
+  await expect(site.offerRow(unsized)).toContainText('as sold');
+  await expect(site.waterTrack(unsized)).toHaveCount(0);
+  await expect(site.rowScore(unsized)).toHaveCount(0);
 });

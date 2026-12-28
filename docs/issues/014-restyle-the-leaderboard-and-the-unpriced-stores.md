@@ -25,7 +25,7 @@ Ranked, unranked, lapsed and upcoming offers and stores with no price take the n
 - [x] [263 — Apply the ranked row grid](263-apply-the-ranked-row-grid.md)
 - [x] [264 — Stack a ranked row on phones](264-stack-a-ranked-row-on-phones.md)
 - [x] [265 — Restyle expanded row facts and actions](265-restyle-expanded-row-facts-and-actions.md)
-- [ ] [266 — Restyle shelf and unsized rows](266-restyle-shelf-and-unsized-rows.md)
+- [x] [266 — Restyle shelf and unsized rows](266-restyle-shelf-and-unsized-rows.md)
 - [ ] [267 — Distinguish expired, stale and upcoming rows](267-distinguish-expired-stale-and-upcoming-rows.md)
 - [ ] [268 — Style the stores with no current price](268-style-the-stores-with-no-current-price.md)
 - [ ] [269 — Check store exclusions and audit notes](269-check-store-exclusions-and-audit-notes.md)

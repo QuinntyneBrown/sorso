@@ -70,7 +70,13 @@
       </button>
     }
     @if (rows().unranked.length) {
-      <h3 class="board__subheading board__spaced board__minor" [hidden]="!shown().unranked">Listed, not ranked</h3>
+      <div class="subheading" [hidden]="!shown().unranked">
+        <h3 class="heading-title">Listed, not ranked</h3>
+        <p class="fine-print" data-testid="unranked-key">
+          A shelf price is seen for the chain, so this store may charge a different one.
+          A pack with no size has no price per litre. Neither can be ranked fairly.
+        </p>
+      </div>
       <ul class="offer-rows" aria-label="Listed, not ranked" [hidden]="!shown().unranked">
         @for (row of unrankedDrawn(); track row.offer.id) {
           <li app-offer-row [hidden]="!row.shown || folded().has(row.offer.id)" [offer]="row.offer" [level]="levels().get(row.offer.id)" (explain)="explain(row.offer.id, $event)">

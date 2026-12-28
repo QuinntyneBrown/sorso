@@ -38,6 +38,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- Lead the unranked list with a plain explanation of chain prices and missing sizes. Keep a dated flag beside each current shelf pack. Separately flag missing pack sizes even if a dated flyer also carries a warning. Preserve the source and score explanation.
 - Pair the advertised pack, bottles per dollar and estimated drive in a definition list. Keep verification, source, selected amount and membership terms with the expanded offer. Each action refers to that offer. Restore focus to the exact control that opened a score or store dialog.
 - Under 768px keep one full-width offer per line. Set the amount beside the store, give the product its full published name and allow the pack, caveats and dated source to wrap under it. Reserve room beside the evidence for a separate disclosure target.
 - Use five tracks for rank, store and pack, source and status, amount and disclosure at tablet and desktop sizes. The first ranked result keeps a round marker and a deeper channel. Only the store opens its dossier. Keep the source, proof, score and disclosure as independent targets.

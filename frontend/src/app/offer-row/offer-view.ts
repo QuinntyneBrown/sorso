@@ -80,9 +80,16 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
   const advertised = `${isShelfPrice(offer) ? 'Listed' : 'Advertised'} ${pack}`;
   // A flyer offer can stay current past seven days; its age is then said outright (L2-033).
   const age = isCurrent(status) && status.ageDays > 7 ? `${status.ageDays} days ago` : null;
-  const badges: Badge[] = [statusBadge(offer, status)];
+  const date = statusBadge(offer, status);
+  const datedShelf = isShelfPrice(offer) && isCurrent(status);
+  const rowBadges: Badge[] = datedShelf ? [] : [date];
+  const badges: Badge[] = [date];
   if (offer.basis === 'unsized') badges.push({ tone: 'warn', text: 'Pack size not given' });
-  if (!store.inMississauga) badges.push({ tone: 'warn', text: 'Outside Mississauga' });
+  if (!store.inMississauga) {
+    const outside: Badge = { tone: 'warn', text: 'Outside Mississauga' };
+    badges.push(outside);
+    rowBadges.push(outside);
+  }
   const volume = offer.volumeMl;
   return {
     id: offer.id,
@@ -96,6 +103,8 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
     what: `${offer.productName}, ${pack} · ${kilometres(store.drivingKm)}`,
     facts: [...new Set([brand, label, WATER_NAMES[offer.water], volume && (volume.min === volume.max ? litres(volume.min) : null)])].filter(Boolean).join(' · '),
     badges,
+    rowBadges,
+    datedShelf,
     verified: age ? `Checked ${longDate(verified)} · ${age}` : `Checked ${shortDate(verified)}`,
     verifiedOn: [`Checked on ${longDate(verified)}`, age].filter(Boolean).join(' · '),
     sourceUrl: offer.sourceUrl,
