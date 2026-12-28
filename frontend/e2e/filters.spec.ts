@@ -23,11 +23,13 @@ test('the distance control offers three radii and keeps only the four nearby off
 test('a store with no price remains in the choices with a disabled zero', async ({ page }) => {
   const site = new Site(page);
   await site.open();
+  await site.openFilters.click();
   await expect(site.storeChoices).toHaveCount(9, { timeout: 2000 });
   await expect(site.unpricedChoice).toBeDisabled();
   await site.storeFilter.selectOption('foodbasics-hurontario');
-  await site.distance.selectOption('2');
+  await site.sheetDistance.selectOption('2');
   await expect(site.storeFilter).toHaveValue('foodbasics-hurontario');
+  await site.applyFilterSheet.click();
   await expect(site.rowStores).toHaveCount(3);
   await page.setViewportSize({ width: 360, height: 800 });
   await site.openFilters.click();
@@ -99,15 +101,15 @@ test('empty choices show zero and unnamed offers require an explicit label', asy
   await site.open('/', '2026-12-31T12:00:00-05:00');
   await expect(site.zeroEska).toBeDisabled();
   await expect(site.zeroUnsized).toBeDisabled();
-  await site.labelFilter.selectOption('store');
+  await site.chooseLabel('store');
   await expect(site.visibleOffers).toHaveCount(2, { timeout: 1600 });
   expect(await site.visibleIds()).toEqual([
     'metro-irresistible-sparkling-6x1l-549', 'metro-selection-sparkling-12x355-649',
   ]);
-  await site.labelFilter.selectOption('national');
+  await site.chooseLabel('national');
   await expect(site.visibleOffers).toHaveCount(1);
   expect(await site.visibleIds()).toEqual(['freshco-shelf-aquafina-24x500-999']);
-  await site.labelFilter.selectOption('any');
+  await site.chooseLabel('any');
   await site.brand.selectOption('unnamed');
   await expect(site.visibleOffers).toHaveCount(3);
 
@@ -118,7 +120,7 @@ test('empty choices show zero and unnamed offers require an explicit label', asy
     await route.fulfill({ json });
   });
   await page.reload();
-  await site.labelFilter.selectOption('store');
+  await site.chooseLabel('store');
   await expect(site.visibleOffers).toHaveCount(3);
   expect(await site.visibleIds()).toContain(unnamed);
 });
@@ -337,4 +339,34 @@ test('pack and radius in the sentence follow the same multiple choices and limit
   await site.distance.selectOption('');
   await expect(site.count).toContainText('16 offers:');
   expect(await site.overflow()).toBe(0);
+});
+
+// Traces to: L2-018.2, L2-018.4
+test('the sentence ends with sort and All filters in keyboard order', async ({ page }) => {
+  const site = new Site(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await site.open();
+  await expect(site.sentenceSelects).toHaveCount(5, { timeout: 1500 });
+  await expect(site.sortChoices).toHaveText(['cheapest first', 'best score first', 'closest first']);
+  await site.distance.press('Tab');
+  await expect(site.sortBy).toBeFocused();
+  await site.sortBy.press('b');
+  await expect(site.sortAnnouncement).toHaveText('Sorted by highest Il Sorso');
+  await page.keyboard.press('Tab');
+  await expect(site.openFilters).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(site.closeDialog).toBeFocused();
+  await site.storeFilter.selectOption('metro-iona');
+  await site.filterCheck(/^Eska/).press('Space');
+  await expect(site.applyFilterSheet).toHaveText('Show 1 offer');
+  await site.applyFilterSheet.press('Enter');
+  await expect(site.openFilters).toBeFocused();
+  await expect(site.brand).toHaveValue('eska');
+  await expect(site.sortBy).toHaveValue('value');
+  await site.sortBy.selectOption('drive');
+  await expect(site.sortAnnouncement).toHaveText('Sorted by closest drive');
+  await site.sortBy.selectOption('price');
+  await expect(site.sortAnnouncement).toContainText('lowest price per litre');
+  await expect(site.count).toContainText('1 offer:');
+  await expect(site.storeFilter).toHaveCount(0);
 });

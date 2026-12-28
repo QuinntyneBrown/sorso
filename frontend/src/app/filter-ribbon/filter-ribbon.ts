@@ -13,14 +13,13 @@ const toggled = <T>(set: ReadonlySet<T>, value: T) => {
   return next;
 };
 
-/** The six filters. The ribbon shows them from 768px and the sheet below it; both change the same value. */
+/** The six filters shared by the phone sheet and the wider dialog. */
 @Component({
   selector: 'app-filter-ribbon',
   templateUrl: './filter-ribbon.html',
   styleUrl: './filter-ribbon.scss',
 })
 export class FilterRibbon {
-  readonly sheet = input(false);
   readonly filters = model.required<Filters>();
   readonly counts = input.required<Counts>();
   readonly stores = input.required<StoreChoice[]>();

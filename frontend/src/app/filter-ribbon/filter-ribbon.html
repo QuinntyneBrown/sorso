@@ -1,29 +1,27 @@
-@if (sheet()) {
-  <fieldset class="check-group">
-    <legend class="check-group__legend">Brand</legend>
-    @for (choice of brands; track choice.key) {
-      <label class="check-group__option">
-        <input type="checkbox" class="check-group__box" [checked]="filters().brand.has(choice.key)"
-          [disabled]="!counts().brand[choice.key] && !filters().brand.has(choice.key)" (change)="toggleBrand(choice.key)" />
-        {{ choice.label }} <span class="check-group__count">{{ counts().brand[choice.key] }}</span>
-      </label>
-    }
-  </fieldset>
-  <fieldset class="check-group">
-    <legend class="check-group__legend">Pack</legend>
-    @for (choice of packs; track choice.key) {
-      <label class="check-group__option">
-        <input type="checkbox" class="check-group__box" [checked]="filters().pack.has(choice.key)"
-          [disabled]="!counts().pack[choice.key] && !filters().pack.has(choice.key)" (change)="togglePack(choice.key)" />
-        {{ choice.label }} <span class="check-group__count">{{ counts().pack[choice.key] }}</span>
-      </label>
-    }
-  </fieldset>
-}
-<div [class]="sheet() ? 'filter-fields' : 'filters__selects'">
-  <label [class]="sheet() ? 'field' : 'ribbon__label'">
+<fieldset class="check-group">
+  <legend class="check-group__legend">Brand</legend>
+  @for (choice of brands; track choice.key) {
+    <label class="check-group__option">
+      <input type="checkbox" class="check-group__box" [checked]="filters().brand.has(choice.key)"
+        [disabled]="!counts().brand[choice.key] && !filters().brand.has(choice.key)" (change)="toggleBrand(choice.key)" />
+      {{ choice.label }} <span class="check-group__count">{{ counts().brand[choice.key] }}</span>
+    </label>
+  }
+</fieldset>
+<fieldset class="check-group">
+  <legend class="check-group__legend">Pack</legend>
+  @for (choice of packs; track choice.key) {
+    <label class="check-group__option">
+      <input type="checkbox" class="check-group__box" [checked]="filters().pack.has(choice.key)"
+        [disabled]="!counts().pack[choice.key] && !filters().pack.has(choice.key)" (change)="togglePack(choice.key)" />
+      {{ choice.label }} <span class="check-group__count">{{ counts().pack[choice.key] }}</span>
+    </label>
+  }
+</fieldset>
+<div class="filter-fields">
+  <label class="field">
     Whose brand
-    <select [class.field__control]="sheet()" (change)="set('label', $event)">
+    <select class="field__control" (change)="set('label', $event)">
       <option value="any" [selected]="!filters().label">Any</option>
       @for (choice of labels; track choice.key) {
         <option [value]="choice.key" [selected]="filters().label === choice.key" [disabled]="!counts().label[choice.key]">
@@ -32,31 +30,29 @@
       }
     </select>
   </label>
-  @if (sheet()) {
-    <label [class]="sheet() ? 'field' : 'ribbon__label'">
-      Still or sparkling
-      <select [class.field__control]="sheet()" (change)="set('kind', $event)">
-        <option value="any" [selected]="!filters().kind">Any</option>
-        @for (choice of kinds; track choice.key) {
-          <option [value]="choice.key" [selected]="filters().kind === choice.key" [disabled]="!counts().kind[choice.key]">
-            {{ choice.label }} ({{ counts().kind[choice.key] }})
-          </option>
-        }
-      </select>
-    </label>
-    <label [class]="sheet() ? 'field' : 'ribbon__label'">
-      Max driving distance
-      <select [class.field__control]="sheet()" (change)="set('maxKm', $event)">
-        <option value="" [selected]="filters().maxKm === null">Any</option>
-        @for (km of distances; track km) {
-          <option [value]="km" [selected]="filters().maxKm === km" [disabled]="!counts().maxKm[km]">{{ km }} km{{ counts().maxKm[km] ? '' : ' (0)' }}</option>
-        }
-      </select>
-    </label>
-  }
-  <label [class]="sheet() ? 'field' : 'ribbon__label'">
+  <label class="field">
+    Still or sparkling
+    <select class="field__control" (change)="set('kind', $event)">
+      <option value="any" [selected]="!filters().kind">Any</option>
+      @for (choice of kinds; track choice.key) {
+        <option [value]="choice.key" [selected]="filters().kind === choice.key" [disabled]="!counts().kind[choice.key]">
+          {{ choice.label }} ({{ counts().kind[choice.key] }})
+        </option>
+      }
+    </select>
+  </label>
+  <label class="field">
+    Max driving distance
+    <select class="field__control" (change)="set('maxKm', $event)">
+      <option value="" [selected]="filters().maxKm === null">Any</option>
+      @for (km of distances; track km) {
+        <option [value]="km" [selected]="filters().maxKm === km" [disabled]="!counts().maxKm[km]">{{ km }} km{{ counts().maxKm[km] ? '' : ' (0)' }}</option>
+      }
+    </select>
+  </label>
+  <label class="field">
     Store
-    <select [class.field__control]="sheet()" (change)="set('store', $event)">
+    <select class="field__control" (change)="set('store', $event)">
       <option value="" [selected]="!filters().store">Every store</option>
       @for (store of stores(); track store.id) {
         <option [value]="store.id" [selected]="filters().store === store.id" [disabled]="store.disabled">

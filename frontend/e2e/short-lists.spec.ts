@@ -67,10 +67,10 @@ test('short list controls follow filters and remember each expansion independent
   await expect(site.rankedRows).toHaveCount(5);
   await site.showAllRanked.click();
   await expect(site.unrankedRows).toHaveCount(2);
-  await site.storeFilter.selectOption('metro-iona');
+  await site.chooseStore('metro-iona');
   await expect(site.showAllRanked).toHaveCount(0);
   await expect(site.showAllUnranked).toHaveCount(0);
-  await site.storeFilter.selectOption('');
+  await site.chooseStore('');
   await expect(site.rankedRows).toHaveCount(9);
   await expect(site.unrankedRows).toHaveCount(2);
   await expect(site.showAllUnranked).toBeVisible();

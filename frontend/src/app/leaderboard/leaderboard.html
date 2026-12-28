@@ -14,24 +14,13 @@
   </p>
   <div class="board__tools">
     @if (furnished()) {
-      <app-filter-sentence [(filters)]="filters" [counts]="counts()" />
+      <app-filter-sentence [(sort)]="sort" [(filters)]="filters" [counts]="counts()" />
     }
-    <div class="ribbon">
-      <label class="ribbon__label">
-        Sort by
-        <select (change)="sortBy($event)">
-          <option value="price" [selected]="sort() === 'price'">Lowest $/L</option>
-          <option value="value" lang="it" [selected]="sort() === 'value'">Highest Il Sorso</option>
-          <option value="drive" [selected]="sort() === 'drive'">Closest drive</option>
-        </select>
-      </label>
-      <div class="ribbon__wide">
-        @if (furnished()) {
-          <app-filter-ribbon [(filters)]="filters" [counts]="counts()" [stores]="stores()" />
-        }
-      </div>
-    </div>
     <button #allFilters class="action board__all" type="button" aria-haspopup="dialog" (click)="sheet.set(allFilters)">
+      <svg class="action__icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+        <path d="M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
       {{ active().length ? 'All filters (' + active().length + ' on)' : 'All filters' }}
     </button>
     <p class="fine-print" role="status">
@@ -54,7 +43,7 @@
         </p>
       </section>
     } @else if (noMatches()) {
-      <app-no-matches [summary]="summary()" [ways]="ways()" [verified]="verified()" (taken)="reset($event)" (cleared)="reset()" (changed)="changeFilters($event)" />
+      <app-no-matches [summary]="summary()" [ways]="ways()" [verified]="verified()" (taken)="reset($event)" (cleared)="reset()" (changed)="sheet.set($event)" />
     }
     @for (group of rankedDrawn(); track group.heading) {
       <div class="board__group" [hidden]="!group.lead">

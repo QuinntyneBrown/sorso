@@ -11,7 +11,7 @@ import { stillWater } from '../domain/hero';
 import { board, listOffers, offerCents, place, unpricedStores, type Listed, type Placed } from '../domain/leaderboard';
 import { waterLevels } from '../domain/one-dollar';
 import { isCurrent } from '../domain/offer-status';
-import { FilterRibbon, type StoreChoice } from '../filter-ribbon/filter-ribbon';
+import type { StoreChoice } from '../filter-ribbon/filter-ribbon';
 import { NoMatches, type Way } from '../no-matches/no-matches';
 import { OfferRow } from '../offer-row/offer-row';
 import { kilometres, longDate, offerView, placedName, storeName } from '../offer-row/offer-view';
@@ -30,7 +30,7 @@ const FONT_WAIT_MS = 1500;
 /** The water offers that apply now, and on request those that have lapsed. */
 @Component({
   selector: 'app-leaderboard',
-  imports: [ActiveFilters, FilterDock, FilterRibbon, FilterSentence, FilterSheet, NoMatches, OfferRow, ScoreDialog, UnpricedStores],
+  imports: [ActiveFilters, FilterDock, FilterSentence, FilterSheet, NoMatches, OfferRow, ScoreDialog, UnpricedStores],
   templateUrl: './leaderboard.html',
   styleUrl: './leaderboard.scss',
 })
@@ -292,10 +292,6 @@ export class Leaderboard {
     return entry ? { entry, score: this.scores().get(entry.offer.id) } : null;
   });
 
-  protected sortBy(event: Event): void {
-    this.sort.set((event.target as HTMLSelectElement).value as Sort);
-  }
-
   /** The control that was used goes away, so focus moves to the results (L2-044.2). */
   protected reset(filters: Filters = NO_FILTERS): void {
     this.filters.set(filters);
@@ -313,13 +309,6 @@ export class Leaderboard {
 
   focusHeading(): void {
     afterNextRender(() => this.heading().nativeElement.focus(), { injector: this.injector });
-  }
-
-  /** To the ribbon from 768px; below that, where it is not shown, into the sheet. */
-  protected changeFilters(opener: HTMLElement): void {
-    const choice = this.host.nativeElement.querySelector<HTMLElement>('.ribbon__wide button:enabled');
-    if (choice?.offsetParent) choice.focus();
-    else this.sheet.set(opener);
   }
 
   protected closeSheet(): void {

@@ -1,6 +1,7 @@
 import { Component, input, model } from '@angular/core';
 import type { Brand, Pack } from '../domain/catalog';
 import { BRAND_CHOICES, DISTANCES, type Counts, type Filters } from '../domain/filters';
+import type { Sort } from '../domain/sort';
 import type { Kind } from '../domain/il-sorso';
 
 /** One inline choice replaces only that filter. The dialog can also choose several. */
@@ -10,6 +11,7 @@ import type { Kind } from '../domain/il-sorso';
   styleUrl: './filter-sentence.scss',
 })
 export class FilterSentence {
+  readonly sort = model.required<Sort>();
   readonly filters = model.required<Filters>();
   readonly counts = input.required<Counts>();
 
@@ -21,6 +23,10 @@ export class FilterSentence {
   };
   protected readonly packKeys = Object.keys(this.packs) as Pack[];
   protected readonly distances = DISTANCES;
+
+  protected chooseSort(value: string): void {
+    this.sort.set(value as Sort);
+  }
 
   protected chooseKind(value: string): void {
     this.filters.update(filters => ({ ...filters, kind: value === 'any' ? null : value as Kind }));

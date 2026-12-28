@@ -70,17 +70,12 @@ html { scroll-padding: var(--size-80) 0; }
   .slab--bottle > :not(.slab__ice) { max-width: 66%; }
 }
 .marble { width: 100%; height: var(--size-18); color: var(--color-acqua); opacity: 0.75; display: block; }
-.ribbon { gap: var(--space-3); padding-block: var(--space-4); border-block: var(--size-1) solid var(--color-line); margin-top: var(--space-4); flex-wrap: wrap; align-items: flex-end; display: flex; }
-.ribbon__wide { display: none; }
-.ribbon select { border: var(--border-1_5) solid var(--color-line-strong); border-radius: var(--radius-sm); background: var(--color-surface); min-height: var(--size-40); padding: 0 var(--space-2); max-width: var(--size-210); }
-.ribbon__label { flex-direction: column; gap: var(--size-2); font-size: var(--font-size-12_5); font-weight: 650; display: flex; }
 .deal__acts { gap: var(--space-2); flex-wrap: wrap; grid-area: acts; align-items: center; display: flex; }
 .score { align-items: center; gap: var(--space-2); border: var(--border-1_5) solid var(--color-line-strong); cursor: pointer; background: 0 0; border-radius: var(--radius-full); min-height: var(--size-36); padding: var(--size-2) var(--space-3) var(--size-2) var(--space-1); font-size: var(--font-size-13); font-weight: 650; display: inline-flex; }
 .score__num { background: conic-gradient(var(--color-acqua) calc(var(--v) * 1%), var(--color-line) 0); isolation: isolate; border-radius: 50%; place-items: center; width: var(--size-28); height: var(--size-28); font-size: var(--font-size-12); font-weight: 800; display: grid; position: relative; }
 .score__num::before { content: ""; background: var(--color-surface); z-index: -1; border-radius: 50%; position: absolute; inset: var(--size-3); }
 @media (width <= 767px) {
   html { scroll-padding-bottom: var(--size-184); }
-  .ribbon { display: none; }
   .app:has(.dock) .toasts { bottom: var(--size-184); }
 }
 .notice { gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-surface); border: var(--border-1_5) solid var(--color-line-strong); align-items: flex-start; display: flex; }
@@ -122,7 +117,6 @@ html { scroll-padding: var(--size-80) 0; }
 @media (width <= 767px) {
   .board--empty { padding-top: var(--space-3); }
   .app .board--empty :is(h1, .board__head h2) { font-size: var(--font-size-24); }
-  .board--empty .ribbon { display: none; }
 }
 .closed { background: var(--color-surface); border: var(--border-1) solid var(--color-line); border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-tail-card); max-width: var(--size-560); margin-inline: auto; overflow: hidden; }
 .closed__head { gap: var(--space-3); background: var(--color-pool); color: var(--color-on-pool); border-bottom: var(--border-8) solid var(--color-skin); padding: var(--space-3) var(--space-4); align-items: center; display: flex; }
@@ -178,7 +172,6 @@ html { scroll-padding: var(--size-80) 0; }
   .facts { grid-template-columns: repeat(3, 1fr); }
 }
 @media (width >= 768px) {
-  .ribbon__wide { display: contents; }
   .scrim { padding: var(--space-6); align-items: center; }
   .dialog { border-radius: var(--radius-lg); max-width: var(--size-560); }
   .toasts { left: auto; right: var(--space-6); bottom: var(--space-6); width: var(--size-400); }
@@ -194,14 +187,7 @@ html { scroll-padding: var(--size-80) 0; }
 .board__head { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; }
 :where(.app .board__head) > h1 { font-size: clamp(var(--font-size-28), 4vw, var(--font-size-42)); }
 .board__body { display: flex; flex-direction: column; gap: var(--space-3); }
-.filters__chips, .filters__selects { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
-.filters__chips { gap: var(--space-2); }
-/* The strip of filters in force, above the results or the sheet's groups. */
-.filters__chips:has(> [aria-label^="Remove filter"]) { gap: var(--space-3); }
-.filters__selects { align-items: flex-end; }
-.filters__legend { font-weight: 700; margin-bottom: var(--space-2); }
 .filters__summary { font-weight: 700; }
-.chip__count { font-weight: 400; }
 .board__count, .dialog__sub,
 .score-card__weight, .score-card__why, .score-card__formula, .ticketfacts__source { color: var(--color-muted); }
 .dialog__sub, .score-card__weight, .score-card__why,
@@ -235,7 +221,6 @@ html { scroll-padding: var(--size-80) 0; }
 .skel--h96 { height: var(--size-96); }
 .skel--h132 { height: var(--size-132); }
 .skel--h48 { height: var(--space-12); }
-.app .board__spaced-top { padding-top: var(--space-3); }
 
 /* Shots C and D: radar, dossier, Truth Calculator, comparator, La Mia Lista and deal card. */
 .calc__try, .dealcard__actions, .compare__suggestions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }

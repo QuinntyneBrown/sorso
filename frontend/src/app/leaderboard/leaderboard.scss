@@ -71,7 +71,7 @@
 }
 
 .action { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0; background: none; border: 0; color: var(--color-fg-default); font: 600 var(--font-size-md)/1.2 var(--font-family-text); text-decoration: none; }
-.action { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.action:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 @media (width < 768px) {
   .board__all { display: none; }
 }

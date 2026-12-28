@@ -36,5 +36,10 @@
       <option class="sentence__option" [value]="km" [selected]="filters().maxKm === km"
         [disabled]="!counts().maxKm[km]">{{ km }} km{{ counts().maxKm[km] ? '' : ' (0)' }}</option>
     }
-  </select>
+  </select>,
+  <select class="sentence__select" #order aria-label="Sort by" (change)="chooseSort(order.value)">
+    <option class="sentence__option" value="price" [selected]="sort() === 'price'">cheapest first</option>
+    <option class="sentence__option" value="value" [selected]="sort() === 'value'">best score first</option>
+    <option class="sentence__option" value="drive" [selected]="sort() === 'drive'">closest first</option>
+  </select>.
 </div>

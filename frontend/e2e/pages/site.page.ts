@@ -605,6 +605,26 @@ export class Site {
   get sentencePack() { return this.sentence.getByRole('combobox', { name: 'Pack', exact: true }); }
   get packChoices() { return this.sentencePack.getByRole('option'); }
   get zeroUnsized() { return this.sentencePack.getByRole('option', { name: 'packs with no size (0)' }); }
+  get sentenceSelects() { return this.sentence.getByRole('combobox'); }
+  get sortChoices() { return this.sortBy.getByRole('option'); }
+  async chooseStore(value: string) {
+    await this.openFilters.click();
+    await this.storeFilter.selectOption(value);
+    await this.applyFilterSheet.click();
+  }
+  async chooseLabel(value: string) {
+    await this.openFilters.click();
+    await this.labelFilter.selectOption(value);
+    await this.applyFilterSheet.click();
+  }
+  async storeChoiceNames() {
+    await this.openFilters.click();
+    await this.storeFilter.waitFor();
+    const options = await this.storeChoices.allTextContents();
+    await this.closeDialog.click();
+    return options;
+  }
+  get sheetDistance() { return this.dialog.getByRole('combobox', { name: 'Max driving distance' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

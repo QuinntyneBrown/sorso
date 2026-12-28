@@ -393,10 +393,13 @@ test('unmeasured chains stay audit notes without pins, stores or offers', async 
   await expect(site.pins).toHaveCount(8);
   await expect(site.radarRows).toHaveCount(8);
   await expect(site.visibleOffers).toHaveCount(16);
+  const options = await site.storeChoiceNames();
+  expect(options).toHaveLength(9);
   for (const note of fixture.notes) {
+    expect(options.join(' ')).not.toContain(note.storeName);
     await expect(site.excludedStores).toContainText(note.storeName + '. ' + note.text);
     await expect(site.radarPin(note.storeName)).toHaveCount(0);
-    for (const list of [site.radarRows, site.visibleOffers, site.storeChoices]) {
+    for (const list of [site.radarRows, site.visibleOffers]) {
       expect((await list.allTextContents()).join(' ')).not.toContain(note.storeName);
     }
   }
@@ -426,7 +429,7 @@ test('closed stores disappear and regional names remain qualified in price and s
   await site.showAllRanked.click();
   await site.showAllUnranked.click();
   expect((await site.visibleOffers.allTextContents()).join(' ')).not.toContain('Food Basics');
-  const options = (await site.storeChoices.allTextContents()).join(' ');
+  const options = (await site.storeChoiceNames()).join(' ');
   expect(options).not.toContain('Food Basics');
   expect(options).toContain('Metro (Outside Mississauga)');
   await site.revealRadar();

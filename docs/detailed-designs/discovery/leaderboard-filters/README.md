@@ -26,6 +26,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 | `waterLevels` | `domain/one-dollar.ts` | Bottle tenths and fill percentages, keyed by offer id |
 | `OfferRow` | `offer-row/offer-row.ts` | One offer with an expandable detail |
 | `offerView` | `offer-row/offer-view.ts` | Builds the text of one offer from the catalog |
+| `FilterSentence` | `filter-sentence/filter-sentence.ts` | Four inline filters and sort from 768px |
 | `FilterRibbon` | `filter-ribbon/filter-ribbon.ts` | The six filters with counts |
 | `FilterDock` | `filter-dock/filter-dock.ts` | Quick filters, sort and the way into the sheet below 768px |
 | `FilterSheet` | `filter-sheet/filter-sheet.ts` | Modal dialog holding the same `FilterRibbon` |
@@ -38,6 +39,7 @@ Stores with no current price appear in their own list with the reason, so a gap 
 
 ### Rules
 
+- The sentence ends with a native sort control followed by All filters. Both desktop and phone read and write the same sort. Open the full filters for store and label choices and for multiple selections. Change filters uses the same dialog at every width.
 - The next two sentence controls are pack and maximum driving distance. A multi-pack choice reads as the number of packs. Counts, disabled zero choices, inclusive 2, 5 and 10 km limits, and clearing a single filter work as in the full filters.
 - From 768px the inline sentence begins with water kind and brand, using the same current-offer counts and selections as the full filters. Multiple brands show their count. A single choice replaces that set and any brand clears it while keeping every other choice.
 - When nothing matches, each recovery action names the filters, count and lowest amount. Its description gives the store, distance, qualifications and verification with a separate source link. Keep both Clear filters and Change filters. If the opener disappears, focus returns to the results heading.
@@ -94,10 +96,6 @@ Rows are drawn two at a time after the best buy is painted. `complete` turns tru
 ### Test strategy
 
 `domain.spec.ts` covers ranking, ties and filters. `journeys.spec.ts` covers counts, filtering to no match and recovery. The 100 ms limit of `L2-016` has no automated test.
-
-### Not built
-
-- **Filter sentence (`L2-018`).** The design introduces a component `FilterSentence` that reads and writes the same `filters` and `sort` models as `FilterRibbon`. From 768px it replaces the ribbon in the page. Its `All filters` control opens `FilterSheet` as a centred dialog.
 
 ## Requirements
 
