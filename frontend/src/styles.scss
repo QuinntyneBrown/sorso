@@ -9,3 +9,12 @@ app-root {
 app-root > main {
   flex: 1 0 auto;
 }
+
+@media (forced-colors: active) {
+  .app .unit-switch__input:checked + .unit-switch__label,
+  .app nav a[aria-current='page'],
+  .app button[aria-pressed='true'] {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+}

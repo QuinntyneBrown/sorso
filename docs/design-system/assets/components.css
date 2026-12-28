@@ -890,6 +890,12 @@ a.link:has(+ button.link) { margin-right: var(--space-4); }
   .region--first { padding-top: 110px; }
 }
 @media (forced-colors: active) {
+  .app .unit-switch__input:checked + .unit-switch__label,
+  .app nav a[aria-current='page'],
+  .app button[aria-pressed='true'] {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
   .unit-switch__input:checked + .unit-switch__label, .header__link[aria-current], .tab-bar__link[aria-current], .action[aria-pressed='true'] { outline: 2px solid Highlight; }
 }
 @media (prefers-reduced-motion: reduce) {

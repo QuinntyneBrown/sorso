@@ -32,6 +32,7 @@ The look is original to sorso. Component styles use tokens and BEM class names, 
 
 ### Rules
 
+- In forced colours, underline the selected unit, current page and pressed sort or filter in addition to their changing fills. Reserve the outline for keyboard focus.
 - Remove an old variable only after tracing its uses through all aliases and theme overrides. A required CSS variable must resolve to a declaration or an Angular style binding.
 - Load only controls used by the site. The manual copy textarea keeps its own rules. Count the actual CSS requests before offline preparation at each measured width and compare their compressed bytes with the 30 KB limit.
 - The skip link is the first Tab stop. Show it above the header on focus. Activate it to focus the main landmark on this page without changing the route. Keep its top edge below the bar.
