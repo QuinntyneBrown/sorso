@@ -51,3 +51,36 @@ test('assistant search follows the leaderboard and applies every search filter b
   expect(slice.offers?.map(item => item.offerId)).toEqual(ids.slice(3, 5));
   expect(await tools.saved()).toBeNull();
 });
+
+const food = 'foodbasics-selection-spring-24x500-329';
+const metro = 'metro-eska-spring-24x500-599';
+
+// Traces to: L2-060.2, L2-035.4 (part), L2-029.1 (part)
+test('assistant results include all CAD units, conditions, checks and flyer expiry', async ({ page }) => {
+  const site = new Site(page);
+  const tools = new BrowserTools(page);
+  const condition = 'Test only · Use the membership card at checkout';
+  await tools.install();
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    json.offers.find((o: { id: string }) => o.id === food).memberCondition = condition;
+    await route.fulfill({ json });
+  });
+  await site.open();
+  await expect(site.heroPrice).toHaveText('$0.27');
+  const result = await tools.search({ limit: 10 });
+  expect(result.offers?.[0]).toMatchObject({
+    offerId: food, currency: 'CAD', product: 'Selection Spring Water', storeId: 'foodbasics-hurontario',
+    advertised: 'Advertised $3.29 for 24 × 500 mL', condition, drivingKm: 1.77,
+    prices: { perLitre: '$0.27', perBottle: '$0.14', perCase: '$3.29' },
+    verifiedOn: 'Checked on Dec 27, 2026', verifiedAt: '2026-12-27T09:00:00-05:00',
+    window: { from: '2026-12-24', to: '2026-12-30' }, expiresAt: '2026-12-31T05:00:00.000Z',
+    sourceUrl: 'https://www.flyerdeals.ca/stores/food-basics/specials/selection-spring-water-offer-73528669/',
+  });
+  expect(result.offers?.map(o => o.offerId)).toContain(metro);
+  await page.clock.fastForward(4 * 86_400_000);
+  const after = await tools.search({ limit: 10 });
+  expect(after.offers?.map(o => o.offerId)).toEqual([
+    'metro-irresistible-sparkling-6x1l-549', 'metro-selection-sparkling-12x355-649',
+  ]);
+});

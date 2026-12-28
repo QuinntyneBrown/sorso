@@ -20,7 +20,7 @@ Discovery, search, compare and approved save are proven with a stub assistant in
 
 - [x] [180 — Exercise discovery of the three water tools](180-exercise-discovery-of-the-three-water-tools.md)
 - [x] [181 — Verify assistant search filters and ordering](181-verify-assistant-search-filters-and-ordering.md)
-- [ ] [182 — Verify the evidence on assistant results](182-verify-the-evidence-on-assistant-results.md)
+- [x] [182 — Verify the evidence on assistant results](182-verify-the-evidence-on-assistant-results.md)
 - [ ] [183 — Check assistant comparisons including ties](183-check-assistant-comparisons-including-ties.md)
 - [ ] [184 — Reject malformed assistant arguments](184-reject-malformed-assistant-arguments.md)
 - [ ] [185 — Recover assistant queries after catalog retry](185-recover-assistant-queries-after-catalog-retry.md)
