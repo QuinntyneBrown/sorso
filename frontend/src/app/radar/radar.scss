@@ -6,3 +6,16 @@
 .radar > div {
   min-width: 0;
 }
+
+.radar__source {
+  grid-column: 1 / -1;
+  font-size: var(--text-size-fine-print);
+  color: var(--color-fg-muted);
+}
+
+.radar__source a {
+  display: inline-block;
+  min-height: var(--target-min);
+  color: var(--color-fg-link);
+  text-underline-offset: 3px;
+}

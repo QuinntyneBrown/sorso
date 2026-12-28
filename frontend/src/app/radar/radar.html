@@ -113,6 +113,16 @@
               }
             </button>
             <a class="radar__go" [href]="store.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + store.name + ' in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Directions</a>
+            @if (store.priced) {
+              <p class="radar__source">
+                {{ store.verified }} ·
+                @if (store.source; as url) {
+                  <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="store.sourceLabel">Source</a>
+                } @else {
+                  No source link
+                }
+              </p>
+            }
           </li>
         }
       </ul>

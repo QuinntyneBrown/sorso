@@ -645,6 +645,8 @@ export class Site {
   rowProof = (id: string) => this.offerRow(id).getByRole('button', { name: /^Proof for/ });
   get shelfDisclosure() { return this.dialog.getByTestId('shelf-disclosure'); }
   get receiptLinks() { return this.dialog.getByRole('link'); }
+  get radarSources() { return this.radarRows.getByRole('link', { name: /^Source for / }); }
+  radarSource = (i: number) => this.radarRows.nth(i).getByRole('link', { name: /^Source for / });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

@@ -101,7 +101,10 @@ export class Radar {
           drive: `${store.driveMin.min}–${store.driveMin.max} min drive (estimate)`,
           ends: view?.badges[0].text,
           condition: view?.condition ?? null,
-          flag: view && `${view.badges[0].text} · checked ${shortDate(entry.offer.verifiedAt.slice(0, 10))}`,
+          flag: view?.badges[0].text,
+          verified: view?.verifiedOn,
+          source: view?.sourceUrl,
+          sourceLabel: view?.sourceLabel,
           directions: directionsUrls(store.address).google,
         };
       });

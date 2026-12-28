@@ -19,7 +19,7 @@ The radar and store list take the new look, with a source link for each store.
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [285 — Add a source to each priced store](285-add-a-source-to-each-priced-store.md)
+- [x] [285 — Add a source to each priced store](285-add-a-source-to-each-priced-store.md)
 - [ ] [286 — Apply the radar rings and bearing layout](286-apply-the-radar-rings-and-bearing-layout.md)
 - [ ] [287 — Style pin selection and focus](287-style-pin-selection-and-focus.md)
 - [ ] [288 — Apply the nearby store row design](288-apply-the-nearby-store-row-design.md)

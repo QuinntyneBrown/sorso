@@ -443,3 +443,40 @@ test('closed stores disappear and regional names remain qualified in price and s
   await site.offerStore(id).press('Enter');
   await expect(site.dialog).toContainText('Outside Mississauga');
 });
+
+// Traces to: L2-019.4, L2-029.1 (part), L2-029.4
+test('the lowest price at each radar store has its own Toronto date and listing', async ({ page }) => {
+  const site = new Site(page);
+  const selected = [
+    'freshco-shelf-aquafina-24x500-999', 'foodbasics-selection-spring-24x500-329',
+    'metro-eska-spring-24x500-599', 'loblaws-shelf-spring-24x500-399',
+    'nofrills-shelf-spring-24x500-298', 'rcss-shelf-spring-24x500-329',
+    'walmart-shelf-water-24x500-348',
+  ];
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    // Encode the same instant on the following calendar day, keeping Toronto unchanged.
+    const record = json.offers.find((offer: { id: string }) => offer.id === selected[0]);
+    record.verifiedAt = new Date(Date.parse(record.verifiedAt) + 14 * 3_600_000).toISOString().replace('Z', '+14:00');
+    await route.fulfill({ json });
+  });
+  await site.open('/#radar');
+  await expect(site.radarSources).toHaveCount(7, { timeout: 1700 });
+  for (const [index, id] of selected.entries()) {
+    const offer = fixture.offers.find(o => o.id === id)!;
+    const date = new Date(offer.verifiedAt).toLocaleDateString('en-CA', {
+      timeZone: 'America/Toronto', day: 'numeric', month: 'short', year: 'numeric',
+    });
+    const link = site.radarSource(index);
+    await expect(site.radarRows.nth(index)).toContainText('Checked on ' + date);
+    await expect(link).toHaveAccessibleName('Source for ' + offer.productName + ' at ' + nameOf(nearby[index]));
+    await expect(link).toHaveAttribute('href', offer.sourceUrl!);
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    if (offer.verification === 'chain_shelf_price') {
+      await expect(site.radarRows.nth(index)).toContainText('Shelf price, confirm in store');
+    }
+  }
+  await expect(site.radarSource(7)).toHaveCount(0);
+  await expect(site.radarRows.last()).toContainText('No current price');
+});
