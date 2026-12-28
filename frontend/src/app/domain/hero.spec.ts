@@ -18,3 +18,21 @@ it('keeps the lower and equal shelf observations separate from tied flyers', () 
   expect(equal.shelfPrices).toEqual([pick.shelfPrices[1]]);
   expect(equal.hero).toBe(pick.hero);
 });
+
+const atStores = (...ids: string[]) => listed.filter((entry) => ids.includes(entry.store.id));
+
+// Traces to: L2-003.2, L2-035.3 (part)
+it('does not quote a median or saving with only two comparable prices', () => {
+  const pick = selectHero(atStores('foodbasics-hurontario', 'metro-iona'))!;
+  expect(pick.count).toBe(2);
+  expect(pick.saving).toBeNull();
+});
+
+// Traces to: L2-003.3
+it('claims no saving when the flyer is at or above the usual price', () => {
+  for (const store of ['foodbasics-hurontario', 'metro-iona']) {
+    const pick = selectHero(atStores(store, 'nofrills-vitos', 'rcss-mavis'))!;
+    expect(pick.count).toBe(3);
+    expect(pick.saving).toBeNull();
+  }
+});
