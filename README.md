@@ -42,6 +42,11 @@ To refresh: edit the offers, set `verifiedAt` and `metadata.verifiedDate`, then 
 
 First check, 2026-12-27: prices came from third-party flyer and price listings, linked from each offer. No retailer's own site was read. Store addresses, hours and drive times were carried over from filet's check of 2026-12-24.
 
+## Requirements
+
+- [High-level requirements](docs/specs/L1.md), with open decisions and known gaps
+- [Detailed requirements](docs/specs/L2.md), with acceptance criteria
+
 ## Not done yet
 
 - Hosting and a domain
