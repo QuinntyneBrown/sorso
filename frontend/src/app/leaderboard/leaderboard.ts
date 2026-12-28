@@ -2,7 +2,7 @@ import { Component, DestroyRef, ElementRef, Injector, afterNextRender, computed,
 import { ActiveFilters } from '../active-filters/active-filters';
 import type { Catalog } from '../domain/catalog.ts';
 import { activeFilters, filterRecoveries, matches, NO_FILTERS, optionCounts, type Filters } from '../domain/filters';
-import { scoreAll } from '../domain/il-sorso';
+import { kindOf, scoreAll } from '../domain/il-sorso';
 import { sortRanked, tiedUnder, type Sort } from '../domain/sort';
 import { FilterDock } from '../filter-dock/filter-dock';
 import { FilterSheet } from '../filter-sheet/filter-sheet';
@@ -91,7 +91,18 @@ export class Leaderboard {
   /** Sorted once; a filter only takes offers out of it. */
   private readonly everything = computed(() => board(this.listed()));
 
-  private readonly ordered = computed(() => sortRanked(this.everything().ranked, this.sort(), this.scores()));
+  private readonly ordered = computed(() => {
+    const { ranked } = this.everything();
+    const sort = this.sort();
+    const group = (heading: string, entries: Listed[]) => ({
+      heading, entries: sortRanked(entries, sort, this.scores()),
+    });
+    if (sort !== 'value') return [group('', ranked)];
+    return [
+      group('Still water', ranked.filter(({ offer }) => kindOf(offer) === 'still')),
+      group('Sparkling water', ranked.filter(({ offer }) => kindOf(offer) === 'sparkling')),
+    ];
+  });
 
   /**
    * Every current offer keeps its row whatever the filters; those left out are hidden rather than removed, so a
@@ -102,8 +113,9 @@ export class Leaderboard {
     const keep = (entry: Listed) => matches(entry, filters);
     const { unranked, lapsed, upcoming } = this.everything();
     const others = (list: Listed[]): Placed[] => list.map((entry) => ({ ...entry, shown: keep(entry), rank: null }));
-    const ranked = place(this.ordered(), keep, tiedUnder(this.sort(), this.scores()));
-    return { ranked, unranked: others(unranked), lapsed: lapsed.filter(keep), upcoming: upcoming.filter(keep) };
+    const tied = tiedUnder(this.sort(), this.scores());
+    const groups = this.ordered().map(({ heading, entries }) => ({ heading, entries: place(entries, keep, tied) }));
+    return { groups, unranked: others(unranked), lapsed: lapsed.filter(keep), upcoming: upcoming.filter(keep) };
   });
 
   /** What each row says, worked out once per offer and unit: a filter changes none of it, so no row redraws. */
@@ -114,11 +126,11 @@ export class Leaderboard {
   });
 
   protected readonly rows = computed(() => {
-    const { ranked, unranked, lapsed, upcoming } = this.sections();
+    const { groups, unranked, lapsed, upcoming } = this.sections();
     const views = this.views();
     const row = ({ offer, shown, rank }: Placed) => ({ offer: views.get(offer.id)!, shown, rank });
     return {
-      ranked: ranked.map(row),
+      groups: groups.map(({ heading, entries }) => ({ heading, entries: entries.map(row) })),
       unranked: unranked.map(row),
       lapsed: lapsed.map((entry) => views.get(entry.offer.id)!),
       upcoming: upcoming.map((entry) => views.get(entry.offer.id)!),
@@ -132,10 +144,18 @@ export class Leaderboard {
   protected readonly furnished = signal(false);
   private workedOut = false;
   private readonly drawn = signal(0);
-  private readonly total = computed(() => this.rows().ranked.length + this.rows().unranked.length);
+  private readonly rankedCount = computed(() => this.everything().ranked.length);
+  private readonly total = computed(() => this.rankedCount() + this.rows().unranked.length);
   readonly complete = computed(() => this.furnished() && this.drawn() >= this.total());
-  protected readonly rankedDrawn = computed(() => this.rows().ranked.slice(0, this.drawn()));
-  protected readonly unrankedDrawn = computed(() => this.rows().unranked.slice(0, Math.max(0, this.drawn() - this.rows().ranked.length)));
+  protected readonly rankedDrawn = computed(() => {
+    let remaining = this.drawn();
+    return this.rows().groups.map(({ heading, entries }) => {
+      const rows = entries.slice(0, remaining);
+      remaining -= rows.length;
+      return { heading, rows, lead: rows.find((row) => row.shown)?.offer.id };
+    });
+  });
+  protected readonly unrankedDrawn = computed(() => this.rows().unranked.slice(0, Math.max(0, this.drawn() - this.rankedCount())));
 
   private pending: ReturnType<typeof setTimeout> | undefined;
   private destroyed = false;
@@ -173,21 +193,21 @@ export class Leaderboard {
   }
 
   protected readonly shown = computed(() => {
-    const { ranked, unranked } = this.sections();
+    const { groups, unranked } = this.sections();
     const count = (list: Placed[]) => list.reduce((n, entry) => n + Number(entry.shown), 0);
-    return { ranked: count(ranked), unranked: count(unranked), total: count(ranked) + count(unranked) };
+    const ranked = groups.reduce((n, group) => n + count(group.entries), 0);
+    const other = count(unranked);
+    return { ranked, unranked: other, total: ranked + other };
   });
 
   /**
    * The catalog holds about fifty offers. In a much longer list only the first rows are drawn ahead of need, so
    * that a change of filter still shows within 100 ms (L2-016.6).
    */
-  protected readonly long = computed(() => this.rows().ranked.length > 100);
+  protected readonly long = computed(() => this.rankedCount() > 100);
   protected readonly firstRows = 6;
 
   protected readonly noMatches = computed(() => this.active().length > 0 && !this.shown().total);
-
-  protected readonly leadId = computed(() => this.rows().ranked.find((row) => row.shown)?.offer.id);
 
   /** Offer one change first. When necessary, a single action can remove a pair. */
   protected readonly ways = computed((): Way[] => {

@@ -1,6 +1,6 @@
 # 021 — List still and sparkling apart when sorted by score
 
-**Status:** Open · **Type:** Epic · **Journey:** J05 · **Effort:** 0.225 days
+**Status:** Completed · **Type:** Epic · **Journey:** J05 · **Effort:** 0.225 days
 
 ## Goal
 
@@ -21,7 +21,7 @@
 
 - [x] [082 — Keep cheapest order independent of units](082-keep-cheapest-order-independent-of-units.md)
 - [x] [083 — Keep unranked offers last when sorting by drive](083-keep-unranked-offers-last-when-sorting-by-drive.md)
-- [ ] [084 — Rank still and sparkling scores separately](084-rank-still-and-sparkling-scores-separately.md)
+- [x] [084 — Rank still and sparkling scores separately](084-rank-still-and-sparkling-scores-separately.md)
 
 ## Notes
 

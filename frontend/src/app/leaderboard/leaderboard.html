@@ -32,12 +32,15 @@
     @if (noMatches()) {
       <app-no-matches [summary]="summary()" [ways]="ways()" [verified]="verified()" (taken)="reset($event)" (cleared)="reset()" (changed)="changeFilters($event)" />
     }
-    @if (rows().ranked.length) {
-      <div [hidden]="!shown().ranked">
+    @for (group of rankedDrawn(); track group.heading) {
+      <div class="offer-rows" [hidden]="!group.lead">
+        @if (group.heading) {
+          <h3 class="heading-title offer-rows__kind">{{ group.heading }}</h3>
+        }
         <p class="ledger__head" aria-hidden="true"><span>Store and pack</span><span data-testid="price-heading">Price {{ per() }}</span></p>
-        <ol class="ledger" aria-label="Offers">
-          @for (row of rankedDrawn(); track row.offer.id) {
-            <li app-offer-row [class.ledger__row--far]="long() && $index >= firstRows" [hidden]="!row.shown" [offer]="row.offer" [lead]="row.offer.id === leadId() ? leadText[sort()] : null" (explain)="explain(row.offer.id, $event)">
+        <ol class="ledger" [attr.aria-label]="group.heading ? group.heading + ' by score' : 'Offers'">
+          @for (row of group.rows; track row.offer.id) {
+            <li app-offer-row [class.ledger__row--far]="long() && $index >= firstRows" [hidden]="!row.shown" [offer]="row.offer" [lead]="row.offer.id === group.lead ? leadText[sort()] : null" (explain)="explain(row.offer.id, $event)">
               <div class="ledger__rank" data-testid="rank"><span class="visually-hidden">Rank </span>{{ row.rank }}</div>
             </li>
           }

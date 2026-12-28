@@ -81,6 +81,9 @@ export class Site {
   get sortBy() { return this.page.getByRole('combobox', { name: 'Sort by' }); }
   get visibleOffers() { return this.page.locator('app-leaderboard [data-offer]').filter({ visible: true }); }
   visibleIds = () => this.visibleOffers.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-offer')));
+  scoreList = (kind: 'Still' | 'Sparkling') => this.page.getByRole('list', { name: `${kind} water by score` });
+  scores = (kind: 'Still' | 'Sparkling') => this.scoreList(kind).getByTestId('score').filter({ visible: true });
+  ranks = (kind: 'Still' | 'Sparkling') => this.scoreList(kind).getByTestId('rank').filter({ visible: true });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

@@ -23,3 +23,13 @@
     font-size: var(--font-size-24);
   }
 }
+
+.offer-rows__kind {
+  margin: 0 0 var(--space-4);
+  font: 600 var(--text-size-title)/1.06 var(--font-family-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.offer-rows:not([hidden]) + .offer-rows .offer-rows__kind {
+  margin-top: clamp(var(--space-14), 6vw, var(--space-24));
+}

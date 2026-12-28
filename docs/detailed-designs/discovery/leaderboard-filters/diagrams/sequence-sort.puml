@@ -24,14 +24,19 @@ box "Frontend domain — pure TypeScript" #ECFDF3
   participant "tiedUnder" as t
   participant "place" as p
 end box
-u -> l : Choose closest drive
+u -> l : Choose price, score or drive
 l -> s : scoreAll(listed)
 s --> l : Scores, unaffected by filters
 l -> o : sortRanked(ranked, sort, scores) (L2-017)
 o --> l : Ordered offers
 l -> t : tiedUnder(sort, scores)
 t --> l : Rule for shared ranks
-l -> p : place(ordered, keep, tied)
-p --> l : Ranked rows
+opt sort by score
+  l -> l : Separate still from sparkling
+end
+loop each group
+  l -> p : place(group, keep, tied)
+  p --> l : Ranked rows starting at one
+end
 l --> u : New order, change announced once
 @enduml
