@@ -134,6 +134,10 @@ export class ComparePage {
     if (called.kind === 'mixed') {
       return { kind: 'explain', title: 'Still or sparkling?', why: 'They are different drinks. Choose the kind you want before comparing prices.' };
     }
+    if (called.kind === 'unsized') {
+      const why = called.missing.map(({ store, offer }) => `${placedName(store)} gives no size for ${offer.productName}.`).join(' ');
+      return { kind: 'explain', title: 'We need a pack size.', why };
+    }
     if (called.kind === 'shelf') {
       const { shelf, flyer } = called;
       let why = 'Ask the store to confirm this chain shelf price before you go.';

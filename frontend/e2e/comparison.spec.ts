@@ -225,3 +225,19 @@ test('a cheaper shelf price prompts a call before choosing between flyers', asyn
   await expect(site.verdict).toContainText('Call Real Canadian Superstore first.');
   await expect(site.verdict).toContainText('matches');
 });
+
+// Traces to: L2-025.6, L2-025.9 (part)
+test('an unknown pack size cannot produce an equivalent price or a recommendation', async ({ page }) => {
+  const site = new Site(page);
+  const unsized = 'nofrills-perrier-699';
+  await site.openComparison([fizz, unsized]);
+  await expect(site.verdict).toContainText('We need a pack size.', { timeout: 1700 });
+  await expect(site.verdict).toContainText('Perrier');
+  await expect(site.verdict).not.toContainText('Take the');
+  await expect(site.comparedFact('case', unsized)).toHaveText('Not published');
+  await expect(site.comparedFact('unit', unsized)).toHaveText('Not published');
+  await expect(site.comparisonVessel(unsized)).toHaveCount(0);
+  await expect(site.comparedFact('water-level', unsized)).toContainText('pack size');
+  await site.unit('500 mL').press('Space');
+  await expect(site.comparedFact('unit', unsized)).toHaveText('Not published');
+});

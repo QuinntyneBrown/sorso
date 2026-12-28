@@ -29,12 +29,15 @@ export function buildComparison(entries: Listed[]): Comparison {
 
 export type Decision =
   | { kind: 'mixed' | 'none' }
+  | { kind: 'unsized'; missing: Listed[] }
   | { kind: 'shelf'; shelf: Listed; flyer?: Listed }
   | { kind: 'take'; winner: Listed; next: Listed; cents: bigint; less: bigint };
 
 /** Compare like drinks only. Equal costs go to the nearer store. */
 export function call(entries: Listed[]): Decision {
   if (new Set(entries.map(({ offer }) => kindOf(offer))).size > 1) return { kind: 'mixed' };
+  const missing = entries.filter((entry) => casePrice(entry) === null);
+  if (missing.length && entries.length - missing.length < 2) return { kind: 'unsized', missing };
   const current = entries
     .filter((entry) => isCurrent(entry.status) && casePrice(entry) !== null)
     .sort((a, b) => Number(casePrice(a)! - casePrice(b)!) || a.store.drivingKm - b.store.drivingKm || a.offer.id.localeCompare(b.offer.id));

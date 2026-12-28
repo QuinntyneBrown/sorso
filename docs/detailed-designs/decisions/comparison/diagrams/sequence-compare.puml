@@ -44,6 +44,9 @@ p -> c : call(chosen)
 alt still and sparkling
   c --> p : mixed
   p -> v : Explain the different drinks without a winner
+else missing size prevents comparison
+  c --> p : Unsized offers
+  p -> v : Name the missing sizes
 else shelf observation at the current low
   c --> p : Shelf and optional flyer
   p -> v : Call the store first, give any saving conditionally

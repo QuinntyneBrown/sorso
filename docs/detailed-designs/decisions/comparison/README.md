@@ -28,6 +28,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 
 ### Rules
 
+- Where a listing has no size, spell out why there is no water level and use “Not published” in both price rows. If fewer than two comparable sizes are available, explain the missing pack size in the verdict.
 - When a current shelf price is lowest or tied for lowest among comparable current offers, name the store to call first. Show any saving against the lowest flyer for 12 L conditionally, even if two flyers were selected.
 - If any two columns mix still and sparkling water, explain that the drinks differ before considering a recommendation. Keep the lowest price in text, without styling it as the one to buy.
 - Each column shows a vessel with a visible litre amount and equivalent count of 500 mL bottles. Expose both values in one accessible name. An unsized listing has no level and a plain explanation.

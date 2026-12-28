@@ -196,6 +196,12 @@ export class Site {
   savedComparison = () => this.page.evaluate(() => JSON.parse(localStorage.getItem('sorso.v1.compare')!).value as string[]);
   removeCompared = (id: string) => this.page.locator(`[data-remove="${id}"]`);
   get undoComparison() { return this.toast.getByRole('button', { name: 'Undo' }); }
+  async openComparison(ids: string[], now?: string) {
+    await this.page.addInitScript((selection) => {
+      localStorage.setItem('sorso.v1.compare', JSON.stringify({ v: 1, value: selection }));
+    }, ids);
+    await this.open('/compare', now);
+  }
   async compareFirstThree() {
     await this.open();
     await this.rankedRows.nth(2).waitFor();
