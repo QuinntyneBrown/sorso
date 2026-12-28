@@ -91,3 +91,25 @@ export function projectTraces(inventory: ReadonlyMap<string, string>): Trace[] {
   return globSync(patterns, { cwd: root }).sort().flatMap(file =>
     traces(file.split(path.sep).join('/'), readFileSync(path.join(root, file), 'utf8'), inventory));
 }
+
+interface ManualCheck { id: string; status: 'pending' | 'passed'; reason: string; evidence?: string }
+
+export function manualChecks(records: unknown, inventory: ReadonlyMap<string, string>): ManualCheck[] {
+  if (!Array.isArray(records)) throw new Error('Expected a manual checklist');
+  const seen = new Set<string>();
+  const filled = (value: unknown) => typeof value === 'string' && value.trim().length > 0;
+  return records.map(record => {
+    const { id, status, reason, evidence } = record ?? {};
+    if (!inventory.has(id)) throw new Error('unknown manual criterion ' + id);
+    if (seen.has(id)) throw new Error('duplicate manual check ' + id);
+    seen.add(id);
+    if (!filled(reason)) throw new Error(id + ' needs a manual reason');
+    if (status !== 'pending' && status !== 'passed') throw new Error(id + ' invalid manual status');
+    if (status === 'passed' && !filled(evidence)) throw new Error(id + ' needs evidence');
+    return { id, status, reason, evidence };
+  });
+}
+
+export function projectChecks(inventory: ReadonlyMap<string, string>): ManualCheck[] {
+  return manualChecks(JSON.parse(readFileSync(path.join(root, 'docs/specs/manual-checks.json'), 'utf8')), inventory);
+}

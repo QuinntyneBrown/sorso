@@ -1,0 +1,12 @@
+[
+  {
+    "id": "L2-050.1",
+    "status": "pending",
+    "reason": "The owner must compare the finished artwork, type, icons and copy with the recorded licences and confirm their origins in issue 459."
+  },
+  {
+    "id": "L2-053.3",
+    "status": "pending",
+    "reason": "The ten-minute memory check requires a recorded browser profile in issue 446. A rendering test alone cannot prove the heap growth limit."
+  }
+]

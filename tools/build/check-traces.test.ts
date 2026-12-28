@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { criteria, projectTraces, traces } from './check-traces.ts';
+import { criteria, manualChecks, projectChecks, projectTraces, traces } from './check-traces.ts';
 
 const spec = readFileSync(new URL('../../docs/specs/L2.md', import.meta.url), 'utf8');
 const sample = `## L2-001: Sample
@@ -66,4 +66,25 @@ test('every criterion named by a live test exists in the L2 inventory', () => {
   for (const path of ['frontend/src/', 'frontend/e2e/', 'tools/build/', 'tools/catalog/']) {
     assert.ok(mapped.some(trace => trace.file.startsWith(path)), 'missing traces in ' + path);
   }
+});
+
+// Traces to: L2-058.2 (part)
+test('a manual check needs a valid criterion, a reason and evidence before it can pass', () => {
+  const pending = { id: 'L2-001.1', status: 'pending', reason: 'Requires a recorded site inspection.' };
+  const inventory = criteria(sample);
+  const read = (record: object) => manualChecks([record], inventory);
+  assert.equal(read(pending)[0].status, 'pending');
+  assert.throws(() => read({ ...pending, reason: '  ' }), /L2-001.1.*reason/);
+  assert.throws(() => read({ ...pending, id: 'L2-001.8' }), /unknown.*L2-001.8/);
+  assert.throws(() => read({ ...pending, status: 'passed' }), /L2-001.1.*evidence/);
+  assert.throws(() => read({ ...pending, status: 'done' }), /L2-001.1.*status/);
+  assert.throws(() => manualChecks([pending, pending], inventory), /duplicate.*L2-001.1/);
+  const passed = { ...pending, status: 'passed', evidence: 'Measured on site and recorded in the inspection log.' };
+  assert.equal(read(passed)[0].status, 'passed');
+});
+
+// Traces to: L2-058.2 (part)
+test('the manual register names both explicit manual requirements', () => {
+  const records = projectChecks(criteria(spec));
+  for (const id of ['L2-050.1', 'L2-053.3']) assert.ok(records.some(record => record.id === id), id);
 });
