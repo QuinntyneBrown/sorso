@@ -20,7 +20,7 @@ app-root > main {
 }
 
 /* A source stays a pointer target even when surrounded by fine print. */
-.app :is(.ticketfacts__source, .ledger__verified, .guide__note, p.fine-print, .deal__note) a {
+.app :is(.ticketfacts__source, .offer-row__verified, .guide__note, p.fine-print, .deal__note) a {
   display: inline-flex;
   align-items: center;
   min-width: var(--space-6);

@@ -1,69 +1,60 @@
-.offer-row__pack {
-  font-size: var(--font-size-fine);
-  line-height: 1.35;
-}
+:host { display: block; position: relative; overflow-wrap: anywhere; }
+:host([hidden]) { display: none; }
 
-@media (min-width: 768px) {
-  .offer-row__pack { font-size: var(--font-size-md); }
-}
-
-.offer-row__unit {
-  font-size: var(--font-size-sm);
-  color: var(--color-fg-muted);
-}
-
-:host(.ledger__row--lead) .offer-row__unit { color: inherit; }
-
-.offer-row__note {
-  grid-area: detail;
-  margin-top: var(--space-2);
-  overflow-wrap: anywhere;
-  font-size: var(--font-size-sm);
-}
-
-.offer-row__track + .ledger__detail,
-.offer-row__note + .ledger__detail {
-  grid-row: auto;
-  grid-column: 2 / -1;
-}
-
-.ledger__store {
-  justify-self: start;
-  color: inherit;
-}
-
-/* A caveat or a long condition must wrap rather than widen the card. */
-.ledger__detail,
-.ledger__status {
-  overflow-wrap: anywhere;
-}
-
-.score {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Far down a long list a row is not laid out or painted until it is near, so the list still answers at once. */
-:host(.ledger__row--far) {
+/* Offscreen batches keep their place without laying out the entire list. */
+:host(.offer-row--far) {
   content-visibility: auto;
   contain-intrinsic-size: auto var(--size-184);
 }
 
-/* The design system makes a row a grid, which would otherwise win over `hidden`. */
-:host([hidden]) {
-  display: none;
-}
-
+.offer-row__main { display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 300px) 170px 30px; align-items: center; gap: 0 var(--space-5); padding: var(--space-6) 0 18px; }
+.offer-row__name { font: 650 var(--font-size-xl)/1.25 var(--font-family-text); letter-spacing: -0.01em; }
+.offer-row__pack { color: var(--color-fg-muted); font-size: var(--font-size-md); }
+.offer-row__note { margin-top: var(--space-2); overflow-wrap: anywhere; }
+.offer-row__side { font-size: var(--text-size-fine-print); color: var(--color-fg-muted); }
+.offer-row__price { text-align: right; }
+.offer-row__amount { display: block; font: 600 clamp(38px, 3.7vw, 54px)/1 var(--font-family-display); letter-spacing: -0.03em; }
+.offer-row__unit { font-size: var(--font-size-sm); color: var(--color-fg-muted); }
 .offer-row__track { position: relative; height: 20px; border-radius: var(--radius-xs) var(--radius-full) var(--radius-full) var(--radius-xs); overflow: hidden; background: color-mix(in srgb, var(--color-fg-default) 5%, transparent); }
 .offer-row__water { position: absolute; inset: 0 auto 0 0; width: var(--fill, 0%); border-radius: 0 var(--radius-full) var(--radius-full) 0; background: var(--color-level); transition: width var(--duration-water) var(--ease-settle), background var(--duration-press) var(--ease-standard); }
-.offer-row__track { grid-column: 1 / -1; margin-top: var(--space-3); }
-:host(.ledger__row--lead) .offer-row__water { background: var(--color-on-pool); }
-:host(.ledger__row--lead) .offer-row__track { height: 30px; }
 
-@media (max-width: 767px) {
-  .offer-row__track { height: 12px; }
-  :host(.ledger__row--lead) .offer-row__track { height: 18px; }
+.offer-row__main > * { min-width: 0; }
+.offer-row__name, .offer-row__toggle {
+  background: none;
+  border: 0;
+  text-align: left;
+  color: inherit;
+  min-height: var(--space-6);
+  padding: 0;
+  cursor: pointer;
 }
+.offer-row__name:hover { text-decoration: underline; }
+.offer-row__toggle { display: grid; place-items: center; min-height: 44px; }
+.offer-row__chev { transition: transform var(--duration-turn) var(--ease-standard); }
+.offer-row__toggle[aria-expanded='true'] .offer-row__chev { transform: rotate(180deg); }
+.offer-row__amount, .score { font-variant-numeric: tabular-nums; }
+.offer-row__status { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+.offer-row__verified a { color: inherit; }
+.offer-row__detail { display: grid; gap: var(--space-2); padding-block: var(--space-4); }
+.score { margin-top: var(--space-1); color: var(--color-fg-default); }
+:host(.offer-row--stale) .offer-row__amount { color: var(--color-fg-muted); text-decoration: line-through; }
+:host(.offer-row--win) .offer-row__water, :host(:hover) .offer-row__water { background: var(--color-water); }
+:host(.offer-row--win) .offer-row__track { height: 30px; }
 
+@media (width < 992px) {
+  .offer-row__main { grid-template-columns: 46px minmax(0, 1fr) minmax(0, 210px) 120px 26px; gap: 0 14px; }
+}
+@media (width < 768px) {
+  .offer-row__main { grid-template-columns: 30px minmax(0, 1fr) auto; gap: var(--space-2); align-items: start; }
+  .offer-row__name { font-size: var(--font-size-body); }
+  .offer-row__pack { font-size: var(--font-size-fine); }
+  .offer-row__side { grid-area: 2 / 2 / 3 / 4; font-size: var(--font-size-sm); }
+  .offer-row__price { grid-area: 1 / 3; max-width: 7rem; }
+  .offer-row__amount { font-size: 32px; }
+  .offer-row__toggle { grid-area: 2 / 3; align-self: end; justify-self: end; width: 36px; }
+  .offer-row__track { height: 12px; }
+  :host(.offer-row--win) .offer-row__track { height: 18px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .offer-row__water { transition: none; }
+  .offer-row__water, .offer-row__chev { transition: none; }
 }

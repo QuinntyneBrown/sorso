@@ -14,9 +14,9 @@ import { ProofButton } from '../proof-button/proof-button';
   templateUrl: './offer-row.html',
   styleUrl: './offer-row.scss',
   host: {
-    class: 'ledger__row',
-    '[class.ledger__row--lead]': 'lead()',
-    '[class.ledger__row--stale]': 'lapsed()',
+    class: 'offer-row',
+    '[class.offer-row--win]': 'lead()',
+    '[class.offer-row--stale]': 'lapsed()',
     '[attr.data-offer]': 'offer().id',
   },
 })
@@ -27,7 +27,7 @@ export class OfferRow {
     const level = this.level();
     return level && (level.tenths / 10).toFixed(1);
   });
-  /** The first offer of the ranked list carries the art and says why it is first. */
+  /** The first offer of the ranked list says why it is first. */
   readonly lead = input<string | null>(null);
   readonly lapsed = input(false);
   /** The control that asked for the explanation, so focus can return to it. */

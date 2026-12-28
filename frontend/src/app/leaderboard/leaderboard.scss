@@ -13,7 +13,7 @@
 }
 
 /* The rank is handed into each row, so that when a filter moves the ranks up no row redraws (L2-016.6). */
-.ledger__rank--none::before {
+.offer-row__rank--none::before {
   content: '–';
 }
 
@@ -38,7 +38,7 @@
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.offer-rows:not([hidden]) + .offer-rows .offer-rows__kind {
+.board__group:not([hidden]) + .board__group .offer-rows__kind {
   margin-top: clamp(var(--space-14), 6vw, var(--space-24));
 }
 
@@ -64,4 +64,13 @@
 
 @media (width <= 767px) {
   .subheading { margin-top: var(--space-14); margin-bottom: 14px; }
+}
+
+.offer-rows { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.offer-row__rank { font: 600 var(--font-size-2xl)/1 var(--font-family-display); color: var(--color-fg-muted); }
+.offer-row--win .offer-row__rank { display: inline-grid; place-items: center; width: 46px; height: 46px; margin-left: -4px; border-radius: 50%; background: var(--color-winner); color: var(--color-on-winner); }
+.offer-row__rank { font-variant-numeric: tabular-nums; }
+@media (width < 768px) {
+  .offer-row__rank { font-size: 20px; }
+  .offer-row--win .offer-row__rank { width: 30px; height: 30px; margin: 0; font-size: var(--font-size-body); }
 }

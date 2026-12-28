@@ -180,7 +180,7 @@ export class Leaderboard {
   protected expandRows(list: 'ranked' | 'unranked'): void {
     const ranked = list === 'ranked';
     const first = this.host.nativeElement.querySelector<HTMLButtonElement>(
-      ranked ? 'ol > li[hidden] button' : 'ul.ledger > li[hidden] button',
+      ranked ? 'ol > li[hidden] button' : 'ul.offer-rows > li[hidden] button',
     );
     (ranked ? this.rankedOpen : this.unrankedOpen).set(true);
     afterNextRender(() => first?.focus(), { injector: this.injector });

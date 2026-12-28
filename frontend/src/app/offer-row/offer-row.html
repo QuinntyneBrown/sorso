@@ -1,100 +1,82 @@
-@if (lead()) {
-  <div class="ledger__art">
-    <div class="slab__ice" aria-hidden="true">
-      <img class="slab__ice-bed slab__ice-bed--light" alt="" src="art/slab-ice-bed-1-light.svg" />
-      <img class="slab__ice-bed slab__ice-bed--dark" alt="" src="art/slab-ice-bed-1-dark.svg" />
-      <img class="slab__bottle slab__bottle--light" alt="" src="art/slab-bottle-1-light.svg" />
-      <img class="slab__bottle slab__bottle--dark" alt="" src="art/slab-bottle-1-dark.svg" />
-    </div>
-    <p class="ledger__lead">
-      @if (lead()!.includes('Il Sorso')) {
-        Top <span lang="it">Il Sorso</span> score
-      } @else {
-        {{ lead() }}
-      }
-    </p>
-  </div>
-}
-<ng-content />
-<div class="ledger__main">
-  <button class="ledger__store" type="button" (click)="openDossier(offer().storeId, $event)">
-    <span data-testid="store">{{ offer().store }}</span>&ngsp;
-    @if (offer().branch) {
-      <span class="ledger__branch">{{ offer().branch }}</span>
-    }
-    <span class="visually-hidden">, store dossier</span>
-  </button>
-  <p class="offer-row__pack">{{ offer().what }}</p>
-  <p class="ledger__status">
-    @for (badge of offer().badges; track badge.text) {
-      <span class="badge" [class]="'badge--' + badge.tone">
-        @if (badge.icon) {
-          <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Zm0 7v5m0 3v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        }
-        {{ badge.text }}
+<div class="offer-row__main">
+  <ng-content />
+  <div class="offer-row__what">
+    <button class="offer-row__name" type="button" (click)="openDossier(offer().storeId, $event)">
+      <span data-testid="store">{{ offer().store }}</span>
+      <span class="visually-hidden">{{ offer().branch ? ', ' + offer().branch : '' }}, store dossier</span>
+    </button>
+    <p class="offer-row__pack">{{ offer().what }}</p>
+    @if (lead(); as label) {
+      <span class="visually-hidden">
+        @if (label.includes('Il Sorso')) { Top <span lang="it">Il Sorso</span> score } @else { {{ label }} }
       </span>
     }
-    <span class="ledger__verified">
-      {{ offer().verified }} ·
-      @if (offer().sourceUrl; as url) {
-        <a [href]="url" [attr.aria-label]="offer().sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
-      } @else {
-        No source link
-      }
-      · <app-proof-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
-    </span>
-  </p>
-  @if (offer().notRated) {
-    <p class="ledger__status"><span class="badge" data-testid="not-rated">Not rated: {{ offer().notRated }}</span></p>
-  }
-  @if (offer().condition) {
-    <p class="ledger__status">{{ offer().condition }}</p>
-  }
-</div>
-@if (offer().serving) {
-  <div class="ledger__side" data-testid="side">
-    <span class="ledger__serving">{{ offer().serving }}</span>
+    @if (offer().notRated) {
+      <p class="offer-row__status"><span class="badge" data-testid="not-rated">Not rated: {{ offer().notRated }}</span></p>
+    }
+    @if (offer().condition) {
+      <p class="offer-row__status">{{ offer().condition }}</p>
+    }
+    @if (offer().packRange || offer().caveat) {
+      <div class="offer-row__note">
+        @if (offer().packRange) { <p>{{ offer().packRange }}</p> }
+        @if (offer().caveat) { <p>{{ offer().caveat }}</p> }
+      </div>
+    }
   </div>
-}
-<div class="ledger__price" data-testid="price">
-  <div class="ledger__amount" data-testid="amount">{{ offer().amount }}</div>
-  @if (offer().sized) {
-    <span class="offer-row__per offer-row__unit">{{ offer().per }}</span>
-  } @else {
-    <div class="ledger__sold">as sold</div>
-  }
-  @if (offer().score !== null) {
-    <button class="score" type="button" aria-haspopup="dialog" (click)="explainScore($event)">
-      <span class="score__num" data-testid="score" [style.--v]="offer().score">{{ offer().score }}</span>&ngsp;
-      <span lang="it">Il Sorso</span><span class="visually-hidden"> score out of 100, how this is scored: {{ offer().product }} at {{ offer().store }}</span>
-    </button>
-  } @else {
-    <button class="score score--none" type="button" aria-haspopup="dialog" (click)="explainScore($event)">
-      Not rated<span class="visually-hidden">, why: {{ offer().product }} at {{ offer().store }}</span>
-    </button>
-  }
-  <button class="ledger__more" type="button" [attr.aria-expanded]="open()" [attr.aria-controls]="open() ? detailId() : null" (click)="toggle()">
-    {{ open() ? 'Less' : 'More' }}<span class="visually-hidden"> about {{ offer().product }} at {{ offer().store }}</span>
-    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  <div class="offer-row__side" data-testid="side">
+    @if (offer().branch) { <span class="offer-row__branch">{{ offer().branch }}</span> }
+    <p class="offer-row__status">
+      @for (badge of offer().badges; track badge.text) {
+        <span class="badge" [class]="'badge--' + badge.tone">
+          @if (badge.icon) {
+            <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Zm0 7v5m0 3v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          }
+          {{ badge.text }}
+        </span>
+      }
+      <span class="offer-row__verified">
+        {{ offer().verified }} ·
+        @if (offer().sourceUrl; as url) {
+          <a [href]="url" [attr.aria-label]="offer().sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+        } @else {
+          No source link
+        }
+        · <app-proof-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
+      </span>
+    </p>
+    @if (offer().serving) { <p>{{ offer().serving }}</p> }
+    @if (offer().score !== null) {
+      <button class="score" type="button" aria-haspopup="dialog" (click)="explainScore($event)">
+        <span class="score__num" data-testid="score" [style.--v]="offer().score">{{ offer().score }}</span>&ngsp;
+        <span lang="it">Il Sorso</span><span class="visually-hidden"> score out of 100, how this is scored: {{ offer().product }} at {{ offer().store }}</span>
+      </button>
+    } @else {
+      <button class="score score--none" type="button" aria-haspopup="dialog" (click)="explainScore($event)">
+        Not rated<span class="visually-hidden">, why: {{ offer().product }} at {{ offer().store }}</span>
+      </button>
+    }
+  </div>
+  <div class="offer-row__price" data-testid="price">
+    <b class="offer-row__amount" data-testid="amount">{{ offer().amount }}</b>
+    <span class="offer-row__unit">{{ offer().sized ? offer().per : 'as sold' }}</span>
+  </div>
+  <button class="offer-row__toggle" type="button" [attr.aria-expanded]="open()" [attr.aria-controls]="open() ? detailId() : null" (click)="toggle()">
+    <span class="visually-hidden">{{ open() ? 'Less' : 'More' }} about {{ offer().product }} at {{ offer().store }}</span>
+    <svg aria-hidden="true" class="offer-row__chev" width="22" height="22" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
   </button>
 </div>
-@if (offer().packRange || offer().caveat) {
-  <div class="offer-row__note">
-    @if (offer().packRange) { <p>{{ offer().packRange }}</p> }
-    @if (offer().caveat) { <p>{{ offer().caveat }}</p> }
-  </div>
-}
 @if (level(); as water) {
   <div class="offer-row__track" role="img" [attr.aria-label]="'One dollar buys the equivalent of ' + bottles() + ' bottles of 500 mL'">
     <div class="offer-row__water" [style.--fill]="water.fill + '%'"></div>
   </div>
 }
 @if (open()) {
-  <div class="ledger__detail" data-testid="detail" [id]="detailId()">
+  <div class="offer-row__detail" data-testid="detail" [id]="detailId()">
     <p><strong>{{ offer().product }}</strong></p>
     <p>{{ offer().facts }}</p>
     @if (bottles(); as count) { <p>One dollar buys {{ count }} × 500 mL</p> }
-    <p class="ledger__detail-facts">{{ offer().detailFacts }}</p>
+    <p class="offer-row__detail-facts">{{ offer().detailFacts }}</p>
     <div class="deal__acts">
       <app-save-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
       <app-compare-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />

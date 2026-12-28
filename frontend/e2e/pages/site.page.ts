@@ -524,6 +524,11 @@ export class Site {
   }
   get coverage() { return this.page.getByTestId('catalog-summary'); }
   get resultsStatus() { return this.page.getByRole('status').filter({ has: this.count }); }
+  get firstGrid() { return this.rankedRows.first().locator('.offer-row__main'); }
+  get firstEvidence() { return this.rankedRows.first().locator('.offer-row__side'); }
+  get firstPack() { return this.rankedRows.first().locator('.offer-row__pack'); }
+  get firstSource() { return this.rankedRows.first().getByRole('link', { name: /^Source/ }); }
+  get firstProof() { return this.rankedRows.first().getByRole('button', { name: /^Proof/ }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

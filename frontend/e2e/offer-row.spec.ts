@@ -190,3 +190,30 @@ test('board summary counts the full catalog and announces the selected unit', as
   await expect(site.resultsStatus).toBeVisible();
   expect(await site.overflow()).toBe(0);
 });
+
+// Traces to: L2-006.1 (part), L2-006.2 (part), L2-050.2 (part)
+test('ranked grid separates store, evidence, amount and disclosure at tablet and desktop', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.firstGrid).toHaveCSS('display', 'grid', { timeout: 1200 });
+  await expect(site.priceRanks.first()).toHaveText('Rank 1');
+  await expect(site.rankedStore(0)).toContainText('Food Basics & Pharmacy');
+  await expect(site.firstPack).toContainText('Selection, $3.29 for 24 × 500 mL');
+  await expect(site.firstEvidence).toContainText('Ends Dec 30');
+  await expect(site.firstEvidence).toContainText('Checked Dec 27');
+  await expect(site.firstSource).toHaveAttribute('href', /^https:\/\//);
+  await expect(site.firstProof).toBeVisible();
+  await expect(site.leadingPrice).toContainText('$0.27');
+  for (const width of [768, 1280]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.evaluate(() => document.fonts.ready);
+    let right = 0;
+    for (const part of [site.priceRanks.first(), site.firstPack, site.firstEvidence, site.leadingPrice, site.moreForRank(0)]) {
+      const box = (await part.boundingBox())!;
+      expect(box.x).toBeGreaterThan(right);
+      right = box.x + box.width;
+    }
+    expect(right).toBeLessThanOrEqual(width);
+    expect(await site.overflow()).toBe(0);
+  }
+});
