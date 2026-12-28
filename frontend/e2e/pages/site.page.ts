@@ -394,6 +394,10 @@ export class Site {
   dossierOfferSource = (id: string) => this.dossierOffer(id).getByRole('link', { name: /^Source for/ });
   get dossierAmounts() { return this.dialog.locator('.deal__amount'); }
   get dossierSaves() { return this.dialog.getByRole('button', { name: /^Add to La Mia Lista/ }); }
+  get unsavedNotice() { return this.page.getByTestId('unsaved-notice'); }
+  get storageReset() { return this.page.getByTestId('storage-notice'); }
+  get dismissUnsaved() { return this.unsavedNotice.getByRole('button', { name: 'Dismiss notice' }); }
+  get listaLink() { return this.page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /La Mia Lista/i }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

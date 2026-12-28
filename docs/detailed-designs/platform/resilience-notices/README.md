@@ -70,6 +70,8 @@ Stored text is untrusted. Only shapes that a codec accepts reach a store, and an
 
 ### Test strategy
 
+Make access to localStorage throw before the theme script runs. The four device choices stay usable in memory. Count one non-sensitive console diagnostic, dismiss the one notice and continue navigating in the same tab.
+
 `journeys.spec.ts` covers a filter that matches nothing and the stale notice. `tabs.spec.ts` checks all four shared choices with two live pages. It checks the exact keys and values after filtering, calculating and asking a question. The failure, offline and toast states still need tests.
 
 ### Not built
