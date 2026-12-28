@@ -18,7 +18,7 @@
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [490 — Check the production dependency lock](490-check-the-production-dependency-lock.md)
+- [x] [490 — Check the production dependency lock](490-check-the-production-dependency-lock.md)
 - [ ] [491 — Run the production dependency audit](491-run-the-production-dependency-audit.md)
 - [ ] [492 — Exclude privileged routes and server forms](492-exclude-privileged-routes-and-server-forms.md)
 
