@@ -257,3 +257,26 @@ test('the last minute of a flyer rolls into the new day without a reload', async
   ]);
   expect(navigations).toEqual([]);
 });
+
+
+// Traces to: L2-035.3
+test('the offer count, usual case price and saving change together on catalog refresh', async ({ page }) => {
+  const site = new Site(page);
+  await site.open();
+  await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');
+  await expect(site.heroSaving).toContainText('5.5% below the usual $3.48');
+  await expect(site.heroSaving).toContainText('7 still water prices');
+
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    const removed = ['nofrills-shelf-spring-24x500-298', 'rcss-shelf-spring-24x500-329'];
+    json.offers = json.offers.filter((offer: { id: string }) => !removed.includes(offer.id));
+    await route.fulfill({ json });
+  });
+  await page.reload();
+  // Remaining still packs are all 12 L, in cents: 329, 348, 399, 599, 999.
+  const tenths = Math.round((399 - 329) * 1000 / 399);
+  await expect(site.count).toHaveText('14 offers: 9 ranked, 5 unranked');
+  await expect(site.heroSaving).toContainText(`${tenths / 10}% below the usual $3.99`);
+  await expect(site.heroSaving).toContainText('the middle of 5 still water prices');
+});

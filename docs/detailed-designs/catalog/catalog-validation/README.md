@@ -33,6 +33,7 @@ An unknown value stays unknown. The schema holds `null` where a listing is silen
 
 ### Rules
 
+- After removing the two least expensive shelf offers in the fixture, compare the visible count, median and saving with the five remaining still prices. Reload to prove the previous values are gone.
 - The build and the browser share `priceError` from `domain/conversion.ts`. A price of zero or less, or a `pack` offer without a positive volume, is refused in both places.
 - `check` refuses a duplicate id, an unknown store, a window that ends before it starts, and a shelf price without a caveat. Both `check` and `parseCatalog` call `hasShelfCaveat` to require a shelf caveat with at least one non-whitespace character.
 - An entry that is not an object is reported by its place, such as `offers[16]`, and the other records are still checked.
