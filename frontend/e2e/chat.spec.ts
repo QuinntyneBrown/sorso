@@ -218,3 +218,19 @@ test('chat explains why a named shelf observation never wins a flyer ranking', a
   await expect(site.answer.nth(1)).not.toContainText('No Frills');
   await expect(site.chatPriceSource).toHaveCount(0);
 });
+
+// Traces to: L2-061.1
+test('private chat entry offers three examples and limits a labelled question to 500 characters', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  await expect(site.heading).toHaveAccessibleName(/^Ask sorso\.?$/);
+  await expect(site.chatPrivacy).toContainText('Private on this device');
+  await expect(site.questionBox).toHaveAttribute('maxlength', '500', { timeout: 1500 });
+  await expect(site.chatExamples).toHaveText([
+    'Where’s the cheapest still water?',
+    'How much for 3 cases of Eska?',
+    'Any sparkling water within 5 km?',
+  ]);
+  await site.questionBox.fill('a'.repeat(501));
+  await expect(site.questionBox).toHaveValue('a'.repeat(500));
+});

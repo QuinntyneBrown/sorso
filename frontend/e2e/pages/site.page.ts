@@ -327,6 +327,9 @@ export class Site {
   get chatStoreDetails() { return this.answer.last().getByRole('link', { name: 'Store details' }); }
   get chatPriceSource() { return this.answer.last().getByRole('link', { name: /Checked on/ }).first(); }
   get chatOffers() { return this.answer.last().locator('.chat__offer'); }
+  get questionBox() { return this.page.getByRole('textbox', { name: 'Ask about water' }); }
+  get chatExamples() { return this.page.locator('app-chat-page .chat__starter'); }
+  get chatPrivacy() { return this.page.locator('app-chat-page form').getByRole('status'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

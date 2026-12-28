@@ -75,6 +75,8 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Test strategy
 
+The private entry test covers the named heading and textbox, the enforced character limit, the three example questions and the on-device privacy text.
+
 `domain.spec.ts` covers `shoppingQuery`, including unlisted names, ordinary wording and follow-ups. `journeys.spec.ts` covers the price of three cases and the replies for what the catalog does not hold.
 
 ## Requirements
