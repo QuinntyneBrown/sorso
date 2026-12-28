@@ -307,6 +307,9 @@ export class Site {
   selectionMatchesDeal = () => this.manualDealText.evaluate((node: HTMLTextAreaElement) =>
     node.selectionStart === 0 && node.selectionEnd === node.value.length && node.value.length > 0,
   );
+  disableSharing = () => this.page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+  });
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

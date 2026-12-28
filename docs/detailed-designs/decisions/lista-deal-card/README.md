@@ -32,6 +32,7 @@ The list stores ids and not prices, so a saved offer always shows its present st
 
 ### Rules
 
+- If the share sheet fails or is absent, copy the complete card text and announce success once. When neither API works, preselect that same text in the dialog. Closing returns focus to Share.
 - Check the three fields sent to the native share sheet against a fixed offer. A cancellation is terminal. It must not initiate a clipboard write or display feedback.
 - “Copy deal text” calls `ShareService.copy` directly. It uses the same message and canonical card address as Share. A clipboard refusal opens the selected text, and closing the dialog returns focus to the invoking control.
 - Each card reuses `CompareButton`. Only the displayed id is toggled, and the comparison selection, three-offer refusal and Undo stay with `CompareStore`.

@@ -155,3 +155,40 @@ test('cancelling the native share sheet stays quiet and never copies the message
   await expect(site.alert).toHaveCount(0);
   await expect(site.shareDeal).toBeFocused();
 });
+
+for (const reason of ['absent', 'failed'] as const) {
+  // Traces to: L2-027.2
+  test(`when ${reason}, share falls back to one clipboard write and an announcement`, async ({ page }) => {
+    const site = new Site(page);
+    if (reason === 'absent') await site.disableSharing();
+    else await site.captureShares('failed');
+    await site.captureClipboard();
+    await site.open(`/deal/${metro}?from=private`);
+    await site.shareDeal.press('Enter');
+    await expect(site.copiedNotice).toHaveCount(1);
+    const copies = await site.copiedDeals();
+    expect(copies).toHaveLength(1);
+    expect(copies[0]).toContain('Eska Spring Water at Metro: $0.50/L.');
+    expect(copies[0].endsWith(new URL(`/deal/${metro}`, page.url()).href)).toBe(true);
+    expect(copies[0]).not.toContain('private');
+    await expect(site.dialog).toHaveCount(0);
+  });
+}
+
+// Traces to: L2-027.3
+test('share falls back to selected text and returns focus when the clipboard is absent', async ({ page }) => {
+  const site = new Site(page);
+  await site.disableSharing();
+  await site.captureClipboard('absent');
+  await site.open(`/deal/${food}`);
+  await site.shareDeal.press('Enter');
+  await expect(site.manualDealText).toBeFocused({ timeout: 1800 });
+  expect(await site.selectionMatchesDeal()).toBe(true);
+  const text = await site.manualDealText.inputValue();
+  expect(text).toContain('Selection Spring Water at Food Basics & Pharmacy');
+  expect(text).toContain('confirm in store');
+  expect(text.endsWith(page.url())).toBe(true);
+  await expect(site.copiedNotice).toHaveCount(0);
+  await site.manualDealText.press('Escape');
+  await expect(site.shareDeal).toBeFocused();
+});
