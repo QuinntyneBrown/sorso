@@ -35,7 +35,7 @@ Each reserved slice covers one observable result. Start from a failing check, ap
 
 ## All issues
 
-Implement in number order: each issue depends only on lower numbers. "Owner" marks one that needs a decision, an account or a manual check by the owner (see its Notes).
+Pick the lowest ready slice in the relevant queue. An epic tracks its children and is complete only after they all pass. A dependency on an epic waits for all its children. "Owner" marks one that needs a decision, an account or a manual check by the owner (see its Notes).
 
 | # | Issue | Journey | Days | Owner |
 | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Implement in number order: each issue depends only on lower numbers. "Owner" mar
 | 007 | [Audit production dependencies in npm test](007-audit-production-dependencies-in-npm-test.md) | J22 | 0.5 |  |
 | 008 | [Move the app shell to the design system](008-move-the-app-shell-to-the-design.md) | J20 | 3 |  |
 | 009 | [Restyle notices and toasts and finish their behaviour](009-restyle-notices-and-toasts-and-finish-their.md) | J19 | 2 |  |
-| 010 | [Keep unit, theme and comparison in step across tabs](010-keep-unit-theme-and-comparison-in-step.md) | J19 | 1 |  |
+| 010 | Epic · [Keep unit, theme and comparison in step across tabs](010-keep-unit-theme-and-comparison-in-step.md) | J19 | 0.3 |  |
 | 011 | [Restyle the best buy](011-restyle-the-best-buy.md) | J01 | 3 |  |
 | 012 | [Complete the best buy: shelf price actions, score and saving](012-complete-the-best-buy-shelf-price-actions.md) | J01 | 2 |  |
 | 013 | [Add "One dollar buys"](013-add-one-dollar-buys.md) | J02 | 2 |  |
@@ -105,3 +105,8 @@ Implement in number order: each issue depends only on lower numbers. "Owner" mar
 | 064 | [Propose a price refresh for review](064-propose-a-price-refresh-for-review.md) | J21 | 3 | Yes |
 | 065 | [Check the content security policy in the built page](065-check-the-built-content-security-policy.md) | J22 | 0.05 |  |
 | 066 | [Reject shelf prices without a readable caveat](066-reject-shelf-prices-without-a-caveat.md) | J21 | 0.05 |  |
+| 067 | [Sync the selected unit between tabs](067-sync-the-selected-unit-between-tabs.md) | J19 | 0.05 |  |
+| 068 | [Sync the theme between tabs](068-sync-the-theme-between-tabs.md) | J19 | 0.05 |  |
+| 069 | [Sync comparison selections between tabs](069-sync-comparison-selections-between-tabs.md) | J19 | 0.1 |  |
+| 070 | [Verify that ticket changes reach another tab](070-verify-that-ticket-changes-reach-another-tab.md) | J19 | 0.05 |  |
+| 071 | [Limit saved choices to the four device keys](071-limit-saved-choices-to-the-four-device-keys.md) | J19 | 0.05 |  |

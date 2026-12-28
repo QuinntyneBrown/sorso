@@ -1,6 +1,6 @@
 # 010 — Keep unit, theme and comparison in step across tabs
 
-**Status:** Open · **Type:** Slice · **Journey:** J19 · **Effort:** 1 day
+**Status:** Open · **Type:** Epic · **Journey:** J19 · **Effort:** 0.3 days
 
 ## Goal
 
@@ -14,18 +14,15 @@ A choice made in one tab shows in the others without a reload.
 
 - [Device state, notices and recovery](../detailed-designs/platform/resilience-notices/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [067 — Sync the selected unit between tabs](067-sync-the-selected-unit-between-tabs.md)
+- [ ] [068 — Sync the theme between tabs](068-sync-the-theme-between-tabs.md)
+- [ ] [069 — Sync comparison selections between tabs](069-sync-comparison-selections-between-tabs.md)
+- [ ] [070 — Verify that ticket changes reach another tab](070-verify-that-ticket-changes-reach-another-tab.md)
+- [ ] [071 — Limit saved choices to the four device keys](071-limit-saved-choices-to-the-four-device-keys.md)
 
 ## Notes
 
