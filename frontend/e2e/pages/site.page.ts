@@ -434,6 +434,8 @@ export class Site {
   get localPrice() { return this.page.getByRole('textbox', { name: 'Sticker price $' }); }
   get localPack() { return this.page.getByRole('combobox', { name: 'Pack', exact: true }); }
   get localResult() { return this.page.getByTestId('sticker-sum'); }
+  get loadAlert() { return this.page.locator('app-load-error').getByRole('alert'); }
+  get retryLoad() { return this.page.locator('app-load-error').getByRole('button', { name: 'Retry', exact: true }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

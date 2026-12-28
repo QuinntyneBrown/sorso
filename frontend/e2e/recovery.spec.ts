@@ -190,3 +190,53 @@ test('a shopper can calculate a pack during loading and then read the prices', a
   await expect(site.count).toHaveText('16 offers: 9 ranked, 7 unranked');
   await expect(site.localResult).toHaveCount(0);
 });
+
+const catalogRequest = '**/data/catalog.*.json';
+const loadWarning = /^console warning: sorso: the price catalog did not load \(/;
+const transportError = /^console error: Failed to load resource: .*\/data\/catalog\.[\w-]+\.json\)$/;
+
+for (const [fault, reason] of [
+  [404, 'HTTP 404'], [500, 'HTTP 500'], ['network', 'the request failed'],
+  ['json', 'the file is not JSON'], ['timeout', 'no answer in 10 seconds'],
+] as const) {
+  // Traces to: L2-046.1, L2-046.2, L2-059.3
+  test('catalog failure recovers without reloading after ' + fault, async ({ page, guard }) => {
+    const site = new Site(page);
+    const messages: string[] = [];
+    guard.allow(loadWarning);
+    guard.allow(transportError);
+    page.on('console', message => { if (message.text().startsWith('sorso:')) messages.push(message.text()); });
+    const gate = Promise.withResolvers<void>();
+    let calls = 0;
+    await page.route(catalogRequest, async route => {
+      if (++calls > 1) return route.continue();
+      if (typeof fault === 'number') return route.fulfill({ status: fault });
+      if (fault === 'network') return route.abort('failed');
+      if (fault === 'json') return route.fulfill({ contentType: 'application/json', body: '{not-a-price-list' });
+      await gate.promise;
+      await route.abort('timedout');
+    });
+    const loading = site.open();
+    try {
+      if (fault === 'timeout') {
+        await expect(site.homeBusy).toBeVisible();
+        await page.clock.fastForward(10_000);
+      }
+      await expect(site.heading).toHaveText('The list didn’t arrive');
+      await expect(site.loadAlert).toContainText('The price list failed to load.');
+      await expect(site.heroPrice).toHaveCount(0);
+      await expect(site.rankedRows).toHaveCount(0);
+      expect(messages).toEqual(['sorso: the price catalog did not load (' + reason + ')']);
+    } finally {
+      gate.resolve();
+      await loading;
+    }
+    const original = await page.evaluateHandle(() => document);
+    await site.retryLoad.press('Enter');
+    await expect(site.heroPrice).toHaveText('$0.27');
+    await expect(site.heading).toBeFocused();
+    expect(await original.evaluate(previous => previous === document)).toBe(true);
+    expect(calls).toBe(2);
+    expect(messages).toHaveLength(1);
+  });
+}
