@@ -337,3 +337,18 @@ test('phone comparison keeps all three sets of facts aligned with the store and 
   }
   expect(await site.overflow()).toBeLessThanOrEqual(0);
 });
+
+// Traces to: L2-005.4, L2-025.1 (part), L2-014.1 (part)
+test('regional comparison headings and verdicts qualify the branch once', async ({ page }) => {
+  const site = new Site(page);
+  const name = 'Metro (Outside Mississauga)';
+  await site.markRegional('metro-iona');
+  await site.openComparison([food, metro]);
+  await expect(site.comparisonStores.nth(1)).toHaveText(name, { timeout: 1500 });
+  await expect(site.verdict).toContainText('$2.70 under ' + name + '.');
+  expect((await site.verdict.innerText()).match(/Outside Mississauga/g)).toHaveLength(1);
+  await site.comparedScore(metro).press('Enter');
+  await expect(site.dialog).toContainText(name);
+  await page.keyboard.press('Escape');
+  await expect(site.comparedScore(metro)).toBeFocused();
+});

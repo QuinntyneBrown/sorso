@@ -577,6 +577,7 @@ export class Site {
   get packVolume() { return this.calculatorRegion.getByLabel('Total volume (mL)'); }
   get stickerVerdict() { return this.calculatorRegion.getByTestId('versus-hero'); }
   get dealProof() { return this.dealCard.getByRole('button', { name: /^Proof for/ }); }
+  comparedScore = (id: string) => this.comparedFact('score', id).getByRole('button');
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
