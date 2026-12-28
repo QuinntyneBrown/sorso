@@ -31,6 +31,7 @@ Tests run against the production build, a controlled clock and the fixture catal
 
 ### Rules
 
+- The static tests parse component decorators with the TypeScript compiler. Each component has its own folder and references HTML and SCSS files there. Inline templates, inline styles and missing files fail the check.
 - Run one Playwright worker for every two available CPUs, with at least one worker and at most eight. Every worker uses an isolated browser context and the same read-only fixture. The push check still runs the entire suite.
 - `Site.open` installs the test clock before the page loads, at `2026-12-27T12:00:00-05:00` unless a test gives another time.
 - The fixture catalog is built into `test-results/fixture-catalog/` before the server starts. `serve.ts` answers every `data/catalog.<hash>.json` with it, and serves actual `store/<id>` and `deal/<id>` pages written in a temporary directory with the production page writer. The static checks separately cover the live addresses in `dist/`.
