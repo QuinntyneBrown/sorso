@@ -1,6 +1,6 @@
-import { Location } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Component, ElementRef, Injector, afterNextRender, computed, effect, inject, signal, untracked } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import { PackChart, type PackPrice } from '../pack-chart/pack-chart';
 import type { Pack } from '../domain/catalog.ts';
@@ -38,7 +38,8 @@ export class GuidePage {
   private readonly repository = inject(CatalogRepository);
   private readonly time = inject(TimeStore);
   private readonly units = inject(UnitStore);
-  private readonly location = inject(Location);
+  private readonly router = inject(Router);
+  private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly injector = inject(Injector);
 
@@ -102,31 +103,42 @@ export class GuidePage {
   }
 
   constructor() {
-    const fragment = inject(ActivatedRoute).snapshot.fragment;
-    // A link to one topic is honoured once the prices above it have taken their room.
-    const target = fragment === 'verify' ? 'check' : fragment;
-    let pending = this.contents.find(({ id }) => id === target)?.id ?? null;
+    let handled: string | null = null;
     effect(() => {
-      if (!this.data() || !pending) return;
-      const id = pending;
-      pending = null;
-      // The router restores the top of the page once it has drawn a view, so the topic is sought a frame later.
-      untracked(() => afterNextRender(() => requestAnimationFrame(() => setTimeout(() => this.reveal(id))), { injector: this.injector }));
+      const target = this.fragment() === 'verify' ? 'check' : this.fragment();
+      const id = this.contents.find((topic) => topic.id === target)?.id ?? null;
+      if (!id || id === handled) {
+        handled = id;
+        return;
+      }
+      if (this.state().kind === 'loading') return;
+      handled = id;
+      this.expanded.set(new Set([id]));
+      // Let the router restore its scroll position before moving to the linked topic.
+      untracked(() => afterNextRender(() => requestAnimationFrame(() => {
+        if (this.host.nativeElement.isConnected && handled === id) this.reveal(id);
+      }), { injector: this.injector }));
     });
   }
 
-  /** A contents entry moves to its topic without leaving the page. */
+  /** A repeated link still moves focus even when the fragment does not change. */
   protected follow(id: string, event: MouseEvent): void {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    this.location.replaceState(`/guide#${id}`);
-    this.reveal(id);
+    if (this.fragment() === id) {
+      this.expanded.set(new Set([id]));
+      this.reveal(id);
+      return;
+    }
+    void this.router.navigate(['/guide'], { fragment: id, replaceUrl: true });
   }
 
   private reveal(id: string): void {
     const heading = this.host.nativeElement.querySelector<HTMLElement>(`#${id}-h`);
-    heading?.scrollIntoView({ block: 'start' });
-    heading?.focus({ preventScroll: true });
+    const fold = heading?.querySelector('button');
+    const target = fold?.getClientRects().length ? fold : heading;
+    target?.scrollIntoView({ block: 'start' });
+    target?.focus({ preventScroll: true });
   }
 
   protected retry(): void {

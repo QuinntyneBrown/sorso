@@ -30,6 +30,7 @@ The guide makes no promise about stock. A line about prices always has the date 
 
 ### Rules
 
+- A valid fragment opens the requested topic, including on a failed price load. Focus its visible fold button below 768px or its heading on wider screens, even when only the fragment changes.
 - Below 768px each heading has a button controlling its topic body. Spring starts open. Keep expansion choices independent. From 768px show every body and the contents list, with plain headings.
 - Use one ordered set of seven destinations for navigation and deep links. Keep `home` for household advice and `check` for checking prices, as in the mocks. Allow the earlier `verify` fragment to reach the same checking section. The five product topics used by chat keep their existing ids.
 - The eighth Toronto day after the check triggers the warning on every route, even when a flyer is still running. If no offer remains current, show it immediately regardless of age.
@@ -43,7 +44,7 @@ The guide makes no promise about stock. A line about prices always has the date 
 
 ### Data and state
 
-`PriceSourceStore.offerId` is the only state. `App` loads `PriceSource` when the id is first set, so no route waits for it. Availability lines are derived from the catalog, the clock and the unit.
+The guide keeps per-topic expansion in memory. `PriceSourceStore.offerId` selects the price proof. `App` loads `PriceSource` when the id is first set, so no route waits for it. Availability lines are derived from the catalog, the clock and the unit.
 
 ### Failure handling
 

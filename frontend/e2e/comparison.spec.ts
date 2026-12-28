@@ -194,8 +194,10 @@ test('still and sparkling never get a joint winner, even alongside a second stil
   const site = new Site(page);
   await site.open('/compare');
   await site.suggestion(food).press('Enter');
+  await expect(site.suggestion(lower)).toBeFocused();
   await site.suggestion(fizz).press('Enter');
   await expect(site.verdict).toContainText('Still or sparkling?', { timeout: 1800 });
+  expect(await site.comparisonIds()).toEqual([food, fizz]);
   await expect(site.verdict).toContainText('different drinks');
   await expect(site.verdict).not.toContainText('Take the');
   await site.suggestion(metro).press('Enter');
@@ -211,6 +213,7 @@ test('a cheaper shelf price prompts a call before choosing between flyers', asyn
   const site = new Site(page);
   await site.open('/compare');
   await site.suggestion(food).press('Enter');
+  await expect(site.suggestion(lower)).toBeFocused();
   await site.suggestion(lower).press('Enter');
   await expect(site.verdict).toContainText("Call Vito's No Frills first.", { timeout: 1600 });
   await expect(site.verdict).toContainText('confirm');
