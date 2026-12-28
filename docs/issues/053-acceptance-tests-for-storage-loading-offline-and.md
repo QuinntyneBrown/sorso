@@ -1,6 +1,6 @@
 # 053 — Acceptance tests for storage, loading, offline and unit
 
-**Status:** Open · **Type:** Epic · **Journey:** J19 · **Effort:** 0.675 days
+**Status:** Completed · **Type:** Epic · **Journey:** J19 · **Effort:** 0.675 days
 
 ## Goal
 
@@ -36,7 +36,7 @@ Blocked or corrupted storage, slow or failed loads, offline use and the unit con
 - [x] [223 — Exercise failed requests and inline retry](223-exercise-failed-requests-and-inline-retry.md)
 - [x] [224 — Recover after reconnecting without a reload](224-recover-after-reconnecting-without-a-reload.md)
 - [x] [225 — Contain and retry a failed section](225-contain-and-retry-a-failed-section.md)
-- [ ] [226 — Calculate after a failed load](226-calculate-after-a-failed-load.md)
+- [x] [226 — Calculate after a failed load](226-calculate-after-a-failed-load.md)
 
 ## Notes
 

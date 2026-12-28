@@ -309,3 +309,32 @@ test('a deferred radar failure leaves prices usable and retries just the map', a
   expect(await original.evaluate(previous => previous === document)).toBe(true);
   expect(calls).toBe(1);
 });
+
+// Traces to: L2-046.6
+test('sticker calculation works after a failed load, flags bad input and never guesses a winner', async ({ page, context, guard }) => {
+  const site = new Site(page);
+  guard.allow(loadWarning);
+  guard.allow(transportError);
+  let calls = 0;
+  await page.route(catalogRequest, route => { calls++; return route.fulfill({ status: 500 }); });
+  await site.open();
+  await expect(site.loadAlert).toBeVisible();
+  await context.setOffline(true);
+  try {
+    await site.localPack.selectOption({ label: '40 × 500 mL' });
+    await site.localPrice.fill('5.39');
+    await expect(site.localResult).toHaveText('$0.27 per L');
+    await site.localPrice.fill('5,39');
+    await expect(site.localPrice).toHaveAttribute('aria-invalid', 'true');
+    await expect(site.localResult).toContainText('Price: enter 0.01 to 10000.00');
+    await expect(site.localResult).not.toContainText('$0.27');
+    await site.localPrice.fill('5.39');
+    await expect(site.localPrice).toHaveAttribute('aria-invalid', 'false');
+    await expect(site.localResult).toHaveText('$0.27 per L');
+    await expect(site.heroPrice).toHaveCount(0);
+    await expect(site.rankedRows).toHaveCount(0);
+    expect(calls).toBe(1);
+  } finally {
+    await context.setOffline(false);
+  }
+});

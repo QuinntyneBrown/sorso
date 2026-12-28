@@ -70,6 +70,8 @@ Stored text is untrusted. Only shapes that a codec accepts reach a store, and an
 
 ### Test strategy
 
+After the first load fails, take the page offline and change the pack and sticker price. Verify a rounded per-litre value, then an invalid-price message and recovery. No comparison or retry may appear as a consequence of typing.
+
 Force a single bearing calculation to fail inside the deferred radar in a test tab. Check the error boundary and its reset separately from a missing JavaScript download. Keep the selected price unit, document and loaded catalog during recovery.
 
 Deliver the static shell, fail its first catalog request while offline, then dispatch a return to online and count subsequent catalog requests. Verify the same document, preloaded scripts and valid price state during the next disconnection.
@@ -88,13 +90,12 @@ Reject the first ticket write with QuotaExceededError, restore the original stor
 
 Make access to localStorage throw before the theme script runs. The four device choices stay usable in memory. Count one non-sensitive console diagnostic, dismiss the one notice and continue navigating in the same tab.
 
-`journeys.spec.ts` covers a filter that matches nothing and the stale notice. `tabs.spec.ts` checks all four shared choices with two live pages. It checks the exact keys and values after filtering, calculating and asking a question. The failure, offline and toast states still need tests.
+`journeys.spec.ts` covers a filter that matches nothing and the stale notice. `tabs.spec.ts` checks all four shared choices with two live pages. It checks the exact keys and values after filtering, calculating and asking a question. `recovery.spec.ts` covers failed loads, damaged storage, reconnecting, a failed section and calculations without the catalog. Toast timing is verified separately.
 
 ### Not built
 
 - **Notice that ends (`L2-064`).** `unavailable` never returns to false. The design clears it after a write succeeds.
 - **Toast time (`L2-064`).** `LASTS_MS` is 8000. The requirement is 5 seconds.
-- Tests shall cover each state above with a routed catalog response and a blocked `localStorage`.
 
 ## Requirements
 
