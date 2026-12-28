@@ -344,6 +344,10 @@ export class Site {
   get questionMarkup() { return this.chatQuestions.locator('b'); }
   dealSource = (item: string) => this.dealCard.getByRole('link', { name: 'Source for ' + item, exact: true });
   get pricesFromMissingPage() { return this.page.getByRole('link', { name: 'Go to the prices', exact: true }); }
+  outboundLinks = () => this.page.locator('a[href]').evaluateAll(anchors =>
+    (anchors as HTMLAnchorElement[]).filter(link => link.origin !== location.origin).map(link => ({
+      href: link.getAttribute('href')!, rel: [...link.relList].sort(), target: link.target,
+    })));
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

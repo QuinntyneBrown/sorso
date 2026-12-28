@@ -30,6 +30,7 @@ No accounts, forms, cookies or analytics exist, so there is nothing to sign in t
 
 ### Rules
 
+- For each page type, compare outbound URLs with the exact published sources, guide references and mapping URLs built only from the fixed origin and verified store addresses. Web links open in a new tab with `noopener noreferrer`. Telephone actions use only the store number.
 - Check the secret scanner against a throwaway Git repository with a tracked file, an untracked file and ignored `dist/` content. Report paths and finding categories only. Keep the real scan in `npm test`.
 - Until the owner chooses a domain, fail the static check on a `CNAME` file at any depth, including the root of the site.
 - A missing page responds with HTTP 404 and the built `404.html`. Keep that address while the router renders “Page not found”. The recovery link must reach the live prices view.

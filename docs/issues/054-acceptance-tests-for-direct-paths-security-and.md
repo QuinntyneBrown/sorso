@@ -29,7 +29,7 @@ Every direct path renders from a plain server, and hostile text, routes and link
 - [x] [173 — Check the fallback page on an unknown path](173-check-the-fallback-page-on-an-unknown-path.md)
 - [x] [174 — Keep the anonymous build free of CNAME](174-keep-the-anonymous-build-free-of-cname.md)
 - [x] [175 — Check secrets scanning covers the built files](175-check-secrets-scanning-covers-the-built-files.md)
-- [ ] [176 — Check outbound links on each kind of page](176-check-outbound-links-on-each-kind-of-page.md)
+- [x] [176 — Check outbound links on each kind of page](176-check-outbound-links-on-each-kind-of-page.md)
 - [ ] [177 — Render catalog markup as plain text](177-render-catalog-markup-as-plain-text.md)
 - [ ] [178 — Handle invalid route and saved IDs](178-handle-invalid-route-and-saved-ids.md)
 - [ ] [179 — Refuse non-HTTPS catalog links](179-refuse-non-https-catalog-links.md)

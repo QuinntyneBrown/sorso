@@ -166,6 +166,7 @@ test('a blank ticket leads to the board and saving the same offer twice adds one
   await expect(site.browseFromTicket).toHaveAttribute('href', '/#leaderboard');
   await site.browseFromTicket.press('Enter');
   await expect(page).toHaveURL(/\/#leaderboard$/);
+  await expect(site.resultsHeading).toBeFocused();
   await site.moreForRank(0).press('Enter');
   await site.rowSave(food).press('Enter');
   await expect(site.addedToTicket).toHaveCount(1);
