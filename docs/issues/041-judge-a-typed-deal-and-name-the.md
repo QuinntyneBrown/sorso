@@ -1,6 +1,6 @@
 # 041 — Judge a typed deal and name the lower shelf price
 
-**Status:** Open · **Type:** Slice · **Journey:** J17 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J17 · **Effort:** 0.25 days
 
 ## Goal
 
@@ -15,22 +15,18 @@ A shopper can ask whether a price is good, why a shelf price is not ranked, and 
 
 - [Ask sorso](../detailed-designs/discovery/ask-sorso/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [154 — Recognize a typed pack and price](154-recognize-a-typed-pack-and-price.md)
+- [ ] [155 — Judge a typed deal with the calculator](155-judge-a-typed-deal-with-the-calculator.md)
+- [ ] [156 — Name the qualifying shelf price in answers](156-name-the-qualifying-shelf-price-in-answers.md)
+- [ ] [157 — Explain why a shelf price is unranked](157-explain-why-a-shelf-price-is-unranked.md)
 
 ## Notes
 
 - Typed price and pack go to `calculate` and are compared with the best buy (`judged.html`).
 - Name `cheaperShelf` whenever the best buy is presented (L2-061.3, L2-035.5).
 - "Why isn't No Frills first?" gets an explanation (`shelf-price.html`).
-- Depends on 004, 038.
+- Build on [004](004-stop-ask-sorso-substituting-another-water-brand.md). Keep the same answer behaviour through [038](038-restyle-ask-sorso.md).

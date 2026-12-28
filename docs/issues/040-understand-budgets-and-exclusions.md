@@ -1,6 +1,6 @@
 # 040 — Understand budgets and exclusions
 
-**Status:** Open · **Type:** Slice · **Journey:** J17 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J17 · **Effort:** 0.375 days
 
 ## Goal
 
@@ -14,20 +14,18 @@ A budget or bottle count is answered in whole packs, and "not cans" excludes can
 
 - [Ask sorso](../detailed-designs/discovery/ask-sorso/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [148 — Recognize a budget in cents](148-recognize-a-budget-in-cents.md)
+- [ ] [149 — Fit whole packs inside the budget](149-fit-whole-packs-inside-the-budget.md)
+- [ ] [150 — State what the budget buys](150-state-what-the-budget-buys.md)
+- [ ] [151 — Round a bottle request up to whole packs](151-round-a-bottle-request-up-to-whole-packs.md)
+- [ ] [152 — Parse exclusions independently of positive filters](152-parse-exclusions-independently-of-positive-filters.md)
+- [ ] [153 — State and apply the exclusions in chat](153-state-and-apply-the-exclusions-in-chat.md)
 
 ## Notes
 
 - L2-061.7. Add `budgetCents` and `exclude` to the query; today "not cans" reads as a request for cans. Mock: `excluded.html`.
-- Depends on 004, 038.
+- Build on [004](004-stop-ask-sorso-substituting-another-water-brand.md). Keep the same answer behaviour through [038](038-restyle-ask-sorso.md).

@@ -1,6 +1,6 @@
 # 039 — Answer questions about stores and end dates
 
-**Status:** Open · **Type:** Slice · **Journey:** J17 · **Effort:** 2 days
+**Status:** Open · **Type:** Epic · **Journey:** J17 · **Effort:** 0.3 days
 
 ## Goal
 
@@ -14,20 +14,17 @@ Ask sorso gives hours, address, phone, distance and end dates from the catalog a
 
 - [Ask sorso](../detailed-designs/discovery/ask-sorso/README.md)
 
-## Definition of done
+## Slices
 
-See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
+**Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [ ] [143 — Recognize store questions in both chat paths](143-recognize-store-questions-in-both-chat-paths.md)
+- [ ] [144 — Answer store hours without an open-now claim](144-answer-store-hours-without-an-open-now-claim.md)
+- [ ] [145 — Answer address and phone questions](145-answer-address-and-phone-questions.md)
+- [ ] [146 — Answer road-distance questions](146-answer-road-distance-questions.md)
+- [ ] [147 — Answer when a flyer ends](147-answer-when-a-flyer-ends.md)
 
 ## Notes
 
 - L2-061.8. Add the intent `store`. Mock: `pages/chat/store-hours.html`.
-- Depends on 004, 038.
+- Build on [004](004-stop-ask-sorso-substituting-another-water-brand.md). Keep the same answer behaviour through [038](038-restyle-ask-sorso.md).

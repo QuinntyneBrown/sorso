@@ -77,10 +77,10 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 036 | [Restyle the buyer's guide](036-restyle-the-buyers-guide.md) | J14 | 2 |  |
 | 037 | Epic · [Finish the guide: folding topics, all seven listed, dated claims](037-finish-the-guide-folding-topics-all-seven.md) | J14 | 0.4 |  |
 | 038 | [Restyle Ask sorso](038-restyle-ask-sorso.md) | J17 | 3 |  |
-| 039 | [Answer questions about stores and end dates](039-answer-questions-about-stores-and-end-dates.md) | J17 | 2 |  |
-| 040 | [Understand budgets and exclusions](040-understand-budgets-and-exclusions.md) | J17 | 2 |  |
-| 041 | [Judge a typed deal and name the lower shelf price](041-judge-a-typed-deal-and-name-the.md) | J17 | 2 |  |
-| 042 | [Verify the rest of Ask sorso](042-verify-the-rest-of-ask-sorso.md) | J17 | 2 |  |
+| 039 | Epic · [Answer questions about stores and end dates](039-answer-questions-about-stores-and-end-dates.md) | J17 | 0.3 |  |
+| 040 | Epic · [Understand budgets and exclusions](040-understand-budgets-and-exclusions.md) | J17 | 0.375 |  |
+| 041 | Epic · [Judge a typed deal and name the lower shelf price](041-judge-a-typed-deal-and-name-the.md) | J17 | 0.25 |  |
+| 042 | Epic · [Verify the rest of Ask sorso](042-verify-the-rest-of-ask-sorso.md) | J17 | 0.65 |  |
 | 043 | [Restyle loading, failure and not-found states](043-restyle-loading-failure-and-not-found-states.md) | J19 | 3 |  |
 | 044 | [Name not-found views correctly and keep focus after the dossier](044-name-not-found-views-correctly-and-keep.md) | J20 | 1 |  |
 | 045 | [Remove the old stylesheets](045-remove-the-old-stylesheets.md) | J20 | 1 |  |
@@ -181,3 +181,30 @@ Pick the lowest ready slice in the relevant queue. An epic tracks its children a
 | 140 | [Link each pack example to its dated flyer](140-link-each-pack-example-to-its-dated-flyer.md) | J14 | 0.05 |  |
 | 141 | [Check the named sources for guide advice](141-check-the-named-sources-for-guide-advice.md) | J14 | 0.05 |  |
 | 142 | [Keep guide text when prices fail](142-keep-guide-text-when-prices-fail.md) | J14 | 0.05 |  |
+| 143 | [Recognize store questions in both chat paths](143-recognize-store-questions-in-both-chat-paths.md) | J17 | 0.05 |  |
+| 144 | [Answer store hours without an open-now claim](144-answer-store-hours-without-an-open-now-claim.md) | J17 | 0.075 |  |
+| 145 | [Answer address and phone questions](145-answer-address-and-phone-questions.md) | J17 | 0.05 |  |
+| 146 | [Answer road-distance questions](146-answer-road-distance-questions.md) | J17 | 0.05 |  |
+| 147 | [Answer when a flyer ends](147-answer-when-a-flyer-ends.md) | J17 | 0.075 |  |
+| 148 | [Recognize a budget in cents](148-recognize-a-budget-in-cents.md) | J17 | 0.05 |  |
+| 149 | [Fit whole packs inside the budget](149-fit-whole-packs-inside-the-budget.md) | J17 | 0.05 |  |
+| 150 | [State what the budget buys](150-state-what-the-budget-buys.md) | J17 | 0.075 |  |
+| 151 | [Round a bottle request up to whole packs](151-round-a-bottle-request-up-to-whole-packs.md) | J17 | 0.05 |  |
+| 152 | [Parse exclusions independently of positive filters](152-parse-exclusions-independently-of-positive-filters.md) | J17 | 0.075 |  |
+| 153 | [State and apply the exclusions in chat](153-state-and-apply-the-exclusions-in-chat.md) | J17 | 0.075 |  |
+| 154 | [Recognize a typed pack and price](154-recognize-a-typed-pack-and-price.md) | J17 | 0.05 |  |
+| 155 | [Judge a typed deal with the calculator](155-judge-a-typed-deal-with-the-calculator.md) | J17 | 0.075 |  |
+| 156 | [Name the qualifying shelf price in answers](156-name-the-qualifying-shelf-price-in-answers.md) | J17 | 0.075 |  |
+| 157 | [Explain why a shelf price is unranked](157-explain-why-a-shelf-price-is-unranked.md) | J17 | 0.05 |  |
+| 158 | [Verify the private chat entry state](158-verify-the-private-chat-entry-state.md) | J17 | 0.05 |  |
+| 159 | [Check the basic search fallback](159-check-the-basic-search-fallback.md) | J17 | 0.05 |  |
+| 160 | [Verify model download requires a request](160-verify-model-download-requires-a-request.md) | J17 | 0.05 |  |
+| 161 | [Stop the model download cleanly](161-stop-the-model-download-cleanly.md) | J17 | 0.05 |  |
+| 162 | [Verify case totals and sparkling road limits](162-verify-case-totals-and-sparkling-road-limits.md) | J17 | 0.05 |  |
+| 163 | [Carry constraints through follow-up questions](163-carry-constraints-through-follow-up-questions.md) | J17 | 0.075 |  |
+| 164 | [Withdraw a recommendation when its price expires](164-withdraw-a-recommendation-when-its-price-expires.md) | J17 | 0.05 |  |
+| 165 | [Check composer and new chat keyboard actions](165-check-composer-and-new-chat-keyboard-actions.md) | J17 | 0.05 |  |
+| 166 | [Prevent a stopped question from answering late](166-prevent-a-stopped-question-from-answering-late.md) | J17 | 0.05 |  |
+| 167 | [Retain the question on a recoverable failure](167-retain-the-question-on-a-recoverable-failure.md) | J17 | 0.05 |  |
+| 168 | [Treat model output and chat input as plain data](168-treat-model-output-and-chat-input-as-plain.md) | J17 | 0.075 |  |
+| 169 | [Keep questions off the network and out of storage](169-keep-questions-off-the-network-and-out-of.md) | J17 | 0.05 |  |
