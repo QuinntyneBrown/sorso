@@ -24,7 +24,7 @@ Download, stop, failure, privacy and follow-up behaviour of the chat are proven 
 - [x] [160 — Verify model download requires a request](160-verify-model-download-requires-a-request.md)
 - [x] [161 — Stop the model download cleanly](161-stop-the-model-download-cleanly.md)
 - [x] [162 — Verify case totals and sparkling road limits](162-verify-case-totals-and-sparkling-road-limits.md)
-- [ ] [163 — Carry constraints through follow-up questions](163-carry-constraints-through-follow-up-questions.md)
+- [x] [163 — Carry constraints through follow-up questions](163-carry-constraints-through-follow-up-questions.md)
 - [ ] [164 — Withdraw a recommendation when its price expires](164-withdraw-a-recommendation-when-its-price-expires.md)
 - [ ] [165 — Check composer and new chat keyboard actions](165-check-composer-and-new-chat-keyboard-actions.md)
 - [ ] [166 — Prevent a stopped question from answering late](166-prevent-a-stopped-question-from-answering-late.md)

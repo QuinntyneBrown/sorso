@@ -75,6 +75,8 @@ The question reaches the model as data with fixed `instructions` and a response 
 
 ### Test strategy
 
+The follow-up test changes the pack, compares by keyboard, asks for the closest branch and then tightens the radius. The other constraints must survive each turn.
+
 Run the case and sparkling starters in separate conversations. Test the inclusive road limit against one branch at the boundary and a cheaper one outside it.
 
 A cancelled download may still report progress or return a session. Check that the signal is aborted, a late session is released, the download button regains focus and basic search still works.

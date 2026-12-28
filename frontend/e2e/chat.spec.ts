@@ -323,3 +323,30 @@ test('the case and sparkling examples calculate actual packs and respect the inc
   await expect(site.chatPriceSource).toHaveAttribute('href', /72602028/);
   await expect(site.answer).not.toContainText('Food Basics');
 });
+
+// Traces to: L2-061.6
+test('chat keeps sparkling and pack filters through comparison, closest and a new radius', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/chat');
+  await site.ask('Any sparkling water within 5 km?');
+  await expect(site.chatOffers).toContainText('Irresistible Sparkling Spring Water');
+  await site.ask('Cans instead');
+  await expect(site.answer.nth(1)).toContainText("Vito's No Frills");
+  await expect(site.chatOffers).toContainText('12 × 355 mL cans');
+  await site.compareInChat.press('Enter');
+  await expect(site.answer.nth(2)).toContainText('cost the same');
+  await expect(site.chatOffers).toHaveCount(2);
+  for (const [i, road] of ['4.17 km', '4.66 km'].entries()) {
+    const offer = site.chatOffers.nth(i);
+    await expect(offer).toContainText('Sparkling Water');
+    await expect(offer).toContainText('12 × 355 mL cans');
+    await expect(offer).toContainText(road);
+  }
+  await site.ask('Anything closer?');
+  await expect(site.answer.nth(3)).toContainText('Metro is the closest match', { timeout: 1600 });
+  await expect(site.chatOffers).toContainText('3.51 km');
+  await site.ask('Within 4 km instead');
+  await expect(site.answer.nth(4)).toContainText('Selection Sparkling Water');
+  await expect(site.chatOffers).toContainText('12 × 355 mL cans');
+  await expect(site.compareInChat).toHaveCount(0);
+});

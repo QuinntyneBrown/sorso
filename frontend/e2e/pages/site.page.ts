@@ -333,6 +333,7 @@ export class Site {
   get downloadModel() { return this.page.getByRole('button', { name: 'Download Gemini Nano' }); }
   get downloadProgress() { return this.page.getByRole('progressbar', { name: 'Gemini Nano download' }); }
   get stopDownload() { return this.page.getByRole('button', { name: 'Stop download' }); }
+  get compareInChat() { return this.answer.last().getByRole('button', { name: 'Compare the top two' }); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }
