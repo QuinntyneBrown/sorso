@@ -35,6 +35,7 @@ Four choices are stored: unit, theme, comparison and La Mia Lista. Filters, sort
 
 ### Rules
 
+- Evaluate each condition separately. A restored connection, a corrected device clock, a replacement catalog or a successful local save clears only the matching notice and leaves the active view intact.
 - Track failed edits by key. A successful edit clears only its own failure. Keep other in-memory changes intact across reads and unrelated preference writes. Dismissal lasts until recovery, and a later failure gets a fresh notice with no second console warning.
 - Use compact vertical spacing only for multiple notices on phones. Keep the entire page heading between the last notice and the tabs at 360 × 640, including an expired deal with its own warning.
 - Give the shared notice area the number of excluded records. Never render their names, identifiers or prices. Show one dismissible warning for the loaded catalog, including a direct entry to a valid card.

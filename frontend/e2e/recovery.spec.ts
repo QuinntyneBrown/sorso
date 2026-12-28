@@ -430,3 +430,36 @@ test('a new storage refusal gets a fresh notice after a dismissed failure recove
   await expect(site.heroPrice).toHaveText('$0.14');
   expect(warnings).toEqual([warning]);
 });
+
+
+// Traces to: L2-064.6, L2-046.4
+test('resolving one lasting notice preserves the others and the open page', async ({ page, guard }) => {
+  guard.allow(storageProblem);
+  const site = new Site(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Denied', 'SecurityError'); } });
+  });
+  await site.open('/guide', '2027-01-04T10:00:00-05:00');
+  const original = await page.evaluateHandle(() => document);
+  await expect(site.staleNotice).toBeVisible();
+  await expect(site.heading).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event('offline')));
+  await expect(site.noticeItems).toHaveCount(3);
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await expect(site.offlineNotice).toHaveCount(0);
+  await expect(site.staleNotice).toBeVisible();
+  await expect(site.unsavedNotice).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event('offline')));
+  await expect(site.noticeItems).toHaveCount(3);
+  // A clock correction makes the same fixture current again without a fetch.
+  await page.clock.setSystemTime(new Date('2026-12-27T12:00:00-05:00'));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(site.staleNotice).toHaveCount(0, { timeout: 1800 });
+  await expect(site.offlineNotice).toBeVisible();
+  await expect(site.unsavedNotice).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await expect(site.noticeItems).toHaveCount(1);
+  await expect(site.unsavedNotice).toBeVisible();
+  await expect(page).toHaveURL('/guide');
+  expect(await original.evaluate(previous => previous === document)).toBe(true);
+});

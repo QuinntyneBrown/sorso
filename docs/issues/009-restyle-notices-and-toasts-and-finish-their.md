@@ -1,6 +1,6 @@
 # 009 — Restyle notices and toasts and finish their behaviour
 
-**Status:** Open · **Type:** Epic · **Journey:** J19 · **Effort:** 0.55 days
+**Status:** Completed · **Type:** Epic · **Journey:** J19 · **Effort:** 0.55 days
 
 ## Goal
 
@@ -29,7 +29,7 @@ Notices and toasts look and read as designed, leave when they should and appear 
 - [x] [321 — Show invalid record notices on direct routes](321-show-invalid-record-notices-on-direct-routes.md)
 - [x] [322 — Stack the notices on a phone](322-stack-the-notices-on-a-phone.md)
 - [x] [323 — Clear unsaved status on a successful write](323-clear-unsaved-status-on-a-successful-write.md)
-- [ ] [324 — Clear each resolved notice independently](324-clear-each-resolved-notice-independently.md)
+- [x] [324 — Clear each resolved notice independently](324-clear-each-resolved-notice-independently.md)
 
 ## Notes
 
