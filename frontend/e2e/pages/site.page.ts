@@ -104,6 +104,11 @@ export class Site {
   get scoreTotal() { return this.dialog.getByTestId('score-total'); }
   get heroSaving() { return this.hero.getByTestId('hero-saving'); }
   get heroTerms() { return this.hero.getByTestId('hero-terms'); }
+  get lastDeal() { return this.hero.getByTestId('hero-lapsed'); }
+  get previousPrice() { return this.lastDeal.locator('s'); }
+  get revealLapsed() { return this.hero.getByRole('button', { name: 'Show expired and stale offers' }); }
+  get lapsedList() { return this.page.getByRole('list', { name: 'Expired and stale offers' }); }
+  get lapsedRows() { return this.lapsedList.locator(':scope > li'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

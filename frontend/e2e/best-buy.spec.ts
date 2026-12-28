@@ -136,3 +136,20 @@ test('only a conditional winner has member terms beside its price', async ({ pag
     expect(box.x + box.width).toBeLessThanOrEqual(width);
   }
 });
+
+// Traces to: L2-001.6
+test('the lapsed best buy identifies the last price and reveals the older offers', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/', '2026-12-31T00:01:00-05:00');
+  await expect(site.title('No current still water deal')).toBeVisible();
+  await expect(site.hero).toContainText('Last checked Dec 27, 2026.');
+  await expect(site.lastDeal).toContainText("Not today's price", { timeout: 1500 });
+  await expect(site.lastDeal).toContainText('Food Basics & Pharmacy');
+  await expect(site.previousPrice).toHaveText('$0.27');
+  await expect(site.previousPrice).toHaveCSS('text-decoration-line', 'line-through');
+  await expect(site.heroPrice).toHaveCount(0);
+  await expect(site.lapsedList).toHaveCount(0);
+  await site.revealLapsed.press('Enter');
+  await expect(site.lapsedList).toBeFocused();
+  await expect(site.lapsedRows).toHaveCount(10);
+});

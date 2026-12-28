@@ -25,7 +25,7 @@ Selection, content, saving, countdown, ranking rows and filter counts are each p
 
 **Reserved for:** `sorso-codex-065` only. Track progress here. Other processes skip this epic and its children.
 
-- [ ] [192 — Check every part of the lapsed best buy](192-check-every-part-of-the-lapsed-best-buy.md)
+- [x] [192 — Check every part of the lapsed best buy](192-check-every-part-of-the-lapsed-best-buy.md)
 - [ ] [193 — Check the complete winning flyer in all units](193-check-the-complete-winning-flyer-in-all-units.md)
 - [ ] [194 — Check every winner action and direction target](194-check-every-winner-action-and-direction-target.md)
 - [ ] [195 — Exercise the saving boundaries in the browser](195-exercise-the-saving-boundaries-in-the-browser.md)
