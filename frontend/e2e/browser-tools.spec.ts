@@ -210,3 +210,18 @@ test('assistant saves only after the shopper approves the named offer and condit
   }
   expect((await site.savedTicket()).map(item => item.id)).toEqual([food]);
 });
+
+// Traces to: L2-060.6 (part)
+test('assistant rechecks the clock if a flyer ends during approval', async ({ page }) => {
+  const site = new Site(page);
+  const tools = new BrowserTools(page);
+  await tools.install();
+  await site.open('/', '2026-12-30T23:59:59-05:00');
+  await page.clock.setFixedTime(new Date('2026-12-30T23:59:59-05:00'));
+  await expect(site.heroPrice).toBeVisible();
+  expect((await tools.search({})).offers?.[0]?.offerId).toBe(food);
+  await tools.expireOnApproval('2026-12-31T05:00:00.000Z');
+  expect(await tools.save(food)).toMatchObject({ status: 'unavailable' });
+  expect(await tools.saved()).toBeNull();
+  expect((await tools.search({})).offers?.map(o => o.offerId)).not.toContain(food);
+});

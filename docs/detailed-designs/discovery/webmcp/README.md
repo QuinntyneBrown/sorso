@@ -54,6 +54,8 @@ Arguments are untrusted. Each field is checked for type and closed value before 
 
 ### Test strategy
 
+The native dialog blocks the event loop. A test confirmation callback moves the clock to the exact expiry instant before it approves. The second offer read must refuse the now-expired flyer.
+
 Hold the native confirmation dialog until its wording and pending state have been inspected. Dismiss one request and approve the next. Check the persisted ticket after each action.
 
 Hold the catalog request so that all three tools can run during loading and again after an HTTP failure. Reuse the same registry when Retry succeeds.

@@ -67,6 +67,16 @@ export class BrowserTools {
 
   search = (input: unknown) => this.invoke('search_water_offers', input);
   compare = (offerIds: string[]) => this.invoke('compare_water_offers', { offerIds });
+  async expireOnApproval(instant: string) {
+    await this.page.evaluate(instant => {
+      window.confirm = () => {
+        // Only this isolated page changes time, while the synchronous approval is pending.
+        Date.now = () => Date.parse(instant);
+        return true;
+      };
+    }, instant);
+  }
+
   save = (offerId: string) => this.invoke('save_water_offer', { offerId });
   choices = () => this.page.evaluate(() => ({ local: { ...localStorage }, session: { ...sessionStorage } }));
   calls = () => this.page.evaluate(() => window.sorsoRegistry.calls);
