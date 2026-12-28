@@ -33,6 +33,7 @@ The radar uses no map service. A list beside it has the same stores and actions,
 
 ### Rules
 
+- When entering directly at #radar wait for the leaderboard to settle before moving focus to the heading. If the shopper already focused a radar control, cancel the delayed heading request.
 - Use the store-offers grid for each status group. Lead with the product and right-aligned price, then show its unit, pack, status, conditions, check date and proof. Keep the offer actions reachable when they wrap. For a store without a current price show the audit instead of a price row.
 - Keep the aisle note beside the store’s own verification date and sources. Group the road distance, drive and transit ranges, walk alternative and route with the address. Render the flyer cycle in its own labelled section.
 - Give the address a Getting there heading. Keep the store’s checked date, holiday note and phone together under Regular hours. A missing number has no phone link.

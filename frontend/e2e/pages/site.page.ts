@@ -96,9 +96,12 @@ export class Site {
     await this.calculatorRegion.evaluate((region) => region.scrollIntoView({ block: 'start', behavior: 'instant' }));
     await this.stickerPrice.waitFor({ state: 'visible' });
   }
+  async waitForLeaderboard() {
+    await this.page.locator('app-leaderboard [data-drawn="true"]').waitFor({ state: 'attached' });
+  }
   async revealRadar() {
     // The deferred price rows above can move the placeholder before it intersects.
-    await this.page.locator('app-leaderboard [data-drawn="true"]').waitFor({ state: 'attached' });
+    await this.waitForLeaderboard();
     await this.page.locator('#radar').evaluate((region) => region.scrollIntoView({ block: 'start', behavior: 'instant' }));
     await this.radarRows.first().waitFor({ state: 'visible' });
   }

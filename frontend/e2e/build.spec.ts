@@ -75,3 +75,33 @@ test('calculator code waits for its section and a direct link focuses the form',
   await page.reload();
   await expect(site.stickerPrice).toBeFocused();
 });
+
+
+// Traces to: L2-047.1 (part), L2-047.6 (part), L2-019.3 (part)
+test('a late leaderboard keeps the keyboard on an already active radar control', async ({ page }) => {
+  const site = new Site(page);
+  const stats = JSON.parse(readFileSync(path.join(__dirname, '../../test-results/build-stats.json'), 'utf8'));
+  const chunk = Object.keys(stats.outputs).find(key =>
+    stats.outputs[key].entryPoint === 'src/app/leaderboard/leaderboard.ts');
+  expect(chunk).toBeTruthy();
+  let release!: () => void;
+  const held = new Promise<void>(resolve => release = resolve);
+  await page.route('**/' + chunk, async route => {
+    await held;
+    await route.continue();
+  });
+  await page.clock.setFixedTime(new Date('2026-12-27T12:00:00-05:00'));
+  try {
+    await page.goto('/#radar', { waitUntil: 'domcontentloaded' });
+    await expect(site.radarKey).toBeVisible();
+    await expect(site.rankedRows).toHaveCount(0);
+    await site.radarKey.focus();
+    await expect(site.radarKey).toBeFocused();
+  } finally {
+    release();
+  }
+  await site.waitForLeaderboard();
+  await expect(site.radarKey).toBeFocused({ timeout: 1600 });
+  await page.keyboard.press('Enter');
+  await expect(site.radarNotes).toBeVisible();
+});

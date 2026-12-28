@@ -58,7 +58,7 @@
 @if (summary(); as summary) {
   @boundary {
   @defer (on viewport; when radarWanted()) {
-    <app-radar #radarView [catalog]="summary.catalog" />
+    <app-radar #radarView [catalog]="summary.catalog" (focusin)="radarWanted.set(false)" />
   } @placeholder {
     <section class="container region home__radar" id="radar" aria-labelledby="radar-h">
       <h2 class="radar__title" id="radar-h">Store radar</h2>
