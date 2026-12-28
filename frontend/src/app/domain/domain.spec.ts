@@ -105,9 +105,9 @@ describe('filters, comparison and calculator', () => {
   });
   // Traces to: L2-025.2 (part)
   it('calls the cheaper of two and says by how much for the same water', () => {
-    const made = call(list(offers.slice(0, 2)))!;
-    expect(made.winner.offer.id).toBe('a');
-    expect(made.less).toBe(270n);
+    expect(call(list(offers.slice(0, 2)))).toMatchObject({
+      kind: 'take', winner: { offer: { id: 'a' } }, less: 270n,
+    });
   });
   // Traces to: L2-010.1 (part), L2-010.3 (part), L2-011.1 (part)
   it('works out a typed price', () => {

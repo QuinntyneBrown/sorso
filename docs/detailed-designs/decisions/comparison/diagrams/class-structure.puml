@@ -27,7 +27,7 @@ class Toast {
 }
 class ComparePage {
   #columns: Signal<Column[]>
-  #verdict: Signal<Call | 'none' | null>
+  #verdict: Signal<Call | null>
   #suggestions: Signal
   #remove(id): void
   #add(id, at): void
@@ -37,7 +37,7 @@ class Column {
   +product: string
   +level: litres, tenths, fill | null
   +status: Badge | null
-  +inCase: amount, cheapest, verdict | null
+  +inCase: amount, fill, verdict | null
   +unit: amount, more | null
   +score: string
   +validity: string
@@ -48,6 +48,8 @@ class Comparison {
   +cheapestIds: Set<string>
 }
 class Call {
+  +kind: take | explain
+  +title?: string
   +store: string
   +pack: string
   +price: string

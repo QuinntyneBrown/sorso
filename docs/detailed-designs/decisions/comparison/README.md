@@ -28,6 +28,7 @@ The page never recommends a lapsed price or a shelf price. It may still show eit
 
 ### Rules
 
+- If any two columns mix still and sparkling water, explain that the drinks differ before considering a recommendation. Keep the lowest price in text, without styling it as the one to buy.
 - Each column shows a vessel with a visible litre amount and equivalent count of 500 mL bottles. Expose both values in one accessible name. An unsized listing has no level and a plain explanation.
 - Use all sized offers in the catalog to set the 94% scale for the comparison pictures. This keeps the same height when a column is added or removed. The count for an older price describes that price only and cannot make it current. Derive litres and bottles independently from the same exact fraction.
 - The pack row uses the amount and pack as advertised, with “Listed” on a shelf observation. Unit changes update the selected comparison price only. The estimate, distance and dated source remain attached to their own offer.

@@ -1,6 +1,8 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
-export interface Call { store: string; pack: string; price: string; why: string }
+export type Call =
+  | { kind: 'take'; store: string; pack: string; price: string; why: string }
+  | { kind: 'explain'; title: string; why: string };
 
 /** The call above the comparison: which to take and why. */
 @Component({
@@ -9,9 +11,5 @@ export interface Call { store: string; pack: string; price: string; why: string 
   styleUrl: './verdict.scss',
 })
 export class Verdict {
-  readonly call = input.required<Call | 'none'>();
-  protected readonly made = computed(() => {
-    const call = this.call();
-    return call === 'none' ? null : call;
-  });
+  readonly call = input.required<Call>();
 }

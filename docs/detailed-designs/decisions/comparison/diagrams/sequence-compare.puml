@@ -41,12 +41,15 @@ p -> s : ids()
 p -> c : buildComparison(chosen)
 c --> p : Lowest cost and every offer at it (L2-025)
 p -> c : call(chosen)
-alt two current flyer prices with a volume
+alt still and sparkling
+  c --> p : mixed
+  p -> v : Explain the different drinks without a winner
+else two current flyer prices with a volume
   c --> p : Winner, next and difference
   p -> v : Call
   v --> u : Which to take and why
 else fewer
-  c --> p : null
+  c --> p : none
   v --> u : No call to make
 end
 @enduml

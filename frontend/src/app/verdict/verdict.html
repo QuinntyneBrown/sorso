@@ -1,9 +1,10 @@
 <div class="verdict" data-testid="verdict">
-  @if (made(); as call) {
-    <p class="verdict__call">Take the <em>{{ call.store }}</em> {{ call.pack }}.</p>
-    <p class="verdict__why"><strong class="verdict__figure">{{ call.price }}</strong> {{ call.why }}</p>
+  @let result = call();
+  @if (result.kind === 'take') {
+    <p class="verdict__call">Take the <em>{{ result.store }}</em> {{ result.pack }}.</p>
+    <p class="verdict__why"><strong class="verdict__figure">{{ result.price }}</strong> {{ result.why }}</p>
   } @else {
-    <p class="verdict__call">No call to make.</p>
-    <p class="verdict__why">It takes two current flyer prices with a pack size.</p>
+    <p class="verdict__call">{{ result.title }}</p>
+    <p class="verdict__why">{{ result.why }}</p>
   }
 </div>

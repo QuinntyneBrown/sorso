@@ -1,6 +1,6 @@
 # 116 — Name mixed drinks without choosing a winner
 
-**Status:** Open · **Type:** Slice · **Journey:** J11 · **Effort:** 0.075 days
+**Status:** Completed · **Type:** Slice · **Journey:** J11 · **Effort:** 0.075 days
 
 **Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
 
@@ -20,16 +20,20 @@ Compare a still and a sparkling offer. Suppress the recommendation and explain t
 
 See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Part of [031](031-give-each-kind-of-comparison-its-own.md). Check L2-025.4.
 - Depends on [002](002-pin-browser-tests-to-a-fixture-catalog.md), [013](013-add-one-dollar-buys.md).
+
+## Done
+
+The original view recommended Selection even beside sparkling water. The new test checks two and three columns, then removes the sparkling offer and verifies the usual recommendation returns. The mixed comparison uses the existing design and mock.

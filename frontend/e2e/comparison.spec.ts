@@ -188,3 +188,20 @@ test('comparison water levels keep their bottle count when units change', async 
   await expect(site.comparisonVessel(food)).toContainText('7.3 × 500 mL');
   expect(await site.overflow()).toBeLessThanOrEqual(0);
 });
+
+// Traces to: L2-025.4
+test('still and sparkling never get a joint winner, even alongside a second still offer', async ({ page }) => {
+  const site = new Site(page);
+  await site.open('/compare');
+  await site.suggestion(food).press('Enter');
+  await site.suggestion(fizz).press('Enter');
+  await expect(site.verdict).toContainText('Still or sparkling?', { timeout: 1800 });
+  await expect(site.verdict).toContainText('different drinks');
+  await expect(site.verdict).not.toContainText('Take the');
+  await site.suggestion(metro).press('Enter');
+  await expect(site.comparisonProducts).toHaveCount(3);
+  await expect(site.verdict).toContainText('Still or sparkling?');
+  await expect(site.verdict).not.toContainText('Take the');
+  await site.removeCompared(fizz).press('Enter');
+  await expect(site.verdict).toContainText('$2.70 under Metro');
+});

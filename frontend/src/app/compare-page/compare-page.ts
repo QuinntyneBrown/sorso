@@ -76,6 +76,8 @@ export class ComparePage {
 
   protected readonly unitName = computed(() => UNIT_NAMES[this.units.unit()].per.replace(/^per/, 'Per'));
 
+  private readonly decision = computed(() => call(this.chosen()));
+
   protected readonly columns = computed((): Column[] => {
     const unit = this.units.unit();
     const views = this.views();
@@ -105,9 +107,7 @@ export class ComparePage {
         notes: [...warnings.map((badge) => badge.text), view.condition, view.packRange, offer.caveat].filter((note): note is string => !!note),
         inCase: inCase === null ? null : {
           amount: cents(inCase),
-          cheapest,
-          // The colour fill is kept for a lowest price that can be taken: an expired or unconfirmed one stays plain.
-          fill: cheapest && !doubt,
+          fill: cheapest && !doubt && this.decision().kind === 'take',
           verdict: lowest === null ? null : cheapest ? ['Lowest', doubt].filter(Boolean).join(', ') : `+${cents(inCase - lowest)}`,
           perLitre: formatCad(pricePerLitre(offer)!),
         },
@@ -128,10 +128,15 @@ export class ComparePage {
   });
 
   /** Null until there are two offers to set against each other. */
-  protected readonly verdict = computed((): Call | 'none' | null => {
+  protected readonly verdict = computed((): Call | null => {
     if (this.chosen().length < 2) return null;
-    const called = call(this.chosen());
-    if (!called) return 'none';
+    const called = this.decision();
+    if (called.kind === 'mixed') {
+      return { kind: 'explain', title: 'Still or sparkling?', why: 'They are different drinks. Choose the kind you want before comparing prices.' };
+    }
+    if (called.kind !== 'take') {
+      return { kind: 'explain', title: 'No call to make.', why: 'It takes two current flyer prices with a pack size.' };
+    }
     const { winner, next, cents, less } = called;
     const of = (entry: Listed) => this.views().find((one) => one.entry === entry)!.view;
     const [a, b] = [of(winner), of(next)];
@@ -142,6 +147,7 @@ export class ComparePage {
       ? `${a.badges[0].text.replace(/^Ends/, 'ends')}, checked ${shortDate(winner.offer.verifiedAt.slice(0, 10))}`
       : a.badges[0].text.toLowerCase();
     return {
+      kind: 'take',
       store: first,
       pack: BRAND_CHOICES[winner.offer.brand],
       price: formatCad({ num: cents, den: 1n }),

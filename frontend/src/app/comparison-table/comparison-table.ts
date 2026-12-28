@@ -11,7 +11,7 @@ export interface Column {
   /** Set when the price does not apply today. */
   status: Badge | null;
   notes: string[];
-  inCase: { amount: string; cheapest: boolean; fill: boolean; verdict: string | null; perLitre: string } | null;
+  inCase: { amount: string; fill: boolean; verdict: string | null; perLitre: string } | null;
   unit: { amount: string; more: string | null } | null;
   brand: string;
   water: string;

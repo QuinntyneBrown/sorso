@@ -20,7 +20,7 @@ The page names a winner only when the offers are alike and confirmed, and every 
 
 - [x] [114 — Include the advertised pack price in each column](114-include-the-advertised-pack-price-in-each-column.md)
 - [x] [115 — Add the bottle equivalent to each comparison](115-add-the-bottle-equivalent-to-each-comparison.md)
-- [ ] [116 — Name mixed drinks without choosing a winner](116-name-mixed-drinks-without-choosing-a-winner.md)
+- [x] [116 — Name mixed drinks without choosing a winner](116-name-mixed-drinks-without-choosing-a-winner.md)
 - [ ] [117 — Recommend a call for a cheaper shelf price](117-recommend-a-call-for-a-cheaper-shelf-price.md)
 - [ ] [118 — Explain a missing size on Compare](118-explain-a-missing-size-on-compare.md)
 - [ ] [119 — Exclude lapsed and future columns from the verdict](119-exclude-lapsed-and-future-columns-from-the-verdict.md)

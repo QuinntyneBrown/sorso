@@ -1,5 +1,6 @@
 // What the comparator works out: the cost of 24 × 500 mL, the lowest, and which to take.
 import { caseCents, pricePerLitre } from './conversion.ts';
+import { kindOf } from './il-sorso.ts';
 import { isShelfPrice, type Listed } from './leaderboard.ts';
 import { isCurrent } from './offer-status.ts';
 
@@ -26,15 +27,17 @@ export function buildComparison(entries: Listed[]): Comparison {
   return { lowest, cheapestIds: new Set(costs.filter((cost) => cost.cents === lowest).map((cost) => cost.id)) };
 }
 
-/**
- * The offer to take and the one it beats, from current prices from a flyer with a volume, or null when fewer
- * than two can be called. Equal costs go to the nearer store.
- */
-export function call(entries: Listed[]): { winner: Listed; next: Listed; cents: bigint; less: bigint } | null {
+export type Decision =
+  | { kind: 'mixed' | 'none' }
+  | { kind: 'take'; winner: Listed; next: Listed; cents: bigint; less: bigint };
+
+/** Compare like drinks only. Equal costs go to the nearer store. */
+export function call(entries: Listed[]): Decision {
+  if (new Set(entries.map(({ offer }) => kindOf(offer))).size > 1) return { kind: 'mixed' };
   const [winner, next] = entries
     .filter((entry) => isCurrent(entry.status) && !isShelfPrice(entry.offer) && casePrice(entry) !== null)
     .sort((a, b) => Number(casePrice(a)! - casePrice(b)!) || a.store.drivingKm - b.store.drivingKm || a.offer.id.localeCompare(b.offer.id));
-  if (!next) return null;
+  if (!next) return { kind: 'none' };
   const cents = casePrice(winner)!;
-  return { winner, next, cents, less: casePrice(next)! - cents };
+  return { kind: 'take', winner, next, cents, less: casePrice(next)! - cents };
 }
