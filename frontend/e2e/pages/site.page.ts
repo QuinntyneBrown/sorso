@@ -103,6 +103,7 @@ export class Site {
   get heroScore() { return this.hero.getByRole('button', { name: /^Il Sorso/ }); }
   get scoreTotal() { return this.dialog.getByTestId('score-total'); }
   get heroSaving() { return this.hero.getByTestId('hero-saving'); }
+  get heroTerms() { return this.hero.getByTestId('hero-terms'); }
   get count() { return this.page.getByTestId('board-count'); }
   get staleNotice() { return this.page.getByText('These prices need checking.'); }
   get noMatches() { return this.page.getByRole('region', { name: 'No matches' }); }

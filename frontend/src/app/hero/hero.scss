@@ -26,3 +26,6 @@
 
 .hero__score { grid-column: 1 / -1; }
 .hero__score .action { text-align: start; }
+
+.flag { display: inline-flex; align-items: center; min-height: 26px; padding: 1px 9px; border: 1.5px dashed var(--color-border-strong); border-radius: var(--radius-sm); font-size: var(--font-size-sm); font-weight: 600; color: var(--color-fg-default); }
+.flag--on-water { color: inherit; border-color: currentColor; max-width: 100%; overflow-wrap: anywhere; }

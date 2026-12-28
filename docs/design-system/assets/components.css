@@ -761,6 +761,7 @@ a.link:has(+ button.link) { margin-right: var(--space-4); }
 .region--follows { padding-top: 0; }
 .facts--tight { gap: var(--space-3); }
 .flag { gap: 6px; }
+.flag--on-water { color: inherit; border-color: currentColor; max-width: 100%; overflow-wrap: anywhere; }
 .flag--lapsed { border-style: solid; color: var(--color-danger-fg); border-color: currentColor; }
 .offer-row__what .flag + .flag { margin-left: 6px; }
 .offer-row--lapsed .offer-row__track { display: none; }

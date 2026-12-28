@@ -1,6 +1,6 @@
 # 093 — Check membership terms beside the winning price
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 0.05 days
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 0.05 days
 
 **Reserved for:** `sorso-codex-065` only. Other processes must skip this issue.
 
@@ -22,16 +22,20 @@ Check that an eligible flyer with a member condition shows its exact terms at th
 
 See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A: no visible change
-- [ ] 4. HTML mocks match the design (UI) — N/A: no visible change
-- [ ] 5. Design system updated (UI) — N/A: no visible change
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Part of [012](012-complete-the-best-buy-shelf-price-actions.md). Check L2-002.7, L2-035.4.
 - Depends on [002](002-pin-browser-tests-to-a-fixture-catalog.md).
+
+## Done
+
+The winning price now names its exact terms directly below the unit, also through aria-describedby. The Prices design accepts a memberCondition preview, and the static example labels its marker as preview-only. No catalog facts changed. The browser first reported an empty accessible description, then passed at 360px and 1280px with terms, and with no tag on ordinary prices.

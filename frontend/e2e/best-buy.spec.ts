@@ -111,3 +111,28 @@ test('the winning store names the other tied flyer', async ({ page }) => {
   await site.open();
   await expect(site.hero).toContainText('Also at this price: Metro', { timeout: 2000 });
 });
+
+// Traces to: L2-002.7, L2-035.4 (part)
+test('only a conditional winner has member terms beside its price', async ({ page }) => {
+  const site = new Site(page);
+  const terms = 'Test only · Use the membership card at checkout';
+  await site.open();
+  await expect(site.heroPrice).toBeVisible();
+  await expect(site.heroTerms).toHaveCount(0);
+  await expect(site.heroPrice).not.toHaveAttribute('aria-describedby');
+  await page.route('**/data/catalog.*.json', async (route) => {
+    const json = await (await route.fetch()).json();
+    json.offers.find((o: { id: string }) => o.id === 'foodbasics-selection-spring-24x500-329').memberCondition = terms;
+    await route.fulfill({ json });
+  });
+  await page.reload();
+  await expect(site.heroPrice).toHaveAccessibleDescription(terms, { timeout: 2000 });
+  await expect(site.heroTerms).toHaveText(terms);
+  for (const width of [1280, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    const box = (await site.heroTerms.boundingBox())!;
+    const price = (await site.heroPrice.boundingBox())!;
+    expect(box.y - price.y - price.height).toBeLessThan(64);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+  }
+});

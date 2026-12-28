@@ -1,6 +1,6 @@
 # 012 — Complete the best buy: shelf price actions, score and saving
 
-**Status:** Open · **Type:** Epic · **Journey:** J01 · **Effort:** 0.5 days
+**Status:** Completed · **Type:** Epic · **Journey:** J01 · **Effort:** 0.5 days
 
 ## Goal
 
@@ -30,7 +30,7 @@ A shopper can call or open the store with the lower shelf price, see the score, 
 - [x] [090 — Show the usual case price beside the saving](090-show-the-usual-case-price-beside-the-saving.md)
 - [x] [091 — Suppress savings without enough evidence](091-suppress-savings-without-enough-evidence.md)
 - [x] [092 — Check best buy eligibility and tied stores](092-check-best-buy-eligibility-and-tied-stores.md)
-- [ ] [093 — Check membership terms beside the winning price](093-check-membership-terms-beside-the-winning-price.md)
+- [x] [093 — Check membership terms beside the winning price](093-check-membership-terms-beside-the-winning-price.md)
 
 ## Notes
 
