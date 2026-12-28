@@ -1,6 +1,6 @@
 # 024 — Restyle the proof dialog
 
-**Status:** Open · **Type:** Epic · **Journey:** J15 · **Effort:** 0.175 days
+**Status:** Completed · **Type:** Epic · **Journey:** J15 · **Effort:** 0.175 days
 
 ## Goal
 
@@ -20,7 +20,7 @@ The proof of a price shows as the designed receipt.
 
 - [x] [282 — Show flyer proof as a receipt](282-show-flyer-proof-as-a-receipt.md)
 - [x] [283 — Show shelf and unsized proof variants](283-show-shelf-and-unsized-proof-variants.md)
-- [ ] [284 — Verify receipt source destinations](284-verify-receipt-source-destinations.md)
+- [x] [284 — Verify receipt source destinations](284-verify-receipt-source-destinations.md)
 
 ## Notes
 

@@ -68,3 +68,49 @@ test('chain, unsized and range receipts keep their own qualifications and amount
   await expect(site.receiptSteps.first()).toContainText('The pack holds 2.64 to 3 L. We price it by the smaller one.');
   await expect(site.receiptSteps.nth(1)).toContainText('$7.50 ÷ 2.64 L = $2.84 per L');
 });
+
+// Traces to: L2-029.1 (part), L2-029.4
+test('each receipt opens exactly its protected source in a new tab', async ({ page, context, guard }) => {
+  const site = new Site(page);
+  await site.open();
+  await site.showAllRanked.click();
+  await site.showAllUnranked.click();
+  for (const id of [flyer, shelf, unsized, range]) {
+    const offer = fixture.offers.find(o => o.id === id)!;
+    const url = offer.sourceUrl!;
+    await site.rowProof(id).press('Enter');
+    await expect(site.receiptSource).toHaveAttribute('href', url, { timeout: 1600 });
+    await expect(site.receiptSource).toHaveAccessibleName(new RegExp('^Open the source for ' + RegExp.escape(offer.productName) + ' at '));
+    await expect(site.receiptSource).toHaveAttribute('target', '_blank');
+    await expect(site.receiptSource).toHaveAttribute('rel', 'noopener noreferrer');
+    guard.allow(new RegExp('^request: GET ' + RegExp.escape(url) + '$'));
+    await context.route(candidate => candidate.href === url, route =>
+      route.fulfill({ contentType: 'text/html', body: '<title>Local listing</title>' }), { times: 1 });
+    const opened = context.waitForEvent('page');
+    await site.receiptSource.click();
+    const tab = await opened;
+    await expect(tab).toHaveTitle('Local listing');
+    expect(tab.url()).toBe(url);
+    expect(await tab.evaluate(() => [window.opener === null, document.referrer])).toEqual([true, '']);
+    await tab.close();
+    await page.keyboard.press('Escape');
+    await expect(site.rowProof(id)).toBeFocused();
+    await expect(site.dialog).toHaveCount(0);
+  }
+  expect(await guard.problems()).toEqual([]);
+});
+
+// Traces to: L2-029.2, L2-029.4, L2-056.4
+test('an unusable source keeps the receipt date and offers no outbound link', async ({ page }) => {
+  const site = new Site(page);
+  await page.route('**/data/catalog.*.json', async route => {
+    const json = await (await route.fetch()).json();
+    json.offers.find((o: { id: string }) => o.id === flyer).sourceUrl = 'http://example.test/price';
+    await route.fulfill({ json });
+  });
+  await site.open();
+  await site.heroProof.press('Enter');
+  await expect(site.receiptSteps.last()).toContainText('Checked on Dec 27, 2026');
+  await expect(site.receiptSteps.last()).toContainText('No source link is recorded.');
+  await expect(site.receiptLinks).toHaveCount(0);
+});

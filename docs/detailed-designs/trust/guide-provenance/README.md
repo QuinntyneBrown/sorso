@@ -30,6 +30,7 @@ The guide makes no promise about stock. A line about prices always has the date 
 
 ### Rules
 
+- A receipt has one outbound action, bound to the selected record’s HTTPS listing, with an offer-specific name and both opener and referrer suppressed. Without a safe URL, retain the check date and remove the link. Test the real tab navigation with a local response for the exact expected listing.
 - Show the explicit chain-only warning before the receipt, with the listing caveat inside it. For an unknown size, retain the advertised text and replace the calculation with an explanation. For a pack range, show both volumes and divide by the smaller one.
 - Proof uses a paper receipt inside the native dialog. Head it with the advertised sticker price and exact unit even when the shopper chose a comparison unit. Follow with the advertised pack and validity, arithmetic per litre using the smaller known volume, then the Toronto check date and source. Keep the source action and Close reachable by keyboard.
 - Retry replaces the failed price area and restores focus to the guide title. It preserves the topics a shopper has opened and leaves static advice available throughout.
